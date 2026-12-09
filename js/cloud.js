@@ -18,9 +18,9 @@ export const cloudUser = () => (cloudEnabled() && session && session.uid ? { uid
 
 const MSG = {
   EMAIL_EXISTS: 'Já existe uma conta com este e-mail. Toque em "Entrar".',
-  EMAIL_NOT_FOUND: 'E-mail ou senha incorretos.',
-  INVALID_PASSWORD: 'E-mail ou senha incorretos.',
-  INVALID_LOGIN_CREDENTIALS: 'E-mail ou senha incorretos.',
+  EMAIL_NOT_FOUND: 'Não existe cadastro com este e-mail. Crie sua conta abaixo.',
+  INVALID_PASSWORD: 'Senha incorreta. Tente de novo ou toque em "Esqueci minha senha".',
+  INVALID_LOGIN_CREDENTIALS: 'E-mail ou senha incorretos. Se ainda não tem cadastro, toque em "Criar conta".',
   INVALID_EMAIL: 'Este e-mail não é válido.',
   MISSING_PASSWORD: 'Digite a senha.',
   MISSING_EMAIL: 'Digite o e-mail.',

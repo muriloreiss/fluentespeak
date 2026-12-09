@@ -30,7 +30,7 @@ export function render(el) {
     </div></div>`;
     const em = el.querySelector('#em');
     em.addEventListener('input', () => { email = em.value; });
-    if (!msg) setTimeout(() => (email ? el.querySelector('#pw') || em : em).focus(), 50);
+    if (!busy) setTimeout(() => (email ? el.querySelector('#pw') || em : em).focus(), 50);
   };
   el.addEventListener('click', e => {
     const m = e.target.closest('[data-mode]');
@@ -51,14 +51,16 @@ export function render(el) {
       if (mode === 'reset') {
         await sendReset(email);
         busy = false; mode = 'in';
-        return draw(`Pronto! Se existir uma conta com ${email}, enviamos um link para criar uma senha nova. Veja também a caixa de spam.`, 'ok');
+        return draw(`Pronto! Enviamos para ${email} um link para criar uma senha nova. Veja também a caixa de spam.`, 'ok');
       }
       if (mode === 'up') await signUp(email, pw); else await signIn(email, pw);
       await afterLogin(mode === 'up');
     } catch (err) {
       busy = false;
-      // Por segurança, não revelamos se o e-mail existe ao pedir uma senha nova.
-      if (mode === 'reset' && err.code === 'EMAIL_NOT_FOUND') { mode = 'in'; return draw(`Pronto! Se existir uma conta com ${email}, enviamos um link para criar uma senha nova. Veja também a caixa de spam.`, 'ok'); }
+      // Sem cadastro: leva para "Criar conta" com o e-mail já preenchido.
+      if (err.code === 'EMAIL_NOT_FOUND' || err.code === 'USER_NOT_FOUND') { mode = 'up'; return draw('Não existe cadastro com este e-mail. Crie sua conta: escolha uma senha e toque em "Criar conta".'); }
+      // Já tem cadastro: leva para "Entrar".
+      if (err.code === 'EMAIL_EXISTS') { mode = 'in'; return draw('Você já tem cadastro com este e-mail. Digite sua senha para entrar.'); }
       draw(err.message || 'Algo deu errado. Tente de novo.');
     }
   });

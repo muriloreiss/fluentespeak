@@ -578,10 +578,14 @@ async function cloudTest() {
     }
     if (u.pathname.endsWith('accounts:signInWithPassword')) {
       const us = users[body.email];
-      if (!us || us.pw !== body.password) return json(400, { error: { message: 'INVALID_LOGIN_CREDENTIALS' } });
+      if (!us) return json(400, { error: { message: 'EMAIL_NOT_FOUND' } });
+      if (us.pw !== body.password) return json(400, { error: { message: 'INVALID_PASSWORD' } });
       return ok(us);
     }
-    if (u.pathname.endsWith('accounts:sendOobCode')) { resets.push(body); return json(200, { email: body.email }); }
+    if (u.pathname.endsWith('accounts:sendOobCode')) {
+      if (!users[body.email]) return json(400, { error: { message: 'EMAIL_NOT_FOUND' } });
+      resets.push(body); return json(200, { email: body.email });
+    }
     const m = u.pathname.match(/documents\/users\/(\w+)$/);
     if (m) {
       if (req.headers().authorization !== 'Bearer tok-' + m[1]) return json(403, { error: { status: 'PERMISSION_DENIED' } });
@@ -603,12 +607,17 @@ async function cloudTest() {
   await step('conta: login aparece, senha errada avisa, cadastro e nivelamento', async () => {
     await a.goto(BASE);
     await a.waitForSelector('#em');
-    await a.fill('#em', 'ana@teste.com'); await a.fill('#pw', 'errada1'); await a.click('form [type=submit]');
-    await a.waitForSelector('.bad-text');
-    expect(/incorretos/.test(await a.locator('.bad-text').textContent()), 'mensagem de senha errada');
-    errsA.length = 0; // o 400 da senha errada é esperado
-    await a.click('[data-mode="up"]');
-    await a.fill('#em', 'ana@teste.com'); await a.fill('#pw', '123'); await a.click('form [type=submit]');
+    await a.click('form [type=submit]');
+    expect(/e-mail válido/.test(await a.locator('.bad-text').textContent()), 'e-mail vazio deveria avisar');
+    await a.fill('#em', 'ana@teste.com'); await a.click('form [type=submit]');
+    expect(/sua senha/.test(await a.locator('.bad-text').textContent()), 'senha vazia deveria avisar');
+    await a.fill('#pw', 'qualquer1'); await a.click('form [type=submit]');
+    await a.waitForSelector('text=Não existe cadastro');
+    expect((await a.locator('form [type=submit]').textContent()).trim() === 'Criar conta', 'deveria ir para Criar conta');
+    expect(await a.inputValue('#em') === 'ana@teste.com', 'e-mail deveria continuar preenchido');
+    expect(!Object.keys(users).length, 'não pode criar conta pela opção Entrar');
+    errsA.length = 0; // os 400 de login recusado são esperados
+    await a.fill('#pw', '123'); await a.click('form [type=submit]');
     expect(/6 caracteres/.test(await a.locator('.bad-text').textContent()), 'senha curta deveria avisar');
     await a.fill('#pw', 'segredo1'); await a.click('form [type=submit]');
     await a.waitForSelector('.onb [data-next]');
@@ -626,8 +635,22 @@ async function cloudTest() {
     expect(!errsA.length, errsA.join(' || '));
   });
   const b = await open(), errsB = watch(b, 'conta-B');
-  await step('conta: esqueci minha senha envia o e-mail', async () => {
+  await step('conta: senha errada, cadastro repetido e esqueci a senha sem cadastro', async () => {
     await b.goto(BASE);
+    await b.fill('#em', 'ana@teste.com'); await b.fill('#pw', 'errada1'); await b.click('form [type=submit]');
+    await b.waitForSelector('text=Senha incorreta');
+    await b.click('[data-mode="up"]');
+    await b.fill('#em', 'ana@teste.com'); await b.fill('#pw', 'outra123'); await b.click('form [type=submit]');
+    await b.waitForSelector('text=já tem cadastro');
+    expect((await b.locator('form [type=submit]').textContent()).trim() === 'Entrar', 'deveria voltar para Entrar');
+    await b.click('[data-mode="reset"]');
+    await b.fill('#em', 'ninguem@teste.com'); await b.click('form [type=submit]');
+    await b.waitForSelector('text=Não existe cadastro');
+    expect(!resets.length, 'não deveria enviar e-mail para quem não tem cadastro');
+    errsB.length = 0;
+  });
+  await step('conta: esqueci minha senha envia o e-mail', async () => {
+    await b.click('[data-mode="in"]');
     await b.click('[data-mode="reset"]');
     await b.fill('#em', 'ana@teste.com'); await b.click('form [type=submit]');
     await b.waitForSelector('.ok-text');
