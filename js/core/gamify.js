@@ -38,14 +38,14 @@ export function creditDay(st, today) {
 
 export const MISSIONS = [
   { id: 'xp', ic: 'zap', key: 'xp', base: [40, 80, 120], txt: n => `Ganhe ${n} XP` },
-  { id: 'session', ic: 'target', key: 'session', base: [1, 1, 1], txt: () => 'Complete a sessão do dia' },
-  { id: 'speak', ic: 'mic', key: 'speak', base: [4, 8, 12], txt: n => `Fale ${n} frases bem` },
-  { id: 'combo', ic: 'flame', key: 'combo', base: [6, 10, 15], txt: n => `Acerte ${n} seguidas` },
+  { id: 'session', ic: 'target', key: 'session', base: [1, 1, 1], txt: () => 'Conclua a sessão do dia' },
+  { id: 'speak', ic: 'mic', key: 'speak', base: [4, 8, 12], txt: n => `Pronuncie bem ${n} frases` },
+  { id: 'combo', ic: 'flame', key: 'combo', base: [6, 10, 15], txt: n => `Acerte ${n} respostas seguidas` },
   { id: 'reviews', ic: 'refresh', key: 'reviews', base: [10, 20, 30], txt: n => `Revise ${n} frases` },
-  { id: 'games', ic: 'gamepad', key: 'games', base: [1, 2, 3], txt: n => n > 1 ? `Jogue ${n} minijogos` : 'Jogue um minijogo' },
+  { id: 'games', ic: 'gamepad', key: 'games', base: [1, 2, 3], txt: n => n > 1 ? `Conclua ${n} jogos` : 'Conclua um jogo' },
   { id: 'listen', ic: 'headphones', key: 'listen', base: [5, 10, 15], txt: n => `Acerte ${n} exercícios de escuta` },
   { id: 'new', ic: 'sparkles', key: 'new', base: [4, 6, 10], txt: n => `Aprenda ${n} frases novas` },
-  { id: 'extra', ic: 'book', key: 'extra', base: [1, 1, 2], txt: n => n > 1 ? `Leia, converse ou escreva ${n} vezes` : 'Leia um texto, converse ou escreva' }
+  { id: 'extra', ic: 'book', key: 'extra', base: [1, 1, 2], txt: n => n > 1 ? `Faça ${n} atividades de leitura, conversa ou escrita` : 'Faça uma atividade de leitura, conversa ou escrita' }
 ];
 export function dailyMissions(day, goalMin = 10) {
   const r = rng(day * 7919 + 13);

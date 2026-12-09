@@ -126,7 +126,7 @@ export function render(el) {
     });
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Mãos livres', artist: 'Fluente 2027', album: 'Treino de inglês' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Mãos livres', artist: 'Eloquent', album: 'Treino de inglês' });
         navigator.mediaSession.setActionHandler('play', () => a.play());
         navigator.mediaSession.setActionHandler('pause', () => a.pause());
       } catch { /* ok */ }

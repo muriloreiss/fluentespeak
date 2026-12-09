@@ -1,4 +1,4 @@
-// Fluente 2027 — inicialização, rotas, layout e proteção contra erros.
+// Eloquent — inicialização, rotas, layout e proteção contra erros.
 import { app, initState, save, on, emit, today, replaceState } from './state.js';
 import { initContent, loadDict, userItems, C } from './content.js';
 import { initTTS, say, stopSpeech, loadAudioIndex, unlockPlayer } from './media/tts.js';
@@ -65,7 +65,7 @@ export function refreshTop() {
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  top.innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>
+  top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Eloquent</a>
     <span class="stat fire ${st ? '' : 'off'}" title="Sequência: ${st} dia(s) seguidos de estudo">${icon('flame')}${st}</span>
     <span class="stat xp" title="Nível ${lv.level} · ${s.xp.total} XP">${icon('star')}${lv.level}</span>
     <button class="icon-btn" type="button" data-act="theme" aria-label="${dark ? 'Usar tema claro' : 'Usar tema escuro'}" title="${dark ? 'Tema claro' : 'Tema escuro'}">${icon(dark ? 'sun' : 'moon')}</button>`;
@@ -73,7 +73,7 @@ export function refreshTop() {
 function renderShell(key) {
   const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
   document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
-  document.getElementById('side').innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>` +
+  document.getElementById('side').innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Eloquent</a>` +
     TABS.map(t => `<a class="nav-item ${t.k === tab ? 'on' : ''}" href="#/${t.k}">${icon(t.ic)}${t.label}</a>`).join('');
   refreshTop();
 }
@@ -290,7 +290,7 @@ async function boot() {
   try { await initContent(); }
   catch (e) {
     report(e);
-    document.getElementById('boot').innerHTML = '<div class="boot-logo">F</div><p>Não consegui carregar o conteúdo do app.<br>Verifique a conexão e tente de novo.</p><button class="btn primary" onclick="location.reload()">Tentar de novo</button>';
+    document.getElementById('boot').innerHTML = '<div class="boot-logo"><img src="icons/icon.svg" alt=""></div><p>Não foi possível carregar o conteúdo do app.<br>Verifique a conexão e tente novamente.</p><button class="btn primary" onclick="location.reload()">Tentar novamente</button>';
     return;
   }
   if (pulling) await Promise.race([pulling, new Promise(r => setTimeout(r, 4000))]);

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fluente 2027</title>
-<meta name="description" content="Aprenda inglês do zero à fluência. Grátis, offline e sem login.">
+<title>Eloquent</title>
+<meta name="description" content="Eloquent: aprenda inglês do básico à fluência, com lições curtas, prática de fala e revisão inteligente.">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fluente">
+<meta name="apple-mobile-web-app-title" content="Eloquent">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
   setTimeout(function () {
     if (!window.__fluenteBooted) {
       var b = document.getElementById('boot');
-      if (b) b.innerHTML = '<div class="boot-logo">F</div><p>Não foi possível abrir o app neste navegador.<br>Use uma versão recente do Chrome, Safari, Edge ou Firefox.</p>';
+      if (b) b.innerHTML = '<div class="boot-logo"><img src="icons/icon.svg" alt=""></div><p>Não foi possível abrir o app neste navegador.<br>Use uma versão recente do Chrome, Safari, Edge ou Firefox.</p>';
     }
   }, 12000);
 })();
@@ -42,8 +42,8 @@
   <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
 </div>
 <div id="toasts" class="toasts" aria-live="polite"></div>
-<div id="boot" class="boot"><div class="boot-logo">F</div><p>Carregando…</p></div>
-<noscript><p style="padding:24px;font-family:sans-serif">Ative o JavaScript para usar o Fluente 2027.</p></noscript>
+<div id="boot" class="boot"><div class="boot-logo"><img src="icons/icon.svg" alt=""></div><p>Carregando…</p></div>
+<noscript><p style="padding:24px;font-family:sans-serif">Ative o JavaScript para usar o Eloquent.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

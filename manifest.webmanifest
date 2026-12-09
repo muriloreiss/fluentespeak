@@ -1,7 +1,7 @@
 {
-  "name": "Fluente 2027",
-  "short_name": "Fluente",
-  "description": "Aprenda inglês do zero à fluência. Grátis, offline e sem login.",
+  "name": "Eloquent",
+  "short_name": "Eloquent",
+  "description": "Aprenda inglês do básico à fluência, com lições curtas, prática de fala e revisão inteligente.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

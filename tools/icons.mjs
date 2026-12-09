@@ -8,15 +8,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dev = process.argv[2] || process.env.FL_DEV;
 const { chromium } = await import(pathToFileURL(path.join(dev, 'node_modules', 'playwright', 'index.mjs')).href);
 
+// O desenho vem de icons/icon.svg (a mesma logo usada dentro do app).
+const SVG = fs.readFileSync(path.join(ROOT, 'icons', 'icon.svg'), 'utf8');
+const inner = SVG.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const defs = (inner.match(/<defs>[\s\S]*?<\/defs>/) || [''])[0];
+const art = inner.replace(defs, '').replace(/<rect width="512" height="512"[^>]*\/>/, '');
 const logo = (size, { round = true, scale = 1 } = {}) => `<!doctype html><html><body style="margin:0;background:transparent">
-<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4F8CFF"/></linearGradient></defs>
-<rect width="512" height="512" rx="${round ? 116 : 0}" fill="url(#g)"/>
-<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">
-<path d="M176 368V144h168" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M176 256h120" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round"/>
-<circle cx="364" cy="352" r="30" fill="#FFC83D"/></g></svg></body></html>`;
-
+<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">${defs}
+<rect width="512" height="512" rx="${round ? 112 : 0}" fill="url(#bg)"/>
+<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${art}</g></svg></body></html>`;
 const browser = await chromium.launch();
 const page = await browser.newPage();
 async function shot(size, opts, file) {

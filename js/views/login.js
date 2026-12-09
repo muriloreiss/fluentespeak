@@ -17,7 +17,7 @@ export function render(el) {
   const draw = (msg = '', kind = 'bad') => {
     const [t, sub] = head[mode];
     el.innerHTML = `<div class="onb"><div class="grow stack">
-      <div class="center stack" style="align-items:center"><div class="boot-logo" style="width:72px;height:72px;font-size:36px;border-radius:20px">F</div><h1>${t}</h1><p class="muted">${sub}</p></div>
+      <div class="center stack" style="align-items:center"><div class="boot-logo" style="width:72px;height:72px;border-radius:20px"><img src="icons/icon.svg" alt=""></div><h1>${t}</h1><p class="muted">${sub}</p></div>
       ${mode !== 'reset' ? `<div class="seg" style="align-self:center"><button type="button" data-mode="in" class="${mode === 'in' ? 'on' : ''}">Entrar</button><button type="button" data-mode="up" class="${mode === 'up' ? 'on' : ''}">Criar conta</button></div>` : ''}
       <form class="stack" novalidate>
         <div class="field"><label for="em">E-mail</label><input class="input" id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required value="${esc(email)}" placeholder="voce@email.com"></div>

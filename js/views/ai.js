@@ -39,7 +39,7 @@ function offline(el, st) {
       <div class="notice">${st.ok ? 'O Ollama está ligado, mas ainda não tem nenhum modelo baixado.' : 'O Ollama não está rodando neste computador.'}</div>
       <p><b>Como ativar (uma vez só):</b></p>
       <ol class="small" style="margin:0 0 0 18px;line-height:1.7">
-        <li>Na pasta do Fluente 2027, abra a pasta <b>tools</b>.</li>
+        <li>Na pasta do aplicativo (Fluente 2027), abra a pasta <b>tools</b>.</li>
         <li>Clique com o botão direito em <b>instalar-ollama.ps1</b> e escolha <b>Executar com o PowerShell</b>.</li>
         <li>Espere o download terminar (cerca de 3 GB) e volte aqui.</li>
       </ol>
