@@ -1,6 +1,6 @@
-# Eloquent — LEIA-ME
+# FluenteSpeak — LEIA-ME
 
-> O app se chama **Eloquent** (antes: Fluente 2027). A pasta e os arquivos .bat mantêm o nome antigo; o endereço do site também continua o mesmo.
+> O app se chama **FluenteSpeak** (antes: Fluente 2027). A pasta e os arquivos .bat mantêm o nome antigo; o endereço do site também continua o mesmo.
 
 App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **para sempre**, **sem login**, **sem assinatura**, **sem internet** (depois da primeira abertura) e **sem precisar do Claude**. Seu progresso fica guardado no próprio aparelho.
 
@@ -8,7 +8,7 @@ App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **
 
 ## 1. Abrir no computador
 
-- Clique duas vezes no atalho **Eloquent** na Área de Trabalho.
+- Clique duas vezes no atalho **FluenteSpeak** na Área de Trabalho.
   (Ou, dentro desta pasta, em **Abrir Fluente 2027.bat**.)
 - O app abre no Chrome, numa janela própria. Se o Chrome não estiver instalado, abre no navegador padrão.
 - O atalho liga um mini-servidor que já vem no Windows (nada é instalado). Ele desliga sozinho depois de 8 horas sem uso.
@@ -129,4 +129,4 @@ Depois de editar, gere os dados com o Node.js instalado: `node tools/build.mjs` 
 ## 9. Créditos
 
 - Reconhecimento de fala offline: modelo **Whisper tiny.en** (OpenAI, licença MIT) rodando com **Transformers.js** (Hugging Face, Apache 2.0) e **ONNX Runtime Web** (Microsoft, MIT).
-- Todo o resto (código, lições, conversas, textos e exercícios) foi feito especialmente para o Eloquent.
+- Todo o resto (código, lições, conversas, textos e exercícios) foi feito especialmente para o FluenteSpeak.

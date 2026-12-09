@@ -1,7 +1,7 @@
-﻿# Cria o atalho "Eloquent" na Área de Trabalho (clique duplo para abrir o app).
+﻿# Cria o atalho "FluenteSpeak" na Área de Trabalho (clique duplo para abrir o app).
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $desktop = [Environment]::GetFolderPath('Desktop')
-$lnk = Join-Path $desktop 'Eloquent.lnk'
+$lnk = Join-Path $desktop 'FluenteSpeak.lnk'
 $sh = New-Object -ComObject WScript.Shell
 $s = $sh.CreateShortcut($lnk)
 $s.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
@@ -9,6 +9,6 @@ $s.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$
 $s.WorkingDirectory = $root
 $s.WindowStyle = 7
 $s.IconLocation = "$root\icons\fluente.ico"
-$s.Description = 'Eloquent - aprenda inglês do básico à fluência'
+$s.Description = 'FluenteSpeak - aprenda inglês do básico à fluência'
 $s.Save()
 Write-Output "Atalho criado: $lnk"

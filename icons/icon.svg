@@ -9,6 +9,4 @@
   <path d="M172 116h168a68 68 0 0 1 68 68v96a68 68 0 0 1-68 68H246l-84 58 12-58a68 68 0 0 1-70-68v-96a68 68 0 0 1 68-68z" fill="#fff"/>
   <rect x="184" y="170" width="40" height="124" rx="14" fill="#1B2A6B"/>
   <rect x="184" y="170" width="148" height="34" rx="17" fill="#1B2A6B"/>
-  <rect x="236" y="215" width="76" height="34" rx="17" fill="#E8A93B"/>
-  <rect x="184" y="260" width="148" height="34" rx="17" fill="#1B2A6B"/>
-</svg>
+  <rect x="236" y="215" width="76" height="34" rx="17" fill="#E8A93B"/></svg>
