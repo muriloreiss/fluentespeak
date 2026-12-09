@@ -1,0 +1,68 @@
+@module b2m07 | Inglês profissional | 📧 | E-mails, reuniões, chamadas de vídeo, negociação, apresentações e conversa no trabalho
+@boss A Diretora Exigente | 👩‍💼
+
+@lesson E-mails | Escrever e-mails profissionais
+!g Fórmulas de e-mail | Abertura: **I hope this email finds you well.** Motivo: **I'm writing to** … Anexo: **Please find attached** … Encerramento: **Looking forward to hearing from you.** / **Kind regards**. | X:Please_find_attached D:the C:report | I'm writing to follow up on our meeting.=Escrevo para dar seguimento à nossa reunião.; Kind regards.=Atenciosamente.
+I hope this email finds you well. | Espero que esteja tudo bem com você. | finds you well
+I'm writing to follow up on our meeting. | Escrevo para dar seguimento à nossa reunião. | follow up on
+Please find attached the updated report. | Segue em anexo o relatório atualizado. | Please find attached
+Could you please confirm receipt? | Você poderia confirmar o recebimento? | confirm receipt
+I'm looking forward to hearing from you. | Aguardo o seu retorno. | hearing from you
+Please don't hesitate to contact me. | Não hesite em entrar em contato comigo. | don't hesitate
+Sorry for the late reply. | Desculpe a demora na resposta. | late reply
+As per our conversation, here is the proposal. | Conforme conversamos, segue a proposta. | As per
+
+@lesson Reuniões | Participar de reuniões
+!g Frases de reunião | **Let's get started.** (vamos começar), **Could you elaborate on that?** (pode explicar melhor?), **Let's move on to** … (vamos passar para…), **To sum up** … (resumindo…), **Any other business?** (mais algum assunto?). | X:Let's V:move_on X:to D:the_next C:item | Could you elaborate on that?=Você poderia explicar melhor?; Let's wrap up.=Vamos encerrar.
+Let's get started, shall we? | Vamos começar? | get started
+Could you elaborate on that? | Você poderia explicar melhor? | elaborate
+Let's move on to the next item. | Vamos passar para o próximo item. | move on
+I'd like to add something. | Eu gostaria de acrescentar uma coisa. | add something
+Sorry to interrupt, but I have a question. | Desculpe interromper, mas tenho uma pergunta. | interrupt
+Let's take this offline. | Vamos tratar disso fora da reunião. | take this offline
+To sum up, we'll launch in March. | Resumindo, vamos lançar em março. | To sum up
+Let's wrap up for today. | Vamos encerrar por hoje. | wrap up
+
+@lesson Chamadas de vídeo | Resolver problemas em chamadas
+!g Chamadas de vídeo | **Can everyone hear me?** (todo mundo está me ouvindo?), **You're breaking up.** (você está cortando), **You're on mute.** (você está no mudo), **Let me share my screen.** (vou compartilhar a tela). | S:You're V:breaking_up | Can you see my screen?=Vocês estão vendo a minha tela?; I'll send the link.=Vou mandar o link.
+Can everyone hear me? | Todo mundo está me ouvindo? | hear me
+You're breaking up. | Você está cortando. | breaking up
+I think you're on mute. | Acho que você está no mudo. | on mute
+Let me share my screen. | Deixa eu compartilhar a minha tela. | share my screen
+Can you see my screen? | Vocês estão vendo a minha tela? | see my screen
+My connection is unstable. | A minha conexão está instável. | unstable
+Could you turn on your camera? | Você poderia ligar a câmera? | camera
+I'll send the link in the chat. | Vou mandar o link no chat. | in the chat
+
+@lesson Negociação | Negociar com educação
+!g Negociando | **Would you be willing to** …? (você estaria disposto a…?), **That's a fair offer.** (é uma oferta justa), **Let's meet halfway.** (vamos chegar a um meio-termo), **Let me get back to you on that.** (vou te dar um retorno sobre isso). | Q:Would S:you V:be_willing X:to V:lower D:the C:price? | Let's meet halfway.=Vamos chegar a um meio-termo.; That's our final offer.=Essa é a nossa oferta final.
+Would you be willing to lower the price? | Vocês estariam dispostos a baixar o preço? | be willing to
+That's a fair offer. | É uma oferta justa. | fair offer
+Let's meet halfway. | Vamos chegar a um meio-termo. | meet halfway
+Let me get back to you on that. | Vou te dar um retorno sobre isso. | get back to you on
+I'm afraid that's not possible. | Infelizmente, isso não é possível. | not possible
+What if we extended the deadline? | E se a gente estendesse o prazo? | What if
+We can offer a ten percent discount. | Podemos oferecer dez por cento de desconto. | discount
+I think we have a deal. | Acho que temos um acordo. | have a deal
+
+@lesson Apresentações | Fazer uma apresentação
+!g Frases de apresentação | **I'd like to start by** … (gostaria de começar…), **As you can see** … (como vocês podem ver…), **This brings me to** … (isso me leva a…), **Thank you for your attention.** (obrigado pela atenção). | S:I'd V:like X:to_start_by V:thanking D:you | As you can see on this slide...=Como vocês podem ver neste slide…; Are there any questions?=Alguma pergunta?
+I'd like to start by thanking you all for coming. | Gostaria de começar agradecendo a presença de todos. | start by
+As you can see on this slide, sales are up. | Como vocês podem ver neste slide, as vendas subiram. | As you can see
+This brings me to my next point. | Isso me leva ao meu próximo ponto. | brings me to
+Let me give you an example. | Deixa eu dar um exemplo. | give you an example
+To put it simply, we need more time. | Em poucas palavras, precisamos de mais tempo. | To put it simply
+I'll be happy to answer any questions. | Fico feliz em responder qualquer pergunta. | answer any questions
+That's a great question. | Ótima pergunta. | great question
+Thank you for your attention. | Obrigado pela atenção. | your attention
+
+@lesson Papo de escritório | Conversar informalmente no trabalho
+!g Small talk no trabalho | Conversas rápidas e leves aproximam as pessoas: **How was your weekend?**, **Busy week?**, **Did you catch the game?** (viu o jogo?), **Any plans for the holidays?** | Q:How V:was D:your C:weekend? | Busy week?=Semana corrida?; Same here.=Eu também.
+How was your weekend? | Como foi o seu fim de semana? | your weekend
+Busy week? | Semana corrida? | Busy week
+Did you catch the game last night? | Você viu o jogo ontem à noite? | catch the game
+Any plans for the holidays? | Algum plano para as festas? | plans for the holidays
+Same here. | Eu também. | Same here
+Thank God it's Friday! | Graças a Deus é sexta! | Thank God it's Friday
+I'm swamped with work today. | Estou atolado de trabalho hoje. | swamped
+Let's grab a coffee sometime. | Vamos tomar um café qualquer dia. | grab a coffee

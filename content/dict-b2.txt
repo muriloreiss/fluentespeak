@@ -1,0 +1,170 @@
+# Dicionário — módulos B2
+~ Rome Paris London Canada Spain Chile Brazil
+
+account = conta; relato (take into account = levar em conta)
+advise = aconselhar, recomendar
+against = contra
+alike = parecidos; igualmente
+anymore = mais (not anymore = não mais)
+applicant = candidato
+ball = bola; baile
+battle = batalha, luta
+bet = apostar; aposta
+bird = pássaro, ave
+borrow = pegar emprestado
+bother = incomodar; dar-se ao trabalho
+bound = (be bound to) com certeza vai…; preso, ligado
+brave = corajoso
+breakup = término (de namoro)
+bundle = pacote, monte (a bundle of nerves = uma pilha de nervos)
+burn = queimar
+careful = cuidadoso
+carry = carregar, levar (carry on = continuar)
+case = caso; estojo (in case = caso, por precaução)
+chin = queixo
+clock = relógio (de parede)
+contract = contrato
+count = contar (count on = contar com)
+date = data; encontro; namorar
+death = morte
+dirty = sujo
+disturb = incomodar, perturbar
+dump = lixão; despejar (down in the dumps = pra baixo)
+dwell = morar (dwell on = remoer)
+exhausted = exausto
+face = rosto, cara; encarar
+fake = falso
+fed = (fed up) de saco cheio; passado de feed (alimentar)
+fight = briga, luta; brigar
+fire = fogo, incêndio; demitir
+grapevine = videira (through the grapevine = pela rádio peão)
+grass = grama
+ground = chão, solo
+haunted = mal-assombrado
+hit = bater, acertar; sucesso
+in-laws = sogros, parentes por casamento
+install = instalar
+judge = julgar; juiz
+launch = lançamento; lançar
+lend = emprestar
+likelihood = probabilidade
+log = registro; (log in) entrar no sistema
+manager = gerente
+meantime = (in the meantime) enquanto isso
+midnight = meia-noite
+mile = milha
+nail = prego; unha
+nerve = nervo; coragem
+neighbor = vizinho
+neighbour = vizinho
+nick = (in the nick of time) bem na hora H
+nightmare = pesadelo
+notify = notificar, avisar
+oil = óleo; petróleo
+otherwise = senão, caso contrário
+ought = (ought to) deveria
+own = próprio; possuir
+payday = dia do pagamento
+penny = centavo
+practice = prática; praticar
+prohibited = proibido
+provided = (provided that) desde que
+pull = puxar
+quickly = rapidamente
+realize = perceber, dar-se conta
+realise = perceber, dar-se conta
+reckon = achar, calcular
+remain = permanecer, continuar
+remind = lembrar (alguém de algo)
+request = pedir; pedido
+require = exigir, precisar
+resignation = pedido de demissão; renúncia
+resistance = resistência
+rip-off = roubo, preço abusivo
+rise = subir; aumento
+rocket = foguete
+roll = rolar; rolo
+rope = corda (learn the ropes = pegar o jeito)
+rule = regra
+safety = segurança
+scared = com medo, assustado
+settle = resolver; acomodar-se (settle down = sossegar)
+shot = tiro; tentativa (a long shot = algo pouco provável)
+software = software, programa
+solve = resolver
+spill = derramar (spill the beans = contar o segredo)
+square = quadrado; praça
+staff = equipe, funcionários
+strictly = rigorosamente
+stupid = bobo, burro
+submission = entrega, envio
+success = sucesso
+sum = soma (sum up = resumir)
+suppose = supor
+surgery = cirurgia
+tighten = apertar
+trick = truque
+unlikely = improvável
+uphill = morro acima; difícil
+village = aldeia, vilarejo
+weight = peso
+win-win = em que todos ganham
+winner = vencedor
+wrap = embrulhar (under wraps = em segredo)
+act = agir; ato
+addition = adição (in addition = além disso)
+admittedly = é verdade que, reconhecidamente
+attach = anexar
+attention = atenção
+besides = além do mais; além de
+bottom = fundo, parte de baixo (the bottom line = o ponto principal)
+camera = câmera
+chat = conversar, bater papo; chat
+choice = escolha
+completely = completamente
+conclude = concluir
+confirm = confirmar
+confusion = confusão
+connection = conexão
+consequently = consequentemente
+contact = contato; entrar em contato
+conversation = conversa
+convinced = convencido
+delivery = entrega
+discount = desconto
+elaborate = explicar melhor, detalhar
+extend = estender, prorrogar
+extent = medida, extensão (to some extent = até certo ponto)
+football = futebol
+furthermore = além disso
+granted = concordo que; concedido
+halfway = no meio do caminho (meet halfway = chegar a um meio-termo)
+hesitate = hesitar
+instance = exemplo, caso (for instance = por exemplo)
+interrupt = interromper
+led = passado de lead (levar, conduzir)
+lower = baixar, reduzir; mais baixo
+mention = mencionar
+moreover = além disso
+offline = desconectado, fora do ar
+owing = (owing to) devido a
+particular = particular, específico
+per = por (as per = conforme)
+percent = por cento
+reduce = reduzir
+reply = resposta; responder
+risky = arriscado
+simply = simplesmente
+slide = slide; escorregar
+sometime = algum dia, qualquer dia
+spite = (in spite of) apesar de
+strike = greve; golpe; bater
+swamped = atolado (de trabalho)
+system = sistema
+task = tarefa
+therefore = portanto
+unstable = instável
+vitamin = vitamina
+whereas = enquanto, ao passo que
+word = palavra
+yoga = ioga

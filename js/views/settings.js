@@ -9,6 +9,7 @@ import { toast, modal, confirmBox, downloadText } from '../ui/dom.js';
 import { mountSpeak } from '../ui/widgets.js';
 import { availableAccents, say, hasTTS } from '../media/tts.js';
 import { voice } from '../media/voice.js';
+import { localSupported, localReady, loadWhisper } from '../media/whisper.js';
 import { applySettings, refreshTop } from '../app.js';
 import { GOALS, INTERESTS } from './onboarding.js';
 
@@ -43,6 +44,8 @@ export function render(el) {
     </section>
     <section class="card"><h3>Microfone</h3>
       <div class="kv"><span>Exercícios de fala</span>${sw('mic', micOn)}</div>
+      <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="stt"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
+      ${localSupported() ? `<div class="kv"><span class="small muted" id="lmst">${localReady() ? 'Reconhecimento offline pronto neste aparelho.' : 'Reconhecimento offline: baixa ~40 MB uma vez e depois funciona sem internet.'}</span>${localReady() ? '' : `<button class="btn sm" type="button" data-act="getlocal">${icon('download', 'sm')} Baixar</button>`}</div>` : ''}
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
     </section>
@@ -91,6 +94,16 @@ export function render(el) {
       sp.start();
     }
     if (act === 'install' && app.installPrompt) { app.installPrompt.prompt(); app.installPrompt = null; }
+    if (act === 'getlocal') {
+      const lab = el.querySelector('#lmst');
+      a.disabled = true;
+      try {
+        await loadWhisper(p => { lab.textContent = `Baixando… ${Math.round(p * 100)}%`; });
+        lab.textContent = 'Reconhecimento offline pronto neste aparelho.';
+        a.remove();
+        toast('Reconhecimento de voz offline pronto!', { emoji: '🎤', kind: 'ok' });
+      } catch { lab.textContent = 'Não foi possível baixar agora. Verifique a internet e tente de novo.'; a.disabled = false; }
+    }
     if (act === 'export') { downloadText(`fluente2027-backup-${new Date().toISOString().slice(0, 10)}.json`, makeBackup(s)); s.ui.lastBackup = today(); save(); toast('Backup baixado. Guarde o arquivo em um lugar seguro.', { emoji: '💾', kind: 'ok' }); }
     if (act === 'share') {
       try {
@@ -126,6 +139,7 @@ export function render(el) {
       return commit();
     }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
+    if (t.dataset.sel === 'stt') { st.stt = t.value; commit(); toast(t.value === 'local' ? 'Vou usar o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Vou usar o reconhecimento do navegador.' : 'Vou escolher o melhor reconhecimento automaticamente.', { emoji: '🎤' }); }
     if (t.dataset.act === 'import') {
       const f = t.files && t.files[0];
       if (!f) return;

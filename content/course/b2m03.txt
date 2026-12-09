@@ -1,0 +1,70 @@
+@module b2m03 | Deduções | 🕵️ | Must, might e can't para deduzir no presente e no passado, expectativas e especulação
+@boss O Detetive Infalível | 🔍
+
+@lesson Deve ser | Deduzir sobre o presente
+!g Deduzindo: must, might, can't | **must** = deve ser (tenho quase certeza), **might / may / could** = pode ser, **can't** = não pode ser (tenho certeza que não): He **must be** tired. That **can't be** true! | S:She A:must V:be C:tired | He might be at home.=Ele pode estar em casa.; You can't be serious!=Você não pode estar falando sério!
+!opts must, might, can't
+She must be tired after the trip. | Ela deve estar cansada depois da viagem. | must
+He might be at home, but I'm not sure. | Ele pode estar em casa, mas não tenho certeza. | might
+You can't be serious! | Você não pode estar falando sério! | can't
+That must be the new manager. | Aquele deve ser o gerente novo. | must be
+It could be a mistake. | Pode ser um engano. | could be
+They can't be brothers. They don't look alike at all. | Eles não podem ser irmãos. Não se parecem em nada. | look alike
+You must be joking! | Você só pode estar brincando! | must be joking
+She may know the answer. | Talvez ela saiba a resposta. | may know
+
+@lesson Deve ter sido | Deduzir sobre o passado
+!g Deduzindo o passado | **must have + particípio** = deve ter…, **might / could have** = pode ter…, **can't / couldn't have** = não pode ter…: They **must have left** already. She **can't have seen** us. | S:They A:must_have V:left | He might have missed the bus.=Ele pode ter perdido o ônibus.; You can't have finished already!=Você não pode já ter terminado!
+!opts must have, might have, can't have
+They must have left already. | Eles já devem ter ido embora. | must have
+He might have missed the bus. | Ele pode ter perdido o ônibus. | might have
+She can't have seen us. | Ela não pode ter visto a gente. | can't have
+You must have been worried. | Você deve ter ficado preocupado. | must have been
+I might have left my phone in the taxi. | Eu posso ter deixado o celular no táxi. | left my phone
+He can't have finished already! | Ele não pode já ter terminado! | finished already
+Someone must have taken my seat. | Alguém deve ter pegado o meu lugar. | taken my seat
+It couldn't have been him. He was with me. | Não pode ter sido ele. Ele estava comigo. | couldn't have been
+
+@lesson Deveria chegar | Falar de expectativas com should
+!g Expectativa: should | **should** também indica o que é esperado: The package **should arrive** tomorrow (deve chegar amanhã). **should have** + particípio = já deveria ter…: It **should have arrived** by now. | S:The_package A:should V:arrive T:tomorrow | It shouldn't take long.=Não deve demorar.; They should be here soon.=Eles devem chegar logo.
+The package should arrive tomorrow. | A encomenda deve chegar amanhã. | should arrive
+It shouldn't take long. | Não deve demorar. | shouldn't take long
+They should be here any minute. | Eles devem chegar a qualquer momento. | any minute
+It should have arrived by now. | Já deveria ter chegado. | should have arrived
+The exam ought to be easy. | A prova deve ser fácil. | ought to
+There shouldn't be any problems. | Não deve haver nenhum problema. | any problems
+The weather should improve this weekend. | O tempo deve melhorar neste fim de semana. | improve
+This should do the trick. | Isso deve resolver. | do the trick
+
+@lesson Parece que | Usar seem e appear
+!g Parece que | **seem / appear + to** + verbo: She **seems to be** upset. **It seems that** … = parece que … **It looks like** … = parece que … (informal). | S:She V:seems X:to_be C:upset | It seems that we're lost.=Parece que estamos perdidos.; He appears to know her.=Ele parece conhecê-la.
+She seems to be upset. | Ela parece estar chateada. | seems to be
+It seems that we're lost. | Parece que estamos perdidos. | It seems that
+He appears to know her. | Ele parece conhecer ela. | appears to know
+It looks like it's going to rain. | Parece que vai chover. | It looks like
+They seem to have forgotten about us. | Eles parecem ter se esquecido da gente. | seem to have forgotten
+You don't seem very happy. | Você não parece muito feliz. | don't seem
+There seems to be a problem with your account. | Parece haver um problema com a sua conta. | There seems to be
+It sounds like a great plan. | Parece um ótimo plano. | sounds like
+
+@lesson Com certeza vai | Usar bound to, likely e chances are
+!g Probabilidade | **be bound to** = com certeza vai: He's **bound to** be late. **be (un)likely to** = é (im)provável que: It's **likely to** rain. **Chances are** … = provavelmente … | S:He's X:bound_to V:be C:late | It's unlikely to happen.=É improvável que aconteça.; Chances are she already knows.=Provavelmente ela já sabe.
+He's bound to be late again. | Com certeza ele vai se atrasar de novo. | bound to
+It's likely to rain this afternoon. | É provável que chova à tarde. | likely to
+That's unlikely to happen. | É improvável que isso aconteça. | unlikely
+Chances are she already knows. | Provavelmente ela já sabe. | Chances are
+There's a good chance we'll win. | Há uma boa chance de a gente ganhar. | good chance
+The new phone is sure to be a success. | O celular novo com certeza vai ser um sucesso. | sure to be
+In all likelihood, the meeting will be postponed. | Muito provavelmente, a reunião vai ser adiada. | In all likelihood
+It's a long shot, but it might work. | É pouco provável, mas pode dar certo. | long shot
+
+@lesson Eu aposto que… | Especular numa conversa
+!g Especulando na conversa | **I bet** … (aposto que…), **I reckon** … (acho que… — comum no Reino Unido), **Judging by** … (a julgar por…), **My guess is** … (meu palpite é…), **I wouldn't be surprised if** … (não me surpreenderia se…). | S:I V:bet S:she's C:at_the_beach | Judging by his face, he's angry.=A julgar pela cara dele, ele está bravo.; My guess is they're lost.=Meu palpite é que eles estão perdidos.
+I bet she's at the beach right now. | Aposto que ela está na praia agora. | I bet
+I reckon it'll be fine. | Acho que vai dar tudo certo. | I reckon
+Judging by his face, he's not happy. | A julgar pela cara dele, ele não está feliz. | Judging by
+My guess is they got lost. | Meu palpite é que eles se perderam. | My guess is
+I wouldn't be surprised if they broke up. | Eu não me surpreenderia se eles terminassem. | wouldn't be surprised
+Who knows? Maybe they're right. | Quem sabe? Talvez eles tenham razão. | Who knows
+Your guess is as good as mine. | Eu sei tanto quanto você. | Your guess is as good as mine
+There's no way he did it alone. | Não tem como ele ter feito isso sozinho. | There's no way

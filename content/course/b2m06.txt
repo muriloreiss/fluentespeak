@@ -1,0 +1,68 @@
+@module b2m06 | Expressões idiomáticas | 🎭 | As expressões que nativos usam todo dia: dificuldade, sentimentos, dinheiro, tempo, comunicação e esforço
+@boss O Rei das Expressões | 🎭
+
+@lesson Fácil e difícil | Expressões sobre facilidade e dificuldade
+!g Expressões não se traduzem palavra por palavra | Idioms têm sentido próprio: **a piece of cake** não é “um pedaço de bolo”, é “moleza”. Aprenda a frase inteira, como um bloco. | S:The_test V:was C:a_piece_of_cake | It's not rocket science.=Não é nenhum bicho de sete cabeças.; Easier said than done.=Falar é fácil.
+The test was a piece of cake. | A prova foi moleza. | a piece of cake
+It's not rocket science. | Não é nenhum bicho de sete cabeças. | rocket science
+Easier said than done. | Falar é fácil, fazer é que é difícil. | Easier said than done
+Learning to drive was an uphill battle for me. | Aprender a dirigir foi uma luta para mim. | uphill battle
+Compared to my last job, this is a walk in the park. | Comparado ao meu último emprego, isto é moleza. | a walk in the park
+I'm still learning the ropes. | Ainda estou pegando o jeito. | learning the ropes
+Practice makes perfect. | A prática leva à perfeição. | Practice makes perfect
+It's no big deal. | Não é nada de mais. | no big deal
+
+@lesson Sentimentos | Expressões para falar de sentimentos
+!g Expressões de sentimento | **under the weather** (meio doente), **over the moon** (nas nuvens de felicidade), **down in the dumps** (pra baixo), **fed up with** (de saco cheio de), **a bundle of nerves** (uma pilha de nervos). | S:I'm V:feeling C:under_the_weather | She was over the moon.=Ela ficou nas nuvens.; I'm fed up with this.=Estou de saco cheio disso.
+I'm feeling a bit under the weather today. | Estou meio indisposto hoje. | under the weather
+She was over the moon when she got the job. | Ela ficou nas nuvens quando conseguiu o emprego. | over the moon
+He's been down in the dumps since the breakup. | Ele está pra baixo desde o término. | down in the dumps
+I'm fed up with all this traffic. | Estou de saco cheio desse trânsito todo. | fed up with
+I was a bundle of nerves before the interview. | Eu estava uma pilha de nervos antes da entrevista. | a bundle of nerves
+Keep your chin up! | Cabeça erguida! | Keep your chin up
+She gets on my nerves. | Ela me dá nos nervos. | gets on my nerves
+I was scared to death. | Eu estava morrendo de medo. | scared to death
+
+@lesson Dinheiro | Expressões sobre dinheiro
+!g Expressões de dinheiro | **cost an arm and a leg** (custar os olhos da cara), **a rip-off** (um roubo, preço abusivo), **break the bank** (arruinar financeiramente), **money is tight** (o dinheiro está curto), **tighten your belt** (apertar o cinto). | S:That_car V:cost C:an_arm_and_a_leg | It won't break the bank.=Não vai arruinar ninguém.; That's a rip-off!=Isso é um roubo!
+That car cost an arm and a leg. | Aquele carro custou os olhos da cara. | cost an arm and a leg
+Twenty dollars for a coffee? That's a rip-off! | Vinte dólares por um café? Isso é um roubo! | rip-off
+A weekend away won't break the bank. | Um fim de semana fora não vai arruinar ninguém. | break the bank
+Money is a bit tight this month. | O dinheiro está meio curto este mês. | Money is a bit tight
+We need to tighten our belts. | Precisamos apertar o cinto. | tighten our belts
+He's rolling in money. | Ele está nadando em dinheiro. | rolling in money
+I'm broke until payday. | Estou sem um tostão até o dia do pagamento. | payday
+It was worth every penny. | Valeu cada centavo. | worth every penny
+
+@lesson Tempo | Expressões sobre tempo
+!g Expressões de tempo | **in the nick of time** (bem na hora H), **once in a blue moon** (muito raramente), **call it a day** (encerrar por hoje), **at the last minute** (em cima da hora), **time flies** (o tempo voa). | S:We V:arrived T:in_the_nick_of_time | Let's call it a day.=Vamos encerrar por hoje.; Time flies!=O tempo voa!
+We got there in the nick of time. | Chegamos bem na hora H. | in the nick of time
+I only see him once in a blue moon. | Eu só vejo ele muito de vez em quando. | once in a blue moon
+I'm exhausted. Let's call it a day. | Estou exausto. Vamos encerrar por hoje. | call it a day
+He always does everything at the last minute. | Ele sempre faz tudo em cima da hora. | at the last minute
+Time flies when you're having fun. | O tempo voa quando a gente se diverte. | Time flies
+The store is open around the clock. | A loja fica aberta 24 horas. | around the clock
+Better late than never. | Antes tarde do que nunca. | Better late than never
+I'll be there in no time. | Chego num piscar de olhos. | in no time
+
+@lesson Comunicação | Expressões sobre conversas e segredos
+!g Expressões de comunicação | **spill the beans** (dar com a língua nos dentes), **break the ice** (quebrar o gelo), **hit the nail on the head** (acertar em cheio), **get the ball rolling** (dar o pontapé inicial), **keep it under wraps** (manter em segredo). | S:Who V:spilled D:the C:beans? | You hit the nail on the head.=Você acertou em cheio.; Let's get the ball rolling.=Vamos dar o pontapé inicial.
+Who spilled the beans about the party? | Quem deu com a língua nos dentes sobre a festa? | spilled the beans
+A joke is a good way to break the ice. | Uma piada é um bom jeito de quebrar o gelo. | break the ice
+You hit the nail on the head. | Você acertou em cheio. | hit the nail on the head
+Let's get the ball rolling. | Vamos dar o pontapé inicial. | get the ball rolling
+Keep it under wraps for now. | Mantenha isso em segredo por enquanto. | under wraps
+I heard it through the grapevine. | Fiquei sabendo pela rádio peão. | through the grapevine
+She let the cat out of the bag. | Ela deixou escapar o segredo. | let the cat out of the bag
+Let's keep in touch. | Vamos manter contato. | keep in touch
+
+@lesson Esforço | Expressões sobre trabalho e esforço
+!g Esforço e trabalho | **go the extra mile** (fazer mais do que o esperado), **cut corners** (fazer nas coxas, economizar no que não devia), **pull your weight** (fazer a sua parte), **back to square one** (de volta à estaca zero), **burn the midnight oil** (virar a noite trabalhando). | S:She V:always_goes C:the_extra_mile | Don't cut corners.=Não faça as coisas nas coxas.; We're back to square one.=Voltamos à estaca zero.
+She always goes the extra mile. | Ela sempre faz mais do que o esperado. | goes the extra mile
+Don't cut corners on safety. | Não economize na segurança. | cut corners
+Everyone needs to pull their weight. | Todo mundo precisa fazer a sua parte. | pull their weight
+The plan failed, so we're back to square one. | O plano falhou, então voltamos à estaca zero. | back to square one
+I burned the midnight oil to finish the project. | Virei a noite para terminar o projeto. | burned the midnight oil
+Hang in there! | Aguenta firme! | Hang in there
+It's a win-win situation. | É uma situação em que todo mundo ganha. | win-win
+Rome wasn't built in a day. | Roma não foi construída em um dia. | Rome wasn't built in a day

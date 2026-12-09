@@ -1,0 +1,276 @@
+# Dicionário — módulos C1
+~ Smith Lee
+
+ability = capacidade, habilidade
+able = capaz (be able to = conseguir)
+absolutely = absolutamente; com certeza
+acknowledge = reconhecer, admitir
+advance = avanço; avançar (in advance = antecipadamente)
+advantage = vantagem
+affect = afetar
+aim = objetivo; ter como objetivo
+allocate = alocar, destinar
+appreciate = agradecer; valorizar
+approach = abordagem; aproximar-se
+approximately = aproximadamente
+area = área
+arguably = pode-se dizer que
+argue = argumentar, defender; discutir
+asap = o quanto antes (as soon as possible)
+attend = comparecer, frequentar
+author = autor
+aware = ciente, consciente
+awareness = consciência, conscientização
+backfire = sair pela culatra
+basically = basicamente
+bearer = portador
+beg = implorar (I beg to differ = permita-me discordar)
+benefit = benefício
+bitterly = amargamente (bitterly cold = frio de rachar)
+blame = culpar; culpa
+blessing = bênção (a blessing in disguise = um mal que vem para o bem)
+bounce = quicar (bounce back = dar a volta por cima)
+brb = já volto (be right back)
+bright = brilhante, claro (on the bright side = o lado bom)
+broad = largo, amplo
+budget = orçamento
+bullet = bala (bite the bullet = encarar de uma vez)
+candidate = candidato
+careless = descuidado
+causation = causalidade
+cause = causa; causar
+ceremony = cerimônia
+certain = certo, determinado
+cheers = valeu; saúde
+chill = relaxar; tranquilo; frio
+claim = afirmar; alegação
+clear = claro; limpar
+climate = clima
+cloud = nuvem
+commence = começar, iniciar (formal)
+comment = comentário; comentar
+common = comum
+communication = comunicação
+competition = concorrência; competição
+competitive = competitivo
+competitor = concorrente
+conceivably = possivelmente, concebivelmente
+concern = preocupação; dizer respeito a
+concerned = preocupado
+concession = concessão
+conclusive = conclusivo
+condition = condição
+cons = contras (pros and cons = prós e contras)
+constructive = construtivo
+contribute = contribuir
+cooperation = cooperação, colaboração
+copy = cópia; copiar
+core = núcleo, essencial (core business = negócio principal)
+correlation = correlação
+counteroffer = contraproposta
+cringe = vergonha alheia; encolher-se de vergonha
+critic = crítico
+danger = perigo
+deal-breaker = algo que inviabiliza o acordo
+debate = debate; debater
+decade = década
+decline = queda, declínio; recusar
+deliverable = entrega (de um projeto)
+detail = detalhe
+differ = diferir, discordar
+disappointment = decepção
+discuss = discutir, conversar sobre
+disguise = disfarce (in disguise = disfarçado)
+divide = dividir
+down-to-earth = pé no chão, simples
+drain = ralo (down the drain = por água abaixo)
+drop = cair; gota
+dunno = sei lá (don't know)
+education = educação, ensino
+effect = efeito
+effort = esforço
+embarrassed = envergonhado, sem graça
+entirely = inteiramente, totalmente
+essay = redação, ensaio
+examine = examinar, analisar
+exceed = exceder, superar
+expectation = expectativa
+explanation = explicação
+factor = fator
+fail = falhar, fracassar; reprovar
+faith = fé
+fallen = caído (particípio de fall)
+fame = fama
+fancy = estar a fim de; chique
+fierce = feroz, acirrado
+finding = descoberta, resultado (de pesquisa)
+flat = plano; apartamento (Reino Unido) (fall flat = fracassar)
+flow = fluxo
+focus = foco; focar
+forever = para sempre
+fully = totalmente, plenamente
+generalize = generalizar
+generally = geralmente
+generous = generoso
+ghost = fantasma (ghost someone = sumir sem dar satisfação)
+gimme = me dá (give me)
+gotta = tenho que (got to)
+grateful = grato
+greet = cumprimentar, receber
+growth = crescimento
+gutted = arrasado
+haircut = corte de cabelo
+happiness = felicidade
+harmful = prejudicial, nocivo
+hatch = chocar, sair do ovo
+hate = odiar
+heads-up = aviso prévio
+heart = coração
+heart-to-heart = conversa franca
+ideal = ideal
+image = imagem
+imply = implicar, insinuar
+improvement = melhora, melhoria
+inclined = inclinado, propenso
+incomplete = incompleto
+increase = aumento; aumentar
+indicate = indicar
+inform = informar
+inquire = perguntar, pedir informações
+insane = insano, uma loucura
+investment = investimento
+issue = questão, problema
+jackpot = prêmio máximo (hit the jackpot = tirar a sorte grande)
+kinda = meio, meio que (kind of)
+knackered = morto de cansaço
+know-it-all = sabichão
+leap = salto
+least = mínimo (at least = pelo menos)
+lemme = deixa eu (let me)
+leverage = poder de barganha; alavancar
+lie = mentir; mentira; deitar
+limit = limite
+limitation = limitação
+long-term = de longo prazo
+loss = perda (at a loss = sem saber o que fazer)
+low = baixo
+low-key = discreto; meio que
+loyal = leal, fiel
+majority = maioria
+market = mercado
+mate = cara, amigo (Reino Unido)
+meaningful = significativo
+mess = bagunça, confusão
+method = método
+milestone = marco
+misunderstand = entender mal
+misunderstood = entendeu mal; incompreendido
+modernize = modernizar
+mood = humor, estado de espírito
+necessarily = necessariamente
+neck = pescoço (a pain in the neck = uma chatice)
+negotiation = negociação
+neighborhood = bairro, vizinhança
+non-negotiable = inegociável
+obtain = obter
+odds = chances (against all odds = contra todas as expectativas)
+outnumber = superar em número
+outweigh = superar, pesar mais que
+overall = de modo geral; geral
+overestimate = superestimar
+page = página
+pain = dor
+painfully = dolorosamente, terrivelmente
+part = parte (take part in = participar de)
+participant = participante
+performance = desempenho; apresentação
+permanent = permanente
+police = polícia
+pollution = poluição
+possibility = possibilidade
+possibly = possivelmente; por gentileza (em pedidos)
+prepared = preparado, disposto
+pressure = pressão
+presumably = presumivelmente, imagino que
+preview = prévia; visualizar
+prioritize = priorizar
+probability = probabilidade
+profit = lucro
+progress = progresso
+prompt = rápido, imediato
+propose = propor
+pros = prós
+protester = manifestante
+pub = bar (Reino Unido)
+public = público
+purchase = comprar; compra
+quality = qualidade
+quick = rápido
+quid = libra (gíria britânica)
+race = corrida; raça
+real = real, verdadeiro (for real = sério)
+recent = recente
+reject = rejeitar, recusar
+relatable = com que dá para se identificar
+reliable = confiável
+remote = remoto
+resolve = resolver
+resource = recurso
+respect = respeito; respeitar
+rethink = repensar
+revenue = receita, faturamento
+review = avaliação, revisão; revisar
+rock = pedra, rocha
+rubbish = lixo; porcaria
+runner = corredor
+salary = salário
+sample = amostra
+scale = escala (scale up = expandir)
+scope = escopo
+section = seção
+seldom = raramente
+several = vários
+shame = vergonha (what a shame = que pena)
+sharp = afiado; acentuado
+sharply = drasticamente, acentuadamente
+signature = assinatura
+significant = significativo
+silver = prata (silver lining = lado bom)
+sketchy = suspeito, duvidoso
+spare = de sobra; dispor de
+speed = velocidade
+stable = estável
+stakeholder = parte interessada
+strategy = estratégia
+straw = canudo; palha (the last straw = a gota d'água)
+stress = estresse
+strong = forte
+stunning = deslumbrante
+summarize = resumir
+survey = pesquisa, levantamento
+target = meta, alvo
+tend = tender (tend to = costumar)
+term = termo; prazo
+thin = fino, magro (on thin ice = correndo risco)
+thrive = prosperar, render bem
+tourist = turista
+track = trilha (on track = dentro do previsto)
+treatment = tratamento
+trend = tendência
+unacceptable = inaceitável
+unaware = sem saber, alheio
+unclear = pouco claro
+underpaid = mal pago
+undoubtedly = sem dúvida
+unemployment = desemprego
+unfair = injusto
+urgent = urgente
+utterly = completamente
+version = versão
+warn = avisar, alertar
+weigh = pesar (weigh up = avaliar)
+weird = estranho
+whatsoever = nenhum, de modo algum (em negações)
+widely = amplamente
+worm = minhoca
+yeah = é, sim (informal)

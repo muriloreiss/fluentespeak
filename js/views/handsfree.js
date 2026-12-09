@@ -4,7 +4,8 @@ import { C, ensureItems, loadModule, nextStep } from '../content.js';
 import { esc, sample } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { bar, toast } from '../ui/dom.js';
-import { say, stopSpeech, voicesFor } from '../media/tts.js';
+import { say, stopSpeech, voicesFor, audioFile, fetchAudioBlob, hasFileVoice } from '../media/tts.js';
+import { decodeTo } from '../media/whisper.js';
 
 export function render(el) {
   const s = app.s;
@@ -19,7 +20,7 @@ export function render(el) {
         <div class="field"><label>Quantidade</label>${seg('n', [[10, '10'], [20, '20'], [30, '30']])}</div>
         <div class="field"><label>Tempo para responder</label>${seg('pause', [[2000, 'Curto'], [3500, 'Médio'], [5500, 'Longo']])}</div>
         <div class="field"><label>Velocidade</label>${seg('rate', [[0.8, '0.8×'], [1, '1×'], [1.2, '1.2×']])}</div>
-        ${voicesFor('pt-BR').length ? '' : '<div class="notice">Este aparelho não tem voz em português instalada: o português aparece só na tela.</div>'}
+        ${voicesFor('pt-BR').length || hasFileVoice('pt-BR') ? '' : '<div class="notice">Este aparelho não tem voz em português instalada: o português aparece só na tela.</div>'}
         <p class="small muted">Dica: use fone de ouvido. A tela fica ligada enquanto o treino roda.</p>
         <button class="btn primary lg block" type="button" data-start>${icon('play', 'sm')} Começar</button>
       </div>`;
@@ -43,6 +44,10 @@ export function render(el) {
       if (cfg.src === 'rev') toast('Ainda há poucas frases na revisão: vamos usar a lição atual.', { emoji: 'ℹ️' });
     }
     const list = sample(items, Math.min(cfg.n, items.length));
+    // Com áudios gravados para tudo: uma faixa contínua que toca com a tela apagada.
+    if (list.every(it => audioFile(it.pt, { lang: 'pt-BR' }) && audioFile(it.en, { accent: s.settings.accent }))) {
+      try { return await playTrack(list); } catch { /* cai para o modo com a voz do aparelho */ }
+    }
     running = true; paused = false; t0 = Date.now(); done = 0;
     try { if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { lock = null; }
     const hasPt = voicesFor('pt-BR').length > 0;
@@ -51,7 +56,7 @@ export function render(el) {
       el.innerHTML = `<div class="game-top">${bar(i / list.length)}<span class="tiny muted">${i + 1}/${list.length}</span></div>
         <div class="card center stack" style="padding:28px 18px;align-items:center"><div class="muted small">Diga em inglês:</div><div style="font-size:26px;font-weight:750">${esc(it.pt)}</div><div id="en" style="font-size:24px;font-weight:700;color:var(--brand);min-height:36px"></div></div>
         <div class="row" style="justify-content:center;margin-top:18px;gap:10px"><button class="btn" type="button" data-pause>${icon(paused ? 'play' : 'pause', 'sm')} ${paused ? 'Continuar' : 'Pausar'}</button><button class="btn" type="button" data-skip>${icon('skip', 'sm')} Pular</button><button class="btn bad" type="button" data-stop>${icon('stop', 'sm')} Parar</button></div>`;
-      if (hasPt) await say(it.pt, { lang: 'pt-BR', rate: cfg.rate });
+      if (hasPt || audioFile(it.pt, { lang: 'pt-BR' })) await say(it.pt, { lang: 'pt-BR', rate: cfg.rate });
       await holdWhilePaused();
       if (el._skip) { el._skip = false; continue; }
       await wait(cfg.pause);
@@ -69,6 +74,69 @@ export function render(el) {
     }
     finish();
   }
+  // Monta um único WAV: PT → pausa → EN → pausa para repetir → EN → pausa.
+  async function playTrack(list) {
+    el.innerHTML = '<div class="empty">Preparando o seu áudio…</div>';
+    const rate = 24000, chunks = [], marks = [];
+    let total = 0;
+    const silence = sec => { const n = Math.round(sec * rate); chunks.push(new Float32Array(n)); total += n; };
+    const clip = buf => { chunks.push(buf); total += buf.length; };
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i];
+      const [pt, en] = await Promise.all([
+        fetchAudioBlob(audioFile(it.pt, { lang: 'pt-BR' })).then(b => decodeTo(b, rate)),
+        fetchAudioBlob(audioFile(it.en, { accent: s.settings.accent })).then(b => decodeTo(b, rate))
+      ]);
+      marks.push({ t: total / rate, i, en: false });
+      clip(pt); silence(cfg.pause / 1000);
+      marks.push({ t: total / rate, i, en: true });
+      clip(en); silence(Math.max(1.6, en.length / rate * 1.3)); clip(en); silence(1.4);
+    }
+    const data = new DataView(new ArrayBuffer(44 + total * 2));
+    const w = (o, str) => { for (let k = 0; k < str.length; k++) data.setUint8(o + k, str.charCodeAt(k)); };
+    w(0, 'RIFF'); data.setUint32(4, 36 + total * 2, true); w(8, 'WAVE'); w(12, 'fmt '); data.setUint32(16, 16, true); data.setUint16(20, 1, true); data.setUint16(22, 1, true);
+    data.setUint32(24, rate, true); data.setUint32(28, rate * 2, true); data.setUint16(32, 2, true); data.setUint16(34, 16, true); w(36, 'data'); data.setUint32(40, total * 2, true);
+    let off = 44;
+    for (const c of chunks) for (let k = 0; k < c.length; k++, off += 2) data.setInt16(off, Math.max(-1, Math.min(1, c[k])) * 32767, true);
+    const url = URL.createObjectURL(new Blob([data], { type: 'audio/wav' }));
+    el.innerHTML = `<div class="game-top"><div class="bar"><i id="hfbar"></i></div><span class="tiny muted" id="hfn">1/${list.length}</span></div>
+      <div class="card center stack" style="padding:28px 18px;align-items:center"><div class="muted small">Diga em inglês:</div><div id="hfpt" style="font-size:26px;font-weight:750"></div><div id="hfen" style="font-size:24px;font-weight:700;color:var(--brand);min-height:36px"></div></div>
+      <audio id="hfa" controls style="width:100%;margin-top:16px"></audio>
+      <p class="tiny muted center" style="margin-top:8px">Pode apagar a tela ou trocar de aplicativo: o áudio continua tocando.</p>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" data-again>Encerrar</button></div>`;
+    const a = el.querySelector('#hfa');
+    a.src = url; a.playbackRate = cfg.rate; a.defaultPlaybackRate = cfg.rate;
+    try { a.preservesPitch = true; } catch { /* ok */ }
+    const show = () => {
+      const t = a.currentTime;
+      let m = marks[0];
+      for (const x of marks) if (x.t <= t + 0.05) m = x;
+      const it = list[m.i];
+      el.querySelector('#hfpt').textContent = it.pt;
+      el.querySelector('#hfen').textContent = m.en ? it.en : '';
+      el.querySelector('#hfn').textContent = `${m.i + 1}/${list.length}`;
+      el.querySelector('#hfbar').style.width = Math.round((t / (a.duration || 1)) * 100) + '%';
+    };
+    a.addEventListener('timeupdate', show);
+    a.addEventListener('ended', () => {
+      addTime(a.duration || 0); addXP(list.length * 2); activity(); achievements(); save(true);
+      list.forEach(it => answer({ ok: true, type: 'listen_pick', level: it.lv, skills: ['listen', 'speak'] }));
+      el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div style="font-size:48px">🎧</div><h2>Treino concluído</h2><p class="muted">${list.length} frases praticadas · +${list.length * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
+      URL.revokeObjectURL(url);
+    });
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Mãos livres', artist: 'Fluente 2027', album: 'Treino de inglês' });
+        navigator.mediaSession.setActionHandler('play', () => a.play());
+        navigator.mediaSession.setActionHandler('pause', () => a.pause());
+      } catch { /* ok */ }
+    }
+    show();
+    a.play().catch(() => {});
+    trackEl = a;
+  }
+  let trackEl = null;
+
   function finish() {
     const was = running;
     running = false;
@@ -86,7 +154,7 @@ export function render(el) {
     const sb = t.closest('[data-k] button');
     if (sb) { const k = sb.closest('[data-k]').dataset.k; cfg[k] = k === 'src' ? sb.dataset.v : +sb.dataset.v; sb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sb)); return; }
     if (t.closest('[data-start]')) return start();
-    if (t.closest('[data-again]')) return setup();
+    if (t.closest('[data-again]')) { if (trackEl) { trackEl.pause(); trackEl = null; } return setup(); }
     if (t.closest('[data-stop]')) return finish();
     if (t.closest('[data-skip]')) { el._skip = true; paused = false; stopSpeech(); return; }
     const p = t.closest('[data-pause]');
@@ -95,5 +163,5 @@ export function render(el) {
   const vis = async () => { if (running && document.visibilityState === 'visible' && navigator.wakeLock && !lock) { try { lock = await navigator.wakeLock.request('screen'); } catch { /* ok */ } } };
   document.addEventListener('visibilitychange', vis);
   setup();
-  return () => { running = false; stopSpeech(); if (lock) lock.release().catch(() => {}); document.removeEventListener('visibilitychange', vis); };
+  return () => { running = false; stopSpeech(); if (trackEl) trackEl.pause(); if (lock) lock.release().catch(() => {}); document.removeEventListener('visibilitychange', vis); };
 }

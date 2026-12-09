@@ -1,0 +1,72 @@
+@module c1m07 | Collocations e formação de palavras | 🧬 | Make x do, take, have e get, adjetivo + substantivo, advérbio + adjetivo, prefixos e sufixos
+@boss O Alquimista das Palavras | ⚗️
+
+@lesson Make ou do? | Escolher entre make e do
+!g Make x do | **make** = criar, produzir: make a decision, make a mistake, make progress, make an effort. **do** = executar tarefas e atividades: do your best, do research, do business, do the dishes. São combinações fixas: decore em blocos. | S:We V:made D:a C:decision | Do your best.=Faça o seu melhor.; I made a mistake.=Cometi um erro.
+!opts make, do
+!opts makes, does
+!opts making, doing
+!opts made, did
+We need to make a decision today. | Precisamos tomar uma decisão hoje. | make
+Everyone makes mistakes. | Todo mundo comete erros. | makes
+You're making great progress. | Você está fazendo um ótimo progresso. | making
+Just do your best. | Só faça o seu melhor. | do
+She's doing research on climate change. | Ela está fazendo uma pesquisa sobre mudanças climáticas. | doing
+It's a pleasure doing business with you. | É um prazer fazer negócios com você. | doing
+I'll do the dishes tonight. | Eu lavo a louça hoje à noite. | do
+At least he made an effort. | Pelo menos ele se esforçou. | made
+
+@lesson Take, have e get | Usar combinações com take, have e get
+!g Take, have, get | **take a break** (fazer uma pausa), **take advantage of** (aproveitar), **take part in** (participar de), **take place** (acontecer), **have a look** (dar uma olhada), **get rid of** (livrar-se de), **get in touch** (entrar em contato). | X:Let's V:take D:a C:break | Have a look.=Dê uma olhada.; The event takes place in May.=O evento acontece em maio.
+Let's take a short break. | Vamos fazer uma pausa curta. | take a short break
+You should take advantage of the sale. | Você deveria aproveitar a promoção. | take advantage of
+Over a thousand runners took part in the race. | Mais de mil corredores participaram da corrida. | took part in
+The wedding will take place in June. | O casamento vai acontecer em junho. | take place
+Can you have a look at my report? | Você pode dar uma olhada no meu relatório? | have a look
+I need to get rid of some old clothes. | Preciso me livrar de umas roupas velhas. | get rid of
+I'll get in touch with you next week. | Vou entrar em contato com você semana que vem. | get in touch
+Could I have a word with you? | Posso falar com você um instante? | have a word
+
+@lesson Adjetivo + substantivo | Combinar adjetivos e substantivos
+!g Adjetivo + substantivo | Em inglês, certos adjetivos “combinam” com certos substantivos: **heavy rain** (chuva forte, não *strong rain*), **strong coffee** (café forte), **high price** (preço alto), **deep sleep** (sono profundo), **close friend** (amigo íntimo). | D:a C:heavy_rain | She's a close friend.=Ela é uma amiga próxima.; I fell into a deep sleep.=Caí num sono profundo.
+The game was cancelled due to heavy rain. | O jogo foi cancelado por causa da chuva forte. | heavy rain
+I need a strong coffee. | Preciso de um café forte. | strong coffee
+We paid a high price for our mistakes. | Pagamos um preço alto pelos nossos erros. | high price
+He fell into a deep sleep. | Ele caiu num sono profundo. | deep sleep
+She's one of my closest friends. | Ela é uma das minhas amigas mais próximas. | closest friends
+The result was a bitter disappointment. | O resultado foi uma decepção amarga. | bitter disappointment
+She greeted us with a broad smile. | Ela nos recebeu com um largo sorriso. | broad smile
+There is fierce competition for the job. | Há uma concorrência acirrada pela vaga. | fierce competition
+
+@lesson Advérbio + adjetivo | Combinar advérbios e adjetivos
+!g Advérbio + adjetivo | Combinações naturais: **highly recommended** (altamente recomendado), **deeply concerned** (profundamente preocupado), **fully aware** (plenamente ciente), **bitterly cold** (um frio de rachar), **widely known** (amplamente conhecido). | S:The_book V:is C:highly_recommended | I'm fully aware.=Estou plenamente ciente.; It's bitterly cold.=Está um frio de rachar.
+This restaurant comes highly recommended. | Este restaurante é altamente recomendado. | highly recommended
+We are deeply concerned about the situation. | Estamos profundamente preocupados com a situação. | deeply concerned
+I'm fully aware of the risks. | Estou plenamente ciente dos riscos. | fully aware
+It was bitterly cold that night. | Fazia um frio de rachar naquela noite. | bitterly cold
+The internet was painfully slow. | A internet estava terrivelmente lenta. | painfully slow
+It's perfectly normal to feel nervous. | É perfeitamente normal ficar nervoso. | perfectly normal
+The two versions are totally different. | As duas versões são totalmente diferentes. | totally different
+It's a widely known fact. | É um fato amplamente conhecido. | widely known
+
+@lesson Prefixos | Mudar o sentido com prefixos
+!g Prefixos | **un- / dis- / in-** = negação (unaware, disagree), **mis-** = errado (misunderstand), **over- / under-** = demais / de menos (overestimate, underpaid), **re-** = de novo (rethink), **out-** = superar (outnumber), **pre-** = antes (preview). | S:I V:misunderstood D:the C:question | Nurses are underpaid.=Os enfermeiros ganham mal.; Let's rethink the plan.=Vamos repensar o plano.
+I think you misunderstood me. | Acho que você me entendeu mal. | misunderstood
+I'm afraid I disagree. | Infelizmente, discordo. | disagree
+She was unaware of the problem. | Ela não sabia do problema. | unaware
+Don't overestimate your abilities. | Não superestime as suas capacidades. | overestimate
+Many teachers feel underpaid. | Muitos professores sentem que ganham mal. | underpaid
+We need to rethink our strategy. | Precisamos repensar a nossa estratégia. | rethink
+The protesters were outnumbered by the police. | Os manifestantes estavam em menor número que a polícia. | outnumbered
+You can preview the file before downloading it. | Você pode visualizar o arquivo antes de baixá-lo. | preview
+
+@lesson Sufixos | Formar palavras novas com sufixos
+!g Sufixos | **-ness / -ment / -ity / -tion** formam substantivos (happiness, improvement, ability, solution). **-ful / -less / -able** formam adjetivos (meaningful, careless, reliable). **-ize** forma verbos (modernize). | D:Your C:English V:shows C:great_improvement | He's very reliable.=Ele é muito confiável.; That was careless.=Isso foi descuidado.
+Money can't buy happiness. | Dinheiro não compra felicidade. | happiness
+There's been a big improvement in your English. | O seu inglês melhorou muito. | improvement
+She has the ability to stay calm. | Ela tem a capacidade de manter a calma. | ability
+We need a reliable car. | Precisamos de um carro confiável. | reliable
+That was a careless mistake. | Foi um erro por descuido. | careless
+It was a meaningful conversation. | Foi uma conversa significativa. | meaningful
+The company wants to modernize its image. | A empresa quer modernizar a sua imagem. | modernize
+Raising awareness is the first step. | Conscientizar as pessoas é o primeiro passo. | awareness

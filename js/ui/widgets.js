@@ -55,7 +55,7 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     mic.classList.add('on');
     status('Ouvindo… toque de novo para terminar');
     live(''); res('');
-    handle = voice.listen({ onInterim: t => live(t), maxMs: 9000 });
+    handle = voice.listen({ onInterim: t => live(t), maxMs: 9000, onStatus: t => status(t) });
     const r = await handle.promise;
     handle = null; busy = false;
     mic.classList.remove('on');
@@ -63,7 +63,7 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     if (r.ok) return evaluate(r.alts);
     if (r.error === 'no-speech' || r.error === 'aborted') return status('Não ouvi nada. Toque e fale de novo, perto do microfone.');
     if (r.error === 'denied') return blocked();
-    if (r.error === 'switch') return status('O reconhecimento de voz não respondeu (sem internet?). Toque no microfone para usar o modo gravação.');
+    if (r.error === 'switch') return status(voice.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone de novo: vou usar o reconhecimento no próprio aparelho.' : 'O reconhecimento de voz não respondeu (sem internet?). Toque no microfone para usar o modo gravação.');
     if (r.error === 'selfcheck' && r.rec) return selfCheck(r.rec);
     return noMic();
   }

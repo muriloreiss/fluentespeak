@@ -1,4 +1,6 @@
-// Microfone: reconhecimento de voz do navegador, gravação e alternativas quando algo falha.
+// Microfone: reconhecimento de voz do navegador, reconhecimento no aparelho (Whisper),
+// gravação e alternativas quando algo falha.
+import { localSupported, localReady, transcribe } from './whisper.js';
 const SR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 let webOK = !!SR;
 let denied = false;
@@ -57,8 +59,9 @@ export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, on
   return { promise, stop: () => (stopRef ? stopRef() : null) };
 }
 
-// Gravação do microfone (para ouvir a própria voz e para a reserva sem reconhecimento).
-export function record({ maxMs = 9000, onLevel = null } = {}) {
+// Gravação do microfone (para ouvir a própria voz e para o reconhecimento no aparelho).
+// autoStop: para sozinho ~1,3 s depois que a pessoa termina de falar.
+export function record({ maxMs = 9000, onLevel = null, autoStop = false } = {}) {
   let stopAsked = false, doStop = () => { stopAsked = true; };
   const promise = (async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') return { ok: false, error: 'nomic' };
@@ -71,26 +74,32 @@ export function record({ maxMs = 9000, onLevel = null } = {}) {
     catch { stream.getTracks().forEach(t => t.stop()); return { ok: false, error: 'nomic' }; }
     const parts = [];
     mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
-    let ac = null, raf = 0;
-    if (onLevel) {
+    let ac = null, raf = 0, iv = 0;
+    const t0 = Date.now();
+    if (onLevel || autoStop) {
       try {
         const A = window.AudioContext || window.webkitAudioContext;
         ac = new A();
         const an = ac.createAnalyser(); an.fftSize = 512;
         ac.createMediaStreamSource(stream).connect(an);
         const buf = new Uint8Array(an.fftSize);
-        const tick = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); onLevel(m / 128); raf = requestAnimationFrame(tick); };
-        tick();
+        let spoke = false, quietSince = 0;
+        const level = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return m / 128; };
+        if (onLevel) { const tick = () => { onLevel(level()); raf = requestAnimationFrame(tick); }; tick(); }
+        if (autoStop) iv = setInterval(() => {
+          const l = level(), now = Date.now();
+          if (l > 0.1) { spoke = true; quietSince = 0; }
+          else if (spoke && l < 0.04) { if (!quietSince) quietSince = now; else if (now - quietSince > 1300 && now - t0 > 900) doStop(); }
+        }, 100);
       } catch { /* sem medidor */ }
     }
-    const t0 = Date.now();
     const stopped = new Promise(res => { mr.onstop = res; });
     mr.start(250);
     doStop = () => { if (mr.state !== 'inactive') mr.stop(); };
     if (stopAsked) doStop();
     const timer = setTimeout(doStop, maxMs);
     await stopped;
-    clearTimeout(timer); cancelAnimationFrame(raf);
+    clearTimeout(timer); cancelAnimationFrame(raf); clearInterval(iv);
     stream.getTracks().forEach(t => t.stop());
     if (ac) ac.close().catch(() => {});
     const blob = new Blob(parts, { type: mr.mimeType || type || 'audio/webm' });
@@ -99,15 +108,22 @@ export function record({ maxMs = 9000, onLevel = null } = {}) {
   return { promise, stop: () => doStop() };
 }
 
+let engine = 'auto';
+let localOK = true;
 export const voice = {
-  get recognition() { return webOK; },
+  get recognition() { return webOK && engine !== 'local'; },
   get canRecord() { return typeof navigator !== 'undefined' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined'; },
+  get local() { return localOK && this.canRecord && localSupported(); },
   get denied() { return denied; },
-  available() { return !denied && (webOK || this.canRecord); },
+  // Algum jeito de reconhecer a fala (navegador ou no aparelho)?
+  get understands() { return !denied && (this.recognition || this.local); },
+  setEngine(e) { engine = ['auto', 'web', 'local'].includes(e) ? e : 'auto'; },
+  get engine() { return engine; },
+  available() { return !denied && (this.recognition || this.canRecord); },
   // Ouve a pessoa. Resultado: {ok, alts} | {ok:false, error, rec?}
   listen(opts = {}) {
     if (denied) return { promise: Promise.resolve({ ok: false, error: 'denied' }), stop() {} };
-    if (webOK) {
+    if (this.recognition) {
       const h = recognize(opts);
       const promise = h.promise.then(r => {
         if (r.ok) return r;
@@ -118,8 +134,23 @@ export const voice = {
       return { promise, stop: h.stop };
     }
     if (this.canRecord) {
-      const h = record(opts);
-      return { promise: h.promise.then(r => (r.ok ? { ok: false, error: 'selfcheck', rec: r } : r)), stop: h.stop };
+      const useLocal = this.local && engine !== 'web';
+      const h = record({ ...opts, autoStop: useLocal ? opts.autoStop !== false : !!opts.autoStop });
+      const promise = h.promise.then(async r => {
+        if (!r.ok) return r;
+        if (!useLocal) return { ok: false, error: 'selfcheck', rec: r };
+        try {
+          if (opts.onStatus) opts.onStatus(localReady() ? 'Analisando a sua fala…' : 'Preparando o reconhecimento no aparelho (só na primeira vez)…');
+          const text = await transcribe(r.blob, p => { if (opts.onStatus) opts.onStatus(`Preparando o reconhecimento no aparelho (só na primeira vez)… ${Math.round(p * 100)}%`); });
+          if (!text) return { ok: false, error: 'no-speech', rec: r };
+          return { ok: true, alts: [{ text, conf: 0.85 }], rec: r, engine: 'local' };
+        } catch (e) {
+          console.warn('Reconhecimento no aparelho indisponível:', e);
+          localOK = false;
+          return { ok: false, error: 'selfcheck', rec: r };
+        }
+      });
+      return { promise, stop: h.stop };
     }
     return { promise: Promise.resolve({ ok: false, error: 'nomic' }), stop() {} };
   }

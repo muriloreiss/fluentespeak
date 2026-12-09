@@ -1,0 +1,70 @@
+@module b2m02 | Se eu tivesse… | 🔀 | Third conditional, arrependimentos, condicionais mistas, should have e alternativas ao if
+@boss O Senhor dos Arrependimentos | 🌀
+
+@lesson Se eu tivesse feito… | Usar o third conditional
+!g Passado imaginário: third conditional | **If + had + particípio**, **would have + particípio**: If I **had studied**, I **would have passed** (se eu tivesse estudado, teria passado). | X:If S:I V:had_known S:I'd V:have_called | If we had left earlier, we wouldn't have missed the flight.=Se tivéssemos saído mais cedo, não teríamos perdido o voo.; What would you have done?=O que você teria feito?
+If I had studied harder, I would have passed. | Se eu tivesse estudado mais, teria passado. | had studied
+If you had told me, I would have helped you. | Se você tivesse me contado, eu teria te ajudado. | would have helped
+If we had left earlier, we wouldn't have missed the flight. | Se tivéssemos saído mais cedo, não teríamos perdido o voo. | wouldn't have missed
+What would you have done in my place? | O que você teria feito no meu lugar? | would you have done
+If it hadn't rained, we would have gone to the beach. | Se não tivesse chovido, teríamos ido à praia. | hadn't rained
+She would have come if she had known. | Ela teria vindo se soubesse. | had known
+If I'd seen you, I would have said hello. | Se eu tivesse te visto, teria dado oi. | I'd seen
+I wouldn't have believed it if I hadn't seen it. | Eu não teria acreditado se não tivesse visto. | hadn't seen
+
+@lesson Arrependimentos | Falar de arrependimentos com wish e if only
+!g Quem dera tivesse… | Para arrependimentos sobre o passado: **I wish** / **If only** + **had + particípio**: **I wish I had listened** to you (queria ter te ouvido). | S:I V:wish S:I V:had_listened | If only I had known!=Se eu soubesse!; I wish I hadn't said that.=Queria não ter dito aquilo.
+I wish I had listened to you. | Queria ter te ouvido. | had listened
+I wish I hadn't said that. | Queria não ter dito aquilo. | hadn't said
+If only I had known! | Se eu soubesse! | If only
+She wishes she had studied abroad. | Ela queria ter estudado fora. | wishes
+If only we had more time. | Se ao menos a gente tivesse mais tempo. | more time
+I regret not taking that job. | Eu me arrependo de não ter aceitado aquele emprego. | regret
+He wishes he had been braver. | Ele queria ter sido mais corajoso. | braver
+No regrets! | Sem arrependimentos! | No regrets
+
+@lesson Condicionais mistas | Misturar passado e presente
+!g Passado que afeta o presente | Misture os tempos: **If** + past perfect, **would** + verbo (agora): **If** I **had taken** that job, I **would be** rich now. Ou: **If** I **were** braver, I **would have asked** her out. | X:If S:I V:had_taken C:that_job S:I'd V:be C:rich T:now | If I spoke English, I would have got the job.=Se eu falasse inglês, teria conseguido o emprego.; We would be there by now.=A gente já estaria lá.
+If I had taken that job, I would be rich now. | Se eu tivesse aceitado aquele emprego, estaria rico agora. | would be rich
+If she hadn't missed the train, she would be here by now. | Se ela não tivesse perdido o trem, já estaria aqui. | by now
+If I spoke better English, I would have got the job. | Se eu falasse inglês melhor, teria conseguido o emprego. | would have got
+If he were more careful, he wouldn't have crashed the car. | Se ele fosse mais cuidadoso, não teria batido o carro. | wouldn't have crashed
+If we had bought that house, we would be neighbors now. | Se tivéssemos comprado aquela casa, seríamos vizinhos agora. | neighbors
+If I didn't love you, I wouldn't have come all this way. | Se eu não te amasse, não teria vindo de tão longe. | all this way
+If you had slept more, you wouldn't be so tired. | Se você tivesse dormido mais, não estaria tão cansado. | so tired
+If I had been born in Canada, I would speak French. | Se eu tivesse nascido no Canadá, falaria francês. | been born
+
+@lesson Devia ter… | Usar should have, could have e would have
+!g Críticas e possibilidades no passado | **should have** = deveria ter. **could have** = poderia ter. **would have** = teria. **shouldn't have** = não deveria ter. | S:You A:should_have V:told D:me | You could have died!=Você poderia ter morrido!; I shouldn't have eaten so much.=Eu não devia ter comido tanto.
+!opts should have, shouldn't have, could have
+You should have told me earlier. | Você deveria ter me contado antes. | should have
+I shouldn't have eaten so much. | Eu não devia ter comido tanto. | shouldn't have
+You could have died! | Você poderia ter morrido! | could have
+We could have won the game. | A gente poderia ter ganhado o jogo. | could have won
+I would have called, but my phone died. | Eu teria ligado, mas o meu celular descarregou. | would have called
+She should have been here an hour ago. | Ela já deveria ter chegado há uma hora. | should have been
+You shouldn't have bothered. | Não precisava ter se incomodado. | bothered
+It could have been worse. | Poderia ter sido pior. | could have been worse
+
+@lesson Prefiro que… | Usar I'd rather e it's time
+!g Preferências e cobranças | **I'd rather you** + passado = eu preferiria que você…: I'd rather you **didn't** smoke here. **It's (high) time** + passado = já está na hora de…: **It's time we left**. | S:I'd X:rather S:you V:stayed | It's time you got a job.=Já está na hora de você arrumar um emprego.; I'd rather not say.=Prefiro não dizer.
+I'd rather you didn't smoke here. | Eu preferiria que você não fumasse aqui. | I'd rather you
+I'd rather not talk about it. | Prefiro não falar sobre isso. | I'd rather not
+It's time we left. | Já está na hora de a gente ir. | It's time we
+It's high time you got a job. | Já passou da hora de você arrumar um emprego. | high time
+Would you rather we met tomorrow? | Você prefere que a gente se encontre amanhã? | Would you rather we
+I'd rather stay in tonight. | Prefiro ficar em casa hoje à noite. | stay in
+It's about time! | Até que enfim! | It's about time
+I'd sooner walk than wait for the bus. | Prefiro ir a pé do que esperar o ônibus. | sooner
+
+@lesson Sem usar if | Usar alternativas ao if
+!g Alternativas ao if | **unless** (a menos que), **as long as** / **provided that** (desde que), **otherwise** (senão), **in case** (caso, por precaução), **even if** (mesmo que). | S:You V:can_go X:as_long_as S:you V:call D:me | Take an umbrella in case it rains.=Leve um guarda-chuva caso chova.; Hurry, otherwise we'll be late.=Anda logo, senão vamos nos atrasar.
+!opts unless, as long as, in case, even if
+You can borrow my car as long as you're careful. | Você pode pegar o meu carro emprestado desde que tome cuidado. | as long as
+Take an umbrella in case it rains. | Leve um guarda-chuva caso chova. | in case
+I'll go even if it rains. | Eu vou mesmo que chova. | even if
+We'll miss the train unless we hurry. | Vamos perder o trem a menos que nos apressemos. | unless
+Hurry up, otherwise we'll be late. | Anda logo, senão vamos nos atrasar. | otherwise
+I'll lend you the money provided that you pay me back. | Eu te empresto o dinheiro desde que você me pague de volta. | provided that
+Suppose you won the lottery. What would you do? | Suponha que você ganhasse na loteria. O que faria? | Suppose
+Without your help, I would have failed. | Sem a sua ajuda, eu teria fracassado. | Without your help

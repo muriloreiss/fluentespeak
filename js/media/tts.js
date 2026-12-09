@@ -80,6 +80,100 @@ export function speak(text, { rate = 1, lang = 'en-US', accent = null, voice = 0
   });
 }
 
-// Ponto único para tocar uma frase (na Fase de vozes neurais, tenta o arquivo de áudio primeiro).
-export function say(text, opts = {}) { return speak(text, opts); }
+// ---------- Arquivos de áudio neurais (Kokoro), com a voz do aparelho como reserva ----------
+const FNV = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
+const FILE_VOICES = { us: ['af_heart', 'am_michael', 'af_bella'], gb: ['bf_emma', 'bm_george', 'bf_isabella'], pt: ['pf_dora'] };
+let audioIndex = null;
+export async function loadAudioIndex() {
+  try {
+    const r = await fetch('data/audio.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    const idx = {};
+    for (const [v, list] of Object.entries(j.voices || {})) idx[v] = new Set(list);
+    audioIndex = idx;
+  } catch { /* sem índice: usa a voz do aparelho */ }
+}
+// Caminho do arquivo de áudio para este texto, ou null.
+export function audioFile(text, { lang = 'en-US', accent = 'us', voice = 0 } = {}) {
+  if (!audioIndex || !text) return null;
+  let set;
+  if (String(lang).toLowerCase().startsWith('pt')) set = FILE_VOICES.pt;
+  else if (accent === 'gb') set = FILE_VOICES.gb;
+  else if (!accent || accent === 'us') set = FILE_VOICES.us;
+  else return null;
+  const h = FNV(String(text).trim());
+  for (const v of [set[voice % set.length], set[0]]) if (audioIndex[v] && audioIndex[v].has(h)) return `audio/${v}/${h}.mp3`;
+  return null;
+}
+export const hasAudioFile = (text, opts) => !!audioFile(text, opts);
+// Existe alguma voz gravada para este idioma? (usado para não mostrar avisos de “sem voz” à toa)
+export function hasFileVoice(lang = 'en-US') {
+  if (!audioIndex) return false;
+  const set = String(lang).toLowerCase().startsWith('pt') ? FILE_VOICES.pt : FILE_VOICES.us.concat(FILE_VOICES.gb);
+  return set.some(v => audioIndex[v] && audioIndex[v].size > 0);
+}
+const blobs = new Map();
+// Sem internet, só usa áudios já guardados no aparelho (evita pedidos que falhariam).
+async function getAudio(url) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false && typeof caches !== 'undefined') {
+    const c = await caches.match(url, { ignoreSearch: true });
+    if (!c) throw new Error('offline');
+    return c;
+  }
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('áudio indisponível');
+  return r;
+}
+async function blobUrl(url) {
+  if (blobs.has(url)) return blobs.get(url);
+  const r = await getAudio(url);
+  const u = URL.createObjectURL(await r.blob());
+  blobs.set(url, u);
+  if (blobs.size > 300) { const [k, v] = blobs.entries().next().value; URL.revokeObjectURL(v); blobs.delete(k); }
+  return u;
+}
+export async function fetchAudioBlob(url) { const r = await getAudio(url); return r.blob(); }
+function player() {
+  if (!audioEl) { audioEl = new Audio(); audioEl.preload = 'auto'; }
+  return audioEl;
+}
+// Libera o tocador no primeiro toque (exigência do iPhone).
+export function unlockPlayer() {
+  try {
+    const n = 400, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    const p = player();
+    p.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+    const pr = p.play();
+    if (pr && pr.then) pr.then(() => p.pause()).catch(() => {});
+  } catch { /* ok */ }
+}
+
+// Ponto único para tocar uma frase: arquivo neural se existir, senão a voz do aparelho.
+export function say(text, opts = {}) {
+  const url = audioFile(text, opts);
+  if (!url) return speak(text, opts);
+  const my = ++token;
+  return new Promise(resolve => {
+    blobUrl(url).then(src => {
+      if (my !== token) return resolve(false);
+      try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch { /* ok */ }
+      const p = player();
+      const rate = Math.max(0.5, Math.min(2, opts.rate || 1));
+      try { p.pause(); } catch { /* ok */ }
+      p.src = src;
+      p.defaultPlaybackRate = rate; p.playbackRate = rate;
+      try { p.preservesPitch = true; p.webkitPreservesPitch = true; } catch { /* ok */ }
+      let finished = false;
+      const done = ok => { if (finished) return; finished = true; p.onended = null; p.onerror = null; resolve(ok); };
+      p.onended = () => done(true);
+      p.onerror = () => done(false);
+      const pr = p.play();
+      if (pr && pr.catch) pr.catch(() => { if (my === token) speak(text, opts).then(done); else done(false); });
+    }).catch(() => { if (my === token) speak(text, opts).then(resolve); else resolve(false); });
+  });
+}
 export function setAudioEl(el) { audioEl = el; }

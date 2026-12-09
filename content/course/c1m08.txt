@@ -1,0 +1,68 @@
+@module c1m08 | Escrita acadêmica | 🎓 | Introduzir temas, apresentar dados, citar autores, linguagem impessoal, ressalvas e conclusões
+@boss A Banca Examinadora | 🎓
+
+@lesson Introduzindo o tema | Começar um texto acadêmico
+!g Abrindo um texto | **This essay will examine** … (este texto vai analisar…), **It is widely believed that** … (acredita-se amplamente que…), **In recent years** … (nos últimos anos…), **There is growing concern about** … (há uma preocupação crescente com…), **The aim of this study is to** … (o objetivo deste estudo é…). | D:This C:essay A:will V:examine D:the C:causes | In recent years, prices have risen.=Nos últimos anos, os preços subiram.; The aim is to compare.=O objetivo é comparar.
+This essay will examine the causes of unemployment. | Este texto vai analisar as causas do desemprego. | This essay will examine
+It is widely believed that exercise improves mood. | Acredita-se amplamente que o exercício melhora o humor. | It is widely believed
+In recent years, remote work has become common. | Nos últimos anos, o trabalho remoto se tornou comum. | In recent years
+There is growing concern about air pollution. | Há uma preocupação crescente com a poluição do ar. | growing concern
+The aim of this study is to compare two methods. | O objetivo deste estudo é comparar dois métodos. | The aim of this study
+This raises an important question. | Isso levanta uma questão importante. | raises an important question
+The issue has been widely debated. | A questão tem sido amplamente debatida. | widely debated
+This paper is divided into three sections. | Este artigo está dividido em três seções. | divided into three sections
+
+@lesson Apresentando dados | Descrever números e resultados
+!g Descrevendo dados | **According to** … (segundo…), **The data show** … (os dados mostram…), **a significant increase** (um aumento significativo), **the majority of** (a maioria de), **approximately** (aproximadamente), **compared with** (em comparação com). | X:According_to D:the C:survey C:most_people V:agree | The majority agreed.=A maioria concordou.; There was a sharp decline.=Houve uma queda acentuada.
+According to the survey, most people work from home. | Segundo a pesquisa, a maioria das pessoas trabalha de casa. | According to
+The data show a clear trend. | Os dados mostram uma tendência clara. | The data show
+There was a significant increase in sales. | Houve um aumento significativo nas vendas. | significant increase
+The majority of students passed the exam. | A maioria dos alunos passou na prova. | The majority of
+Approximately half of the participants were women. | Aproximadamente metade dos participantes eram mulheres. | Approximately
+Prices are higher compared with last year. | Os preços estão mais altos em comparação com o ano passado. | compared with
+The number of tourists fell sharply in 2020. | O número de turistas caiu drasticamente em 2020. | fell sharply
+The figures remained stable over the decade. | Os números se mantiveram estáveis ao longo da década. | remained stable
+
+@lesson Citando autores | Relatar o que outros disseram
+!g Verbos de citação | Cada verbo tem uma nuance: **argues** (defende), **claims** (afirma — sem garantir que é verdade), **suggests** (sugere), **points out** (destaca), **acknowledges** (reconhece). Também: **as noted by** … (como observado por…). | S:Smith V:argues X:that S:education V:is C:key | She acknowledges the limits.=Ela reconhece as limitações.; As noted by Lee...=Como observado por Lee…
+Smith argues that education is the key to growth. | Smith defende que a educação é a chave para o crescimento. | argues
+The company claims that its product is safe. | A empresa afirma que o seu produto é seguro. | claims
+Recent research suggests a different explanation. | Pesquisas recentes sugerem uma explicação diferente. | suggests
+The author points out several weaknesses. | O autor destaca vários pontos fracos. | points out
+She acknowledges the limitations of her study. | Ela reconhece as limitações do seu estudo. | acknowledges
+As noted by several experts, the risk is low. | Como observado por vários especialistas, o risco é baixo. | As noted by
+Research indicates that sleep affects memory. | As pesquisas indicam que o sono afeta a memória. | Research indicates
+Critics have questioned these results. | Críticos questionaram esses resultados. | questioned
+
+@lesson Linguagem impessoal | Escrever de forma objetiva
+!g Linguagem impessoal | Na escrita acadêmica, evite **I think**. Prefira: **It can be argued that** … (pode-se argumentar que…), **It should be noted that** … (deve-se observar que…), **There is evidence that** … (há indícios de que…), **One could argue that** … (alguém poderia argumentar que…). | X:It_can_be_argued_that S:the_policy V:failed | It should be noted that...=Deve-se observar que…; There is evidence that it works.=Há indícios de que funciona.
+It can be argued that the policy has failed. | Pode-se argumentar que a política fracassou. | It can be argued
+It should be noted that the sample was small. | Deve-se observar que a amostra era pequena. | It should be noted
+There is evidence that the treatment works. | Há indícios de que o tratamento funciona. | There is evidence
+One could argue that this is unfair. | Alguém poderia argumentar que isso é injusto. | One could argue
+It is generally accepted that smoking is harmful. | É geralmente aceito que fumar faz mal. | generally accepted
+It is worth mentioning that costs have fallen. | Vale mencionar que os custos caíram. | worth mentioning
+It has been suggested that the data are incomplete. | Foi sugerido que os dados estão incompletos. | It has been suggested
+This can be explained by several factors. | Isso pode ser explicado por vários fatores. | can be explained by
+
+@lesson Ressalvas e limitações | Reconhecer limites de um argumento
+!g Ressalvas | **To a certain extent** (até certo ponto), **This may be due to** … (isso pode ser devido a…), **It is unclear whether** … (não está claro se…), **Further research is needed** (são necessárias mais pesquisas), **generalize** (generalizar). | X:Further_research V:is_needed | It is unclear whether it works.=Não está claro se funciona.; This may be due to stress.=Isso pode ser devido ao estresse.
+This is true to a certain extent. | Isso é verdade até certo ponto. | to a certain extent
+This may be due to the small sample size. | Isso pode ser devido ao tamanho pequeno da amostra. | may be due to
+It is unclear whether the effect is permanent. | Não está claro se o efeito é permanente. | It is unclear whether
+Further research is needed. | São necessárias mais pesquisas. | Further research
+These results cannot be generalized. | Esses resultados não podem ser generalizados. | generalized
+The study has some limitations. | O estudo tem algumas limitações. | limitations
+Correlation does not imply causation. | Correlação não implica causalidade. | does not imply
+The evidence is far from conclusive. | As evidências estão longe de ser conclusivas. | far from conclusive
+
+@lesson Concluindo | Fechar um texto acadêmico
+!g Conclusões acadêmicas | **In conclusion** … (em conclusão…), **Overall** … (de modo geral…), **These findings suggest** … (esses resultados sugerem…), **It is recommended that** … (recomenda-se que…), **In light of** … (à luz de…), **To summarize** … (resumindo…). | X:In_conclusion S:the_benefits V:outweigh D:the C:costs | Overall, it worked.=De modo geral, funcionou.; In light of this...=À luz disso…
+In conclusion, the benefits outweigh the costs. | Em conclusão, os benefícios superam os custos. | In conclusion
+Overall, the project was a success. | De modo geral, o projeto foi um sucesso. | Overall
+These findings suggest that diet matters. | Esses resultados sugerem que a alimentação importa. | These findings suggest
+It is recommended that the law be changed. | Recomenda-se que a lei seja alterada. | It is recommended
+In light of these results, we must act. | À luz desses resultados, precisamos agir. | In light of
+To summarize, there are three main causes. | Resumindo, há três causas principais. | To summarize
+This study contributes to our understanding of the problem. | Este estudo contribui para a nossa compreensão do problema. | contributes to
+Only time will tell. | Só o tempo dirá. | Only time will tell

@@ -1,0 +1,68 @@
+@module c1m01 | Ênfase e inversão | 🎯 | Inversão negativa, frases clivadas, do enfático, intensificadores e condicionais sem if
+@boss O Orador Implacável | 🎙️
+
+@lesson Nunca na vida | Começar a frase com advérbios negativos
+!g Inversão negativa | Para dar ênfase, comece com um advérbio negativo e inverta sujeito e auxiliar, como numa pergunta: **Never have I seen** … (nunca vi…), **Rarely do we** … (raramente…), **Little did I know** … (mal sabia eu…). É típico de discursos, da escrita e da fala enfática. | X:Never A:have S:I V:seen C:anything_like_it | Rarely do we eat out.=Raramente comemos fora.; Little did I know.=Mal sabia eu.
+Never have I seen such a beautiful place. | Nunca vi um lugar tão bonito. | Never have I seen
+Rarely do we get a chance like this. | Raramente temos uma chance como esta. | Rarely do we
+Seldom does she complain about anything. | Ela raramente reclama de alguma coisa. | Seldom does
+Little did I know that my life was about to change. | Mal sabia eu que a minha vida estava prestes a mudar. | Little did I know
+Never in my life have I been so embarrassed. | Nunca na vida passei tanta vergonha. | Never in my life
+Rarely have I met someone so generous. | Raramente conheci alguém tão generoso. | Rarely have I met
+Little does he realize how lucky he is. | Ele nem imagina a sorte que tem. | Little does he realize
+Never again will I trust him. | Nunca mais vou confiar nele. | Never again
+
+@lesson Mal tinha chegado… | Usar no sooner, hardly, not only e only
+!g Mal… e já…; não só… como | **No sooner had** + sujeito + particípio + **than** … e **Hardly had** … **when** … = mal… e já… **Not only did** … **but also** … = não só… como também. **Only then / Only when** + inversão = só então / só quando. | X:No_sooner A:had S:I V:arrived X:than S:it V:started_raining | Under no circumstances should you do this.=Em hipótese alguma faça isso.; Only then did I understand.=Só então eu entendi.
+No sooner had I sat down than the phone rang. | Mal me sentei e o telefone tocou. | No sooner had I
+Hardly had we arrived when it started to rain. | Mal tínhamos chegado e começou a chover. | Hardly had we arrived
+Not only did he lie, but he also blamed me. | Ele não só mentiu, como também pôs a culpa em mim. | Not only did he lie
+Only then did I understand what she meant. | Só então entendi o que ela quis dizer. | Only then did I
+Only when you leave home do you appreciate it. | Só quando você sai de casa é que dá valor a ela. | Only when
+Under no circumstances should you open this door. | Em hipótese alguma abra esta porta. | Under no circumstances
+At no time was the public in danger. | Em nenhum momento o público correu perigo. | At no time
+Not until I saw her did I believe it. | Só acreditei quando a vi. | Not until
+
+@lesson O que eu preciso é… | Destacar informação com frases clivadas
+!g Frases clivadas: o foco na informação | Para destacar uma parte da frase: **What** I need **is** … (do que eu preciso é…), **It was** … **who / that** … (foi … que…), **All** I want **is** … (tudo o que eu quero é…). | X:What S:I V:need V:is C:a_break | It was Paul who called.=Foi o Paul que ligou.; All I need is sleep.=Tudo de que eu preciso é dormir.
+What I need is a long holiday. | Do que eu preciso é de umas férias longas. | What I need is
+What I love about this city is the food. | O que eu amo nesta cidade é a comida. | What I love
+It was my sister who told me. | Foi a minha irmã que me contou. | It was my sister who
+It wasn't until midnight that they arrived. | Eles só chegaram à meia-noite. | It wasn't until
+All I want is a little respect. | Tudo o que eu quero é um pouco de respeito. | All I want
+The reason I called is to apologize. | O motivo da minha ligação é pedir desculpas. | The reason I called
+What happened was that we got lost. | O que aconteceu foi que nos perdemos. | What happened was
+The thing is, I don't have the money. | A questão é que eu não tenho o dinheiro. | The thing is
+
+@lesson Eu fiz, sim! | Reforçar com do, does e did
+!g Ênfase com do, does, did | Coloque **do / does / did** antes do verbo para reforçar ou contradizer: I **do like** it (eu gosto, sim). I **did call** you! (eu liguei, sim!). Na fala, o **do** recebe acento forte. | S:I A:did V:call D:you | I do hope so.=Espero muito que sim.; She does work hard.=Ela trabalha duro, sim.
+I do like your new haircut! | Eu gostei mesmo do seu corte novo! | do like
+I did tell you, but you weren't listening. | Eu te falei, sim, mas você não estava ouvindo. | did tell you
+She does know a lot about wine. | Ela entende mesmo muito de vinho. | does know
+Do sit down, please. | Sente-se, por favor. | Do sit down
+I do apologize for the delay. | Peço sinceras desculpas pelo atraso. | do apologize
+We did try to warn them. | Nós tentamos avisar, sim. | did try
+He doesn't say much, but he does care. | Ele não fala muito, mas se importa, sim. | does care
+I do hope you'll come to the party. | Espero muito que você venha à festa. | do hope
+
+@lesson Absolutamente | Usar intensificadores
+!g Intensificadores | **absolutely / utterly** com adjetivos extremos (stunning, exhausted), **by far** com superlativos, **whatsoever / at all** em negações fortes, **the very** = exatamente esse, **nowhere near** = longe de. | S:This V:is X:by_far C:the_best | Not at all.=De jeito nenhum.; I have no idea whatsoever.=Não faço a menor ideia.
+The view was absolutely stunning. | A vista era absolutamente deslumbrante. | absolutely stunning
+I'm utterly exhausted. | Estou completamente exausto. | utterly
+There's no evidence whatsoever. | Não há prova nenhuma. | whatsoever
+This is by far the best pizza in town. | Esta é de longe a melhor pizza da cidade. | by far
+That's the very thing I was worried about. | É exatamente isso que me preocupava. | the very thing
+I'm not tired at all. | Não estou nem um pouco cansado. | at all
+We're nowhere near finished. | Estamos longe de terminar. | nowhere near
+It was such a waste of time. | Foi uma tremenda perda de tempo. | such a waste
+
+@lesson Se eu soubesse… | Condicionais formais sem if
+!g Condicional sem if: inversão | Em inglês formal, tire o **if** e inverta: **Had I known** = If I had known. **Were I you** = If I were you. **Should you need** = If you need. | A:Had S:I V:known S:I'd V:have_helped | Should you have any questions, call us.=Caso tenha dúvidas, ligue para nós.; Were I you, I'd go.=Se eu fosse você, eu iria.
+Had I known, I would have come earlier. | Se eu soubesse, teria vindo mais cedo. | Had I known
+Were I in your position, I would accept the offer. | Se eu estivesse no seu lugar, aceitaria a oferta. | Were I in your position
+Should you need any help, just call me. | Caso precise de ajuda, é só me ligar. | Should you need
+Had it not been for you, we would have lost. | Se não fosse por você, teríamos perdido. | Had it not been for
+Were it not for the rain, we could play outside. | Se não fosse a chuva, poderíamos jogar lá fora. | Were it not for
+Should anything go wrong, let me know immediately. | Se algo der errado, me avise imediatamente. | Should anything go wrong
+Had we left on time, we wouldn't be in this mess. | Se tivéssemos saído na hora, não estaríamos nessa confusão. | Had we left
+Were they to cancel, we would get a refund. | Se eles cancelassem, receberíamos o reembolso. | Were they to cancel

@@ -1,0 +1,68 @@
+@module c1m05 | Negócios e negociação | 💼 | Finanças, estratégia, negociação avançada, gestão de projetos, feedback e entrevistas de alto nível
+@boss O Tubarão dos Negócios | 🦈
+
+@lesson Números da empresa | Falar de finanças
+!g Vocabulário de finanças | **revenue** (receita, faturamento), **profit** (lucro), **budget** (orçamento), **cash flow** (fluxo de caixa), **break even** (empatar receitas e custos), **cut costs** (cortar custos), **investment** (investimento). | D:Our C:revenue V:grew C:by_twenty_percent | We broke even.=Empatamos receitas e despesas.; We're over budget.=Estouramos o orçamento.
+Our revenue grew by twenty percent last year. | O nosso faturamento cresceu vinte por cento no ano passado. | revenue
+The company made a profit for the first time. | A empresa teve lucro pela primeira vez. | made a profit
+We're already over budget. | Já estouramos o orçamento. | over budget
+Cash flow is our biggest concern right now. | O fluxo de caixa é a nossa maior preocupação agora. | Cash flow
+We expect to break even next year. | Esperamos empatar receitas e despesas no ano que vem. | break even
+We need to cut costs without losing quality. | Precisamos cortar custos sem perder qualidade. | cut costs
+It's a long-term investment. | É um investimento de longo prazo. | long-term investment
+Sales have dropped sharply this quarter. | As vendas caíram muito neste trimestre. | dropped sharply
+
+@lesson Estratégia | Falar de estratégia e mercado
+!g Estratégia | **market share** (participação de mercado), **target audience** (público-alvo), **competitive advantage** (vantagem competitiva), **scale up** (expandir), **stakeholders** (partes interessadas), **growth** (crescimento). | S:We V:want X:to V:increase D:our C:market_share | Who is our target audience?=Quem é o nosso público-alvo?; It's time to scale up.=É hora de expandir.
+We want to increase our market share. | Queremos aumentar a nossa participação de mercado. | market share
+Who exactly is our target audience? | Quem exatamente é o nosso público-alvo? | target audience
+Speed is our main competitive advantage. | A rapidez é a nossa principal vantagem competitiva. | competitive advantage
+Once the product works, we can scale up. | Quando o produto estiver funcionando, podemos expandir. | scale up
+We need to keep all stakeholders informed. | Precisamos manter todas as partes interessadas informadas. | stakeholders
+The market is growing fast. | O mercado está crescendo rápido. | growing fast
+Our competitors are lowering their prices. | Os nossos concorrentes estão baixando os preços. | competitors
+Let's focus on our core business. | Vamos focar no nosso negócio principal. | core business
+
+@lesson Negociação avançada | Negociar com estratégia
+!g Termos de negociação | **deal-breaker** (algo que inviabiliza o acordo), **counteroffer** (contraproposta), **leverage** (poder de barganha), **non-negotiable** (inegociável), **terms and conditions** (termos e condições), **concession** (concessão). | D:The C:price V:is C:a_deal-breaker | That's non-negotiable.=Isso é inegociável.; We made a counteroffer.=Fizemos uma contraproposta.
+The delivery date is a deal-breaker for us. | A data de entrega é um ponto inegociável para nós. | deal-breaker
+They rejected our offer and made a counteroffer. | Eles recusaram a nossa oferta e fizeram uma contraproposta. | counteroffer
+We don't have much leverage in this negotiation. | Não temos muito poder de barganha nesta negociação. | leverage
+Quality is non-negotiable. | A qualidade é inegociável. | non-negotiable
+Please read the terms and conditions carefully. | Por favor, leia os termos e condições com atenção. | terms and conditions
+Both sides had to make concessions. | Os dois lados tiveram que fazer concessões. | make concessions
+What's your best price? | Qual é o seu melhor preço? | best price
+We're prepared to sign today if you agree. | Estamos dispostos a assinar hoje se vocês concordarem. | prepared to sign
+
+@lesson Gestão de projetos | Acompanhar um projeto
+!g Gestão de projetos | **on track** (dentro do previsto), **behind schedule** (atrasado), **milestone** (marco, etapa), **deliverables** (entregas), **scope** (escopo), **allocate resources** (alocar recursos), **prioritize** (priorizar). | D:The C:project V:is C:on_track | We're behind schedule.=Estamos atrasados.; Let's prioritize.=Vamos priorizar.
+The project is on track for March. | O projeto está dentro do previsto para março. | on track
+We're two weeks behind schedule. | Estamos duas semanas atrasados. | behind schedule
+Launching the app was a major milestone. | Lançar o aplicativo foi um marco importante. | milestone
+The deliverables are due on Friday. | As entregas são para sexta. | deliverables
+That's outside the scope of this project. | Isso está fora do escopo deste projeto. | scope
+We need to allocate more resources to testing. | Precisamos alocar mais recursos para os testes. | allocate
+Let's prioritize the most urgent tasks. | Vamos priorizar as tarefas mais urgentes. | prioritize
+Who's in charge of this project? | Quem é o responsável por este projeto? | in charge of
+
+@lesson Avaliação e feedback | Dar e receber feedback
+!g Feedback profissional | **constructive feedback** (feedback construtivo), **areas for improvement** (pontos a melhorar), **exceed expectations** (superar as expectativas), **meet targets** (bater metas), **performance review** (avaliação de desempenho), **strengths** (pontos fortes). | S:She V:exceeded D:our C:expectations | We met our targets.=Batemos as nossas metas.; What are my strengths?=Quais são os meus pontos fortes?
+Thank you for the constructive feedback. | Obrigado pelo feedback construtivo. | constructive feedback
+Let's talk about some areas for improvement. | Vamos falar de alguns pontos a melhorar. | areas for improvement
+Your work has exceeded our expectations. | O seu trabalho superou as nossas expectativas. | exceeded our expectations
+The team met all its targets this year. | A equipe bateu todas as metas este ano. | met all its targets
+My performance review is next week. | A minha avaliação de desempenho é semana que vem. | performance review
+Communication is one of your greatest strengths. | A comunicação é um dos seus maiores pontos fortes. | strengths
+I'd like to discuss the possibility of a raise. | Gostaria de conversar sobre a possibilidade de um aumento. | raise
+Keep up the good work! | Continue com o bom trabalho! | Keep up the good work
+
+@lesson Entrevista de alto nível | Responder perguntas difíceis de entrevista
+!g Respostas de entrevista | Use o método STAR: Situação, Tarefa, Ação, Resultado. **Tell me about a time when** … (fale de uma vez em que…), **I thrive under pressure** (rendo bem sob pressão), **I'm a quick learner** (aprendo rápido), **salary expectations** (pretensão salarial). | S:I V:thrive X:under C:pressure | I'm a quick learner.=Aprendo rápido.; What are your salary expectations?=Qual é a sua pretensão salarial?
+Tell me about a time when you solved a difficult problem. | Fale de uma vez em que você resolveu um problema difícil. | Tell me about a time
+I thrive under pressure. | Eu rendo bem sob pressão. | thrive under pressure
+I'm a quick learner. | Eu aprendo rápido. | quick learner
+Where do you see yourself in five years? | Onde você se vê daqui a cinco anos? | see yourself
+What are your salary expectations? | Qual é a sua pretensão salarial? | salary expectations
+My biggest weakness is that I'm a perfectionist. | O meu maior ponto fraco é que sou perfeccionista. | biggest weakness
+I led a team of ten people. | Liderei uma equipe de dez pessoas. | led a team
+Do you have any questions for us? | Você tem alguma pergunta para nós? | any questions for us

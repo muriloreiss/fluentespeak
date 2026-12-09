@@ -1,0 +1,68 @@
+@module c1m04 | Formal x informal | 🎩 | Registro: verbos formais, e-mail formal e mensagem casual, reclamações, pedidos e como falar com chefes e amigos
+@boss O Mordomo Impecável | 🎩
+
+@lesson Verbos formais | Trocar verbos comuns por formais
+!g Registro: formal x informal | Em textos formais, prefira verbos de origem latina: **obtain** (= get), **request** (= ask for), **assist** (= help), **purchase** (= buy), **inquire** (= ask), **commence** (= start), **require** (= need), **inform** (= tell). | S:We V:require D:your C:signature | Please inform us.=Por favor, nos informe.; Tickets can be purchased online.=Os ingressos podem ser comprados pela internet.
+Tickets can be purchased online. | Os ingressos podem ser comprados pela internet. | purchased
+We require your signature on this form. | Precisamos da sua assinatura neste formulário. | require
+Please inform us of any changes. | Por favor, nos informe de qualquer mudança. | inform
+How may I assist you? | Como posso ajudá-lo? | assist
+I would like to inquire about the job opening. | Gostaria de obter informações sobre a vaga. | inquire
+The ceremony will commence at noon. | A cerimônia terá início ao meio-dia. | commence
+You must obtain a visa before traveling. | Você precisa obter um visto antes de viajar. | obtain
+We regret to inform you that the event has been cancelled. | Lamentamos informar que o evento foi cancelado. | regret to inform
+
+@lesson E-mail x mensagem | Adaptar o tom ao meio
+!g O mesmo recado, dois tons | Formal: **I am writing to inquire about** … / **Please be advised that** … Informal: **Just wanted to ask about** … / **Just a heads-up:** … Na mensagem casual, frases curtas e sem sujeito são normais. | X:Just A:wanted X:to V:ask C:about_Friday | Just a heads-up.=Só um aviso.; Please be advised.=Informamos que.
+I am writing to inquire about your rates. | Escrevo para pedir informações sobre os seus preços. | I am writing to inquire
+Just wanted to ask about Friday. | Só queria perguntar sobre sexta. | Just wanted to ask
+Please be advised that the office will be closed. | Informamos que o escritório estará fechado. | Please be advised
+Just a heads-up: the office is closed tomorrow. | Só um aviso: o escritório fecha amanhã. | heads-up
+We would be grateful for a prompt reply. | Agradeceríamos uma resposta rápida. | grateful for a prompt reply
+Let me know asap. | Me avisa assim que puder. | asap
+Thank you in advance for your cooperation. | Agradecemos antecipadamente a sua colaboração. | in advance
+Thanks a million! | Valeu demais! | Thanks a million
+
+@lesson Reclamações formais | Fazer uma reclamação por escrito
+!g Reclamando com firmeza e educação | **I wish to complain about** … (gostaria de reclamar de…), **I would appreciate it if** … (agradeceria se…), **I expect a full refund** (espero o reembolso integral), **I trust this matter will be resolved** (confio que este assunto será resolvido). | S:I V:wish X:to V:complain C:about_the_service | I expect a full refund.=Espero o reembolso integral.; This is unacceptable.=Isso é inaceitável.
+I wish to complain about the service I received. | Gostaria de reclamar do atendimento que recebi. | wish to complain
+The product arrived damaged. | O produto chegou danificado. | damaged
+I would appreciate it if you could look into this. | Agradeceria se vocês pudessem verificar isso. | look into this
+I expect a full refund. | Espero o reembolso integral. | full refund
+This is completely unacceptable. | Isso é completamente inaceitável. | unacceptable
+I have been a loyal customer for ten years. | Sou cliente fiel há dez anos. | loyal customer
+I trust this matter will be resolved quickly. | Confio que este assunto será resolvido rapidamente. | I trust
+Otherwise, I will have to take further action. | Caso contrário, terei que tomar outras providências. | further action
+
+@lesson Pedidos com classe | Fazer pedidos formais
+!g Pedidos formais | **Could you possibly** … (você poderia, por gentileza…), **I would be grateful if** … (ficaria grato se…), **Would you be so kind as to** … (teria a gentileza de…), **Kindly** … (por gentileza, em avisos). | S:I'd V:be C:grateful X:if S:you V:could_reply | Kindly reply by Monday.=Por gentileza, responda até segunda.; Could you possibly help?=Você poderia ajudar, por gentileza?
+Could you possibly send me a copy? | Você poderia, por gentileza, me mandar uma cópia? | Could you possibly
+I would be grateful if you could call me back. | Ficaria grato se você pudesse me retornar a ligação. | grateful if
+Would you be so kind as to hold the door? | Teria a gentileza de segurar a porta? | so kind as to
+Kindly reply by the end of the week. | Por gentileza, responda até o fim da semana. | Kindly
+May I ask who's calling? | Quem gostaria de falar? | May I ask
+I wonder if you could spare a few minutes. | Será que você teria alguns minutos? | spare a few minutes
+We kindly ask that you turn off your phones. | Pedimos gentilmente que desliguem os celulares. | kindly ask
+Your patience is greatly appreciated. | Agradecemos muito a sua paciência. | greatly appreciated
+
+@lesson Com o chefe e com os amigos | Mudar o registro na conversa
+!g Mudando de registro | Com o chefe: **What are your thoughts on** …? **I'd like to propose** … Com os amigos: **What do you reckon?** **How about** …? **I'm in!** O conteúdo é o mesmo; muda o tom. | Q:What V:are D:your C:thoughts_on_this | What do you reckon?=O que você acha?; Count me in!=Pode contar comigo!
+What are your thoughts on the proposal? | Qual é a sua opinião sobre a proposta? | your thoughts on
+What do you reckon? | O que você acha? | What do you reckon
+I'd like to propose a different approach. | Gostaria de propor uma abordagem diferente. | propose
+How about we try something different? | Que tal a gente tentar algo diferente? | How about we
+I'm afraid I won't be able to attend. | Infelizmente não poderei comparecer. | won't be able to attend
+Sorry, I can't make it. | Foi mal, não vou conseguir ir. | can't make it
+Count me in! | Pode contar comigo! | Count me in
+Shall we schedule a call for Monday? | Vamos marcar uma ligação para segunda? | schedule a call
+
+@lesson Tom e polidez | Escolher o tom certo
+!g Polidez em inglês | O inglês usa muito **please**, **thank you**, **sorry** e frases no passado ou no condicional para soar gentil: **I wanted to ask** … soa mais suave que **I want** … Ordens diretas podem soar rudes. | S:I A:was V:hoping X:to V:talk C:to_you | I wanted to ask you something.=Eu queria te perguntar uma coisa.; Sorry to bother you.=Desculpe incomodar.
+I was hoping to talk to you about my schedule. | Eu queria conversar com você sobre o meu horário. | was hoping to
+Sorry to bother you, but do you have a minute? | Desculpe incomodar, mas você tem um minuto? | Sorry to bother you
+I wanted to ask you a quick question. | Eu queria te fazer uma pergunta rápida. | quick question
+Would you mind if I opened the window? | Você se importa se eu abrir a janela? | mind if I opened
+That's very kind of you. | É muita gentileza sua. | kind of you
+I really appreciate your help. | Agradeço muito a sua ajuda. | appreciate your help
+No worries at all. | Imagina, sem problema nenhum. | No worries
+After you. | Pode passar primeiro. | After you

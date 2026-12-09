@@ -1,0 +1,69 @@
+@module b2m08 | Argumentando | 🧱 | Conectores de contraste, adição, causa e consequência, concessão, exemplos e conclusão
+@boss O Advogado do Diabo | 😈
+
+@lesson Contraste | Contrastar ideias
+!g Contraste | **although / even though** + frase (embora), **despite / in spite of** + nome ou -ing (apesar de), **however** (porém, no começo da frase), **whereas / while** (enquanto, comparando). | X:Although S:it V:was C:expensive S:we V:bought C:it | Despite the rain, we went out.=Apesar da chuva, saímos.; I like tea, whereas my wife prefers coffee.=Eu gosto de chá, enquanto a minha esposa prefere café.
+!opts although, despite, however
+Although it was expensive, we bought it. | Embora fosse caro, nós compramos. | Although
+Despite the rain, we went out. | Apesar da chuva, saímos. | Despite
+Even though he was tired, he kept working. | Mesmo cansado, ele continuou trabalhando. | Even though
+In spite of being nervous, she gave a great speech. | Apesar de estar nervosa, ela fez um ótimo discurso. | In spite of
+The plan is good. However, it's too expensive. | O plano é bom. Porém, é caro demais. | However
+I like tea, whereas my wife prefers coffee. | Eu gosto de chá, enquanto a minha esposa prefere café. | whereas
+While I understand your point, I disagree. | Embora eu entenda o seu ponto, discordo. | While
+It's cheap, but on the other hand, it's not very good. | É barato, mas, por outro lado, não é muito bom. | on the other hand
+
+@lesson Adição e ênfase | Somar argumentos
+!g Somando argumentos | **moreover / furthermore** (além disso, formal), **in addition** (além disso), **what's more** (e mais, informal), **not to mention** (sem falar em), **besides** (além do mais). | X:Moreover S:it's C:eco-friendly | Not to mention the price.=Sem falar no preço.; What's more, it's free!=E mais: é de graça!
+Moreover, the new system is faster. | Além disso, o sistema novo é mais rápido. | Moreover
+Furthermore, it reduces costs. | Além disso, reduz os custos. | Furthermore
+In addition, we offer free delivery. | Além disso, oferecemos entrega grátis. | In addition
+What's more, it's completely free! | E mais: é totalmente de graça! | What's more
+It's a great city, not to mention the food. | É uma cidade ótima, sem falar na comida. | not to mention
+Besides, it's too late to change now. | Além do mais, é tarde demais para mudar agora. | Besides
+Not only is it cheap, but it's also good. | Não só é barato, como também é bom. | Not only
+On top of that, it started to rain. | Para completar, começou a chover. | On top of that
+
+@lesson Causa e consequência | Explicar causas e consequências
+!g Causa e consequência | **therefore** (portanto), **as a result** (como resultado), **consequently** (consequentemente), **due to / owing to** + nome (devido a), **so that** (para que). | S:Sales V:fell X:as_a_result D:the C:shop_closed | Due to the strike, flights were cancelled.=Devido à greve, os voos foram cancelados.; She saved money so that she could travel.=Ela economizou para poder viajar.
+Sales fell. As a result, the store closed. | As vendas caíram. Como resultado, a loja fechou. | As a result
+He didn't study; therefore, he failed. | Ele não estudou; portanto, reprovou. | therefore
+Due to the strike, all flights were cancelled. | Devido à greve, todos os voos foram cancelados. | Due to the strike
+Owing to bad weather, the match was postponed. | Por causa do mau tempo, a partida foi adiada. | Owing to
+Consequently, prices went up. | Consequentemente, os preços subiram. | Consequently
+She saved money so that she could travel. | Ela economizou para poder viajar. | so that
+That's why we need to act now. | É por isso que precisamos agir agora. | act now
+This led to a lot of confusion. | Isso gerou muita confusão. | led to
+
+@lesson Concessão | Reconhecer o outro lado
+!g Concedendo | **admittedly** (é verdade que), **granted** (concordo que), **even so** (mesmo assim), **nevertheless / nonetheless** (ainda assim), **that said** (dito isso). | X:Admittedly S:it's C:expensive X:but | That said, I still like it.=Dito isso, ainda gosto.; Even so, we should try.=Mesmo assim, devemos tentar.
+Admittedly, it's not perfect. | É verdade que não é perfeito. | Admittedly
+Granted, he has a lot of experience. | Concordo que ele tem muita experiência. | Granted
+It was risky. Even so, we decided to try. | Era arriscado. Mesmo assim, decidimos tentar. | Even so
+The task was difficult. Nevertheless, we finished on time. | A tarefa era difícil. Ainda assim, terminamos no prazo. | Nevertheless
+That said, I still think we should wait. | Dito isso, ainda acho que devemos esperar. | That said
+I see what you mean, but I'm not convinced. | Entendo o que você quer dizer, mas não estou convencido. | not convinced
+You have a point there. | Nisso você tem razão. | You have a point
+It's true to some extent. | É verdade até certo ponto. | to some extent
+
+@lesson Exemplos e explicações | Dar exemplos e esclarecer
+!g Exemplificando | **for instance** (por exemplo), **such as** (como), **in other words** (em outras palavras), **that is to say** (ou seja), **namely** (a saber), **in particular** (em particular). | S:Some_fruits X:such_as C:oranges V:are C:rich_in_vitamin_C | In other words, we lost.=Em outras palavras, perdemos.; For instance, you could walk.=Por exemplo, você poderia ir a pé.
+Some fruits, such as oranges, are rich in vitamin C. | Algumas frutas, como a laranja, são ricas em vitamina C. | such as
+For instance, you could walk to work. | Por exemplo, você poderia ir a pé para o trabalho. | For instance
+In other words, we need to start over. | Em outras palavras, precisamos recomeçar. | In other words
+That is to say, the project is on hold. | Ou seja, o projeto está parado. | That is to say
+Two countries, namely Brazil and Chile, signed the deal. | Dois países, a saber, Brasil e Chile, assinaram o acordo. | namely
+I love sports, in particular football. | Eu amo esportes, em particular futebol. | in particular
+Let me put it another way. | Deixa eu explicar de outro jeito. | put it another way
+What I mean is that we need more time. | O que eu quero dizer é que precisamos de mais tempo. | What I mean is
+
+@lesson Conclusão | Concluir uma argumentação
+!g Concluindo | **all in all** (no geral), **on the whole** (de modo geral), **to sum up** (resumindo), **in short** (em suma), **taking everything into account** (levando tudo em conta), **at the end of the day** (no fim das contas). | X:All_in_all S:it V:was C:a_success | In short, it's worth it.=Em suma, vale a pena.; At the end of the day, it's your choice.=No fim das contas, a escolha é sua.
+All in all, it was a great success. | No geral, foi um grande sucesso. | All in all
+On the whole, I'm happy with the results. | De modo geral, estou satisfeito com os resultados. | On the whole
+In short, it's worth every penny. | Em suma, vale cada centavo. | In short
+Taking everything into account, I think we should go. | Levando tudo em conta, acho que devemos ir. | Taking everything into account
+At the end of the day, it's your decision. | No fim das contas, a decisão é sua. | At the end of the day
+To conclude, I'd like to thank the whole team. | Para concluir, gostaria de agradecer a toda a equipe. | To conclude
+So, to cut a long story short, we won. | Então, resumindo a história, ganhamos. | to cut a long story short
+The bottom line is that we need more money. | O ponto principal é que precisamos de mais dinheiro. | The bottom line is

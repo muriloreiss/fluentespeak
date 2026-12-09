@@ -35,7 +35,7 @@ function chat(el, d) {
   const s = app.s;
   let key = d.start, fails = 0, busy = false, handle = null, t0 = Date.now(), turns = 0, said = [];
   let showPt = LEVELS.indexOf(d.level) <= 1;
-  const canSpeak = voice.recognition && !voice.denied && (s.ui.micOffUntil || 0) < Date.now();
+  const canSpeak = voice.understands && (s.ui.micOffUntil || 0) < Date.now();
   el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Conversas</a>
     <div class="row between" style="margin-bottom:10px"><h1 style="font-size:22px">${esc(d.icon)} ${esc(d.title)}</h1><button class="chip ${showPt ? 'on' : ''}" type="button" data-pt>PT</button></div>
     <div class="scene">${esc(d.scene)}</div>
@@ -113,12 +113,12 @@ function chat(el, d) {
       busy = true; mic.classList.add('on');
       const st = ctl.querySelector('[data-st]'), lv = ctl.querySelector('[data-live]');
       if (st) st.textContent = 'Ouvindo… toque de novo para terminar';
-      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, maxMs: 9000 });
+      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, maxMs: 9000, onStatus: x => { if (st) st.textContent = x; } });
       const r = await handle.promise;
       handle = null; busy = false; mic.classList.remove('on');
       if (lv) lv.textContent = '';
       if (r.ok) return tryMatch(r.alts, true);
-      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Não ouvi nada. Tente de novo.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
+      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Não ouvi nada. Tente de novo.' : r.error === 'switch' && voice.local ? 'Toque no microfone de novo: vou usar o reconhecimento no aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
     }
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-txt]') && e.target.value.trim()) tryMatch([{ text: e.target.value }], false); });

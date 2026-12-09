@@ -1,0 +1,68 @@
+@module c1m02 | Nuance e cautela | 🪶 | Suavizar opiniões, discordar com educação, pedidos indiretos, más notícias com tato e graus de certeza
+@boss A Diplomata | 🕊️
+
+@lesson Ao que parece | Ser cauteloso ao afirmar algo
+!g Linguagem cautelosa (hedging) | Nativos raramente afirmam tudo com 100% de certeza. Use **It would appear that** … (ao que parece…), **tend to** (costumar, tender a), **apparently** (pelo visto), **arguably** (pode-se dizer que), **to some extent** (até certo ponto). | X:It_would_appear_that S:we V:were C:wrong | People tend to forget.=As pessoas tendem a esquecer.; Apparently, he quit.=Pelo visto, ele pediu demissão.
+It would appear that there has been a mistake. | Ao que parece, houve um engano. | It would appear that
+People tend to spend more in December. | As pessoas tendem a gastar mais em dezembro. | tend to
+Apparently, the meeting was cancelled. | Pelo visto, a reunião foi cancelada. | Apparently
+She is arguably the best player in the world. | Pode-se dizer que ela é a melhor jogadora do mundo. | arguably
+The results seem to suggest a link. | Os resultados parecem sugerir uma relação. | seem to suggest
+This may well be the reason. | Esse pode muito bem ser o motivo. | may well be
+It's fair to say that we were lucky. | Dá para dizer que tivemos sorte. | It's fair to say
+As far as I know, nothing has changed. | Que eu saiba, nada mudou. | As far as I know
+
+@lesson Na minha opinião | Suavizar opiniões
+!g Suavizando opiniões | **I'd say** … (eu diria que…), **I'm inclined to think** … (tendo a achar que…), **It might be worth** + -ing (talvez valha a pena…), **I'm not entirely sure** … (não tenho muita certeza…), **kind of / sort of** (meio, mais ou menos). | S:I'd V:say S:it's C:a_bit_expensive | It might be worth asking.=Talvez valha a pena perguntar.; I'm not entirely sure.=Não tenho muita certeza.
+I'd say it's a bit too expensive. | Eu diria que está um pouco caro demais. | I'd say
+I'm inclined to think he's right. | Tendo a achar que ele tem razão. | inclined to think
+It might be worth checking again. | Talvez valha a pena conferir de novo. | might be worth
+I'm not entirely sure that's true. | Não tenho muita certeza de que isso é verdade. | not entirely sure
+The movie was kind of boring. | O filme foi meio chato. | kind of
+If you ask me, we should wait. | Se quer saber, a gente deveria esperar. | If you ask me
+I could be wrong, but I think it's closed. | Posso estar enganado, mas acho que está fechado. | I could be wrong
+From my point of view, it's a good deal. | Do meu ponto de vista, é um bom negócio. | point of view
+
+@lesson Discordar com educação | Discordar sem ofender
+!g Discordando com educação | Em vez de **You're wrong**, prefira: **I see your point, but** … (entendo o seu ponto, mas…), **I'm not sure I agree** (não sei se concordo), **With all due respect** … (com todo o respeito…), **That's one way of looking at it** (é um jeito de ver). | S:I V:see D:your C:point X:but | I beg to differ.=Peço licença para discordar.; Not necessarily.=Não necessariamente.
+I see your point, but I don't think it'll work. | Entendo o seu ponto, mas acho que não vai dar certo. | I see your point
+I'm not sure I agree with that. | Não sei se concordo com isso. | not sure I agree
+With all due respect, that's not what happened. | Com todo o respeito, não foi isso que aconteceu. | With all due respect
+That's one way of looking at it. | Esse é um jeito de ver a coisa. | one way of looking at it
+I'm afraid I have to disagree. | Infelizmente, tenho que discordar. | have to disagree
+Not necessarily. | Não necessariamente. | Not necessarily
+I take your point, but the numbers say otherwise. | Entendo o que você diz, mas os números dizem outra coisa. | take your point
+Let's agree to disagree. | Vamos concordar em discordar. | agree to disagree
+
+@lesson Será que você poderia… | Fazer pedidos indiretos
+!g Pedidos indiretos | Quanto mais indireto, mais educado: **I was wondering if** … (será que…), **Would you mind** + -ing (você se importaria de…), **Do you happen to know** … (por acaso você sabe…), **I don't suppose you could** … (imagino que você não possa…, mas…). | S:I V:was_wondering X:if S:you V:could_help D:me | Would you mind waiting?=Você se importaria de esperar?; Do you happen to know her?=Por acaso você conhece ela?
+I was wondering if you could help me. | Será que você poderia me ajudar? | I was wondering if
+Would you mind closing the window? | Você se importaria de fechar a janela? | Would you mind
+Do you happen to know where the station is? | Por acaso você sabe onde fica a estação? | happen to know
+I don't suppose you could lend me your car? | Será que você não me emprestaria o seu carro? | I don't suppose
+Could I possibly leave a bit early today? | Será que eu poderia sair um pouco mais cedo hoje? | possibly
+Would it be possible to change my seat? | Seria possível trocar o meu lugar? | Would it be possible
+Do you think you could keep it down? | Será que vocês poderiam fazer menos barulho? | keep it down
+I'd really appreciate it if you could reply soon. | Eu agradeceria muito se você pudesse responder logo. | appreciate it
+
+@lesson Más notícias com tato | Dar notícias difíceis com delicadeza
+!g Suavizando más notícias | **I'm afraid** … (infelizmente…), **Unfortunately** … (infelizmente…), **I'm sorry to say** … (lamento dizer…), **It's not ideal, but** … (não é o ideal, mas…), **To be honest** … (para ser sincero…). | S:I'm V:afraid S:we V:can't_accept D:your C:offer | I'm sorry to say it's over.=Lamento dizer que acabou.; It's not ideal.=Não é o ideal.
+I'm afraid we can't accept your offer. | Infelizmente, não podemos aceitar a sua oferta. | I'm afraid
+Unfortunately, your flight has been delayed. | Infelizmente, o seu voo atrasou. | Unfortunately
+I'm sorry to say that the position has been filled. | Lamento dizer que a vaga já foi preenchida. | sorry to say
+It's not ideal, but we can make it work. | Não é o ideal, mas dá para fazer funcionar. | not ideal
+To be honest, I was expecting more. | Para ser sincero, eu esperava mais. | To be honest
+There's no easy way to say this. | Não tem um jeito fácil de dizer isso. | no easy way to say this
+I hate to be the bearer of bad news. | Odeio ser quem traz a má notícia. | bearer of bad news
+On the bright side, nobody got hurt. | O lado bom é que ninguém se machucou. | On the bright side
+
+@lesson Graus de certeza | Expressar níveis de certeza
+!g Do certo ao improvável | **undoubtedly** (sem dúvida) → **in all probability** (muito provavelmente) → **presumably** (presumivelmente) → **conceivably** (concebivelmente, é possível) → **I'd be very surprised if** … (eu ficaria muito surpreso se…). | X:Undoubtedly S:she's C:the_best_candidate | Presumably, they know.=Presume-se que eles saibam.; There's every chance.=Há toda a chance.
+She is undoubtedly the best candidate. | Ela é, sem dúvida, a melhor candidata. | undoubtedly
+In all probability, prices will go up. | Muito provavelmente, os preços vão subir. | In all probability
+Presumably, they've already left. | Imagino que eles já tenham ido embora. | Presumably
+The project could conceivably fail. | É possível que o projeto fracasse. | conceivably
+I'd be very surprised if he showed up. | Eu ficaria muito surpreso se ele aparecesse. | very surprised if
+There's every chance that we'll win. | Há toda a chance de ganharmos. | every chance
+I'm fairly certain that's the right answer. | Tenho quase certeza de que essa é a resposta certa. | fairly certain
+It's highly unlikely that it will snow. | É muito improvável que neve. | highly unlikely

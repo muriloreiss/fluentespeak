@@ -1,0 +1,68 @@
+@module c1m03 | Idioms avançados | 🦉 | Expressões para decisões, apuros, pessoas, sucesso e fracasso, conversas e ditados populares
+@boss A Coruja Sabichona | 🦉
+
+@lesson Decisões | Expressões sobre decidir
+!g Expressões de decisão | **sit on the fence** (ficar em cima do muro), **bite the bullet** (encarar algo difícil de uma vez), **the ball is in your court** (a decisão é sua), **go back to the drawing board** (recomeçar do zero), **a leap of faith** (um salto no escuro). | S:You V:can't_sit C:on_the_fence T:forever | The ball is in your court.=A bola está com você.; I bit the bullet.=Encarei de uma vez.
+You can't sit on the fence forever. | Você não pode ficar em cima do muro para sempre. | sit on the fence
+I finally bit the bullet and quit my job. | Finalmente tomei coragem e larguei o emprego. | bit the bullet
+We've made our offer. The ball is in your court. | Já fizemos a nossa oferta. A decisão é sua. | The ball is in your court
+The idea didn't work, so it's back to the drawing board. | A ideia não deu certo, então é voltar à estaca zero. | back to the drawing board
+Moving abroad was a real leap of faith. | Mudar para o exterior foi um verdadeiro salto no escuro. | leap of faith
+Let's cross that bridge when we come to it. | Vamos resolver isso quando chegar a hora. | cross that bridge
+We need to weigh up the pros and cons. | Precisamos pesar os prós e os contras. | pros and cons
+This deal is make or break for the company. | Este acordo é decisivo para a empresa. | make or break
+
+@lesson Em apuros | Expressões sobre situações difíceis
+!g Situações difíceis | **in hot water** (em apuros), **between a rock and a hard place** (entre a cruz e a espada), **the last straw** (a gota d'água), **on thin ice** (pisando em ovos, correndo risco), **a blessing in disguise** (há males que vêm para o bem). | S:He's C:in_hot_water T:again | That was the last straw.=Aquela foi a gota d'água.; It was a blessing in disguise.=Foi um mal que veio para o bem.
+He's in hot water with his boss again. | Ele está em apuros com o chefe de novo. | in hot water
+I'm stuck between a rock and a hard place. | Estou entre a cruz e a espada. | between a rock and a hard place
+Being late again was the last straw. | Chegar atrasado de novo foi a gota d'água. | the last straw
+You're on thin ice, so be careful. | Você está correndo risco, então tome cuidado. | on thin ice
+Losing that job was a blessing in disguise. | Perder aquele emprego foi um mal que veio para o bem. | a blessing in disguise
+The party got out of hand. | A festa saiu do controle. | got out of hand
+I'm at a loss for words. | Não sei nem o que dizer. | at a loss for words
+We're not out of the woods yet. | Ainda não estamos livres do perigo. | out of the woods
+
+@lesson Tipos de pessoa | Expressões para descrever pessoas
+!g Descrevendo pessoas | **a pain in the neck** (um pé no saco, uma chatice), **a know-it-all** (um sabichão), **down-to-earth** (pé no chão, simples), **a team player** (alguém que trabalha bem em equipe), **the black sheep** (a ovelha negra). | S:She's C:very_down-to-earth | He's a know-it-all.=Ele é um sabichão.; She's the black sheep.=Ela é a ovelha negra.
+My neighbor is a real pain in the neck. | O meu vizinho é uma chatice. | pain in the neck
+Nobody likes a know-it-all. | Ninguém gosta de um sabichão. | know-it-all
+Despite her fame, she's very down-to-earth. | Apesar da fama, ela é muito pé no chão. | down-to-earth
+We're looking for a team player. | Estamos procurando alguém que trabalhe bem em equipe. | team player
+I've always been the black sheep of the family. | Sempre fui a ovelha negra da família. | the black sheep
+My grandfather is very set in his ways. | O meu avô é muito apegado aos próprios hábitos. | set in his ways
+He's so full of himself. | Ele se acha demais. | full of himself
+She has a heart of gold. | Ela tem um coração de ouro. | a heart of gold
+
+@lesson Sucesso e fracasso | Expressões sobre ganhar e perder
+!g Sucesso e fracasso | **hit the jackpot** (tirar a sorte grande), **go down the drain** (ir por água abaixo), **fall flat** (não ter efeito, fracassar), **pay off** (valer a pena, dar resultado), **against all odds** (contra todas as expectativas), **bounce back** (dar a volta por cima). | S:All_our_work V:went C:down_the_drain | It paid off.=Valeu a pena.; She bounced back.=Ela deu a volta por cima.
+We really hit the jackpot with this apartment. | Tiramos a sorte grande com este apartamento. | hit the jackpot
+All that money went down the drain. | Todo aquele dinheiro foi por água abaixo. | down the drain
+His joke fell flat. | A piada dele não teve graça nenhuma. | fell flat
+All those hours of practice finally paid off. | Todas aquelas horas de treino finalmente valeram a pena. | paid off
+Against all odds, they won the final. | Contra todas as expectativas, eles ganharam a final. | Against all odds
+She bounced back after a difficult year. | Ela deu a volta por cima depois de um ano difícil. | bounced back
+He finally made it as an actor. | Ele finalmente conseguiu fazer sucesso como ator. | made it
+The plan backfired. | O plano saiu pela culatra. | backfired
+
+@lesson Papo reto | Expressões sobre conversas
+!g Expressões de conversa | **beat around the bush** (enrolar, fazer rodeios), **get to the point** (ir direto ao ponto), **read between the lines** (ler nas entrelinhas), **put your foot in it** (dar uma mancada, falar besteira), **on the same page** (em sintonia). | X:Stop V:beating C:around_the_bush | Let's get to the point.=Vamos direto ao ponto.; Are we on the same page?=Estamos alinhados?
+Stop beating around the bush. | Para de enrolar. | beating around the bush
+Let's get straight to the point. | Vamos direto ao ponto. | get straight to the point
+You have to read between the lines. | Você tem que ler nas entrelinhas. | read between the lines
+I really put my foot in it at dinner. | Eu dei uma bela mancada no jantar. | put my foot in it
+Let's make sure we're all on the same page. | Vamos garantir que estamos todos alinhados. | on the same page
+We had a heart-to-heart last night. | Tivemos uma conversa franca ontem à noite. | heart-to-heart
+The restaurant grew by word of mouth. | O restaurante cresceu no boca a boca. | word of mouth
+I was just thinking out loud. | Eu só estava pensando alto. | thinking out loud
+
+@lesson Ditados populares | Usar ditados em inglês
+!g Ditados | Muitos ditados têm um equivalente em português, mas com outras imagens: **Don't count your chickens before they hatch** = não conte com o ovo antes da galinha botar. Aprenda o ditado inteiro. | X:Actions V:speak C:louder_than_words | When in Rome, do as the Romans do.=Em Roma, faça como os romanos.; Two heads are better than one.=Duas cabeças pensam melhor do que uma.
+Don't count your chickens before they hatch. | Não conte com o ovo antes da galinha botar. | count your chickens
+The early bird catches the worm. | Deus ajuda quem cedo madruga. | The early bird
+Actions speak louder than words. | Ações falam mais alto do que palavras. | Actions speak louder than words
+Every cloud has a silver lining. | Há males que vêm para o bem. | silver lining
+Don't judge a book by its cover. | Não julgue um livro pela capa. | judge a book by its cover
+The grass is always greener on the other side. | A grama do vizinho é sempre mais verde. | The grass is always greener
+Two heads are better than one. | Duas cabeças pensam melhor do que uma. | Two heads are better than one
+When in Rome, do as the Romans do. | Em Roma, faça como os romanos. | When in Rome

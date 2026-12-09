@@ -1,0 +1,68 @@
+@module b2m05 | Phrasal verbs II | 🧠 | Phrasal verbs de relacionamentos, trabalho, problemas, comunicação, mudanças e os de três partes
+@boss O Mago dos Phrasal Verbs | 🧙‍♂️
+
+@lesson Relacionamentos | Phrasal verbs sobre relacionamentos
+!g Relacionamentos | **get on with** (dar-se bem com), **fall out** (brigar, desentender-se), **break up** (terminar), **make up** (fazer as pazes), **ask out** (chamar para sair), **settle down** (sossegar, criar raízes). | S:They V:broke_up T:last_month | We fell out over money.=Brigamos por causa de dinheiro.; They made up quickly.=Eles fizeram as pazes rápido.
+They broke up last month. | Eles terminaram no mês passado. | broke up
+We fell out over something stupid. | A gente brigou por uma bobagem. | fell out
+They had a fight, but they made up quickly. | Eles brigaram, mas fizeram as pazes rápido. | made up
+He finally asked her out. | Ele finalmente chamou ela para sair. | asked her out
+I get on really well with my in-laws. | Eu me dou muito bem com os meus sogros. | get on
+They want to settle down and have kids. | Eles querem sossegar e ter filhos. | settle down
+She grew up in a small village. | Ela cresceu numa aldeia pequena. | grew up
+I can always count on my best friend. | Sempre posso contar com o meu melhor amigo. | count on
+
+@lesson No trabalho | Phrasal verbs do trabalho
+!g Phrasal verbs do trabalho | **carry on** (continuar), **take on** (assumir, contratar), **put off** (adiar), **call off** (cancelar), **hand in** (entregar), **set up** (montar, abrir), **fill in for** (substituir alguém). | S:They V:called_off D:the C:meeting | Carry on, please.=Continue, por favor.; I handed in my report.=Entreguei o meu relatório.
+They called off the meeting. | Eles cancelaram a reunião. | called off
+We had to put off the launch. | Tivemos que adiar o lançamento. | put off
+Please carry on with your work. | Por favor, continuem o trabalho de vocês. | carry on
+The company is taking on new staff. | A empresa está contratando gente nova. | taking on
+I handed in my resignation today. | Entreguei a minha carta de demissão hoje. | handed in
+She set up her own business. | Ela abriu o próprio negócio. | set up
+Can you fill in for me on Friday? | Você pode me substituir na sexta? | fill in for
+I need to catch up on my emails. | Preciso pôr os e-mails em dia. | catch up on
+
+@lesson Problemas | Phrasal verbs para problemas e soluções
+!g Lidando com problemas | **put up with** (tolerar), **come up with** (ter uma ideia), **run into** (dar de cara com, encontrar), **end up** (acabar), **deal with** (lidar com), **get over** (superar), **work out** (resolver, dar certo). | S:I V:can't_put_up_with D:this C:noise | We came up with a plan.=Tivemos uma ideia de plano.; I ran into an old friend.=Encontrei um velho amigo por acaso.
+I can't put up with this noise anymore. | Não aguento mais esse barulho. | put up with
+We came up with a great idea. | Tivemos uma ótima ideia. | came up with
+I ran into an old friend at the supermarket. | Encontrei um velho amigo por acaso no supermercado. | ran into
+We ended up staying until midnight. | Acabamos ficando até meia-noite. | ended up
+I'll deal with it tomorrow. | Eu resolvo isso amanhã. | deal with
+We ran into some problems with the software. | Tivemos alguns problemas com o software. | ran into some problems
+Things will work themselves out. | As coisas vão se resolver sozinhas. | work themselves out
+Let's not dwell on the past. | Vamos não ficar remoendo o passado. | dwell on
+
+@lesson Comunicação | Phrasal verbs para conversar
+!g Phrasal verbs da comunicação | **bring up** (mencionar, tocar no assunto), **point out** (destacar, apontar), **speak up** (falar mais alto, se manifestar), **talk into / out of** (convencer a / a não), **hang up** (desligar o telefone), **get across** (fazer entender). | S:She V:brought_up D:the C:subject | He talked me into going.=Ele me convenceu a ir.; Don't hang up!=Não desliga!
+She brought up an interesting point. | Ela mencionou um ponto interessante. | brought up
+He pointed out a mistake in the report. | Ele apontou um erro no relatório. | pointed out
+Could you speak up, please? | Você pode falar mais alto, por favor? | speak up
+My friends talked me into going. | Os meus amigos me convenceram a ir. | talked me into
+She talked me out of quitting. | Ela me convenceu a não pedir demissão. | talked me out of
+Don't hang up on me! | Não desliga na minha cara! | hang up
+I couldn't get my point across. | Não consegui me fazer entender. | get my point across
+Let me sum up what we've decided. | Deixa eu resumir o que decidimos. | sum up
+
+@lesson Mudanças | Phrasal verbs para mudanças e hábitos
+!g Mudanças e hábitos | **take up** (começar um hobby), **give in** (ceder), **turn into** (virar, transformar-se em), **keep up with** (acompanhar), **catch on** (pegar, virar moda), **cut back on** (reduzir). | S:I've V:taken_up C:yoga | She finally gave in.=Ela finalmente cedeu.; It turned into a nightmare.=Virou um pesadelo.
+I've taken up yoga. | Comecei a fazer ioga. | taken up
+She finally gave in and said yes. | Ela finalmente cedeu e disse sim. | gave in
+The trip turned into a nightmare. | A viagem virou um pesadelo. | turned into
+It's hard to keep up with all the changes. | É difícil acompanhar todas as mudanças. | keep up with
+That song really caught on. | Aquela música pegou mesmo. | caught on
+We need to cut back on spending. | Precisamos reduzir os gastos. | cut back on
+He's been trying to give up smoking. | Ele está tentando parar de fumar. | give up smoking
+The idea grew on me. | Fui gostando da ideia aos poucos. | grew on me
+
+@lesson Phrasal verbs de três partes | Usar phrasal verbs com duas partículas
+!g Verbo + duas partículas | **look down on** (desprezar), **get away with** (sair impune), **go through with** (levar adiante), **face up to** (encarar), **come up against** (enfrentar), **run out of** (ficar sem), **look forward to** (estar ansioso por). | S:He V:got_away_with C:it | Don't look down on anyone.=Não despreze ninguém.; She went through with the plan.=Ela levou o plano adiante.
+He thinks he can get away with anything. | Ele acha que pode sair impune de qualquer coisa. | get away with
+Don't look down on people. | Não despreze as pessoas. | look down on
+She decided to go through with the surgery. | Ela decidiu fazer a cirurgia mesmo assim. | go through with
+You have to face up to your problems. | Você tem que encarar os seus problemas. | face up to
+We came up against a lot of resistance. | Enfrentamos muita resistência. | came up against
+We've run out of time. | O nosso tempo acabou. | run out of time
+I'm really looking forward to meeting you. | Estou muito ansioso para te conhecer. | looking forward to meeting
+I can't keep up with you! | Não consigo te acompanhar! | keep up with you

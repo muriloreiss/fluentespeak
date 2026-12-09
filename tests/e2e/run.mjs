@@ -11,14 +11,14 @@ const QUICK = process.argv.includes('--quick');
 const { chromium, webkit } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
 const OUT = path.join(ROOT, 'tests', 'e2e', 'out');
 fs.mkdirSync(OUT, { recursive: true });
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.wasm': 'application/wasm' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream', '.txt': 'text/plain' };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.startsWith('/__api/')) { res.writeHead(204); return res.end(); }
   if (p === '/') p = '/index.html';
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Length': fs.statSync(f).size });
   fs.createReadStream(f).pipe(res);
 });
 await new Promise(r => server.listen(5899, r));
@@ -252,13 +252,16 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('[data-home]');
     if (browserType === chromium) {
       // Reconhecimento falha (sem internet): o app troca para gravar e se autoavaliar.
-      await page.evaluate(() => { window.__fakeSR = { mode: 'network' }; });
+      // (o reconhecimento no aparelho tem teste próprio com voz real; aqui o microfone falso só toca um bipe)
+      await page.evaluate(() => { window.__fakeSR = { mode: 'network' }; window.__fluente.app.s.settings.stt = 'web'; });
+      await page.evaluate(async () => (await import('/js/media/voice.js')).voice.setEngine('web'));
       await go(page, '#/practice');
       await page.click('[data-act="speak"]');
       await page.waitForSelector('.run');
       await playRun(page, { speak: 'flow' });
       await page.click('[data-home]');
-      await page.evaluate(() => { window.__fakeSR = { mode: 'ok' }; });
+      await page.evaluate(() => { window.__fakeSR = { mode: 'ok' }; window.__fluente.app.s.settings.stt = 'auto'; });
+      await page.evaluate(async () => (await import('/js/media/voice.js')).voice.setEngine('auto'));
     }
   });
   await step(`${label}: conversa por voz até o fim`, async () => {
@@ -361,8 +364,8 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   await step(`${label}: mãos livres`, async () => {
     await go(page, '#/free');
     await page.click('[data-start]');
-    await page.waitForSelector('[data-stop]');
-    await page.click('[data-stop]');
+    await page.waitForSelector('[data-stop], #hfa', { timeout: 60000 });
+    await page.locator('[data-stop], [data-again]').first().click();
   });
   await step(`${label}: pronúncia, shadowing e diário`, async () => {
     await go(page, '#/pron/u/th0');
@@ -482,6 +485,38 @@ async function micDenied() {
   await browser.close();
 }
 
+// Reconhecimento no aparelho: o navegador "ouve" um áudio real (voz do Windows) e o Whisper transcreve.
+async function whisperTest() {
+  const wav = path.join(DEV, 'test-speech.wav');
+  if (!fs.existsSync(wav)) { results.push('skip whisper: áudio de teste ausente'); return; }
+  const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`] });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(FAKE_SR + ';window.__fakeSR={mode:"network"};');
+  await ctx.grantPermissions(['microphone'], { origin: BASE.slice(0, -1) });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(15000);
+  diagPage = page;
+  const errs = watch(page, 'whisper');
+  await step('reconhecimento no aparelho (Whisper) entende a fala', async () => {
+    await onboard(page);
+    await page.waitForSelector('.hero');
+    await go(page, '#/practice');
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('.run');
+    const mic = page.locator('#rbody [data-k="mic"]');
+    await mic.click();
+    await page.waitForFunction(() => /aparelho/.test(document.querySelector('#rbody [data-k="status"]').textContent));
+    await mic.click();
+    await page.waitForTimeout(3500);
+    await mic.click();
+    await page.waitForFunction(() => /brazil/i.test(document.querySelector('#rbody').innerText) || !!document.querySelector('#rnext'), null, { timeout: 180000 });
+    const txt = await page.locator('#rbody').innerText();
+    expect(/brazil/i.test(txt), 'o Whisper não reconheceu "Brazil": ' + txt.replace(/\s+/g, ' ').slice(0, 160));
+    expect(!errs.length, errs.join(' || '));
+  });
+  await browser.close();
+}
+
 async function placementTest() {
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
@@ -516,9 +551,12 @@ async function placementTest() {
 
 const t0 = Date.now();
 const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
+const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper');
 if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
-else await suite(chromium, 'pc-escuro', { theme: 'dark', args: chromeArgs });
-if (!QUICK && !process.argv.includes('--webkit')) {
+if (process.argv.includes('--whisper')) await whisperTest();
+if (!ONLY) await suite(chromium, 'pc-escuro', { theme: 'dark', args: chromeArgs });
+if (!QUICK && !ONLY) {
+  await whisperTest();
   await suite(chromium, 'celular-claro', { mobile: true, theme: 'light', args: chromeArgs });
   await placementTest();
   await micDenied();

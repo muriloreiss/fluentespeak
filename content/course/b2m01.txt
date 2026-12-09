@@ -1,0 +1,68 @@
+@module b2m01 | Antes disso | 🕰️ | Past perfect, past perfect continuous, present perfect continuous e tempos narrativos
+@boss O Guardião da Linha do Tempo | 🕰️
+
+@lesson Já tinha acontecido | Usar o past perfect
+!g O passado do passado: past perfect | **had + particípio** = algo que aconteceu antes de outro momento do passado: When I arrived, the train **had** already **left** (o trem já tinha saído). | T:When_I_arrived S:the_train V:had_left | She had never flown before.=Ela nunca tinha andado de avião.; We had just finished.=Nós tínhamos acabado de terminar.
+When I got to the station, the train had already left. | Quando cheguei à estação, o trem já tinha saído. | had already left
+She had never flown before that trip. | Ela nunca tinha andado de avião antes daquela viagem. | had never flown
+I realized I had forgotten my keys. | Percebi que tinha esquecido as chaves. | had forgotten
+They had just finished dinner when we arrived. | Eles tinham acabado de jantar quando chegamos. | had just finished
+He told me he had seen the movie twice. | Ele me disse que tinha visto o filme duas vezes. | had seen
+Had you met her before the party? | Você já conhecia ela antes da festa? | Had you met
+The meeting had started by the time I logged in. | A reunião já tinha começado quando entrei. | had started
+I hadn't expected so many people. | Eu não esperava tanta gente. | hadn't expected
+
+@lesson Antes e depois | Ordenar acontecimentos no passado
+!g Ordenando o passado | Com **by the time**, **before**, **after** e **already**, o past perfect deixa claro o que veio primeiro: **By the time** we arrived, the show **had** ended. | X:By_the_time S:we V:arrived S:the_show V:had_ended | After she had saved enough, she quit.=Depois de juntar o suficiente, ela pediu demissão.; I had already eaten.=Eu já tinha comido.
+By the time we arrived, the show had ended. | Quando chegamos, o show já tinha acabado. | By the time
+After she had saved enough money, she quit her job. | Depois de juntar dinheiro suficiente, ela largou o emprego. | had saved
+I had already eaten, so I just had a coffee. | Eu já tinha comido, então só tomei um café. | had already eaten
+Before he moved to London, he had lived in Paris. | Antes de se mudar para Londres, ele tinha morado em Paris. | had lived
+It was the first time I had ever seen snow. | Era a primeira vez que eu via neve. | first time
+As soon as I had sent the email, I noticed the mistake. | Assim que enviei o e-mail, percebi o erro. | had sent
+Nobody had told me about the change. | Ninguém tinha me falado da mudança. | had told
+Until then, I had never thought about it. | Até então, eu nunca tinha pensado nisso. | Until then
+
+@lesson Estava fazendo havia… | Usar o past perfect continuous
+!g Duração antes de um momento passado | **had been + -ing** = algo que vinha acontecendo até um momento do passado: I **had been waiting** for an hour when she called. | S:I V:had_been_waiting T:for_an_hour | They had been dating for years.=Eles namoravam havia anos.; Her eyes were red because she had been crying.=Os olhos dela estavam vermelhos porque ela tinha chorado.
+I had been waiting for an hour when she finally called. | Eu estava esperando havia uma hora quando ela finalmente ligou. | had been waiting
+They had been dating for five years before they got married. | Eles namoravam havia cinco anos antes de se casarem. | had been dating
+Her eyes were red because she had been crying. | Os olhos dela estavam vermelhos porque ela tinha chorado. | had been crying
+We had been driving for hours, so we stopped to rest. | Estávamos dirigindo havia horas, então paramos para descansar. | had been driving
+He was tired because he had been working all night. | Ele estava cansado porque tinha trabalhado a noite toda. | had been working
+The ground was wet. It had been raining. | O chão estava molhado. Tinha chovido. | had been raining
+How long had you been living there? | Há quanto tempo você morava lá? | had you been living
+I had been meaning to call you. | Eu estava querendo te ligar. | had been meaning
+
+@lesson Tenho feito | Diferenciar o present perfect simples e contínuo
+!g Resultado x atividade | **have done** = resultado / quantidade: I'**ve read** three books. **have been doing** = atividade em andamento ou recente: I'**ve been reading** all day (e ainda não acabei). | S:I've V:been_reading T:all_day | I've written two emails.=Escrevi dois e-mails.; You've been working too hard.=Você tem trabalhado demais.
+I've read three books this month. | Li três livros este mês. | I've read
+I've been reading all afternoon. | Passei a tarde toda lendo. | been reading
+She's written two reports today. | Ela escreveu dois relatórios hoje. | written
+She's been writing since nine o'clock. | Ela está escrevendo desde as nove. | been writing
+You've been working too hard lately. | Você tem trabalhado demais ultimamente. | working too hard
+Sorry I'm late. Have you been waiting long? | Desculpe o atraso. Você está esperando há muito tempo? | waiting long
+I've painted the kitchen. It looks great! | Pintei a cozinha. Ficou ótima! | painted
+I've been painting, so my hands are dirty. | Eu estava pintando, por isso as minhas mãos estão sujas. | been painting
+
+@lesson Contando com precisão | Combinar os tempos para narrar
+!g Tempos narrativos | Numa história: **past continuous** para o cenário, **past simple** para as ações principais e **past perfect** para o que veio antes. | S:It V:was_raining. S:I V:had_lost D:my C:umbrella | I was walking home when I realized I had lost my wallet.=Eu estava voltando para casa quando percebi que tinha perdido a carteira.; Everyone was laughing.=Todo mundo estava rindo.
+It was raining, and I had lost my umbrella. | Estava chovendo, e eu tinha perdido o guarda-chuva. | had lost
+I was walking home when I realized I had lost my wallet. | Eu estava voltando para casa quando percebi que tinha perdido a carteira. | realized
+The sun was setting and the birds were singing. | O sol estava se pondo e os pássaros cantavam. | setting
+She opened the letter that had arrived that morning. | Ela abriu a carta que tinha chegado naquela manhã. | that morning
+We had been walking for hours when we saw the lights. | Estávamos andando havia horas quando vimos as luzes. | saw the lights
+He looked as if he hadn't slept for days. | Ele parecia que não dormia havia dias. | as if
+Everyone was staring at me, and I didn't know why. | Todo mundo estava me olhando, e eu não sabia por quê. | staring
+By then, it was too late to turn back. | A essa altura, era tarde demais para voltar atrás. | By then
+
+@lesson Marcadores de tempo | Usar expressões de tempo de narrativa
+!g Marcadores de narrativa | **earlier that day** (mais cedo naquele dia), **the day before / the previous day** (no dia anterior), **by then** (a essa altura), **at that point** (naquele momento), **later on** (mais tarde), **from then on** (a partir daí). | T:The_day_before S:I V:had_bought D:the C:tickets | At that point, I gave up.=Naquele momento, eu desisti.; From then on, we were friends.=A partir daí, ficamos amigos.
+Earlier that day, I had received some bad news. | Mais cedo naquele dia, eu tinha recebido uma notícia ruim. | Earlier that day
+The day before, we had bought the tickets. | No dia anterior, tínhamos comprado os ingressos. | The day before
+At that point, I decided to give up. | Naquele momento, decidi desistir. | At that point
+From then on, we became best friends. | A partir daí, viramos melhores amigos. | From then on
+Later on, I found out the truth. | Mais tarde, descobri a verdade. | Later on
+The next morning, everything seemed different. | Na manhã seguinte, tudo parecia diferente. | The next morning
+A few years later, we met again by chance. | Alguns anos depois, nos encontramos de novo por acaso. | by chance
+In the meantime, I had learned to cook. | Enquanto isso, eu tinha aprendido a cozinhar. | In the meantime

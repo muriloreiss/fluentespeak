@@ -1,7 +1,7 @@
 // Fluente 2027 — inicialização, rotas, layout e proteção contra erros.
 import { app, initState, save, on, today, replaceState } from './state.js';
 import { initContent, loadDict, userItems, C } from './content.js';
-import { initTTS, say, stopSpeech } from './media/tts.js';
+import { initTTS, say, stopSpeech, loadAudioIndex, unlockPlayer } from './media/tts.js';
 import { setSfx, unlockAudio, sfx } from './media/sfx.js';
 import { toast, confetti, popover, closePop } from './ui/dom.js';
 import { icon } from './ui/icons.js';
@@ -9,6 +9,7 @@ import { esc } from './core/util.js';
 import { streakNow, levelInfo, missionDef } from './core/gamify.js';
 import { lookup, lookupPhrase, words } from './core/text.js';
 import { sanitize } from './core/store.js';
+import { voice } from './media/voice.js';
 
 const VIEWS = {
   onboarding: () => import('./views/onboarding.js'),
@@ -48,7 +49,7 @@ export function applyTheme() {
   if (m) m.setAttribute('content', t === 'dark' ? '#0b0d12' : '#f5f6fa');
   try { localStorage.setItem('fluente2027.theme', pref); } catch { /* ok */ }
 }
-export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); applyTheme(); }
+export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); voice.setEngine(app.s.settings.stt); applyTheme(); }
 function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme');
   app.s.settings.theme = cur === 'dark' ? 'light' : 'dark';
@@ -233,6 +234,7 @@ async function boot() {
     return;
   }
   userItems(app.s);
+  await loadAudioIndex();
   window.__fluenteBooted = true;
   window.__fluente = { app, C, go };
   bindEvents();
@@ -246,6 +248,7 @@ async function boot() {
   });
   document.addEventListener('pointerdown', () => {
     unlockAudio();
+    unlockPlayer();
     try { if (window.speechSynthesis && !window.__ttsUnlocked) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); window.__ttsUnlocked = true; } } catch { /* ok */ }
   }, { once: true, capture: true });
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (app.s.settings.theme === 'system') { applyTheme(); refreshTop(); } });

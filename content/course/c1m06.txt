@@ -1,0 +1,68 @@
+@module c1m06 | Gírias e fala real | 🛹 | Gírias americanas e britânicas, marcadores da fala, reações, fala rápida e inglês da internet
+@boss O Rei da Rua | 😎
+
+@lesson Gírias americanas | Usar gírias comuns nos EUA
+!g Gírias dos EUA | **awesome** (incrível), **chill** (tranquilo; relaxar), **hang out** (sair, ficar junto), **my bad** (foi mal), **for real** (sério, de verdade), **I'm down** (topo, estou dentro), **sketchy** (suspeito, duvidoso). | S:I'm V:down X:for C:pizza | My bad!=Foi mal!; That place looks sketchy.=Esse lugar parece suspeito.
+That concert was awesome! | Aquele show foi incrível! | awesome
+Let's just chill at home tonight. | Vamos só relaxar em casa hoje à noite. | chill
+Do you want to hang out this weekend? | Quer sair neste fim de semana? | hang out
+Sorry, my bad! | Desculpa, foi mal! | my bad
+Are you for real? | Você está falando sério? | for real
+Pizza tonight? I'm down. | Pizza hoje à noite? Eu topo. | I'm down
+That neighborhood looks a bit sketchy. | Esse bairro parece meio suspeito. | sketchy
+He's a really cool guy. | Ele é um cara muito gente boa. | cool guy
+
+@lesson Gírias britânicas | Entender o inglês do Reino Unido
+!g Gírias do Reino Unido | **mate** (cara, amigo), **cheers** (valeu; saúde), **gutted** (arrasado, muito chateado), **knackered** (morto de cansaço), **fancy** (estar a fim de), **quid** (libra), **rubbish** (lixo; uma porcaria), **brilliant** (ótimo). | S:I'm V:absolutely C:knackered | Cheers, mate!=Valeu, cara!; Fancy a cup of tea?=Está a fim de um chá?
+Cheers, mate! | Valeu, cara! | Cheers, mate
+I was gutted when we lost the final. | Fiquei arrasado quando perdemos a final. | gutted
+I'm absolutely knackered after that run. | Estou morto de cansaço depois daquela corrida. | knackered
+Do you fancy a cup of tea? | Está a fim de uma xícara de chá? | fancy
+It only cost five quid. | Custou só cinco libras. | quid
+That film was rubbish. | Aquele filme foi uma porcaria. | rubbish
+You passed the test? Brilliant! | Você passou na prova? Ótimo! | Brilliant
+I'm going to the pub with some mates. | Vou ao pub com uns amigos. | mates
+
+@lesson Marcadores da fala | Usar as palavrinhas da conversa real
+!g Marcadores do discurso | Na fala real, nativos usam palavras que dão tempo para pensar ou suavizam: **you know** (sabe), **I mean** (quer dizer), **like** (tipo), **basically** (basicamente), **actually** (na verdade), **anyway** (enfim), **sort of** (meio que). | S:It V:was X:like C:really_weird | I mean, it's fine.=Quer dizer, está tudo bem.; Anyway, where was I?=Enfim, onde eu estava?
+It was, like, really weird. | Foi, tipo, muito estranho. | like
+I mean, it's not the end of the world. | Quer dizer, não é o fim do mundo. | I mean
+You know, I've never thought about that. | Sabe, nunca pensei nisso. | You know
+Basically, we need more time. | Basicamente, precisamos de mais tempo. | Basically
+Actually, I'm not from London. | Na verdade, eu não sou de Londres. | Actually
+Anyway, where was I? | Enfim, onde eu estava? | Anyway
+I sort of understand what you mean. | Eu meio que entendo o que você quer dizer. | sort of
+So, yeah, that's what happened. | Então, é, foi isso que aconteceu. | So, yeah
+
+@lesson Reações | Reagir como um nativo
+!g Reações naturais | **No way!** (não acredito!), **Seriously?** (sério?), **Tell me about it.** (nem me fale), **Fair enough.** (justo, faz sentido), **Good for you!** (que bom para você!), **You're kidding!** (você está brincando!). | X:No_way! S:You V:won? | Tell me about it.=Nem me fale.; Fair enough.=Justo.
+No way! You won the lottery? | Não acredito! Você ganhou na loteria? | No way
+Seriously? That's amazing! | Sério? Que incrível! | Seriously
+Tell me about it. This traffic is terrible. | Nem me fale. Esse trânsito está horrível. | Tell me about it
+You can't come? Fair enough. | Você não pode vir? Tudo bem, faz sentido. | Fair enough
+You got the job? Good for you! | Você conseguiu o emprego? Que bom para você! | Good for you
+You're kidding! When did that happen? | Você está brincando! Quando isso aconteceu? | You're kidding
+That's insane! | Que loucura! | insane
+Oh, that's a shame. | Ah, que pena. | that's a shame
+
+@lesson Fala rápida | Entender as formas reduzidas da fala
+!g Formas reduzidas | Na fala rápida: **going to** vira **gonna**, **want to** vira **wanna**, **got to** vira **gotta**, **kind of** vira **kinda**, **don't know** vira **dunno**, **let me** vira **lemme**. Entenda, mas na escrita formal use a forma completa. | S:I'm V:gonna V:call D:you T:later | I gotta go.=Tenho que ir.; Lemme see.=Deixa eu ver.
+I'm gonna call you later. | Vou te ligar mais tarde. | gonna
+Do you wanna grab some lunch? | Quer almoçar? | wanna
+Sorry, I gotta go. | Desculpa, tenho que ir. | gotta
+I'm kinda busy right now. | Estou meio ocupado agora. | kinda
+I dunno what happened. | Sei lá o que aconteceu. | dunno
+Lemme think about it. | Deixa eu pensar. | Lemme
+Gimme a second. | Me dá um segundo. | Gimme
+What are you up to tonight? | O que você vai fazer hoje à noite? | up to
+
+@lesson Inglês da internet | Entender o inglês das redes e mensagens
+!g Inglês das redes | **DM** (mensagem privada), **to ghost someone** (sumir sem dar satisfação), **to go viral** (viralizar), **cringe** (vergonha alheia), **low-key** (discretamente, meio que), **LOL** (rindo muito), **BRB** (já volto). | S:The_video V:went C:viral | He ghosted me.=Ele sumiu sem dar satisfação.; That's so cringe.=Que vergonha alheia.
+Send me a DM with the details. | Me manda uma mensagem privada com os detalhes. | DM
+He ghosted me after the second date. | Ele sumiu sem dar satisfação depois do segundo encontro. | ghosted
+Her video went viral overnight. | O vídeo dela viralizou da noite para o dia. | went viral
+That speech was so cringe. | Aquele discurso deu muita vergonha alheia. | cringe
+I'm low-key excited about the trip. | No fundo, estou animado com a viagem. | low-key
+BRB, someone's at the door. | Já volto, tem alguém na porta. | BRB
+That's so relatable. | Me identifico muito com isso. | relatable
+The comments section was a mess. | A seção de comentários estava uma bagunça. | comments section

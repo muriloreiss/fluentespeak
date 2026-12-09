@@ -7,8 +7,10 @@ import { words } from '../core/text.js';
 import { icon } from '../ui/icons.js';
 import { toast, confirmBox, bar } from '../ui/dom.js';
 import { sent, sayBtn, mountSpeak } from '../ui/widgets.js';
-import { say, stopSpeech } from '../media/tts.js';
+import { say, stopSpeech, audioFile, fetchAudioBlob } from '../media/tts.js';
+import { contourFromBlob, drawContours } from '../media/pitch.js';
 import { voice, record, recognize } from '../media/voice.js';
+import { transcribe } from '../media/whisper.js';
 import { sfx } from '../media/sfx.js';
 import { idbPut, idbAll, idbDel } from '../media/idb.js';
 import { go } from '../app.js';
@@ -164,7 +166,20 @@ async function shadow(el) {
       if (!r.ok) return toast(r.error === 'denied' ? 'Microfone bloqueado. Libere nas permissões do navegador.' : 'Não consegui gravar neste aparelho.', { kind: 'bad' });
       if (recUrl) URL.revokeObjectURL(recUrl);
       recUrl = r.url;
-      el.querySelector('#cmp').innerHTML = `<div class="row wrap"><button class="btn sm" type="button" data-me>${icon('play', 'sm')} Você</button><button class="btn sm" type="button" data-say="${esc(x.en)}" data-rate="${rate}">${icon('vol', 'sm')} Modelo</button><span class="tiny muted">Compare o ritmo e a melodia.</span></div>`;
+      const box = el.querySelector('#cmp');
+      box.innerHTML = `<div class="row wrap"><button class="btn sm" type="button" data-me>${icon('play', 'sm')} Você</button><button class="btn sm" type="button" data-say="${esc(x.en)}" data-rate="${rate}">${icon('vol', 'sm')} Modelo</button></div>
+        <div class="card tight" style="margin-top:10px"><div class="row between tiny"><b>Espelho de entonação</b><span><span style="color:var(--brand)">━ modelo</span> &nbsp; <span style="color:var(--fire)">━ você</span></span></div>
+        <canvas class="chart" style="height:130px" aria-label="Curva de entonação"></canvas><p class="tiny muted" data-cm>Analisando a melodia da sua voz…</p></div>`;
+      const cv = box.querySelector('canvas'), cm = box.querySelector('[data-cm]');
+      try {
+        const file = audioFile(x.en, { accent: s.settings.accent });
+        const [mine, model] = await Promise.all([contourFromBlob(r.blob), file ? fetchAudioBlob(file).then(contourFromBlob).catch(() => null) : Promise.resolve(null)]);
+        if (!document.body.contains(cv)) return;
+        drawContours(cv, [{ data: model, color: getComputedStyle(document.documentElement).getPropertyValue('--brand').trim(), width: 3.5 }, { data: mine, color: getComputedStyle(document.documentElement).getPropertyValue('--fire').trim(), width: 2.5 }]);
+        cm.textContent = !mine ? 'Não deu para ouvir a melodia da sua voz. Grave de novo, falando um pouco mais alto.'
+          : model ? 'Quanto mais parecidas as curvas, mais natural soa a sua entonação: suba e desça a voz nos mesmos lugares do modelo.'
+            : 'Esta é a melodia da sua voz. Para comparar com o modelo, use as frases das lições (elas têm áudio gravado).';
+      } catch { cm.textContent = 'Não foi possível analisar esta gravação.'; }
       return;
     }
     if (t.closest('[data-me]') && recUrl) { const a = new Audio(recUrl); a.play().catch(() => {}); return; }
@@ -224,6 +239,10 @@ async function diary(el) {
     recH = null; clearInterval(timer); mic.classList.remove('on');
     if (recog) { recog.stop(); await recog.promise.catch(() => {}); recog = null; }
     if (!r.ok) { st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Libere nas permissões do navegador.' : 'Não consegui gravar neste aparelho.'; return; }
+    if (!live.trim() && voice.local) {
+      st.textContent = 'Transcrevendo a sua fala…';
+      try { live = await transcribe(r.blob, p => { st.textContent = `Preparando o reconhecimento no aparelho (só na primeira vez)… ${Math.round(p * 100)}%`; }); } catch { live = ''; }
+    }
     const secs = Math.max(1, Math.round(r.ms / 1000));
     const ws = (live.toLowerCase().match(/[a-z']+/g) || []);
     const entry = { id: uid(), d: today(), ts: Date.now(), prompt: p.prompt, text: live.trim(), secs, wpm: ws.length ? Math.round(ws.length / (secs / 60)) : 0, uniq: new Set(ws).size, blob: r.blob };

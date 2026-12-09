@@ -1,0 +1,68 @@
+@module b2m04 | Passiva avançada | ⚙️ | Passiva em todos os tempos, have something done, get, it is said that e avisos formais
+@boss A Máquina Burocrática | 🏛️
+
+@lesson Passiva em todos os tempos | Usar a passiva em vários tempos verbais
+!g A passiva em todos os tempos | **has been sent** (foi enviado), **is being built** (está sendo construído), **will be done** (será feito), **can't be fixed** (não pode ser consertado), **had been sold** (tinha sido vendido). | S:The_report V:has_been_sent | The road is being repaired.=A estrada está sendo consertada.; It can't be done.=Não dá para fazer.
+The report has already been sent. | O relatório já foi enviado. | has already been sent
+A new hospital is being built downtown. | Um hospital novo está sendo construído no centro. | is being built
+The winners will be announced tomorrow. | Os vencedores serão anunciados amanhã. | will be announced
+This can't be done in one day. | Isso não pode ser feito em um dia. | can't be done
+The tickets had been sold before we arrived. | Os ingressos já tinham sido vendidos antes de chegarmos. | had been sold
+The problem must be solved today. | O problema precisa ser resolvido hoje. | must be solved
+You're being watched. | Você está sendo observado. | being watched
+Has the contract been signed yet? | O contrato já foi assinado? | been signed
+
+@lesson Mandei fazer | Usar have / get something done
+!g Mandar fazer: have something done | Quando outra pessoa faz o serviço para você: **have / get + objeto + particípio**: I **had my hair cut** (cortei o cabelo — no cabeleireiro). | S:I V:had C:my_hair V:cut | We're getting the house painted.=Estamos mandando pintar a casa.; She had her phone repaired.=Ela mandou consertar o celular.
+I had my hair cut yesterday. | Cortei o cabelo ontem. | had my hair cut
+We're getting the house painted next week. | Vamos mandar pintar a casa na semana que vem. | getting the house painted
+She had her phone repaired. | Ela mandou consertar o celular. | had her phone repaired
+You should get your eyes checked. | Você deveria fazer um exame de vista. | get your eyes checked
+I need to have my car serviced. | Preciso levar o carro para a revisão. | serviced
+Where do you get your nails done? | Onde você faz as unhas? | nails done
+He had his wallet stolen on the subway. | Roubaram a carteira dele no metrô. | had his wallet stolen
+We had a new kitchen installed. | Mandamos instalar uma cozinha nova. | installed
+
+@lesson Passiva com get | Usar get no lugar de be
+!g Passiva informal: get | Na fala, **get** substitui **be** na passiva, principalmente para coisas inesperadas: He **got fired** (foi demitido). We **got stuck** in traffic. | S:He V:got_fired T:last_week | We got stuck in traffic.=Ficamos presos no trânsito.; Did you get invited?=Você foi convidado?
+He got fired last week. | Ele foi demitido semana passada. | got fired
+We got stuck in traffic for two hours. | Ficamos presos no trânsito por duas horas. | got stuck
+Did you get invited to the wedding? | Você foi convidado para o casamento? | get invited
+My bag got stolen at the airport. | A minha bolsa foi roubada no aeroporto. | got stolen
+She got promoted after only a year. | Ela foi promovida depois de só um ano. | got promoted
+Be careful or you'll get hurt. | Cuidado, senão você vai se machucar. | get hurt
+I got caught in the rain. | Peguei chuva. | got caught in the rain
+Our flight got cancelled. | O nosso voo foi cancelado. | got cancelled
+
+@lesson Dizem que… | Usar it is said that e be said to
+!g Dizem que… (passiva de relato) | Para opiniões e boatos: **It is said / believed / thought that** …, ou **Sujeito + is said / believed + to** …: The house **is said to be** haunted (dizem que a casa é mal-assombrada). | S:She V:is_believed X:to_be C:in_Spain | It is thought that the fire started in the kitchen.=Acredita-se que o fogo começou na cozinha.; He is said to be very rich.=Dizem que ele é muito rico.
+It is said that the house is haunted. | Dizem que a casa é mal-assombrada. | It is said that
+He is said to be very rich. | Dizem que ele é muito rico. | is said to be
+She is believed to be in Spain. | Acredita-se que ela esteja na Espanha. | is believed to be
+It is thought that the fire started in the kitchen. | Acredita-se que o fogo começou na cozinha. | It is thought that
+The painting is known to be a fake. | Sabe-se que o quadro é falso. | known to be
+It is expected that prices will rise. | Espera-se que os preços subam. | It is expected that
+The suspect is reported to have left the country. | Segundo as notícias, o suspeito deixou o país. | reported to have left
+It has been suggested that the meeting be moved. | Foi sugerido que a reunião seja transferida. | It has been suggested
+
+@lesson Precisa ser feito | Usar a passiva com need e want
+!g Precisa ser… | **need to be** + particípio = precisa ser…: The room **needs to be cleaned**. Informal (Reino Unido): The room **needs cleaning**. **want to be** + particípio: I don't **want to be disturbed**. | S:This V:needs_to_be_fixed | The grass needs cutting.=A grama precisa ser cortada.; I don't want to be disturbed.=Não quero ser incomodado.
+This needs to be fixed as soon as possible. | Isso precisa ser consertado o quanto antes. | needs to be fixed
+The grass needs cutting. | A grama precisa ser cortada. | needs cutting
+I don't want to be disturbed. | Não quero ser incomodado. | be disturbed
+Everyone wants to be heard. | Todo mundo quer ser ouvido. | to be heard
+Nobody likes being told what to do. | Ninguém gosta que mandem nele. | being told
+This form has to be filled in by Friday. | Este formulário tem que ser preenchido até sexta. | has to be filled in
+The rules are meant to be followed. | As regras existem para ser seguidas. | meant to be followed
+It's worth being careful. | Vale a pena ter cuidado. | worth being careful
+
+@lesson Avisos formais | Entender avisos e comunicados formais
+!g Comunicados formais | Avisos oficiais usam muito a passiva: **Passengers are requested to** …, **Applicants are required to** …, **Visitors are reminded that** …, **Smoking is strictly prohibited**. | S:Passengers V:are_requested X:to V:remain_seated | Smoking is strictly prohibited.=É terminantemente proibido fumar.; Applicants are required to send a CV.=Os candidatos devem enviar um currículo.
+Passengers are requested to remain seated. | Pede-se aos passageiros que permaneçam sentados. | requested
+Applicants are required to send a CV. | Os candidatos devem enviar um currículo. | required
+Visitors are reminded that photography is not allowed. | Lembramos aos visitantes que não é permitido fotografar. | reminded
+Smoking is strictly prohibited. | É terminantemente proibido fumar. | strictly prohibited
+Customers are advised to keep their receipts. | Recomenda-se aos clientes que guardem os recibos. | advised
+All bags will be checked at the entrance. | Todas as bolsas serão revistadas na entrada. | will be checked
+Late submissions will not be accepted. | Entregas atrasadas não serão aceitas. | Late submissions
+You will be notified by email. | Você será avisado por e-mail. | notified
