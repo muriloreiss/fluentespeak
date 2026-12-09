@@ -1,0 +1,82 @@
+// Boas-vindas e configuração inicial.
+import { app, save, today, replaceState } from '../state.js';
+import { dailyMissions } from '../core/gamify.js';
+import { readBackup } from '../core/store.js';
+import { userItems } from '../content.js';
+import { esc } from '../core/util.js';
+import { icon } from '../ui/icons.js';
+import { toast } from '../ui/dom.js';
+
+export const meta = { full: true };
+export const GOALS = [[5, 'Leve', '5 minutos por dia'], [10, 'Regular', '10 minutos por dia'], [15, 'Sério', '15 minutos por dia'], [20, 'Intenso', '20 minutos por dia'], [30, 'Máximo', '30 minutos ou mais']];
+export const INTERESTS = [['music', '🎵', 'Música'], ['series', '🎬', 'Séries e filmes'], ['games', '🎮', 'Games'], ['sports', '⚽', 'Esportes'], ['travel', '✈️', 'Viagem'], ['work', '💼', 'Trabalho e carreira'], ['tech', '💻', 'Tecnologia'], ['food', '🍕', 'Comida']];
+
+export function render(el) {
+  const p = app.s.profile;
+  const draft = { name: p.name || '', goal: p.goal || 10, interests: [...(p.interests || [])] };
+  let step = 0;
+  const dots = () => `<div class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;
+  const bodies = [
+    () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;font-size:42px;border-radius:24px">F</div>
+      <h1>Fluente 2027</h1><p class="muted" style="font-size:17px">Do zero à fluência em inglês. Lições curtas, fala desde o primeiro dia e revisão inteligente para você não esquecer nada.</p></div>
+      <div class="list">
+        <div class="li"><span class="emo">🧩</span><div><b>Gramática em blocos</b><div class="sub">Você monta frases como peças de Lego.</div></div></div>
+        <div class="li"><span class="emo">🎤</span><div><b>Fale desde o 1º dia</b><div class="sub">Nota de pronúncia palavra por palavra.</div></div></div>
+        <div class="li"><span class="emo">🧠</span><div><b>Revisão inteligente</b><div class="sub">O app lembra por você o que precisa revisar.</div></div></div>
+      </div>`,
+    () => `<h1>Como podemos te chamar?</h1><p class="muted">Opcional. Fica só neste aparelho.</p>
+      <input class="input" id="nm" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido" value="${esc(draft.name)}">`,
+    () => `<h1>Qual é a sua meta diária?</h1><p class="muted">Dá para mudar depois. Constância vale mais que intensidade.</p>
+      <div class="pick">${GOALS.map(([m, t, d]) => `<button type="button" data-goal="${m}" class="${draft.goal === m ? 'on' : ''}"><span class="e">${m >= 30 ? '🚀' : m >= 20 ? '🔥' : m >= 15 ? '💪' : m >= 10 ? '🙂' : '🌱'}</span><div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>`,
+    () => `<h1>Do que você curte?</h1><p class="muted">Usamos isso para sugerir conversas, textos e temas. Escolha quantos quiser.</p>
+      <div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${draft.interests.includes(k) ? 'on' : ''}" data-int="${k}">${e} ${t}</button>`).join('')}</div>`,
+    () => `<h1>Qual é o seu nível de inglês?</h1>
+      <div class="pick">
+        <button type="button" data-lv="zero"><span class="e">🌱</span><div><b>Estou começando do zero</b><small>Começar pela primeira lição do A1</small></div></button>
+        <button type="button" data-lv="test"><span class="e">🎯</span><div><b>Já sei um pouco</b><small>Fazer o teste de nivelamento (até 5 minutos)</small></div></button>
+      </div>`
+  ];
+  const footer = () => {
+    if (step === 0) return `<button class="btn primary lg block" type="button" data-next>Começar</button>
+      <label class="btn ghost block" style="position:relative">${icon('upload', 'sm')} Já tenho um backup<input type="file" accept=".json,application/json" id="rf" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`;
+    if (step === 4) return `<button class="btn ghost block" type="button" data-back>Voltar</button>`;
+    return `<div class="row"><button class="btn ghost" type="button" data-back>Voltar</button><button class="btn primary lg grow" type="button" data-next>Continuar</button></div>`;
+  };
+  const draw = () => {
+    el.innerHTML = `<div class="onb">${dots()}<div class="grow">${bodies[step]()}</div>${footer()}</div>`;
+    const nm = el.querySelector('#nm');
+    if (nm) { nm.addEventListener('input', () => { draft.name = nm.value; }); nm.addEventListener('keydown', e => { if (e.key === 'Enter') { step++; draw(); } }); setTimeout(() => nm.focus(), 50); }
+    const rf = el.querySelector('#rf');
+    if (rf) rf.addEventListener('change', async () => {
+      const f = rf.files && rf.files[0];
+      if (!f) return;
+      const r = readBackup(await f.text());
+      if (!r.ok) { toast(r.error, { kind: 'bad', ms: 5000 }); rf.value = ''; return; }
+      replaceState(r.state);
+      userItems(app.s);
+      toast('Progresso restaurado!', { emoji: '✅', kind: 'ok' });
+      location.hash = '#/home';
+    });
+  };
+  const finish = test => {
+    p.name = draft.name.trim().slice(0, 30);
+    p.goal = draft.goal;
+    p.interests = draft.interests;
+    p.onboarded = true;
+    app.s.missions = { day: today(), list: dailyMissions(today(), p.goal) };
+    save(true);
+    location.hash = test ? '#/placement' : '#/home';
+  };
+  el.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-next]')) { step = Math.min(4, step + 1); return draw(); }
+    if (t.closest('[data-back]')) { step = Math.max(0, step - 1); return draw(); }
+    const g = t.closest('[data-goal]');
+    if (g) { draft.goal = +g.dataset.goal; return draw(); }
+    const i = t.closest('[data-int]');
+    if (i) { const k = i.dataset.int; draft.interests = draft.interests.includes(k) ? draft.interests.filter(x => x !== k) : [...draft.interests, k]; i.classList.toggle('on'); return; }
+    const lv = t.closest('[data-lv]');
+    if (lv) finish(lv.dataset.lv === 'test');
+  });
+  draw();
+}

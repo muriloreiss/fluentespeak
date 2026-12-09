@@ -1,0 +1,33 @@
+# nível | frase com o *erro* marcado | frase certa | explicação
+A1 | I *have* 20 years. | I'm 20 years old. | Idade em inglês usa "be": I'm 20 (years old).
+A1 | She *have* two cats. | She has two cats. | Com he, she e it, "have" vira "has".
+A1 | He *work* in a bank. | He works in a bank. | Com he, she e it, o verbo ganha -s: works.
+A1 | *Is* raining today. | It's raining today. | O inglês sempre precisa de sujeito: It's raining.
+A1 | I am *agree* with you. | I agree with you. | "Agree" já é verbo: I agree (sem "am").
+A1 | The *peoples* are nice. | The people are nice. | "People" já é plural: the people are.
+A1 | I like *very much* coffee. | I like coffee very much. | "Very much" vai no fim: I like coffee very much.
+A1 | She is *a* engineer. | She is an engineer. | Antes de som de vogal, use "an": an engineer.
+A1 | I *no* like fish. | I don't like fish. | A negativa no presente usa "don't".
+A1 | *He's* name is Paulo. | His name is Paulo. | "His" = dele. "He's" = ele é.
+A1 | We *is* friends. | We are friends. | Com "we", use "are".
+A1 | Where *you are* from? | Where are you from? | Na pergunta, o verbo vem antes: Where are you from?
+A1 | I'm *Brazil*. | I'm Brazilian. | Nacionalidade é Brazilian. País é Brazil: I'm from Brazil.
+A1 | My mother *are* a teacher. | My mother is a teacher. | "My mother" = she, então use "is".
+A1 | *Do* you are hungry? | Are you hungry? | Com "be", a pergunta não usa "do".
+A1 | I *have* hungry. | I'm hungry. | Fome e sede usam "be": I'm hungry.
+A1 | She *don't* like tea. | She doesn't like tea. | Com he, she e it, use "doesn't".
+A2 | I *goed* to the beach yesterday. | I went to the beach yesterday. | "Go" é irregular: o passado é "went".
+A2 | Did you *saw* the game? | Did you see the game? | Depois de "did", o verbo volta à forma base.
+A2 | He is *more tall* than me. | He is taller than me. | Adjetivos curtos ganham -er: taller.
+A2 | I *must to* study tonight. | I must study tonight. | Depois de must, can e should não vai "to".
+A2 | Can you explain *me* this? | Can you explain this to me? | "Explain" pede "to": explain something to someone.
+A2 | It depends *of* the weather. | It depends on the weather. | Em inglês é "depend on".
+A2 | I'm married *with* Ana. | I'm married to Ana. | Em inglês é "married to".
+A2 | I need some *informations*. | I need some information. | "Information" não tem plural.
+A2 | She *lives* here since three years. | She has lived here for three years. | Para duração até agora, use o present perfect com "for".
+A2 | I *lost* the bus this morning. | I missed the bus this morning. | Perder o ônibus = miss the bus.
+A2 | Let's *assist* a movie tonight. | Let's watch a movie tonight. | Assistir = watch. "Assist" significa ajudar.
+A2 | *Have* many people here. | There are many people here. | Para "tem" no sentido de existir, use there is / there are.
+A2 | Can I *make* a question? | Can I ask a question? | Fazer uma pergunta = ask a question.
+A2 | I'm *boring* in this class. | I'm bored in this class. | Bored = entediado. Boring = chato (que causa tédio).
+A2 | Tell *to me* the truth. | Tell me the truth. | "Tell" não usa "to" antes da pessoa: tell me.

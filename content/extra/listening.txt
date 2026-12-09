@@ -1,0 +1,29 @@
+# @listen id | nível | título | contexto
+# A: inglês | português   (A, B, C... = vozes diferentes)
+# ? pergunta | tradução | *certa | errada | errada
+
+@listen l-a1-01 | A1 | Apresentações | Duas pessoas se conhecem numa aula.
+A: Hi! I'm Kate. What's your name? | Oi! Eu sou a Kate. Qual é o seu nome?
+B: Hi, Kate. I'm Rafael. | Oi, Kate. Eu sou o Rafael.
+A: Nice to meet you, Rafael. Where are you from? | Prazer, Rafael. De onde você é?
+B: I'm from Brazil, from Curitiba. And you? | Sou do Brasil, de Curitiba. E você?
+A: I'm from Ireland. | Eu sou da Irlanda.
+? Where is Rafael from? | De onde o Rafael é? | *Curitiba, Brazil | Dublin, Ireland | Rio, Brazil
+? Where is Kate from? | De onde a Kate é? | *Ireland | England | Brazil
+
+@listen l-a1-02 | A1 | Como vai? | Dois amigos se encontram de manhã.
+A: Good morning, Lucas! How are you? | Bom dia, Lucas! Como você está?
+B: I'm OK, thanks. I'm a little tired. | Estou bem, obrigado. Estou um pouco cansado.
+A: Oh no! Are you hungry? | Ah, não! Está com fome?
+B: Yes, I'm very hungry! | Sim, estou com muita fome!
+A: Let's get breakfast! | Vamos tomar café da manhã!
+? How is Lucas? | Como o Lucas está? | *A little tired | Very happy | Sick
+? What do they do next? | O que eles fazem em seguida? | *They get breakfast. | They go to school. | They go to sleep.
+
+@listen l-a1-03 | A1 | Minha família | Uma pessoa mostra uma foto da família.
+A: Look, this is my family. | Olha, esta é a minha família.
+A: This is my mother, Ana. She's a teacher. | Esta é minha mãe, Ana. Ela é professora.
+A: And this is my father. He's a doctor. | E este é meu pai. Ele é médico.
+A: These are my brothers, Pedro and João. They're twelve. | Estes são meus irmãos, Pedro e João. Eles têm doze anos.
+? What's the mother's job? | Qual é a profissão da mãe? | *Teacher | Doctor | Nurse
+? How old are the brothers? | Quantos anos têm os irmãos? | *Twelve | Two | Twenty

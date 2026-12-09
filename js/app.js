@@ -1,0 +1,268 @@
+// Fluente 2027 — inicialização, rotas, layout e proteção contra erros.
+import { app, initState, save, on, today, replaceState } from './state.js';
+import { initContent, loadDict, userItems, C } from './content.js';
+import { initTTS, say, stopSpeech } from './media/tts.js';
+import { setSfx, unlockAudio, sfx } from './media/sfx.js';
+import { toast, confetti, popover, closePop } from './ui/dom.js';
+import { icon } from './ui/icons.js';
+import { esc } from './core/util.js';
+import { streakNow, levelInfo, missionDef } from './core/gamify.js';
+import { lookup, lookupPhrase, words } from './core/text.js';
+import { sanitize } from './core/store.js';
+
+const VIEWS = {
+  onboarding: () => import('./views/onboarding.js'),
+  placement: () => import('./views/placement.js'),
+  home: () => import('./views/home.js'),
+  path: () => import('./views/path.js'),
+  run: () => import('./views/run.js'),
+  practice: () => import('./views/practice.js'),
+  talk: () => import('./views/talk.js'),
+  listen: () => import('./views/listen.js'),
+  read: () => import('./views/read.js'),
+  write: () => import('./views/write.js'),
+  games: () => import('./views/games.js'),
+  yt: () => import('./views/youtube.js'),
+  free: () => import('./views/handsfree.js'),
+  pron: () => import('./views/pron.js'),
+  progress: () => import('./views/progress.js'),
+  settings: () => import('./views/settings.js')
+};
+const TABS = [
+  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Trilha', ic: 'map' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
+  { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Ajustes', ic: 'sliders' }
+];
+const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings' };
+const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
+
+// ---------- tema ----------
+export function applyTheme() {
+  const pref = app.s.settings.theme;
+  let t = pref;
+  if (pref !== 'dark' && pref !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'dark' ? '#0b0d12' : '#f5f6fa');
+  try { localStorage.setItem('fluente2027.theme', pref); } catch { /* ok */ }
+}
+export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); applyTheme(); }
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  app.s.settings.theme = cur === 'dark' ? 'light' : 'dark';
+  applyTheme(); save(); refreshTop();
+}
+
+// ---------- layout ----------
+export function refreshTop() {
+  const s = app.s, top = document.getElementById('top');
+  if (!top || !s) return;
+  const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  top.innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>
+    <span class="stat fire ${st ? '' : 'off'}" title="Ofensiva: ${st} dia(s)">${icon('flame')}${st}</span>
+    <span class="stat xp" title="Nível ${lv.level} · ${s.xp.total} XP">${icon('star')}${lv.level}</span>
+    <button class="icon-btn" type="button" data-act="theme" aria-label="${dark ? 'Usar tema claro' : 'Usar tema escuro'}" title="${dark ? 'Tema claro' : 'Tema escuro'}">${icon(dark ? 'sun' : 'moon')}</button>`;
+}
+function renderShell(key) {
+  const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice'].includes(key) ? 'practice' : 'home');
+  document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
+  document.getElementById('side').innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>` +
+    TABS.map(t => `<a class="nav-item ${t.k === tab ? 'on' : ''}" href="#/${t.k}">${icon(t.ic)}${t.label}</a>`).join('');
+  refreshTop();
+}
+
+// ---------- rotas ----------
+let cleanup = null, navToken = 0;
+async function route() {
+  const token = ++navToken;
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [name, ...args] = raw.split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } });
+  let key = name || 'home';
+  if (!app.s.profile.onboarded && key !== 'onboarding' && key !== 'placement') key = 'onboarding';
+  if (!VIEWS[key]) key = 'home';
+  try { if (cleanup) cleanup(); } catch (e) { report(e); }
+  cleanup = null;
+  stopSpeech(); closePop();
+  let mod;
+  try { mod = await VIEWS[key](); }
+  catch (e) { report(e); return showError(); }
+  if (token !== navToken) return;
+  const full = !!(mod.meta && mod.meta.full);
+  document.body.classList.toggle('full', full);
+  renderShell(key);
+  // Troca o elemento da tela por um novo, sem ouvintes antigos.
+  const old = document.getElementById('view');
+  const el = old.cloneNode(false);
+  old.replaceWith(el);
+  window.scrollTo(0, 0);
+  try {
+    const c = await mod.render(el, args);
+    if (token === navToken) cleanup = typeof c === 'function' ? c : null;
+    else if (typeof c === 'function') c();
+  } catch (e) { report(e); if (token === navToken) showError(); }
+}
+function showError() {
+  document.body.classList.remove('full');
+  document.getElementById('view').innerHTML = `<div class="empty stack" style="align-items:center"><div style="font-size:48px">🛠️</div>
+    <h2>Ops! Algo deu errado nesta tela.</h2><p class="muted">Seu progresso está salvo. Tente de novo ou volte ao início.</p>
+    <div class="row"><a class="btn" href="#/home">Início</a><button class="btn primary" type="button" onclick="location.reload()">Recarregar</button></div></div>`;
+}
+
+// ---------- erros ----------
+function report(e) {
+  console.error(e);
+  try { app.s.errors.push({ t: Date.now(), m: String((e && (e.stack || e.message)) || e).slice(0, 400) }); save(); } catch { /* ok */ }
+}
+let lastFriendly = 0;
+function friendly() {
+  if (Date.now() - lastFriendly < 5000) return;
+  lastFriendly = Date.now();
+  toast('Ops, algo deu errado, mas seu progresso está salvo.', { kind: 'bad', emoji: '⚠️' });
+}
+const benign = r => r && /AbortError|NotAllowedError|NotSupportedError|interrupted|The play\(\) request/.test(String(r.name || '') + String(r.message || r));
+window.addEventListener('error', e => { if (benign(e.error || e.message) || /ResizeObserver/.test(e.message || '')) return; report(e.error || e.message); friendly(); });
+window.addEventListener('unhandledrejection', e => { if (benign(e.reason)) { e.preventDefault(); return; } report(e.reason); friendly(); });
+
+// ---------- tradução ao tocar ----------
+async function showGloss(w) {
+  const sentEl = w.closest('.sent');
+  const en = sentEl.dataset.en || '';
+  const ws = words(en), i = +w.dataset.wi;
+  if (!ws[i]) return;
+  let dict = null;
+  try { dict = await loadDict(); } catch { /* offline sem dicionário */ }
+  const ph = dict && lookupPhrase(dict, ws, i);
+  const one = dict && lookup(dict, ws[i]);
+  let head = ws[i], pt = '', sub = '';
+  if (ph) { head = ws.slice(ph.start, ph.end + 1).join(' '); pt = ph.pt; sub = one ? `${ws[i]}: ${one.pt}` : ''; }
+  else if (one) { pt = one.pt; if (one.lemma !== ws[i].toLowerCase()) sub = `forma de "${one.lemma}"`; }
+  else pt = /^\p{Lu}/u.test(ws[i]) && i > 0 ? 'Nome próprio' : 'Sem tradução no dicionário offline';
+  const spans = sentEl.querySelectorAll('.w');
+  const a = ph ? ph.start : i, b = ph ? ph.end : i;
+  const el = popover(w, `<div class="pw">${esc(head)}</div><div class="pp">${esc(pt)}</div>${sub ? `<div class="tiny muted">${esc(sub)}</div>` : ''}<div class="row"><button class="btn sm" type="button" data-say="${esc(head)}">${icon('vol', 'sm')} Ouvir</button></div>`);
+  for (let k = a; k <= b; k++) if (spans[k]) spans[k].classList.add('hl');
+  if (el) say(head, { rate: app.s.settings.rate, accent: app.s.settings.accent });
+}
+function playSay(btn) {
+  btn.classList.add('playing');
+  const rate = (parseFloat(btn.dataset.rate) || 1) * (app.s.settings.rate || 1);
+  say(btn.dataset.say, { rate, lang: btn.dataset.lang || 'en-US', accent: btn.dataset.accent || app.s.settings.accent, voice: +(btn.dataset.voice || 0) })
+    .finally(() => btn.classList.remove('playing'));
+}
+
+// ---------- salvamento em disco (somente no PC, via servidor local) ----------
+async function diskLoad() {
+  if (!IS_LOCAL) return;
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 1500);
+    const r = await fetch('__api/load', { cache: 'no-store', signal: ctl.signal, headers: { 'X-Fluente': '1' } });
+    clearTimeout(t);
+    if (!r.ok) return;
+    const txt = await r.text();
+    if (!txt || txt.length < 20) return;
+    const disk = sanitize(JSON.parse(txt));
+    const local = app.s;
+    const localEmpty = !local.profile.onboarded && !Object.keys(local.cards).length;
+    if ((localEmpty && disk.profile.onboarded) || disk.updated > local.updated + 5000) {
+      replaceState(disk);
+      setTimeout(() => toast('Progresso recuperado do arquivo salvo neste computador.', { emoji: '💾' }), 600);
+    }
+  } catch { /* sem servidor: tudo bem */ }
+}
+let lastDisk = 0, diskTimer = null;
+function diskSave(force = false) {
+  if (!IS_LOCAL) return;
+  const run = () => {
+    lastDisk = Date.now();
+    const body = JSON.stringify(app.s);
+    fetch('__api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Fluente': '1' }, body, keepalive: body.length < 60000 }).catch(() => {});
+  };
+  clearTimeout(diskTimer);
+  if (force) return run();
+  diskTimer = setTimeout(run, Math.max(0, 15000 - (Date.now() - lastDisk)));
+}
+
+// ---------- serviço offline ----------
+function registerSW() {
+  if (!('serviceWorker' in navigator) || /[?&]nosw/.test(location.search)) return;
+  if (location.protocol !== 'https:' && !IS_LOCAL) return;
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          toast('Nova versão do app disponível.', { action: 'Atualizar', ms: 15000, emoji: '✨', onAction: () => { save(true); nw.postMessage('skip'); } });
+        }
+      });
+    });
+  }).catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloading) return; reloading = true; save(true); location.reload(); });
+}
+
+// ---------- eventos de gamificação ----------
+function bindEvents() {
+  on('levelup', L => { sfx.level(); confetti(90); toast(`Você chegou ao nível ${L}!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
+  on('achievement', a => { sfx.unlock(); toast(`Conquista: ${a.t}`, { emoji: a.ic, kind: 'ok', ms: 4000 }); });
+  on('mission', m => { const d = missionDef(m.id); toast(`Missão cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
+  on('allmissions', () => toast('Todas as missões de hoje! Você ganhou um escudo de ofensiva.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));
+  on('streak', r => {
+    refreshTop();
+    if (r.used) toast(`Seu escudo protegeu a ofensiva! ${r.count} dias.`, { emoji: '🛡️' });
+    else if (r.count > 1) toast(`Ofensiva de ${r.count} dias!`, { emoji: '🔥' });
+  });
+  on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Ajustes.', { kind: 'bad', ms: 6000 }));
+  on('saved', () => diskSave(false));
+}
+
+async function boot() {
+  initState();
+  applySettings();
+  initTTS();
+  await diskLoad();
+  try { await initContent(); }
+  catch (e) {
+    report(e);
+    document.getElementById('boot').innerHTML = '<div class="boot-logo">F</div><p>Não consegui carregar o conteúdo do app.<br>Verifique a conexão e tente de novo.</p><button class="btn primary" onclick="location.reload()">Tentar de novo</button>';
+    return;
+  }
+  userItems(app.s);
+  window.__fluenteBooted = true;
+  window.__fluente = { app, C, go };
+  bindEvents();
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const sb = t.closest('[data-say]');
+    if (sb) { e.preventDefault(); playSay(sb); return; }
+    const w = t.closest('.sent .w');
+    if (w && !w.closest('[data-notap]')) { showGloss(w); return; }
+    if (t.closest('[data-act="theme"]')) toggleTheme();
+  });
+  document.addEventListener('pointerdown', () => {
+    unlockAudio();
+    try { if (window.speechSynthesis && !window.__ttsUnlocked) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); window.__ttsUnlocked = true; } } catch { /* ok */ }
+  }, { once: true, capture: true });
+  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (app.s.settings.theme === 'system') { applyTheme(); refreshTop(); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { save(true); diskSave(true); }
+    else { const before = app.today; today(); if (app.today !== before) route(); }
+  });
+  window.addEventListener('pagehide', () => { save(true); diskSave(true); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); app.installPrompt = e; });
+  window.addEventListener('hashchange', route);
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch { /* ok */ }
+  const b = document.getElementById('boot');
+  b.classList.add('out');
+  setTimeout(() => b.remove(), 350);
+  await route();
+  loadDict().catch(() => {});
+  registerSW();
+  if (app.from === 'backup') toast('Recuperei seu progresso da cópia de segurança automática.', { emoji: '💾', ms: 5000 });
+  if (app.memoryOnly) toast('Este navegador está bloqueando o armazenamento (modo anônimo?). O progresso não ficará salvo.', { kind: 'bad', ms: 8000 });
+}
+boot();

@@ -1,0 +1,78 @@
+# @dialog id | nível | título | ícone | cena
+# [nó] fala do personagem | tradução | =good/=ok (se for um final)
+# > resposta | tradução | palavras-chave (vírgula) | próximo nó
+
+@dialog friend | A1 | Fazendo amizade | 🤝 | Você está numa festa e alguém puxa conversa com você.
+@npc Sam
+[start] Hi! I'm Sam. What's your name? | Oi! Eu sou o Sam. Qual é o seu nome?
+> Hi, Sam! I'm Alex. | Oi, Sam! Eu sou o Alex. | i'm | from
+> Hello! My name is Alex. Nice to meet you. | Olá! Meu nome é Alex. Prazer. | name | nice
+[from] Nice to meet you! Where are you from? | Prazer! De onde você é?
+> I'm from Brazil. | Sou do Brasil. | brazil | brazil
+> I'm from São Paulo. And you? | Sou de São Paulo. E você? | and you | andyou
+[nice] Nice to meet you too! So, where are you from? | Prazer também! Então, de onde você é?
+> I'm from Brazil. | Sou do Brasil. | brazil | brazil
+> I'm Brazilian. And you? | Sou brasileiro. E você? | and you | andyou
+[brazil] Brazil? Cool! I love Brazilian music. Are you a student? | Brasil? Que legal! Eu amo música brasileira. Você é estudante?
+> Yes, I am. I'm a student. | Sim. Sou estudante. | yes, student | student
+> No, I'm not. I'm a designer. | Não. Sou designer. | no, not | work
+[andyou] I'm from Canada, from Toronto. Are you here on vacation? | Sou do Canadá, de Toronto. Você está aqui de férias?
+> Yes, I am! | Sim, estou! | yes | vacation
+> No, I'm here for work. | Não, estou aqui a trabalho. | work | work
+[student] Cool! What do you study? | Legal! O que você estuda?
+> I study English! | Estudo inglês! | english | english
+> I study design. | Estudo design. | design | english
+[work] Oh, nice! Do you like your job? | Ah, que bom! Você gosta do seu trabalho?
+> Yes, I love it. | Sim, eu amo. | love, yes | end_good
+> It's OK. | É ok. | ok | end_ok
+[vacation] Awesome! Do you like it here? | Que demais! Está gostando daqui?
+> Yes, I love it here! | Sim, estou amando aqui! | love, yes | end_good
+> It's very cold! | Está muito frio! | cold | end_cold
+[english] Your English is really good! | Seu inglês é muito bom!
+> Thank you! I'm learning. | Obrigado! Estou aprendendo. | thank | end_good
+> Thanks! You're very nice. | Valeu! Você é muito legal. | nice | end_good
+[end_good] Let's be friends! See you later! | Vamos ser amigos! Até mais! | =good
+[end_ok] Ha! I understand. Well, see you around! | Rá! Entendo. Bom, até mais! | =ok
+[end_cold] Ha ha, yes! Welcome to Canada. Here, have some hot chocolate! | Ha ha, sim! Bem-vindo ao Canadá. Toma, um chocolate quente! | =good
+
+@dialog cafe | A1 | No café | ☕ | Você está num café em Nova York. Peça algo para beber e comer.
+@npc Barista
+[start] Hi there! What can I get you? | Oi! O que vai ser?
+> A coffee, please. | Um café, por favor. | coffee | size
+> Can I have a hot chocolate, please? | Pode me ver um chocolate quente, por favor? | chocolate | size
+> Just water, please. | Só uma água, por favor. | water | water
+[size] Sure! Small, medium or large? | Claro! Pequeno, médio ou grande?
+> Small, please. | Pequeno, por favor. | small | food
+> Large, please. | Grande, por favor. | large | food
+> Medium is fine. | Médio está ótimo. | medium | food
+[water] Sure, here you go. Anything else? | Claro, aqui está. Mais alguma coisa?
+> No, thank you. | Não, obrigado. | no | pay
+> Yes, a muffin, please. | Sim, um muffin, por favor. | muffin | name
+[food] Great. Anything to eat? We have muffins and sandwiches. | Ótimo. Algo para comer? Temos muffins e sanduíches.
+> A sandwich, please. | Um sanduíche, por favor. | sandwich | name
+> No, thanks. | Não, obrigado. | no | name
+[name] OK! Can I get your name for the order? | Ok! Qual é o seu nome para o pedido?
+> It's Alex. | É Alex. | it's | pay
+> My name is Alex. | Meu nome é Alex. | name | pay
+[pay] Here's your total. Cash or card? | Aqui está o total. Dinheiro ou cartão?
+> Card, please. | Cartão, por favor. | card | end
+> Cash. Here you go. | Dinheiro. Aqui está. | cash | end
+[end] Thank you! Have a nice day! | Obrigado! Tenha um bom dia! | =good
+
+@dialog airport | A1 | No aeroporto | ✈️ | Você vai fazer o check-in de um voo para Londres.
+@npc Atendente
+[start] Good morning! Where are you flying today? | Bom dia! Para onde você vai hoje?
+> To London. | Para Londres. | london | passport
+> I'm flying to London. | Vou voar para Londres. | flying | passport
+[passport] Great. Can I see your passport, please? | Ótimo. Posso ver seu passaporte, por favor?
+> Sure, here you go. | Claro, aqui está. | here | bags
+> Oh no, one moment, please. | Ah, não, um momento, por favor. | moment | wait
+[wait] No problem. Take your time. | Sem problema. Sem pressa.
+> OK, here it is. Sorry! | Ok, aqui está. Desculpe! | here | bags
+[bags] Thank you. Are you checking any bags? | Obrigado. Vai despachar alguma mala?
+> Yes, one bag. | Sim, uma mala. | yes, one | seat
+> No, just this carry-on. | Não, só esta mala de mão. | no | seat
+[seat] Would you like a window or an aisle seat? | Você prefere janela ou corredor?
+> A window seat, please. | Janela, por favor. | window | end
+> An aisle seat, please. | Corredor, por favor. | aisle | end
+[end] Here's your boarding pass. Gate twelve. Have a good flight! | Aqui está seu cartão de embarque. Portão doze. Boa viagem! | =good

@@ -1,0 +1,74 @@
+@module a1m02 | Pessoas ao redor | 👨‍👩‍👧 | Falar de outras pessoas, família e profissões, e fazer perguntas
+@boss Rainha das Apresentações | 👑
+
+@lesson Ele e ela | Usar he's, she's, it's, his e her
+!g Ele, ela, isso | **He's** = He is (ele é / está). **She's** = She is (ela é / está). Para coisas e animais: **It's** = It is. Para dono: **his** = dele, **her** = dela. | S:She's D:my C:friend | He's Brazilian.=Ele é brasileiro.; It's a cat.=É um gato.
+!opts He's, She's, It's
+!opts His, Her
+This is Maria. | Esta é a Maria. | This is
+She's my friend. | Ela é minha amiga. | She's
+He's my brother. | Ele é meu irmão. | He's
+She's a teacher. | Ela é professora. | teacher
+It's a cat. | É um gato. | It's
+It's very good! | Está muito bom! | very good
+His name is Paulo. | O nome dele é Paulo. | His
+Her name is Julia. | O nome dela é Julia. | Her
+
+@lesson Nós e eles | Usar we're, they're e you (vocês)
+!g Nós, eles, vocês | **We're** = We are (nós somos / estamos). **They're** = They are (eles / elas são, estão). **You** serve para você e para vocês: you're = vocês são. | S:We're C:friends | They're from Chile.=Eles são do Chile.; You're my friends.=Vocês são meus amigos.
+!opts We're, They're, You're
+We're friends. | Nós somos amigos. | We're
+We're from Brazil. | Nós somos do Brasil. | from Brazil
+They're my parents. | Eles são meus pais. | parents
+They're at home. | Eles estão em casa. | at home
+We're late! | Estamos atrasados! | late
+You're my best friends. | Vocês são meus melhores amigos. | You're
+Are they Brazilian? | Eles são brasileiros? | they
+We're ready. | Estamos prontos. | ready
+
+@lesson Família | Apresentar a família com my e your
+!g Meu e seu: my, your | **My** = meu / minha / meus / minhas. **Your** = seu / sua (de você ou de vocês). Eles nunca mudam: my mother, my father, my parents. | S:This V:is D:my C:mother | Your sister is nice.=Sua irmã é legal.; My dad is a doctor.=Meu pai é médico.
+This is my mother. | Esta é minha mãe. | mother
+My father is a doctor. | Meu pai é médico. | father
+I have a sister. | Eu tenho uma irmã. | sister
+My brother is twelve. | Meu irmão tem doze anos. | brother
+Is she your daughter? | Ela é sua filha? | daughter
+He's my son. | Ele é meu filho. | son
+My grandmother is very funny. | Minha avó é muito engraçada. | grandmother
+Your family is beautiful. | Sua família é linda. | family
+
+@lesson Não é! | Negar com not, isn't e aren't
+!g Negativa com be | Para negar, use **not** depois de am / is / are: **I'm not**, **she isn't**, **they aren't**. isn't = is not · aren't = are not. | S:She N:isn't T:here | I'm not tired.=Não estou cansado.; They aren't here.=Eles não estão aqui.
+!opts isn't, aren't
+I'm not Canadian. | Eu não sou canadense. | not
+She isn't here. | Ela não está aqui. | isn't
+He isn't my brother. | Ele não é meu irmão. | isn't
+We aren't late. | Não estamos atrasados. | aren't
+They aren't at school. | Eles não estão na escola. | aren't
+It isn't cold today. | Não está frio hoje. | cold
+You aren't alone. | Você não está sozinho. | alone
+That's not true! | Isso não é verdade! | true
+
+@lesson Perguntas | Perguntar com what, who, where e is / are
+!g Perguntas com be | Comece com **Is / Are**: **Is she** at home? Com palavras de pergunta: **What** (o que / qual), **Who** (quem), **Where** (onde). **What's** = What is. | Q:Where V:is S:he C:from? | Who is she?=Quem é ela?; What's your name?=Qual é o seu nome?
+!opts What, Who, Where
+What's your name? | Qual é o seu nome? | What's
+Who is she? | Quem é ela? | Who
+Where is he from? | De onde ele é? | Where
+Is he your friend? | Ele é seu amigo? | Is he
+Are you OK? | Você está bem? | OK
+Is it far? | É longe? | far
+Where are my keys? | Onde estão minhas chaves? | keys
+What is this? | O que é isto? | What
+
+@lesson Profissões | Dizer profissões com a e an
+!g Profissão com a / an | Em inglês, profissão leva artigo: I'm **a** student. Use **an** antes de som de vogal: **an** engineer, **an** artist. Para perguntar a profissão: **What do you do?** | S:She's D:a C:doctor | I'm an engineer.=Sou engenheiro.; He's a chef.=Ele é chef.
+!opts a, an
+I'm a student. | Eu sou estudante. | student
+She's a nurse. | Ela é enfermeira. | nurse
+He's an engineer. | Ele é engenheiro. | an
+My mother is a teacher. | Minha mãe é professora. | a
+Are you a doctor? | Você é médico? | doctor
+I'm an artist. | Eu sou artista. | an
+He's a good cook. | Ele é um bom cozinheiro. | cook
+What do you do? | O que você faz da vida? | What do you do

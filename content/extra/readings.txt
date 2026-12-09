@@ -1,0 +1,43 @@
+# @reading id | nível | título | tema
+# inglês | português   (linha em branco = novo parágrafo)
+# ? pergunta | tradução | *certa | errada | errada
+
+@reading r-a1-01 | A1 | Meu nome é Leo | pessoas
+Hi! My name is Leo. | Oi! Meu nome é Leo.
+I'm from Brazil, from Salvador. | Eu sou do Brasil, de Salvador.
+I'm twenty-two years old. | Eu tenho vinte e dois anos.
+I'm a student. | Eu sou estudante.
+
+This is my sister, Bia. | Esta é minha irmã, Bia.
+She's eighteen. | Ela tem dezoito anos.
+She's very funny. | Ela é muito engraçada.
+We're good friends. | Nós somos bons amigos.
+? Where is Leo from? | De onde o Leo é? | *Brazil | Canada | Portugal
+? How old is Bia? | Quantos anos a Bia tem? | *Eighteen | Twenty-two | Twelve
+? Is Leo a teacher? | O Leo é professor? | *No, he's a student. | Yes, he is. | No, he's a doctor.
+
+@reading r-a1-02 | A1 | Uma nova amiga | amizade
+This is Emma. | Esta é a Emma.
+She's from London. | Ela é de Londres.
+She's a nurse. | Ela é enfermeira.
+Her brother is a chef. | O irmão dela é chef.
+
+Emma is in Brazil now. | A Emma está no Brasil agora.
+She's happy, but she's tired. | Ela está feliz, mas está cansada.
+"Brazil is beautiful!" she says. | "O Brasil é lindo!", ela diz.
+? Where is Emma from? | De onde a Emma é? | *London | New York | Brazil
+? What's her job? | Qual é a profissão dela? | *She's a nurse. | She's a chef. | She's a student.
+? How is Emma? | Como a Emma está? | *Happy and tired | Sad and hungry | Cold and tired
+
+@reading r-a1-03 | A1 | No café | comida
+It's eight o'clock. | São oito horas.
+Tom is at a café. | O Tom está num café.
+He's hungry and thirsty. | Ele está com fome e com sede.
+"A coffee and a sandwich, please," he says. | "Um café e um sanduíche, por favor", ele diz.
+
+The coffee is hot. | O café está quente.
+The sandwich is very good. | O sanduíche está muito bom.
+Tom is happy now. | Agora o Tom está feliz.
+? Where is Tom? | Onde o Tom está? | *At a café | At home | At school
+? What does Tom want? | O que o Tom quer? | *A coffee and a sandwich | Water and a muffin | Tea and a sandwich
+? How is Tom at the end? | Como o Tom está no final? | *Happy | Hungry | Tired

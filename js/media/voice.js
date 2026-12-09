@@ -1,0 +1,126 @@
+// Microfone: reconhecimento de voz do navegador, gravação e alternativas quando algo falha.
+const SR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+let webOK = !!SR;
+let denied = false;
+
+const ERR = { 'not-allowed': 'denied', 'service-not-allowed': 'service', 'no-speech': 'no-speech', 'audio-capture': 'nomic', network: 'network', aborted: 'aborted', 'language-not-supported': 'service', 'bad-grammar': 'service' };
+
+// Reconhecimento pelo navegador (Chrome, Edge, Safari).
+export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, onInterim = null } = {}) {
+  if (!SR) return { promise: Promise.resolve({ ok: false, error: 'unsupported' }), stop() {} };
+  let r;
+  try { r = new SR(); } catch { return { promise: Promise.resolve({ ok: false, error: 'unsupported' }), stop() {} }; }
+  r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = continuous;
+  const finals = [];
+  let interim = '', done = false, timer = null, stopAsked = false, stopRef = null;
+  const text = () => (finals.map(a => a[0].text).join(' ') + ' ' + interim).trim();
+  const promise = new Promise(resolve => {
+    const finish = res => { if (done) return; done = true; clearTimeout(timer); try { r.abort(); } catch { /* ok */ } resolve(res); };
+    const result = () => {
+      if (!finals.length && interim) return [{ text: interim, conf: 0 }];
+      if (finals.length === 1) return finals[0];
+      const conf = finals.reduce((s, a) => s + (a[0].conf || 0), 0) / finals.length;
+      return [{ text: text(), conf }];
+    };
+    r.onresult = e => {
+      interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal) {
+          const alts = [];
+          for (let k = 0; k < res.length; k++) alts.push({ text: res[k].transcript, conf: res[k].confidence || 0 });
+          finals.push(alts);
+        } else interim += res[0].transcript;
+      }
+      if (onInterim) onInterim(text());
+    };
+    r.onerror = e => {
+      if ((e.error === 'aborted' || e.error === 'no-speech') && (finals.length || interim)) return finish({ ok: true, alts: result() });
+      finish({ ok: false, error: ERR[e.error] || 'service' });
+    };
+    r.onend = () => {
+      if (continuous && !stopAsked && !done && Date.now() - t0 < maxMs - 500) { try { r.start(); return; } catch { /* encerra */ } }
+      if (finals.length || interim) finish({ ok: true, alts: result() });
+      else finish({ ok: false, error: stopAsked ? 'aborted' : 'no-speech' });
+    };
+    const t0 = Date.now();
+    // Se o serviço travar e não responder depois de parar, encerra mesmo assim.
+    const hardStop = () => {
+      stopAsked = true;
+      try { r.stop(); } catch { /* ok */ }
+      setTimeout(() => finish(finals.length || interim ? { ok: true, alts: result() } : { ok: false, error: 'timeout' }), 2500);
+    };
+    try { r.start(); } catch { finish({ ok: false, error: 'service' }); }
+    timer = setTimeout(hardStop, maxMs);
+    stopRef = hardStop;
+  });
+  return { promise, stop: () => (stopRef ? stopRef() : null) };
+}
+
+// Gravação do microfone (para ouvir a própria voz e para a reserva sem reconhecimento).
+export function record({ maxMs = 9000, onLevel = null } = {}) {
+  let stopAsked = false, doStop = () => { stopAsked = true; };
+  const promise = (async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') return { ok: false, error: 'nomic' };
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { const d = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); if (d) denied = true; return { ok: false, error: d ? 'denied' : 'nomic' }; }
+    const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } }) || '';
+    let mr;
+    try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); }
+    catch { stream.getTracks().forEach(t => t.stop()); return { ok: false, error: 'nomic' }; }
+    const parts = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    let ac = null, raf = 0;
+    if (onLevel) {
+      try {
+        const A = window.AudioContext || window.webkitAudioContext;
+        ac = new A();
+        const an = ac.createAnalyser(); an.fftSize = 512;
+        ac.createMediaStreamSource(stream).connect(an);
+        const buf = new Uint8Array(an.fftSize);
+        const tick = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); onLevel(m / 128); raf = requestAnimationFrame(tick); };
+        tick();
+      } catch { /* sem medidor */ }
+    }
+    const t0 = Date.now();
+    const stopped = new Promise(res => { mr.onstop = res; });
+    mr.start(250);
+    doStop = () => { if (mr.state !== 'inactive') mr.stop(); };
+    if (stopAsked) doStop();
+    const timer = setTimeout(doStop, maxMs);
+    await stopped;
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    stream.getTracks().forEach(t => t.stop());
+    if (ac) ac.close().catch(() => {});
+    const blob = new Blob(parts, { type: mr.mimeType || type || 'audio/webm' });
+    return { ok: true, blob, url: URL.createObjectURL(blob), ms: Date.now() - t0 };
+  })();
+  return { promise, stop: () => doStop() };
+}
+
+export const voice = {
+  get recognition() { return webOK; },
+  get canRecord() { return typeof navigator !== 'undefined' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined'; },
+  get denied() { return denied; },
+  available() { return !denied && (webOK || this.canRecord); },
+  // Ouve a pessoa. Resultado: {ok, alts} | {ok:false, error, rec?}
+  listen(opts = {}) {
+    if (denied) return { promise: Promise.resolve({ ok: false, error: 'denied' }), stop() {} };
+    if (webOK) {
+      const h = recognize(opts);
+      const promise = h.promise.then(r => {
+        if (r.ok) return r;
+        if (r.error === 'denied') denied = true;
+        if (r.error === 'service' || r.error === 'network' || r.error === 'unsupported' || r.error === 'timeout') { webOK = false; return { ok: false, error: 'switch' }; }
+        return r;
+      });
+      return { promise, stop: h.stop };
+    }
+    if (this.canRecord) {
+      const h = record(opts);
+      return { promise: h.promise.then(r => (r.ok ? { ok: false, error: 'selfcheck', rec: r } : r)), stop: h.stop };
+    }
+    return { promise: Promise.resolve({ ok: false, error: 'nomic' }), stop() {} };
+  }
+};

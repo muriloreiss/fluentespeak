@@ -1,0 +1,107 @@
+// Peças reutilizáveis: frase tocável, botão de áudio, blocos de gramática e o fluxo de fala.
+import { esc, md } from '../core/util.js';
+import { tokens } from '../core/text.js';
+import { scoreSpeech, wordClass } from '../core/scoring.js';
+import { voice } from '../media/voice.js';
+import { say } from '../media/tts.js';
+import { icon } from './icons.js';
+
+export function sent(en, { id = '', cls = '' } = {}) {
+  let wi = 0;
+  return `<span class="sent ${cls}" data-en="${esc(en)}"${id ? ` data-id="${esc(id)}"` : ''}>${tokens(en).map(t => (t.w ? `<span class="w" data-wi="${wi++}">${esc(t.t)}</span>` : esc(t.t))).join('')}</span>`;
+}
+export function sayBtn(text, { slow = false, sm = false, lang = '', accent = '', voiceIdx = '' } = {}) {
+  return `<button class="say-btn${slow ? ' slow' : ''}${sm ? ' sm' : ''}" type="button" data-say="${esc(text)}"${slow ? ' data-rate="0.7"' : ''}${lang ? ` data-lang="${esc(lang)}"` : ''}${accent ? ` data-accent="${esc(accent)}"` : ''}${voiceIdx !== '' ? ` data-voice="${voiceIdx}"` : ''} aria-label="${slow ? 'Ouvir devagar' : 'Ouvir'}">${slow ? '0.7×' : icon('vol', sm ? 'sm' : '')}</button>`;
+}
+const ROLE = { S: 'sujeito', V: 'verbo', A: 'auxiliar', N: 'negação', C: 'complemento', T: 'tempo/lugar', Q: 'pergunta', D: 'artigo', X: 'palavra' };
+export function blocks(p) {
+  if (!p || !p.length) return '';
+  return `<div class="blocks">${p.map(([r, w]) => `<span class="blk ${esc(r)}">${esc(w)}<small>${ROLE[r] || ''}</small></span>`).join('')}</div>`;
+}
+export function grammarCard(g) {
+  return `<div class="ex-label"><span class="chip new">${icon('blocks', 'sm')} Peça nova</span></div>
+  <h2 style="font-size:23px">${esc(g.t)}</h2>
+  ${blocks(g.p)}
+  <p class="gram-text">${md(g.x)}</p>
+  ${g.e && g.e.length ? `<div class="ex-list">${g.e.map(([en, pt]) => `<div class="ex-row">${sayBtn(en, { sm: true })}<div><div class="en">${sent(en)}</div><div class="pt">${esc(pt)}</div></div></div>`).join('')}</div>` : ''}`;
+}
+export function scoredWords(words) {
+  return `<div class="scored">${words.map(w => `<span class="${wordClass(w.s)}">${esc(w.w)}</span>`).join(' ')}</div>`;
+}
+export const scorePill = score => `<span class="score-pill ${score >= 85 ? 'good' : score >= 60 ? 'ok' : 'bad'}">${score}%</span>`;
+
+// Fluxo completo de fala: ouvir a pessoa, dar nota palavra por palavra e lidar com falhas.
+// targets: frases aceitas; onDone({ok, score, words, heard, self, skipped})
+export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onSkip = null, model = null, hint = 'Toque no microfone e fale' }) {
+  let tries = 0, busy = false, handle = null, finished = false;
+  el.innerHTML = `<div class="speak">
+    <button class="mic" type="button" data-k="mic" aria-label="Falar">${icon('mic')}</button>
+    <div class="mic-status" data-k="status">${esc(hint)}</div>
+    <div class="live" data-k="live"></div>
+    <div data-k="res" class="stack" style="align-items:center"></div>
+    ${onSkip ? '<button class="link small" type="button" data-k="skip">Não posso falar agora</button>' : ''}
+  </div>`;
+  const q = k => el.querySelector(`[data-k="${k}"]`);
+  const mic = q('mic');
+  const status = t => { q('status').textContent = t; };
+  const live = t => { q('live').textContent = t; };
+  const res = h => { q('res').innerHTML = h; };
+  const finish = r => { if (finished) return; finished = true; mic.disabled = true; onDone(r); };
+
+  async function go() {
+    if (finished) return;
+    if (busy) { if (handle) handle.stop(); return; }
+    busy = true;
+    mic.classList.add('on');
+    status('Ouvindo… toque de novo para terminar');
+    live(''); res('');
+    handle = voice.listen({ onInterim: t => live(t), maxMs: 9000 });
+    const r = await handle.promise;
+    handle = null; busy = false;
+    mic.classList.remove('on');
+    if (finished) return;
+    if (r.ok) return evaluate(r.alts);
+    if (r.error === 'no-speech' || r.error === 'aborted') return status('Não ouvi nada. Toque e fale de novo, perto do microfone.');
+    if (r.error === 'denied') return blocked();
+    if (r.error === 'switch') return status('O reconhecimento de voz não respondeu (sem internet?). Toque no microfone para usar o modo gravação.');
+    if (r.error === 'selfcheck' && r.rec) return selfCheck(r.rec);
+    return noMic();
+  }
+  function evaluate(alts) {
+    tries++;
+    let best = null;
+    for (const t of targets) { const s = scoreSpeech(t, alts); if (!best || s.score > best.score) best = s; }
+    live('');
+    res(`${scoredWords(best.words)}${scorePill(best.score)}`);
+    if (best.score >= passAt) { status(best.score >= 90 ? 'Excelente pronúncia!' : 'Muito bem!'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }
+    if (tries >= maxTries) { status('Vamos praticar mais essa frase.'); return finish({ ok: false, score: best.score, words: best.words, heard: best.heard }); }
+    status(`Quase! Ouça de novo e repita. Você disse: "${best.heard}"`);
+    say(targets[0], { rate: 0.85 });
+  }
+  function selfCheck(rec) {
+    status('Ouça você e o modelo, e diga como foi:');
+    res(`<div class="row wrap" style="justify-content:center"><button class="btn sm" type="button" data-k="me">${icon('play', 'sm')} Você</button>${sayBtn(model || targets[0], { sm: true })}</div>
+      <div class="selfcheck"><button class="btn sm bad" data-v="0" type="button">Errei</button><button class="btn sm" data-v="1" type="button">Quase</button><button class="btn sm ok" data-v="2" type="button">Acertei</button></div>`);
+    const audio = new Audio(rec.url);
+    q('res').querySelector('[data-k="me"]').addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); });
+    q('res').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+      const v = +b.dataset.v;
+      finish({ ok: v >= 1, partial: v === 1, score: [40, 75, 100][v], self: true });
+    }));
+  }
+  function blocked() {
+    status('O microfone está bloqueado.');
+    res(`<p class="small muted center">Para falar, libere o microfone nas permissões do navegador (ícone de cadeado ao lado do endereço) e recarregue a página.</p>
+      <button class="btn sm" type="button" data-k="cont">Continuar sem falar</button>`);
+    q('res').querySelector('[data-k="cont"]').addEventListener('click', () => (onSkip ? onSkip() : finish({ ok: true, skipped: true })));
+  }
+  function noMic() {
+    status('Não encontrei um microfone. Ouça e repita em voz alta:');
+    res(`<div class="row wrap" style="justify-content:center">${sayBtn(model || targets[0], { sm: true })}<button class="btn sm ok" type="button" data-k="did">Repeti!</button></div>`);
+    q('res').querySelector('[data-k="did"]').addEventListener('click', () => finish({ ok: true, self: true, score: null }));
+  }
+  mic.addEventListener('click', go);
+  if (onSkip) q('skip').addEventListener('click', () => { cancel(); onSkip(); });
+  function cancel() { finished = true; if (handle) handle.stop(); }
+  return { cancel, start: go };
+}

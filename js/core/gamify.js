@@ -1,0 +1,118 @@
+// XP, níveis, ofensiva (com escudos), missões diárias e conquistas.
+import { rng, shuffle } from './util.js';
+
+export const XP = { correct: 10, intro: 2, comboEvery: 5, comboBonus: 5, lesson: 20, perfect: 10, boss: 50, session: 30, mission: 20, allMissions: 30 };
+export const STREAK_MIN_XP = 20;
+export const MAX_FREEZES = 2;
+
+export const xpForLevel = L => Math.round(100 * Math.pow(Math.max(0, L - 1), 1.5));
+export function levelInfo(xp) {
+  let L = 1;
+  while (xpForLevel(L + 1) <= xp) L++;
+  const a = xpForLevel(L), b = xpForLevel(L + 1);
+  return { level: L, cur: xp - a, need: b - a, pct: (xp - a) / (b - a) };
+}
+
+// Ofensiva exibida hoje (0 se quebrou e não há escudos suficientes).
+export function streakNow(st, today) {
+  if (st.lastDay == null) return 0;
+  const gap = today - st.lastDay;
+  if (gap <= 1) return st.count;
+  return gap - 1 <= st.freezes ? st.count : 0;
+}
+// Conta o dia de hoje na ofensiva. Retorna null se já contou, ou { count, used, reset }.
+export function creditDay(st, today) {
+  if (st.lastDay === today) return null;
+  let used = 0, reset = false;
+  if (st.lastDay == null) st.count = 1;
+  else {
+    const gap = today - st.lastDay;
+    if (gap === 1) st.count++;
+    else if (gap > 1 && gap - 1 <= st.freezes) { used = gap - 1; st.freezes -= used; st.count++; }
+    else { reset = st.count > 0; st.count = 1; }
+  }
+  st.lastDay = today;
+  st.best = Math.max(st.best || 0, st.count);
+  return { count: st.count, used, reset };
+}
+
+export const MISSIONS = [
+  { id: 'xp', ic: 'zap', key: 'xp', base: [40, 80, 120], txt: n => `Ganhe ${n} XP` },
+  { id: 'session', ic: 'target', key: 'session', base: [1, 1, 1], txt: () => 'Complete a sessão do dia' },
+  { id: 'speak', ic: 'mic', key: 'speak', base: [4, 8, 12], txt: n => `Fale ${n} frases bem` },
+  { id: 'combo', ic: 'flame', key: 'combo', base: [6, 10, 15], txt: n => `Acerte ${n} seguidas` },
+  { id: 'reviews', ic: 'refresh', key: 'reviews', base: [10, 20, 30], txt: n => `Revise ${n} frases` },
+  { id: 'games', ic: 'gamepad', key: 'games', base: [1, 2, 3], txt: n => n > 1 ? `Jogue ${n} minijogos` : 'Jogue um minijogo' },
+  { id: 'listen', ic: 'headphones', key: 'listen', base: [5, 10, 15], txt: n => `Acerte ${n} exercícios de escuta` },
+  { id: 'new', ic: 'sparkles', key: 'new', base: [4, 6, 10], txt: n => `Aprenda ${n} frases novas` },
+  { id: 'extra', ic: 'book', key: 'extra', base: [1, 1, 2], txt: n => n > 1 ? `Leia, converse ou escreva ${n} vezes` : 'Leia um texto, converse ou escreva' }
+];
+export function dailyMissions(day, goalMin = 10) {
+  const r = rng(day * 7919 + 13);
+  const tier = goalMin >= 20 ? 2 : goalMin >= 10 ? 1 : 0;
+  const out = [];
+  for (const m of shuffle(MISSIONS, r)) {
+    if (out.length === 3) break;
+    if ((m.id === 'xp' && out.some(x => x.id === 'session')) || (m.id === 'session' && out.some(x => x.id === 'xp'))) continue;
+    out.push({ id: m.id, n: m.base[tier] });
+  }
+  return out;
+}
+export const missionDef = id => MISSIONS.find(m => m.id === id);
+export function missionProgress(m, daily) {
+  const d = missionDef(m.id);
+  return d ? Math.min(m.n, daily[d.key] || 0) : 0;
+}
+
+const n = (x) => x || 0;
+export const ACH = [
+  { id: 'first', ic: '🌱', t: 'Primeiro passo', d: 'Aprenda suas primeiras frases', f: s => Object.keys(s.cards).length >= 1 },
+  { id: 'lesson1', ic: '📘', t: 'Lição completa', d: 'Termine uma lição inteira', f: s => n(s.stats.lessons) >= 1 },
+  { id: 'perfect', ic: '💯', t: 'Perfeição', d: 'Termine uma lição sem errar', f: s => n(s.stats.perfect) >= 1 },
+  { id: 'streak3', ic: '🔥', t: 'Pegando ritmo', d: 'Ofensiva de 3 dias', f: s => n(s.streak.best) >= 3 },
+  { id: 'streak7', ic: '📅', t: 'Uma semana!', d: 'Ofensiva de 7 dias', f: s => n(s.streak.best) >= 7 },
+  { id: 'streak30', ic: '🏅', t: 'Hábito formado', d: 'Ofensiva de 30 dias', f: s => n(s.streak.best) >= 30 },
+  { id: 'streak100', ic: '💎', t: 'Imparável', d: 'Ofensiva de 100 dias', f: s => n(s.streak.best) >= 100 },
+  { id: 'streak365', ic: '👑', t: 'Um ano inteiro', d: 'Ofensiva de 365 dias', f: s => n(s.streak.best) >= 365 },
+  { id: 'xp1k', ic: '⚡', t: 'Mil XP', d: 'Ganhe 1.000 XP', f: s => s.xp.total >= 1000 },
+  { id: 'xp10k', ic: '🌩️', t: 'Dez mil XP', d: 'Ganhe 10.000 XP', f: s => s.xp.total >= 10000 },
+  { id: 'xp50k', ic: '🌟', t: 'Lenda', d: 'Ganhe 50.000 XP', f: s => s.xp.total >= 50000 },
+  { id: 'cards100', ic: '📚', t: '100 frases', d: 'Aprenda 100 frases', f: s => Object.keys(s.cards).length >= 100 },
+  { id: 'cards500', ic: '🧠', t: '500 frases', d: 'Aprenda 500 frases', f: s => Object.keys(s.cards).length >= 500 },
+  { id: 'cards1000', ic: '🏛️', t: '1.000 frases', d: 'Aprenda 1.000 frases', f: s => Object.keys(s.cards).length >= 1000 },
+  { id: 'cards2500', ic: '🌌', t: '2.500 frases', d: 'Aprenda 2.500 frases', f: s => Object.keys(s.cards).length >= 2500 },
+  { id: 'boss1', ic: '⚔️', t: 'Derrubou o chefão', d: 'Vença seu primeiro chefão', f: s => n(s.stats.bosses) >= 1 },
+  { id: 'boss10', ic: '🐉', t: 'Caçador de chefões', d: 'Vença 10 chefões', f: s => n(s.stats.bosses) >= 10 },
+  { id: 'combo25', ic: '☄️', t: 'Em chamas', d: 'Acerte 25 seguidas', f: s => n(s.stats.bestCombo) >= 25 },
+  { id: 'speak50', ic: '🎤', t: 'Boca solta', d: 'Fale 50 frases bem', f: s => n(s.stats.speakOk) >= 50 },
+  { id: 'speak500', ic: '🗣️', t: 'Falante nato', d: 'Fale 500 frases bem', f: s => n(s.stats.speakOk) >= 500 },
+  { id: 'pron95', ic: '🥇', t: 'Pronúncia de ouro', d: 'Tire 95 ou mais numa frase de 5+ palavras', f: s => n(s.stats.pron95) >= 1 },
+  { id: 'talk1', ic: '💬', t: 'Quebrando o gelo', d: 'Termine uma conversa', f: s => n(s.stats.talks) >= 1 },
+  { id: 'talk10', ic: '🤝', t: 'Bom de papo', d: 'Termine 10 conversas', f: s => n(s.stats.talks) >= 10 },
+  { id: 'read5', ic: '📖', t: 'Leitor', d: 'Leia 5 textos', f: s => n(s.stats.reads) >= 5 },
+  { id: 'write5', ic: '✍️', t: 'Escritor', d: 'Faça 5 escritas', f: s => n(s.stats.writes) >= 5 },
+  { id: 'games10', ic: '🎮', t: 'Jogador', d: 'Jogue 10 minijogos', f: s => n(s.stats.games) >= 10 },
+  { id: 'diary7', ic: '🎙️', t: 'Diário de bordo', d: 'Grave 7 diários de fala', f: s => n(s.stats.diary) >= 7 },
+  { id: 'shadow50', ic: '🪞', t: 'Sombra fiel', d: 'Faça shadowing de 50 frases', f: s => n(s.stats.shadow) >= 50 },
+  { id: 'yt1', ic: '▶️', t: 'Do jeito que eu gosto', d: 'Complete um vídeo no modo YouTube', f: s => n(s.stats.yt) >= 1 },
+  { id: 'pron1', ic: '👅', t: 'Ouvido treinado', d: 'Complete uma unidade de pronúncia', f: s => Object.keys(s.done.pron || {}).length >= 1 },
+  { id: 'night', ic: '🦉', t: 'Coruja', d: 'Estude depois das 23h', f: s => !!s.stats.night },
+  { id: 'early', ic: '🐓', t: 'Madrugador', d: 'Estude antes das 7h', f: s => !!s.stats.early },
+  { id: 'comeback', ic: '🔄', t: 'A volta por cima', d: 'Volte a estudar depois de 7+ dias', f: s => !!s.stats.comeback },
+  { id: 'lvA1', ic: '🥉', t: 'A1 concluído', d: 'Vença todos os chefões do A1', f: s => !!s.progress.levels.A1 },
+  { id: 'lvA2', ic: '🥈', t: 'A2 concluído', d: 'Vença todos os chefões do A2', f: s => !!s.progress.levels.A2 },
+  { id: 'lvB1', ic: '🥇', t: 'B1 concluído', d: 'Vença todos os chefões do B1', f: s => !!s.progress.levels.B1 },
+  { id: 'lvB2', ic: '🏆', t: 'B2 concluído', d: 'Vença todos os chefões do B2', f: s => !!s.progress.levels.B2 },
+  { id: 'lvC1', ic: '🎖️', t: 'C1 concluído', d: 'Vença todos os chefões do C1', f: s => !!s.progress.levels.C1 },
+  { id: 'lvC2', ic: '👑', t: 'Fluente!', d: 'Vença todos os chefões do C2', f: s => !!s.progress.levels.C2 }
+];
+export function checkAchievements(state, today) {
+  const got = [];
+  for (const a of ACH) {
+    if (state.achievements[a.id]) continue;
+    let ok = false;
+    try { ok = a.f(state); } catch { ok = false; }
+    if (ok) { state.achievements[a.id] = today; got.push(a); }
+  }
+  return got;
+}

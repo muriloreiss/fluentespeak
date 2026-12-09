@@ -1,0 +1,147 @@
+// Ajustes: perfil, tema, som e voz, microfone, backup e restauração, instalação e dados.
+import { app, save, today, replaceState } from '../state.js';
+import { C, userItems } from '../content.js';
+import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
+import { dailyMissions } from '../core/gamify.js';
+import { esc, fmtDay } from '../core/util.js';
+import { icon } from '../ui/icons.js';
+import { toast, modal, confirmBox, downloadText } from '../ui/dom.js';
+import { mountSpeak } from '../ui/widgets.js';
+import { availableAccents, say, hasTTS } from '../media/tts.js';
+import { voice } from '../media/voice.js';
+import { applySettings, refreshTop } from '../app.js';
+import { GOALS, INTERESTS } from './onboarding.js';
+
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+export function render(el) {
+  const s = app.s, st = s.settings;
+  const accents = availableAccents();
+  const seg = (name, cur, opts) => `<div class="seg" data-seg="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const sw = (name, on) => `<label class="switch"><input type="checkbox" data-sw="${name}"${on ? ' checked' : ''}><span></span></label>`;
+  const micOn = (s.ui.micOffUntil || 0) < Date.now();
+  const micStatus = voice.denied ? 'Bloqueado pelo navegador' : voice.recognition ? 'Reconhecimento de voz disponível' : voice.canRecord ? 'Modo gravação (sem reconhecimento neste navegador)' : 'Nenhum microfone disponível';
+  const pre = app.store.preRestore();
+  const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho. ✅</p>'
+    : isIOS() ? '<p class="small">No iPhone/iPad: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.</p>'
+      : `<p class="small">No Android ou no computador, use o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>${app.installPrompt ? '<button class="btn sm primary" type="button" data-act="install">Instalar agora</button>' : ''}`;
+  el.innerHTML = `<div class="page-head"><h1>Ajustes</h1><p>Tudo fica salvo só neste aparelho.</p></div>
+  <div class="stack lg">
+    <section class="card stack"><h3>Perfil</h3>
+      <div class="field"><label for="nm">Nome</label><input class="input" id="nm" maxlength="30" value="${esc(s.profile.name)}" placeholder="Seu nome ou apelido"></div>
+      <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
+      <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${e} ${t}</button>`).join('')}</div></div>
+    </section>
+    <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
+    <section class="card"><h3>Som e voz</h3>
+      <div class="kv"><span>Efeitos sonoros</span>${sw('sound', st.sound)}</div>
+      <div class="kv"><span>Tocar o áudio automaticamente</span>${sw('autoplay', st.autoplay)}</div>
+      <div class="kv"><span>Velocidade da voz</span>${seg('rate', st.rate, [[0.8, 'Lenta'], [1, 'Normal'], [1.2, 'Rápida']])}</div>
+      <div class="kv"><span>Sotaque preferido</span>${accents.length ? `<select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="accent">${accents.map(a => `<option value="${a.id}"${a.id === st.accent ? ' selected' : ''}>${a.label}</option>`).join('')}</select>` : '<span class="small muted">Padrão do aparelho</span>'}</div>
+      <div class="kv"><span class="small muted">${hasTTS() ? 'Ouça como fica:' : 'Este navegador não tem voz sintetizada.'}</span>${hasTTS() ? `<button class="btn sm" type="button" data-act="testvoice">${icon('vol', 'sm')} Testar voz</button>` : ''}</div>
+    </section>
+    <section class="card"><h3>Microfone</h3>
+      <div class="kv"><span>Exercícios de fala</span>${sw('mic', micOn)}</div>
+      <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
+      <div id="mictest"></div>
+    </section>
+    <section class="card stack"><h3>Backup e transferência</h3>
+      <p class="small muted">Último backup: ${s.ui.lastBackup != null ? fmtDay(s.ui.lastBackup) : 'nunca'}. Para passar o progresso do computador para o celular (ou o contrário), baixe ou compartilhe o arquivo de backup e abra em “Restaurar” no outro aparelho.</p>
+      <div class="row wrap">
+        <button class="btn sm primary" type="button" data-act="export">${icon('download', 'sm')} Baixar backup</button>
+        ${navigator.canShare ? `<button class="btn sm" type="button" data-act="share">${icon('share', 'sm')} Compartilhar</button>` : ''}
+        <label class="btn sm" style="position:relative">${icon('upload', 'sm')} Restaurar arquivo<input type="file" accept=".json,application/json" data-act="import" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+      </div>
+      <div class="row wrap">
+        <button class="btn sm ghost" type="button" data-act="copycode">${icon('copy', 'sm')} Copiar como código</button>
+        <button class="btn sm ghost" type="button" data-act="pastecode">${icon('key', 'sm')} Colar código</button>
+        ${pre ? `<button class="btn sm ghost" type="button" data-act="undo">${icon('refresh', 'sm')} Desfazer última restauração</button>` : ''}
+      </div>
+    </section>
+    <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
+    <section class="card"><h3>Nivelamento</h3><p class="small muted" style="margin-bottom:10px">Nível do teste: ${s.profile.placed || 'iniciante (A1)'}.</p><a class="btn sm" href="#/placement">Refazer o teste</a></section>
+    <section class="card"><h3>Dados</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
+    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente 2027 · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.</p></section>
+  </div>`;
+
+  const commit = () => { save(); applySettings(); refreshTop(); };
+  el.querySelector('#nm').addEventListener('change', e => { s.profile.name = e.target.value.trim().slice(0, 30); save(); toast('Nome salvo.', { emoji: '✅' }); });
+  el.addEventListener('click', async e => {
+    const t = e.target;
+    const sb = t.closest('[data-seg] button');
+    if (sb) {
+      const name = sb.closest('[data-seg]').dataset.seg, v = sb.dataset.v;
+      sb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sb));
+      if (name === 'goal') { s.profile.goal = +v; s.missions = { day: today(), list: dailyMissions(today(), +v) }; s.daily.claimed = s.daily.claimed.filter(id => s.missions.list.some(m => m.id === id)); }
+      if (name === 'theme') st.theme = v;
+      if (name === 'rate') st.rate = +v;
+      return commit();
+    }
+    const ib = t.closest('[data-int]');
+    if (ib) { const k = ib.dataset.int; s.profile.interests = s.profile.interests.includes(k) ? s.profile.interests.filter(x => x !== k) : [...s.profile.interests, k]; ib.classList.toggle('on'); return save(); }
+    const a = t.closest('[data-act]');
+    if (!a || a.tagName === 'INPUT') return;
+    const act = a.dataset.act;
+    if (act === 'testvoice') say('Hello! This is how I sound. Nice to meet you!', { rate: st.rate, accent: st.accent });
+    if (act === 'testmic') {
+      const box = el.querySelector('#mictest');
+      box.innerHTML = '<div class="card tight" style="margin-top:10px"><p class="small center">Diga: <b>Hello, how are you?</b></p><div data-sp></div></div>';
+      const sp = mountSpeak(box.querySelector('[data-sp]'), { targets: ['Hello, how are you?'], maxTries: 3, onDone: r => { if (r.ok) toast(r.self ? 'Gravação funcionando!' : `Microfone funcionando! Nota: ${r.score}%`, { emoji: '🎤', kind: 'ok' }); } });
+      sp.start();
+    }
+    if (act === 'install' && app.installPrompt) { app.installPrompt.prompt(); app.installPrompt = null; }
+    if (act === 'export') { downloadText(`fluente2027-backup-${new Date().toISOString().slice(0, 10)}.json`, makeBackup(s)); s.ui.lastBackup = today(); save(); toast('Backup baixado. Guarde o arquivo em um lugar seguro.', { emoji: '💾', kind: 'ok' }); }
+    if (act === 'share') {
+      try {
+        const file = new File([makeBackup(s)], `fluente2027-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Backup Fluente 2027' }); s.ui.lastBackup = today(); save(); }
+        else toast('Este aparelho não compartilha arquivos. Use “Baixar backup”.', { kind: 'bad' });
+      } catch (err) { if (!err || err.name !== 'AbortError') toast('Não foi possível compartilhar. Use “Baixar backup”.', { kind: 'bad' }); }
+    }
+    if (act === 'copycode') {
+      const code = await toCode(s);
+      try { await navigator.clipboard.writeText(code); toast('Código copiado! Cole no outro aparelho em “Colar código”.', { emoji: '📋', kind: 'ok', ms: 4500 }); s.ui.lastBackup = today(); save(); }
+      catch { await modal({ title: 'Seu código de backup', body: `<p class="small">Copie todo o texto abaixo:</p><textarea class="input" readonly style="min-height:160px;font-size:12px">${esc(code)}</textarea>`, actions: [{ label: 'Fechar', kind: 'primary', value: true }] }); }
+    }
+    if (act === 'pastecode') {
+      const code = await modal({ title: 'Colar código de backup', body: '<p class="small">Cole aqui o código copiado do outro aparelho.</p><textarea class="input" id="codein" style="min-height:140px;font-size:13px" placeholder="FL1:..."></textarea>', actions: [{ label: 'Cancelar', value: false }, { label: 'Restaurar', kind: 'primary', value: w => w.querySelector('#codein').value }] });
+      if (code) restore(await fromCode(code));
+    }
+    if (act === 'undo') {
+      const p = app.store.preRestore();
+      if (p && await confirmBox('Desfazer restauração?', 'Volta ao progresso que você tinha antes da última restauração.', 'Desfazer')) { replaceState(p); userItems(app.s); toast('Restauração desfeita.', { emoji: '↩️' }); location.hash = '#/home'; }
+    }
+    if (act === 'reset') {
+      const ok = await modal({ title: 'Apagar todo o progresso?', body: '<p>Isso não pode ser desfeito. Para confirmar, digite <b>APAGAR</b>:</p><input class="input" id="rz" autocomplete="off">', actions: [{ label: 'Cancelar', value: false }, { label: 'Apagar tudo', kind: 'bad', value: w => (w.querySelector('#rz').value.trim().toUpperCase() === 'APAGAR' ? true : (w.querySelector('#rz').style.borderColor = 'var(--bad)', undefined)) }] });
+      if (ok) { app.store.clear(); replaceState(defaultState()); userItems(app.s); applySettings(); toast('Progresso apagado.', { emoji: '🗑️' }); location.hash = '#/onboarding'; }
+    }
+  });
+  el.addEventListener('change', async e => {
+    const t = e.target;
+    if (t.dataset.sw) {
+      const k = t.dataset.sw;
+      if (k === 'mic') s.ui.micOffUntil = t.checked ? 0 : Date.now() + 3650 * 86400000;
+      else st[k] = t.checked;
+      return commit();
+    }
+    if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
+    if (t.dataset.act === 'import') {
+      const f = t.files && t.files[0];
+      if (!f) return;
+      restore(readBackup(await f.text()));
+      t.value = '';
+    }
+  });
+  async function restore(r) {
+    if (!r.ok) return toast(r.error, { kind: 'bad', ms: 5000 });
+    const when = r.exported ? new Date(r.exported).toLocaleString('pt-BR') : 'data desconhecida';
+    if (!(await confirmBox('Restaurar backup?', `O progresso atual será substituído pelo backup de ${when}. Você pode desfazer depois.`, 'Restaurar'))) return;
+    app.store.keepPreRestore();
+    replaceState(r.state);
+    userItems(app.s);
+    applySettings();
+    toast('Progresso restaurado!', { emoji: '✅', kind: 'ok' });
+    location.hash = '#/home';
+  }
+}

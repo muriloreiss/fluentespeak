@@ -1,0 +1,50 @@
+# nível | pergunta | *certa | errada | errada | errada
+# nível L | áudio em inglês | pergunta | *certa | errada | errada   (L = escuta)
+A1 | I ___ from Brazil. | *am | is | are | be
+A1 | ___ is your name? | *What | Who | Where | How
+A1 | She ___ a teacher. | *is | are | am | be
+A1 L | Good morning! How are you? | O que você ouviu? | *Bom dia! Como você está? | Boa noite! Onde você está? | Bom dia! Quem é você?
+A1 | They ___ my friends. | *are | is | am | be
+A1 | "Thank you!" — "___" | *You're welcome! | Hello! | I'm fine. | Good night!
+A1 | I ___ coffee every morning. | *drink | drinks | drinking | am drink
+A1 L | How old are you? | O que perguntaram? | *Quantos anos você tem? | Como você está? | De onde você é?
+A2 | I ___ to the cinema last night. | *went | go | goes | have gone
+A2 | She is ___ than her brother. | *taller | more tall | tallest | most tall
+A2 | ___ you ever been to London? | *Have | Did | Are | Do
+A2 | We're ___ to travel next week. | *going | go | went | goes
+A2 | You ___ smoke here. It's not allowed. | *mustn't | don't have to | needn't | aren't
+A2 L | I'm sorry, I can't come to the party. | O que a pessoa disse? | *Que não pode ir à festa. | Que vai chegar atrasada à festa. | Que adorou a festa.
+A2 | There ___ any milk in the fridge. | *isn't | aren't | hasn't | doesn't
+A2 | What ___ you do yesterday? | *did | do | does | were
+B1 | I've lived here ___ 2015. | *since | for | from | during
+B1 | If I ___ more money, I would travel. | *had | have | will have | would have
+B1 | The bridge ___ in 1990. | *was built | built | is building | has built
+B1 | You ___ wear a suit; it's a casual party. | *don't have to | mustn't | haven't to | doesn't have to
+B1 | I'm looking forward to ___ you. | *seeing | see | saw | be seen
+B1 | I was cooking when the phone ___. | *rang | was ringing | rings | has rung
+B1 L | Could you turn down the music? I'm trying to study. | O que a pessoa pediu? | *Abaixar o volume da música. | Desligar a luz. | Trocar de música.
+B1 | I used to ___ football every weekend. | *play | playing | played | plays
+B2 | If I had known, I ___ you. | *would have told | would tell | will tell | had told
+B2 | By the time we arrived, the film ___. | *had already started | already started | has already started | was already start
+B2 | He can't ___ the keys; I saw them on the table. | *have lost | lost | be losing | lose
+B2 | I'm having my car ___ tomorrow. | *repaired | repair | repairing | to repair
+B2 | ___ the rain, we went for a walk. | *Despite | Although | However | Even
+B2 | I wish I ___ speak Japanese. | *could | can | will | would have
+B2 L | We need to put off the meeting until next week. | O que vai acontecer com a reunião? | *Vai ser adiada. | Vai ser cancelada de vez. | Vai começar mais cedo.
+B2 | It's no use ___ about it now. | *complaining | to complain | complain | complained
+C1 | Never ___ such a beautiful sunset. | *have I seen | I have seen | I saw | did I saw
+C1 | ___ he arrive early, tell him to wait. | *Should | Would | Had | Were
+C1 | What I need ___ a long holiday. | *is | are | was being | be
+C1 | The proposal was turned ___ by the board. | *down | up | off | over
+C1 | Stop beating around the ___ and tell me what happened. | *bush | tree | house | point
+C1 | Hardly ___ the house when it started raining. | *had we left | we had left | did we leave | we left
+C1 L | To be honest, I'm on the fence about the new policy. | O que a pessoa quis dizer? | *Que ainda está indecisa. | Que é totalmente contra. | Que já aprovou a ideia.
+C1 | The results were ___ different from what we expected. | *markedly | heavily | highly | strongly
+C2 | It is essential that he ___ informed immediately. | *be | is | was | will be
+C2 | Were it not ___ your help, we would have failed. | *for | to | by | with
+C2 | His speech was so long-winded that half the audience ___ off. | *nodded | slept | passed | fell
+C2 | She has a real ___ for languages. | *flair | flare | flavor | fair
+C2 | The new law will come into ___ next year. | *force | power | strength | action
+C2 | "Oh great, another meeting," he said, his voice ___ with sarcasm. | *dripping | running | flowing | pouring
+C2 L | I could murder a pizza right now. | O que a pessoa quis dizer? | *Que está com muita fome de pizza. | Que odeia pizza. | Que vai fazer uma pizza.
+C2 | The evidence against him is, at best, ___. | *circumstantial | circumstance | circumstantially | circumstanced

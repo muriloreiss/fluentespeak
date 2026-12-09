@@ -1,0 +1,27 @@
+# @write id | nível | título | proposta
+# use: expressões para usar (;)   model: resposta modelo   modelpt: tradução
+
+@write w-a1-01 | A1 | Apresente-se | Escreva de 3 a 5 frases se apresentando: nome, de onde você é, idade e como você está hoje.
+use: My name is; I'm from; years old; Today I'm
+model: Hi! My name is Ana. I'm from Recife, in Brazil. I'm twenty-five years old. I'm a student. Today I'm happy, but I'm a little tired.
+modelpt: Oi! Meu nome é Ana. Sou de Recife, no Brasil. Tenho vinte e cinco anos. Sou estudante. Hoje estou feliz, mas estou um pouco cansada.
+
+@write w-a1-02 | A1 | Minha família | Apresente 3 pessoas da sua família: quem são, idade e profissão.
+use: This is my; She's; He's; years old
+model: This is my mother. Her name is Lúcia. She's fifty and she's a nurse. This is my brother, Diego. He's twenty. He's a student. My father is a driver.
+modelpt: Esta é minha mãe. O nome dela é Lúcia. Ela tem cinquenta anos e é enfermeira. Este é meu irmão, Diego. Ele tem vinte anos. Ele é estudante. Meu pai é motorista.
+
+@write w-a1-03 | A1 | Meu melhor amigo | Descreva seu melhor amigo ou amiga: nome, de onde é e como ele ou ela é.
+use: My best friend; He's; She's; very
+model: My best friend is Caio. He's from Belém. He's very funny and very nice. He's a cook. We're friends from school.
+modelpt: Meu melhor amigo é o Caio. Ele é de Belém. Ele é muito engraçado e muito legal. Ele é cozinheiro. Somos amigos da escola.
+
+@write w-a1-04 | A1 | Mensagem para um amigo | Escreva uma mensagem curta: cumprimente, diga como você está e se despeça.
+use: Hi; How are you?; I'm; See you
+model: Hi, Bruno! How are you? I'm fine, thanks. I'm at home now. I'm a little hungry! See you tomorrow!
+modelpt: Oi, Bruno! Como você está? Estou bem, obrigado. Estou em casa agora. Estou com um pouco de fome! Até amanhã!
+
+@write w-a1-05 | A1 | Conhecendo alguém | Escreva 4 perguntas para conhecer uma pessoa nova.
+use: What's your name?; Where are you from?; How old are you?; Are you
+model: What's your name? Where are you from? How old are you? Are you a student?
+modelpt: Qual é o seu nome? De onde você é? Quantos anos você tem? Você é estudante?

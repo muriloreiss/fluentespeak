@@ -1,0 +1,529 @@
+// Teste de ponta a ponta com navegador automatizado (Chromium + WebKit).
+// Uso: node tests/e2e/run.mjs <pasta-com-node_modules-do-playwright> [--quick]
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEV = process.argv[2] || process.env.FL_DEV;
+const QUICK = process.argv.includes('--quick');
+const { chromium, webkit } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
+const OUT = path.join(ROOT, 'tests', 'e2e', 'out');
+fs.mkdirSync(OUT, { recursive: true });
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.wasm': 'application/wasm' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.startsWith('/__api/')) { res.writeHead(204); return res.end(); }
+  if (p === '/') p = '/index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(5899, r));
+const BASE = 'http://localhost:5899/';
+const placement = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'placement.json'), 'utf8'));
+
+// Reconhecedor de voz simulado (o navegador automatizado não reconhece fala de verdade).
+// window.__fakeSR = { mode: 'ok' | 'network' | 'denied', text }
+const FAKE_SR = `(() => {
+  class FakeSR {
+    constructor() { this.lang = 'en-US'; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; }
+    start() {
+      const cfg = window.__fakeSR || { mode: 'ok' };
+      setTimeout(() => {
+        if (cfg.mode === 'denied' || cfg.mode === 'network') { this.onerror && this.onerror({ error: cfg.mode === 'denied' ? 'not-allowed' : 'network' }); this.onend && this.onend(); return; }
+        const r = window.__fluente && window.__fluente.run && window.__fluente.run();
+        const text = cfg.text || (r && r.item && r.item.en) || (document.querySelector('#stage .sent, .card .big-en .sent') || {}).dataset?.en || 'hello';
+        const res = [{ transcript: text, confidence: 0.93 }]; res.isFinal = true;
+        this.onresult && this.onresult({ resultIndex: 0, results: [res] });
+        this.onend && this.onend();
+      }, 250);
+    }
+    stop() {} abort() {}
+  }
+  window.SpeechRecognition = FakeSR; window.webkitSpeechRecognition = FakeSR;
+})();`;
+const results = [];
+let fails = 0;
+let diagPage = null;
+async function step(name, fn) {
+  const t = Date.now();
+  try { await fn(); results.push(`ok   ${name} (${((Date.now() - t) / 1000).toFixed(1)}s)`); }
+  catch (e) {
+    fails++;
+    let diag = '';
+    if (diagPage) {
+      try {
+        await diagPage.screenshot({ path: path.join(OUT, `FAIL-${fails}.png`) });
+        diag = ` || tela[${await diagPage.evaluate(() => location.hash)}]: ` + (await diagPage.evaluate(() => (document.getElementById('view') || document.body).innerText.replace(/\s+/g, ' ').slice(0, 220)));
+      } catch { /* ok */ }
+    }
+    results.push(`FAIL ${name}: ${String(e && e.message || e).split('\n').slice(0, 2).join(' | ')}${diag}`);
+  }
+}
+function watch(page, label) {
+  const errs = [];
+  page.on('console', m => { if (m.type() === 'error' && !/youtube|ytimg|googlevideo|doubleclick|ERR_INTERNET_DISCONNECTED|Failed to load resource.*(youtube|google)/i.test(m.text())) errs.push(`${label}: ${m.text()}`); });
+  page.on('pageerror', e => errs.push(`${label} pageerror: ${e.message}`));
+  return errs;
+}
+const expect = (c, msg) => { if (!c) throw new Error(msg); };
+async function noOverflow(page, where) {
+  const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(o <= 1, `${where}: rolagem horizontal de ${o}px`);
+}
+async function go(page, hash) { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(250); }
+async function state(page) { return page.evaluate(() => window.__fluente.app.s); }
+
+async function onboard(page, test = false) {
+  await page.goto(BASE);
+  await page.waitForSelector('.onb');
+  await page.click('[data-next]');
+  await page.fill('#nm', 'Teste');
+  await page.click('[data-next]');
+  await page.click('[data-goal="10"]');
+  await page.click('[data-next]');
+  await page.click('[data-int="music"]');
+  await page.click('[data-next]');
+  await page.click(test ? '[data-lv="test"]' : '[data-lv="zero"]');
+}
+
+async function speakFlow(page) {
+  const mic = page.locator('#rbody [data-k="mic"]');
+  await mic.click();
+  for (let i = 0; i < 10; i++) {
+    await page.waitForTimeout(700);
+    if (await page.locator('#rnext').count()) return;
+    const sc = page.locator('#rbody .selfcheck [data-v="2"]');
+    if (await sc.count()) { await sc.click(); return; }
+    const cont = page.locator('#rbody [data-k="cont"]');
+    if (await cont.count()) { await cont.click(); return; }
+    const did = page.locator('#rbody [data-k="did"]');
+    if (await did.count()) { await did.click(); return; }
+    const st = (await page.locator('#rbody [data-k="status"]').textContent()) || '';
+    if (/Ouvindo/.test(st)) { await mic.click(); continue; }
+    if (await mic.isEnabled()) await mic.click();
+  }
+  throw new Error('fluxo de fala não terminou');
+}
+
+async function playRun(page, { speak = 'skip', max = 260 } = {}) {
+  for (let n = 0; n < max; n++) {
+    if (await page.locator('.result-hero').count()) return;
+    if (await page.locator('.modal-wrap').count()) { await page.waitForTimeout(150); continue; }
+    const next = page.locator('#rnext');
+    if (await next.count()) { await next.click(); continue; }
+    const sol = await page.evaluate(() => window.__fluente.solve && window.__fluente.solve());
+    if (!sol) { await page.waitForTimeout(120); continue; }
+    if (sol.cont) { await page.click('#rcont'); continue; }
+    if (sol.opt != null && sol.opt >= 0) { await page.locator(`#rbody .opt[data-i="${sol.opt}"]`).click(); continue; }
+    if (sol.tiles) { for (const k of sol.tiles) await page.locator(`#rbody .bank .wt[data-w="${k}"]`).click(); await page.click('#rcheck'); continue; }
+    if (sol.text != null) { await page.fill('#rbody textarea', sol.text); await page.click('#rcheck'); continue; }
+    if (sol.speak) {
+      const skip = page.locator('#rbody [data-k="skip"]');
+      if (speak === 'skip' && await skip.count()) await skip.click(); else await speakFlow(page);
+      continue;
+    }
+    if (sol.match) {
+      for (const l of await page.locator('#rbody .match [data-s="l"]').all()) {
+        if (await l.evaluate(x => x.classList.contains('gone'))) continue;
+        const p = await l.getAttribute('data-p');
+        await l.click();
+        await page.locator(`#rbody .match [data-s="r"][data-p="${p}"]`).click();
+      }
+      await page.waitForSelector('#rnext');
+      continue;
+    }
+    throw new Error('exercício sem solução: ' + JSON.stringify(sol));
+  }
+  throw new Error('a lição não terminou');
+}
+
+async function suite(browserType, label, { mobile = false, theme = 'dark', full = true, args = [] } = {}) {
+  const browser = await browserType.launch({ args });
+  const ctxOpts = mobile ? { viewport: { width: 390, height: 844 }, isMobile: browserType !== chromium ? false : true, hasTouch: true, deviceScaleFactor: 2, colorScheme: theme, acceptDownloads: true }
+    : { viewport: { width: 1366, height: 820 }, colorScheme: theme, acceptDownloads: true };
+  const ctx = await browser.newContext(ctxOpts);
+  await ctx.addInitScript(FAKE_SR);
+  if (browserType === chromium) await ctx.grantPermissions(['microphone', 'clipboard-read', 'clipboard-write'], { origin: BASE.slice(0, -1) });
+  const page = await ctx.newPage();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(10000);
+  diagPage = page;
+  const errs = watch(page, label);
+  const shot = async n => { if (!mobile || theme === 'light' || label.includes('webkit')) await page.screenshot({ path: path.join(OUT, `${label}-${n}.png`) }); };
+
+  await step(`${label}: primeira abertura e boas-vindas`, async () => {
+    await page.goto(BASE);
+    await page.waitForSelector('.onb');
+    const th = await page.evaluate(() => document.documentElement.dataset.theme);
+    expect(th === theme, `tema inicial deveria seguir o aparelho (${theme}), veio ${th}`);
+    await shot('01-welcome');
+    await onboard(page);
+    await page.waitForSelector('.hero');
+    await noOverflow(page, 'início');
+    await shot('02-home');
+  });
+  await step(`${label}: alternar tema e lembrar a escolha`, async () => {
+    const before = await page.evaluate(() => document.documentElement.dataset.theme);
+    await page.click('#top [data-act="theme"]');
+    const after = await page.evaluate(() => document.documentElement.dataset.theme);
+    expect(before !== after, 'tema não mudou');
+    await page.reload(); await page.waitForSelector('.hero');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme) === after, 'tema não ficou salvo');
+    await page.click('#top [data-act="theme"]');
+  });
+  await step(`${label}: sessão do dia completa`, async () => {
+    await page.click('.hero [data-act="session"]');
+    await page.waitForSelector('.run');
+    await shot('03-run');
+    await playRun(page);
+    await shot('04-summary');
+    const s = await state(page);
+    expect(Object.keys(s.cards).length >= 5, 'frases não foram aprendidas');
+    expect(s.xp.total > 50, 'XP não somou');
+    expect(s.streak.count === 1, 'ofensiva deveria ser 1');
+    await page.click('[data-home]');
+    await page.waitForSelector('.hero');
+  });
+  if (!full) { await finishSuite(); return; }
+  await step(`${label}: trilha e próxima lição`, async () => {
+    await go(page, '#/path');
+    await page.waitForSelector('.node');
+    await noOverflow(page, 'trilha');
+    await shot('05-path');
+    await page.locator('.node.open .node-btn').first().click();
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.run');
+    await playRun(page);
+    await page.click('[data-home]');
+    await page.waitForSelector('.hero');
+  });
+  await step(`${label}: lição interrompida e retomada`, async () => {
+    await go(page, '#/path');
+    await page.locator('.node.open .node-btn').first().click();
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.run');
+    for (let k = 0; k < 3; k++) { const s = await page.evaluate(() => window.__fluente.solve()); if (s && s.cont) await page.click('#rcont'); }
+    const i0 = await page.evaluate(() => window.__fluente.app.s.active.i);
+    await page.reload();
+    await page.waitForSelector('#rbody .ex-label, #rbody .ex-q, #rbody h2');
+    expect(await page.evaluate(() => window.__fluente.run().i) === i0, 'ao recarregar não voltou ao mesmo exercício');
+    await go(page, '#/home');
+    await page.waitForSelector('.hero');
+    await page.click('[data-act="resume"]');
+    await page.waitForSelector('#rbody .ex-label, #rbody .ex-q, #rbody h2');
+    const i1 = await page.evaluate(() => window.__fluente.run().i);
+    expect(i1 === i0, `retomou no exercício ${i1}, esperado ${i0}`);
+    await page.click('[data-quit]');
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.hero');
+  });
+  await step(`${label}: chefão do módulo`, async () => {
+    await page.evaluate(() => { const s = window.__fluente.app.s; for (let i = 1; i <= 6; i++) s.progress.lessons['a1m01l' + i] = { n: 8, done: 1 }; s.active = null; });
+    await go(page, '#/path');
+    await page.locator('.node.boss.open .node-btn').first().click();
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.boss-bar');
+    await shot('06-boss');
+    await playRun(page, { speak: 'flow' });
+    const s = await state(page);
+    expect(s.progress.bosses.a1m01, 'chefão não foi registrado como vencido');
+    await page.click('[data-home]');
+    await page.waitForSelector('.hero');
+  });
+  await step(`${label}: revisão livre e treinos`, async () => {
+    await go(page, '#/practice');
+    await noOverflow(page, 'praticar');
+    await page.click('[data-act="review"]');
+    await page.waitForSelector('.run');
+    await playRun(page);
+    await page.click('[data-home]');
+    await go(page, '#/practice');
+    const canMic = await page.evaluate(() => ('webkitSpeechRecognition' in window) || !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined'));
+    await page.click('[data-act="speak"]');
+    if (!canMic) { await page.waitForSelector('.toast.bad'); return; }
+    await page.waitForSelector('.run');
+    await playRun(page, { speak: 'flow' });
+    const s1 = await state(page);
+    expect(s1.stats.speakOk >= 5, 'falas certas não foram contadas');
+    await page.click('[data-home]');
+    if (browserType === chromium) {
+      // Reconhecimento falha (sem internet): o app troca para gravar e se autoavaliar.
+      await page.evaluate(() => { window.__fakeSR = { mode: 'network' }; });
+      await go(page, '#/practice');
+      await page.click('[data-act="speak"]');
+      await page.waitForSelector('.run');
+      await playRun(page, { speak: 'flow' });
+      await page.click('[data-home]');
+      await page.evaluate(() => { window.__fakeSR = { mode: 'ok' }; });
+    }
+  });
+  await step(`${label}: conversa por voz até o fim`, async () => {
+    await go(page, '#/talk');
+    await page.click('a[href="#/talk/cafe"]');
+    await page.waitForSelector('.bubble.npc');
+    await shot('07-talk');
+    for (let k = 0; k < 12 && !(await page.locator('[data-again]').count()); k++) { await page.locator('.sugg .opt').first().click(); await page.waitForTimeout(800); }
+    expect(await page.locator('[data-again]').count(), 'conversa não terminou');
+    await page.click('[data-add]');
+    await page.fill('[data-txt]', '').catch(() => {});
+  });
+  await step(`${label}: leitura com tradução ao toque`, async () => {
+    await go(page, '#/read/r-a1-01');
+    await page.waitForSelector('.reader');
+    await page.locator('.reader .w').nth(3).click();
+    await page.waitForSelector('.pop');
+    await page.click('[data-pt]');
+    expect(await page.locator('.tr:not(.hidden)').count() > 0, 'tradução não apareceu');
+    for (let k = 0; k < 3; k++) { await page.locator('#qs .opt').first().click(); await page.waitForTimeout(1000); }
+    await page.waitForSelector('#qs .center');
+    await shot('08-read');
+  });
+  await step(`${label}: escuta (compreensão e velocidade)`, async () => {
+    await go(page, '#/listen');
+    await go(page, '#/listen/c/l-a1-01');
+    for (let k = 0; k < 2; k++) { await page.locator('#qs .opt').first().click(); await page.waitForTimeout(1000); }
+    await page.waitForSelector('#qs .center');
+    await go(page, '#/listen/speed');
+    await page.waitForSelector('.opt');
+    await page.locator('.opt').first().click();
+  });
+  await step(`${label}: escrita com corretor`, async () => {
+    await go(page, '#/write/w-a1-01');
+    await page.fill('#txt', 'Hi! i have 20 years. He work in a bank. My name is Ana.');
+    await page.click('#chk');
+    const txt = await page.locator('#out').textContent();
+    expect(/Idade/.test(txt) && /-s/.test(txt), 'corretor não achou os erros');
+    await page.click('[data-self="2"]');
+    await page.waitForSelector('text=Texto salvo');
+  });
+  await step(`${label}: minijogos`, async () => {
+    for (const g of ['gap', 'errors', 'ear']) {
+      await go(page, '#/games/' + g);
+      for (let k = 0; k < 12 && !(await page.locator('.score-big').count()); k++) {
+        const o = page.locator('.opt:not([disabled]), .err-sent button:not([disabled])').first();
+        if (await o.count()) await o.click();
+        const n = page.locator('[data-n]');
+        await page.waitForTimeout(950);
+        if (await n.count()) await n.click();
+      }
+      expect(await page.locator('.score-big').count(), `jogo ${g} não terminou`);
+    }
+    await go(page, '#/games/pairs');
+    await page.waitForSelector('.match');
+    for (const l of await page.locator('.match [data-s="l"]').all()) { const p = await l.getAttribute('data-p'); await l.click(); await page.locator(`.match [data-s="r"][data-p="${p}"]`).click(); }
+    await page.waitForSelector('.score-big');
+    await go(page, '#/games/spell');
+    for (let k = 0; k < 8; k++) { await page.fill('#sp', 'x'); await page.press('#sp', 'Enter'); await page.keyboard.press('Enter'); }
+    await page.waitForSelector('.score-big');
+    await go(page, '#/games/flash');
+    for (let k = 0; k < 5; k++) await page.locator('.opt').first().click();
+    await go(page, '#/games/build');
+    await page.waitForSelector('.bank');
+    await go(page, '#/games');
+    await shot('09-games');
+  });
+  await step(`${label}: modo YouTube`, async () => {
+    await go(page, '#/yt/new');
+    await page.fill('#u', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await page.fill('#t', 'Teste');
+    await page.fill('#en', 'Hello, my friend\nI love this song\n[Chorus]\nSee you tomorrow');
+    await page.fill('#pt', 'Olá, meu amigo\nEu amo esta música\nAté amanhã');
+    await page.click('#save');
+    await page.waitForSelector('.steps');
+    await page.waitForSelector('#body .card');
+    await page.locator('.steps a').nth(1).click();
+    await page.waitForSelector('[data-mark]');
+    for (let k = 0; k < 3; k++) await page.click('[data-mark]');
+    await page.locator('.steps a').nth(3).click();
+    await page.waitForSelector('.lpt');
+    await page.locator('.steps a').nth(4).click();
+    for (let k = 0; k < 3; k++) await page.click('[data-nextl]');
+    await page.click('[data-addrev]');
+    const s = await state(page);
+    expect(s.yt.length === 1 && s.yt[0].lines.length === 3 && s.yt[0].lines[1].t != null, 'projeto do YouTube incorreto');
+    expect(Object.keys(s.cards).some(k => k.startsWith('yt:')), 'linhas não foram para a revisão');
+  });
+  await step(`${label}: mãos livres`, async () => {
+    await go(page, '#/free');
+    await page.click('[data-start]');
+    await page.waitForSelector('[data-stop]');
+    await page.click('[data-stop]');
+  });
+  await step(`${label}: pronúncia, shadowing e diário`, async () => {
+    await go(page, '#/pron/u/th0');
+    await page.waitForSelector('#stage');
+    for (let k = 0; k < 40 && !(await page.locator('[data-again]').count()); k++) {
+      const o = page.locator('#stage .opt:not([disabled])').first();
+      if (await o.count()) { await o.click(); await page.waitForTimeout(850); continue; }
+      const sk = page.locator('#stage [data-skip]');
+      if (await sk.count()) await sk.click();
+      await page.waitForTimeout(100);
+    }
+    expect(await page.locator('[data-again]').count(), 'unidade de pronúncia não terminou');
+    await go(page, '#/pron/shadow');
+    await page.click('[data-next]');
+    await page.click('[data-prev]');
+    if (browserType === chromium) {
+      await page.click('[data-rec]'); await page.waitForTimeout(1200); await page.click('[data-rec]');
+      await page.waitForSelector('[data-me]');
+      await go(page, '#/pron/diary');
+      await page.click('[data-rec]'); await page.waitForTimeout(1500); await page.click('[data-rec]');
+      await page.waitForSelector('[data-del]');
+    }
+  });
+  await step(`${label}: progresso e ajustes`, async () => {
+    await go(page, '#/progress');
+    await page.waitForSelector('.heat');
+    await page.waitForSelector('#voc .big-num');
+    await noOverflow(page, 'progresso');
+    await shot('10-progress');
+    await go(page, '#/settings');
+    await noOverflow(page, 'ajustes');
+    await shot('11-settings');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
+    const file = path.join(OUT, `${label}-backup.json`);
+    await dl.saveAs(file);
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    expect(data.app === 'fluente2027' && data.state.cards, 'backup inválido');
+    const bad = path.join(OUT, 'corrompido.json');
+    fs.writeFileSync(bad, '{"app":"fluente2027","state":');
+    await page.setInputFiles('[data-act="import"]', bad);
+    await page.waitForSelector('.toast.bad');
+    await page.evaluate(() => { window.__fluente.app.s.xp.total = 1; });
+    await page.setInputFiles('[data-act="import"]', file);
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.hero');
+    expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
+  });
+  await step(`${label}: sem internet (offline)`, async () => {
+    if (browserType !== chromium) return;
+    await page.reload(); await page.waitForSelector('.hero');
+    await page.waitForTimeout(1500);
+    await ctx.setOffline(true);
+    await page.reload();
+    await page.waitForSelector('.hero');
+    await go(page, '#/read/r-a1-02');
+    await page.waitForSelector('.reader');
+    await go(page, '#/practice');
+    await ctx.setOffline(false);
+  });
+  await step(`${label}: muitos dias sem abrir`, async () => {
+    await go(page, '#/home');
+    await page.evaluate(() => { const s = window.__fluente.app.s; for (const id in s.cards) { s.cards[id][0] -= 40; s.cards[id][5] -= 40; } s.streak.lastDay -= 40; s.stats.lastSeen -= 40; s.active = null; window.__fluente.app.store.save(s); });
+    await page.reload(); await page.waitForSelector('.hero');
+    expect((await page.locator('#top .stat.fire').textContent()).trim() === '0', 'ofensiva deveria zerar');
+    await page.click('.hero [data-act]');
+    await page.waitForSelector('.run');
+    await playRun(page);
+    await page.click('[data-home]');
+    await page.waitForSelector('.hero');
+    expect((await state(page)).stats.comeback, 'conquista de retorno não marcada');
+  });
+  await step(`${label}: estado corrompido não trava o app`, async () => {
+    // Corrompe o armazenamento numa página do mesmo site sem o app rodando.
+    await page.goto(BASE + 'manifest.webmanifest');
+    await page.evaluate(() => localStorage.setItem('fluente2027.state', '{quebrado'));
+    await page.goto(BASE);
+    await page.waitForSelector('.hero');
+    await page.waitForSelector('.toast');
+    await page.goto(BASE + 'manifest.webmanifest');
+    await page.evaluate(() => { localStorage.setItem('fluente2027.state', 'x'); localStorage.setItem('fluente2027.bak', 'y'); });
+    await page.goto(BASE);
+    await page.waitForSelector('.onb');
+  });
+  await finishSuite();
+  async function finishSuite() {
+    await step(`${label}: nenhum erro no console`, async () => { expect(!errs.length, errs.slice(0, 5).join(' || ')); });
+    await browser.close();
+  }
+}
+
+async function micDenied() {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(FAKE_SR + ';window.__fakeSR={mode:"denied"};');
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(10000);
+  diagPage = page;
+  const errs = watch(page, 'mic-negado');
+  await step('microfone negado: alternativa funciona', async () => {
+    await onboard(page);
+    await page.waitForSelector('.hero');
+    await page.evaluate(() => { const s = window.__fluente.app.s; s.cards['a1m01l1.' + 'x'] = [0, 1, 5, 1, 0, 0]; });
+    await go(page, '#/practice');
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('.run');
+    for (let k = 0; k < 6; k++) {
+      const cont = page.locator('#rbody [data-k="cont"]');
+      if (await cont.count()) { await cont.click(); break; }
+      await page.locator('#rbody [data-k="mic"]').click();
+      await page.waitForTimeout(1200);
+    }
+    await page.waitForSelector('#rbody .opt, #rbody .bank, #rbody textarea');
+    expect(!errs.length, errs.join(' || '));
+  });
+  await browser.close();
+}
+
+async function placementTest() {
+  const browser = await chromium.launch();
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  page.setDefaultTimeout(10000);
+  diagPage = page;
+  const errs = watch(page, 'nivelamento');
+  await step('teste de nivelamento até o C2', async () => {
+    await onboard(page, true);
+    await page.click('[data-go]');
+    for (let k = 0; k < 18; k++) {
+      if (await page.locator('[data-home]').count()) break;
+      const raw = (await page.locator('.ex-q').textContent()).trim();
+      const lv = (await page.locator('.run-top .chip').textContent()).trim();
+      const audio = await page.locator('.listen-hero [data-say]').count() ? await page.locator('.listen-hero [data-say]').getAttribute('data-say') : null;
+      const norm = x => x.replace(/\s+/g, ' ').trim();
+      const q = raw;
+      const item = placement[lv].find(x => (audio ? x.audio === audio : !x.audio) && (norm(x.p) === norm(raw) || norm(x.p.replace('___', '?')) === norm(raw)));
+      expect(item, 'pergunta não encontrada: ' + q);
+      const right = item.o[item.a];
+      await page.locator('.opt', { hasText: right }).filter({ hasText: new RegExp('^\\d?' + right.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).first().click();
+      await page.waitForTimeout(80);
+    }
+    await page.waitForSelector('[data-home]');
+    expect((await page.locator('.level-badge').textContent()).trim() === 'C2', 'deveria classificar como C2');
+    await page.click('[data-home]');
+    await go(page, '#/path');
+    expect(await page.locator('text=liberado pelo teste').count() > 0, 'módulos não foram liberados');
+    expect(!errs.length, errs.join(' || '));
+  });
+  await browser.close();
+}
+
+const t0 = Date.now();
+const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
+if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
+else await suite(chromium, 'pc-escuro', { theme: 'dark', args: chromeArgs });
+if (!QUICK && !process.argv.includes('--webkit')) {
+  await suite(chromium, 'celular-claro', { mobile: true, theme: 'light', args: chromeArgs });
+  await placementTest();
+  await micDenied();
+  await (async () => {
+    const browser = await chromium.launch({ args: chromeArgs });
+    const page = await (await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true })).newPage();
+    const errs = watch(page, 'paisagem');
+    await step('celular deitado (paisagem)', async () => {
+      await onboard(page); await page.waitForSelector('.hero'); await noOverflow(page, 'início paisagem');
+      await page.click('.hero [data-act="session"]'); await page.waitForSelector('.run'); await noOverflow(page, 'lição paisagem');
+      await page.screenshot({ path: path.join(OUT, 'paisagem-run.png') });
+      expect(!errs.length, errs.join(' || '));
+    });
+    await browser.close();
+  })();
+  await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
+}
+server.close();
+console.log(results.join('\n'));
+console.log(`\n${fails ? `❌ ${fails} falha(s)` : '✅ tudo certo'} em ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+process.exit(fails ? 1 : 0);

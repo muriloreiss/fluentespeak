@@ -1,0 +1,135 @@
+// Estado vivo do app: carregar, salvar, XP, ofensiva, missões, conquistas e estatísticas.
+import { createStore, defaultState, sanitize } from './core/store.js';
+import { dayNum } from './core/util.js';
+import * as G from './core/gamify.js';
+import { addSkill } from './core/stats.js';
+import { schedule } from './core/fsrs.js';
+import { SKILL_OF } from './core/session.js';
+
+export const app = { s: null, store: null, today: dayNum(), from: null, saveFailed: false, memoryOnly: false };
+const listeners = {};
+export function on(ev, fn) { (listeners[ev] ||= []).push(fn); return () => { listeners[ev] = listeners[ev].filter(f => f !== fn); }; }
+export function emit(ev, data) { for (const fn of listeners[ev] || []) { try { fn(data); } catch (e) { console.error(e); } } }
+
+function memoryStorage() {
+  const m = new Map();
+  return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) };
+}
+export function initState() {
+  let storage;
+  try { storage = window.localStorage; storage.setItem('__t', '1'); storage.removeItem('__t'); }
+  catch { storage = memoryStorage(); app.memoryOnly = true; }
+  app.store = createStore(storage);
+  const { state, from } = app.store.load();
+  app.s = state;
+  app.from = from;
+  if (from === 'main') app.store.snapshot();
+  rollDay();
+  return app.s;
+}
+export function replaceState(next) {
+  app.s = sanitize(next);
+  rollDay();
+  save(true);
+}
+
+let timer = null;
+export function save(now = false) {
+  clearTimeout(timer);
+  const run = () => {
+    try { app.store.save(app.s); app.saveFailed = false; emit('saved'); }
+    catch (e) { app.saveFailed = true; emit('savefail', e); }
+  };
+  if (now) run(); else timer = setTimeout(run, 250);
+}
+
+export function today() {
+  const d = dayNum();
+  if (d !== app.today) { app.today = d; rollDay(); emit('newday', d); }
+  return app.today;
+}
+function rollDay() {
+  const s = app.s, d = app.today;
+  if (s.daily.day !== d) s.daily = { ...defaultState().daily, day: d };
+  if (s.missions.day !== d || !s.missions.list.length) s.missions = { day: d, list: G.dailyMissions(d, s.profile.goal) };
+}
+
+// Marca atividade (conquistas de horário e de retorno).
+export function activity() {
+  const s = app.s, d = today();
+  const h = new Date().getHours();
+  if (h >= 23 || h < 4) s.stats.night = true;
+  if (h >= 4 && h < 7) s.stats.early = true;
+  if (s.stats.lastSeen != null && d - s.stats.lastSeen >= 7) s.stats.comeback = true;
+  s.stats.lastSeen = d;
+}
+
+export function addXP(n) {
+  n = Math.round(n);
+  if (!(n > 0)) return;
+  const s = app.s, d = today();
+  const before = G.levelInfo(s.xp.total).level;
+  s.xp.total += n;
+  s.xp.days[d] = (s.xp.days[d] || 0) + n;
+  s.daily.xp += n;
+  emit('xp', n);
+  const after = G.levelInfo(s.xp.total).level;
+  if (after > before) emit('levelup', after);
+  if (s.daily.xp >= G.STREAK_MIN_XP) {
+    const r = G.creditDay(s.streak, d);
+    if (r) emit('streak', r);
+  }
+  checkMissions();
+}
+export function bump(key, n = 1) { today(); app.s.daily[key] = (app.s.daily[key] || 0) + n; checkMissions(); }
+export function maxDaily(key, v) { today(); if (v > (app.s.daily[key] || 0)) { app.s.daily[key] = v; checkMissions(); } }
+
+function checkMissions() {
+  const s = app.s;
+  let reward = 0;
+  for (const m of s.missions.list) {
+    if (s.daily.claimed.includes(m.id)) continue;
+    if (G.missionProgress(m, s.daily) >= m.n) { s.daily.claimed.push(m.id); reward += G.XP.mission; emit('mission', m); }
+  }
+  if (!s.daily.all && s.missions.list.length && s.missions.list.every(m => s.daily.claimed.includes(m.id))) {
+    s.daily.all = true;
+    if (s.streak.freezes < G.MAX_FREEZES) s.streak.freezes++;
+    emit('allmissions');
+  }
+  if (reward) addXP(reward);
+}
+
+// Registra uma resposta (estatísticas e habilidades).
+export function answer({ ok, type, level = 'A1', skills = null }) {
+  const s = app.s;
+  activity();
+  s.stats.answers++;
+  if (ok) s.stats.correct++;
+  for (const k of skills || SKILL_OF[type] || []) addSkill(s.stats, k, ok, level);
+  if (ok && (type === 'listen_pick' || type === 'listen_build' || type === 'dictation')) bump('listen');
+  if (ok && (type === 'speak' || type === 'speak_pt')) { s.stats.speakOk++; bump('speak'); }
+}
+export function speakScore(score, nWords) {
+  const s = app.s;
+  if (!(score >= 0)) return;
+  s.stats.speakSum += score; s.stats.speakN++;
+  if (score >= 95 && nWords >= 5) s.stats.pron95++;
+}
+export function addTime(sec) {
+  if (!(sec > 0)) return;
+  const d = today();
+  app.s.stats.secs[d] = Math.min(86400, (app.s.stats.secs[d] || 0) + Math.round(sec));
+}
+// Atualiza o cartão de repetição espaçada. Retorna true se era um item novo.
+export function grade(id, g) {
+  const s = app.s, d = today();
+  const isNew = !s.cards[id];
+  s.cards[id] = schedule(s.cards[id], g, d);
+  if (isNew) bump('new');
+  return isNew;
+}
+export function achievements() {
+  const got = G.checkAchievements(app.s, today());
+  for (const a of got) emit('achievement', a);
+  return got;
+}

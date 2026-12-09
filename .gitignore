@@ -1,0 +1,6 @@
+node_modules/
+dados/
+*.log
+*.tmp
+.claude/settings.local.json
+tests/e2e/out/

@@ -1,0 +1,221 @@
+// Testes da lógica central: node --test tests/unit
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { schedule, retrievability, interval, initS, isValidCard } from '../../js/core/fsrs.js';
+import { normalize, checkAnswer, lemmas, lookup, lookupPhrase, findFocus, words, diffMark, tokens } from '../../js/core/text.js';
+import { scoreSpeech, matchScore, bestOption, phoneKey } from '../../js/core/scoring.js';
+import { levelInfo, xpForLevel, creditDay, streakNow, dailyMissions, missionProgress, checkAchievements, ACH } from '../../js/core/gamify.js';
+import { lessonQueue, planSession, dueList, pickType, reviewSpec, canDo } from '../../js/core/session.js';
+import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fromCode } from '../../js/core/store.js';
+import { coverage, cumCoverage, projection, skillLevel, pathHours, avgMinutes } from '../../js/core/stats.js';
+import { checkWriting, usedPhrases, wordCount } from '../../js/core/writecheck.js';
+import { dayNum, rng, shuffle, hash, esc, md } from '../../js/core/util.js';
+
+test('FSRS: item novo, revisões e lapsos', () => {
+  const c0 = schedule(null, 3, 100);
+  assert.equal(c0[0], 101, 'primeira revisão no dia seguinte');
+  assert.ok(Math.abs(c0[1] - initS(3)) < 0.01);
+  assert.ok(isValidCard(c0));
+  const c1 = schedule(c0, 3, 101);
+  assert.ok(c1[1] > c0[1], 'estabilidade cresce com acerto');
+  assert.ok(c1[0] > 102, 'intervalo aumenta');
+  const c2 = schedule(c1, 3, c1[0]);
+  assert.ok(c2[0] - c1[0] > c1[0] - 101, 'intervalos crescem');
+  const lapse = schedule(c2, 1, c2[0]);
+  assert.equal(lapse[4], 1, 'lapso contado');
+  assert.equal(lapse[0], c2[0] + 1, 'errou: volta amanhã');
+  assert.ok(lapse[1] <= c2[1]);
+  assert.deepEqual(schedule(lapse, 3, lapse[5]), lapse, 'mesmo dia não muda o cartão');
+  assert.ok(Math.abs(retrievability(10, 10) - 0.9) < 0.001, 'R = 90% quando t = S');
+  assert.equal(interval(10), 10);
+  const hard = schedule(c0, 2, 101), easy = schedule(c0, 4, 101);
+  assert.ok(hard[1] < c1[1] && easy[1] > c1[1], 'difícil < bom < fácil');
+});
+
+test('Texto: normalização e correção de respostas', () => {
+  assert.equal(normalize("I'm fine, thanks!"), 'i am fine thanks');
+  assert.equal(normalize('I am 20 years old.'), normalize("I'm twenty years old"));
+  assert.equal(normalize('My favourite colour'), normalize('my favorite color'));
+  assert.equal(normalize('Im hungry'), normalize("I'm hungry"));
+  assert.equal(normalize('It’s OK'), normalize("it's okay"));
+  assert.ok(checkAnswer("I'm Brazilian.", ["I'm Brazilian."]).ok);
+  assert.ok(checkAnswer('i am brazilian', ["I'm Brazilian."]).ok);
+  const typo = checkAnswer("I'm Brazillian", ["I'm Brazilian."]);
+  assert.ok(typo.ok && typo.typo, 'erro de digitação aceito com aviso');
+  assert.ok(!checkAnswer('He work in a bank', ['He works in a bank.']).ok, 'gramática não é digitação');
+  assert.ok(!checkAnswer('I think so', ['I thank so.'], { isWord: w => ['think', 'thank'].includes(w) }).ok);
+  assert.ok(!checkAnswer('than', ['then'], { isWord: w => ['than', 'then'].includes(w) }).ok, 'outra palavra real não é digitação');
+  assert.ok(checkAnswer('Water please', ['Water, please.']).ok);
+  assert.ok(checkAnswer('I am fine thank you', ["I'm fine, thanks.", "I'm fine, thank you."]).ok, 'alternativas');
+  assert.ok(checkAnswer('', ['x']).empty);
+  assert.ok(!checkAnswer('I am from Brazil', ['I am from Canada.']).ok);
+});
+
+test('Texto: tokens, foco, lematização e dicionário', () => {
+  assert.deepEqual(words("Hi! I'm Ana."), ['Hi', "I'm", 'Ana']);
+  assert.deepEqual(findFocus("Hello! I'm Ana.", "I'm"), { start: 7, end: 10, text: "I'm" });
+  assert.equal(findFocus('My mother is a teacher.', 'a').start, 13, 'foco "a" como palavra inteira');
+  assert.equal(findFocus('Hello', 'bye'), null);
+  assert.ok(lemmas('running').includes('run'));
+  assert.ok(lemmas('went').includes('go'));
+  assert.ok(lemmas('studies').includes('study'));
+  assert.ok(lemmas('stopped').includes('stop'));
+  const dict = { go: 'ir', 'give up': 'desistir', run: 'correr', 'a lot of': 'muito' };
+  assert.equal(lookup(dict, 'Went').pt, 'ir');
+  assert.equal(lookupPhrase(dict, ['She', 'gave', 'up', 'today'], 2).key, 'give up');
+  assert.equal(lookupPhrase(dict, ['a', 'lot', 'of', 'fun'], 1).pt, 'muito');
+  const marks = diffMark('I am from Canada', 'I am from Brazil.');
+  assert.equal(marks.filter(t => t.w && !t.ok).map(t => t.t).join(), 'Brazil');
+  assert.equal(tokens('Hi, you!').length, 4);
+});
+
+test('Pronúncia: nota palavra por palavra', () => {
+  const perfect = scoreSpeech("I'm from Brazil.", [{ text: 'I am from Brazil', conf: 0.9 }]);
+  assert.ok(perfect.score >= 95, 'frase certa ≈ 100');
+  const miss = scoreSpeech('I think it is Thursday.', [{ text: 'I sink it is Thursday', conf: 0.8 }]);
+  assert.ok(miss.score < 95 && miss.score > 50);
+  assert.ok(miss.words.find(w => w.w === 'think').s < 0.9, 'palavra errada marcada');
+  const best = scoreSpeech('Hello there.', [{ text: 'yellow bear', conf: 0.5 }, { text: 'hello there', conf: 0.6 }]);
+  assert.equal(best.heard, 'hello there', 'usa a melhor alternativa');
+  assert.equal(phoneKey('their'), phoneKey('there'));
+  assert.equal(phoneKey('write'), phoneKey('right'));
+  assert.equal(scoreSpeech('Hi.', []).score, 0);
+});
+
+test('Conversas: entende respostas livres', () => {
+  const opts = [{ en: 'A coffee, please.', k: ['coffee'] }, { en: 'Can I have a tea, please?', k: ['tea'] }];
+  assert.equal(bestOption([{ text: 'I would like a coffee' }], opts).i, 0);
+  assert.equal(bestOption([{ text: 'tea please' }], opts).i, 1);
+  assert.equal(bestOption([{ text: 'what time is it' }], opts), null);
+  assert.ok(matchScore('a coffee please', 'A coffee, please.') > 0.9);
+});
+
+test('Gamificação: níveis, ofensiva com escudos e missões', () => {
+  assert.equal(levelInfo(0).level, 1);
+  assert.equal(levelInfo(xpForLevel(5)).level, 5);
+  assert.ok(levelInfo(150).pct > 0 && levelInfo(150).pct < 1);
+  const st = { count: 0, best: 0, lastDay: null, freezes: 0 };
+  assert.equal(creditDay(st, 10).count, 1);
+  assert.equal(creditDay(st, 10), null, 'mesmo dia não conta duas vezes');
+  creditDay(st, 11); assert.equal(st.count, 2);
+  st.freezes = 1;
+  const r = creditDay(st, 13);
+  assert.equal(r.used, 1); assert.equal(st.count, 3, 'escudo salvou a ofensiva');
+  assert.equal(streakNow(st, 20), 0, 'quebrou sem escudos');
+  creditDay(st, 20); assert.equal(st.count, 1); assert.equal(st.best, 3);
+  const m1 = dailyMissions(500, 10), m2 = dailyMissions(500, 10);
+  assert.deepEqual(m1, m2, 'missões do dia são estáveis');
+  assert.equal(new Set(m1.map(m => m.id)).size, 3);
+  for (let d = 0; d < 200; d++) { const ids = dailyMissions(d, 15).map(m => m.id); assert.ok(!(ids.includes('xp') && ids.includes('session'))); }
+  assert.equal(missionProgress({ id: 'xp', n: 50 }, { xp: 80 }), 50);
+  const s = defaultState(); s.cards.a = [1, 1, 5, 1, 0, 0];
+  const got = checkAchievements(s, 1);
+  assert.ok(got.some(a => a.id === 'first'));
+  assert.equal(checkAchievements(s, 1).length, 0, 'conquista não repete');
+  assert.ok(ACH.length >= 30);
+});
+
+test('Sessão: fila da lição e proporção de revisão', () => {
+  const items = {};
+  const lesson = { id: 'L', g: { t: 'x' }, items: [] };
+  for (let i = 0; i < 8; i++) { const it = { id: 'i' + i, en: 'I am happy today friend.', pt: 'x', f: 'happy', gap: true, nw: 5, mf: true }; items[it.id] = it; lesson.items.push(it); }
+  items.i1.f = 'today'; items.i2.f = 'friend'; items.i3.f = 'am';
+  const q = lessonQueue({ lesson, ids: Object.keys(items), items, o: { speak: true }, rand: rng(1) });
+  assert.equal(q[0].t, 'grammar');
+  assert.equal(q.filter(x => x.t === 'intro').length, 8);
+  for (const id of Object.keys(items)) assert.ok(q.filter(x => x.id === id && x.t !== 'intro').length >= 2, 'cada frase praticada 2+ vezes');
+  assert.ok(q.some(x => x.t === 'match'));
+  const noSpeak = lessonQueue({ lesson, ids: Object.keys(items), items, o: { speak: false }, rand: rng(2) });
+  assert.ok(!noSpeak.some(x => x.t === 'speak' || x.t === 'speak_pt'), 'sem fala quando microfone indisponível');
+  assert.ok(canDo('gap', { gap: true, nw: 3 }, {}) && !canDo('gap', { gap: false }, {}));
+  assert.equal(pickType(1, { gap: false, nw: 1 }, { audio: false }), 'read_pick');
+  const cards = {};
+  for (let i = 0; i < 60; i++) cards['c' + i] = [i < 40 ? 50 : 70, 5, 5, 2, 0, 40];
+  const plan = planSession({ cards, today: 50, goalMin: 10, newAvailable: 8 });
+  const revTime = plan.reviews.length * 12, newTime = plan.newCount * 40;
+  assert.ok(revTime / (revTime + newTime) >= 0.55, 'mais da metade é revisão');
+  assert.equal(plan.due, 40);
+  const fresh = planSession({ cards: {}, today: 1, goalMin: 10, newAvailable: 8 });
+  assert.equal(fresh.reviews.length, 0); assert.ok(fresh.newCount >= 3);
+  const few = planSession({ cards: { a: [99, 5, 5, 2, 0, 40], b: [99, 3, 5, 2, 0, 40] }, today: 50, goalMin: 10, newAvailable: 8 });
+  assert.equal(few.reviews.length, 2, 'revisão antecipada quando não há vencidos');
+  const back = {};
+  for (let i = 0; i < 200; i++) back['b' + i] = [10, 5, 5, 2, 0, 5];
+  const bp = planSession({ cards: back, today: 100, goalMin: 10, newAvailable: 8 });
+  assert.ok(bp.backlog && bp.newCount === 0, 'muitos dias fora: só recuperação');
+  assert.deepEqual(dueList({ x: [5, 1, 5, 1, 0, 4], y: [3, 1, 5, 1, 0, 2], z: [9, 1, 5, 1, 0, 2] }, 6), ['y', 'x']);
+  const rs = reviewSpec([1, 40, 5, 3, 0, 0], { id: 'q', gap: true, nw: 4 }, { speak: true }, rng(3));
+  assert.equal(rs.lvl, 3, 'cartão forte recebe exercício de produção');
+});
+
+test('Armazenamento: validação, backup corrompido e código', async () => {
+  assert.throws(() => sanitize(null));
+  const bad = sanitize({ cards: { ok: [1, 2, 3, 4, 0, 1], bad: [1, 'x'], worse: 7 }, xp: { total: -5, days: { 3: 10, 4: 'x' } }, settings: { theme: 'neon' }, profile: { goal: 7 }, streak: { freezes: 9 }, active: { q: 'no' } });
+  assert.deepEqual(Object.keys(bad.cards), ['ok']);
+  assert.equal(bad.xp.total, 0); assert.deepEqual(bad.xp.days, { 3: 10 });
+  assert.equal(bad.settings.theme, 'system'); assert.equal(bad.profile.goal, 10);
+  assert.equal(bad.streak.freezes, 2); assert.equal(bad.active, null);
+  const mem = new Map();
+  const storage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, v), removeItem: k => mem.delete(k) };
+  const st = createStore(storage);
+  assert.equal(st.load().from, null);
+  const s = defaultState(); s.xp.total = 321; s.profile.name = 'Ana';
+  st.save(s); st.snapshot();
+  assert.equal(st.load().state.xp.total, 321);
+  mem.set('fluente2027.state', '{quebrado');
+  const rec = st.load();
+  assert.equal(rec.from, 'backup'); assert.equal(rec.state.profile.name, 'Ana', 'recupera da cópia de segurança');
+  const ok = readBackup(makeBackup(s));
+  assert.ok(ok.ok); assert.equal(ok.state.xp.total, 321);
+  assert.ok(!readBackup('{"app":"outro"}').ok);
+  assert.ok(!readBackup('isso não é json').ok);
+  assert.ok(!readBackup('').ok);
+  const code = await toCode(s);
+  assert.ok(code.startsWith('FL'));
+  const back = await fromCode(code);
+  assert.ok(back.ok); assert.equal(back.state.profile.name, 'Ana');
+  assert.ok(!(await fromCode('FL1:@@@')).ok);
+  assert.ok(!(await fromCode('abc')).ok);
+});
+
+test('Estatísticas: compreensão, habilidades e cronograma', () => {
+  assert.ok(cumCoverage(1000) > 0.79 && cumCoverage(1000) < 0.81);
+  assert.ok(coverage([1, 2, 3]) > coverage([1, 2]));
+  assert.ok(coverage(Array.from({ length: 1000 }, (_, i) => i + 1)) > 0.79);
+  assert.equal(skillLevel(0).label, 'A1');
+  assert.equal(skillLevel(900).label, 'B1');
+  assert.equal(skillLevel(99999).label, 'C2');
+  const pr = projection({ studiedH: 0, pathH: 0, avgMin: 30, today: 1000 });
+  assert.equal(pr.length, 6);
+  assert.ok(pr[0].day < pr[5].day);
+  assert.ok(projection({ studiedH: 0, pathH: pathHours({ A1: 1, A2: 1 }), avgMin: 30, today: 1 })[1].done);
+  assert.equal(avgMinutes({}, 10, 15), 15);
+  assert.equal(Math.round(avgMinutes({ 1: 600, 2: 600, 3: 600, 4: 600 }, 4, 15)), 10);
+});
+
+test('Corretor de escrita: erros típicos sem falsos positivos', () => {
+  const t = c => checkWriting(c).filter(x => !x.tip).map(x => x.msg).join(' | ');
+  assert.match(t('I have 20 years.'), /Idade/);
+  assert.match(t('He work in a bank.'), /-s/);
+  assert.match(t('It depends of you.'), /depend on/);
+  assert.match(t('I need some informations.'), /plural/);
+  assert.match(t('Is raining today.'), /sujeito/);
+  assert.match(t('Did you went there?'), /forma básica/);
+  assert.match(t('i like monday.'), /maiúsc/);
+  assert.match(t('She is a engineer.'), /an/);
+  assert.equal(t('Does he work here? He works in a bank. I am 20 years old. It is raining.'), '');
+  assert.equal(t('An hour ago I saw a university and an apple.'), '');
+  assert.deepEqual(usedPhrases("Hi! I'm Ana. See you", ["I'm", 'See you', 'years old']), [true, true, false]);
+  assert.equal(wordCount("Hi, I'm Ana."), 3);
+});
+
+test('Utilitários', () => {
+  assert.equal(esc('<b>"x"</b>'), '&lt;b&gt;&quot;x&quot;&lt;/b&gt;');
+  assert.equal(md('**oi** <i>'), '<b>oi</b> &lt;i&gt;');
+  assert.equal(hash('abc'), hash('abc'));
+  assert.notEqual(hash('abc'), hash('abd'));
+  const r = rng(42), a = shuffle([1, 2, 3, 4, 5], r);
+  assert.equal(a.length, 5); assert.deepEqual([...a].sort(), [1, 2, 3, 4, 5]);
+  const d = dayNum(Date.UTC(2026, 0, 2, 12));
+  assert.ok(Number.isInteger(d));
+});

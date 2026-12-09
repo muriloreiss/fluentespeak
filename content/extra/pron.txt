@@ -1,0 +1,95 @@
+# @pron id | título | ícone | resumo
+# tip: explicação   pairs: a/b, c/d   say: palavras (;)   sentences: inglês = português (;)
+
+@pron th0 | TH surdo (think) | 👅 | O som de "think", "three" e "thank"
+tip: Coloque a ponta da língua entre os dentes da frente e sopre o ar, sem vibrar a garganta. Não troque por "f", "s" ou "t": think não é "fink", "sink" nem "tink".
+pairs: think/sink, three/tree, thank/tank, mouth/mouse, path/pass, thin/tin, thought/taught
+say: think; three; thank you; birthday; mouth; Thursday; nothing; healthy
+sentences: I think it's Thursday. = Acho que é quinta-feira.; Thank you for the three tickets. = Obrigado pelos três ingressos.; Happy birthday to you! = Feliz aniversário para você!
+
+@pron thd | TH sonoro (this) | 👄 | O som de "this", "the" e "mother"
+tip: A língua fica na mesma posição do TH de "think", entre os dentes, mas agora a garganta vibra (como um "d" suave). Não diga "dis" nem "zis": diga this.
+pairs: they/day, then/den, though/dough, breathe/breeze, those/doze
+say: this; that; the; mother; father; brother; together; weather
+sentences: This is my brother. = Este é meu irmão.; The weather is nice today. = O tempo está bom hoje.; My mother and father are together. = Minha mãe e meu pai estão juntos.
+
+@pron r | R inglês (red, car) | 🌀 | O R de "red", "right" e "car"
+tip: No R inglês, a língua não encosta em nada: ela se curva para trás, perto do céu da boca, e os lábios ficam um pouco arredondados. Nunca use o R "carregado" de "rato": red não é "héd".
+pairs: right/light, read/lead, rice/lice, pray/play, fry/fly
+say: red; right; really; very; car; world; work; three
+sentences: Really? That's great! = Sério? Que ótimo!; The red car is very fast. = O carro vermelho é muito rápido.; Turn right here. = Vire à direita aqui.
+
+@pron h | H aspirado x R | 💨 | Diferenciar "hat" de "rat" e "hot" de "rot"
+tip: O H inglês é só um sopro, como quando você embaça um espelho: house, happy, hello. Muitos brasileiros usam esse som no lugar do R. Em inglês, "red" com som de H vira "head" (cabeça)!
+pairs: hat/rat, hot/rot, hide/ride, head/red, hug/rug, hole/role
+say: hello; happy; house; hungry; who; hotel; behind; perhaps
+sentences: Hello! How are you? = Olá! Como você está?; I'm hungry and happy. = Estou com fome e feliz.; Who is at the hotel? = Quem está no hotel?
+
+@pron iy | I curto x I longo (ship, sheep) | 🐑 | Diferenciar "ship" de "sheep" e "live" de "leave"
+tip: O I longo (sheep, see) é como o "i" do português, esticado e com sorriso. O I curto (ship, sit) é mais relaxado e curto, quase entre "i" e "ê". Essa diferença muda o sentido da palavra!
+pairs: ship/sheep, live/leave, bit/beat, fill/feel, sit/seat, chip/cheap, will/wheel
+say: ship; sheep; live; leave; big; eat; this; these
+sentences: I live here. = Eu moro aqui.; Please leave now. = Por favor, vá embora agora.; This is a big ship. = Este é um navio grande.
+
+@pron uu | U curto x U longo (full, fool) | 🌙 | Diferenciar "full" de "fool" e "pull" de "pool"
+tip: O U longo (food, moon) é o "u" do português, esticado. O U curto (good, book) é rápido e relaxado, com os lábios menos arredondados.
+pairs: full/fool, pull/pool, look/Luke, could/cooed, should/shoed
+say: good; book; look; foot; food; moon; school; too
+sentences: This book is good. = Este livro é bom.; Look at the moon! = Olhe a lua!; The food at school is good. = A comida da escola é boa.
+
+@pron ae | Æ aberto x E (bad, bed) | 😮 | Diferenciar "bad" de "bed" e "man" de "men"
+tip: O som de "bad", "cat" e "man" é bem aberto: abra a boca como para um "á", mas diga "é". Já "bed", "pen" e "men" usam um "é" normal. Exagere a abertura no começo.
+pairs: bad/bed, man/men, sad/said, pan/pen, bag/beg, had/head
+say: bad; cat; man; happy; black; apple; bed; pen
+sentences: The black cat is happy. = O gato preto está feliz.; That man has a bag. = Aquele homem tem uma bolsa.; I'm sad, he said. = Estou triste, ele disse.
+
+@pron final | Finais sem "i" (big, dog) | ✋ | Terminar palavras em consoante, sem acrescentar "i"
+tip: Brasileiros costumam colocar um "i" no fim: "dog-i", "big-i", "Facebook-i". Em inglês, a palavra termina seco na consoante. Segure o som final e pare.
+pairs: dog/doggy, luck/lucky, Jack/Jackie, pick/picky, bag/baggy
+say: dog; big; black; good; stop; club; Facebook; hot dog
+sentences: I have a big black dog. = Eu tenho um cachorro preto e grande.; Stop! = Pare!; That's a good club. = Esse é um bom clube.
+
+@pron ed | Final -ed (worked, played, wanted) | ⏮️ | Os três sons do passado com -ed
+tip: Depois de sons surdos (k, p, s, sh, ch, f), -ed soa como "t": worked = "workt". Depois de sons sonoros, soa "d": played = "playd". Só depois de t ou d vira uma sílaba extra "id": wanted, needed. Não diga "work-ed".
+pairs: work/worked, play/played, want/wanted, stop/stopped, need/needed
+say: worked; stopped; watched; played; called; lived; wanted; needed
+sentences: I worked all day. = Trabalhei o dia todo.; We played and watched a movie. = Jogamos e assistimos a um filme.; She needed help. = Ela precisava de ajuda.
+
+@pron s | S inicial sem "e" (school, speak) | 🐍 | Começar direto no S: school, speak, Spain
+tip: Em português, quase toda palavra com S + consoante começa com "e" (escola, Espanha). Em inglês não: comece direto no "sss". School não é "eschool".
+pairs: state/estate, steam/esteem, sleep/asleep, spy/espy, sport/support
+say: school; speak; Spain; study; star; small; sport; snow
+sentences: I study at school. = Eu estudo na escola.; Can you speak slowly? = Você pode falar devagar?; Spain is a beautiful country. = A Espanha é um país lindo.
+
+@pron l | L final (milk, people) | 🥛 | O L no fim da palavra, sem virar "u"
+tip: No Brasil, "Brasil" termina com som de "u". Em inglês, o L final é um L de verdade: a ponta da língua toca atrás dos dentes de cima e o som fica "escuro". Milk não é "miuk".
+pairs: hole/hoe, fill/fee, bowl/bow, mail/may, tell/ten
+say: milk; people; school; feel; well; all; little; hotel
+sentences: I feel well. = Estou me sentindo bem.; All the people are here. = Todas as pessoas estão aqui.; A little milk, please. = Um pouco de leite, por favor.
+
+@pron mn | M e N no fim (him, ten) | 👃 | Fechar o M e o N no fim da palavra
+tip: Em português, "um" e "sim" são vogais nasais. Em inglês, M e N no fim são consoantes completas: feche os lábios no M (him, come) e encoste a língua no N (ten, man). Cuidado também com o NG de "sing": a língua fica lá atrás.
+pairs: sin/sing, thin/thing, ran/rang, sun/sung, win/wing
+say: him; them; come; time; ten; man; sing; thing
+sentences: Come with them. = Venha com eles.; It's ten o'clock. = São dez horas.; Sing with him! = Cante com ele!
+
+@pron schwa | A vogal neutra (schwa) | 😐 | O som mais comum do inglês: o "ã" relaxado
+tip: Em sílabas sem acento, as vogais viram um som curto e relaxado, quase um "ã" fraco: about = "ãbaut", banana = "bãnánã". Não pronuncie cada vogal com força: isso deixa o inglês "duro".
+say: about; banana; problem; today; teacher; family; the; a
+sentences: What's the problem? = Qual é o problema?; I have a banana today. = Tenho uma banana hoje.; My family is from Canada. = Minha família é do Canadá.
+
+@pron stress | Sílaba forte (word stress) | 🥁 | Acertar a sílaba tônica das palavras
+tip: Em inglês, uma sílaba é forte e as outras ficam fracas. Mudar a sílaba forte pode mudar a palavra: DEsert (deserto) x deSSERT (sobremesa). Veja: PHOto, PHOtograph, phoTOgraphy. Bata palmas na sílaba forte.
+pairs: desert/dessert
+say: photograph; photography; hotel; banana; computer; important; comfortable; vegetable
+sentences: The hotel is important. = O hotel é importante.; This computer is comfortable to use. = Este computador é confortável de usar.; I love dessert. = Eu amo sobremesa.
+
+@pron into | Entonação | 🎵 | Subir e descer a voz do jeito certo
+tip: Perguntas de sim ou não sobem no final (Are you OK? ↗). Perguntas com what, where, how descem no final (Where are you from? ↘). Frases afirmativas também descem. Imite a música da frase, não só as palavras.
+say: Are you OK?; Where are you from?; Really?; I'm fine.
+sentences: Are you Brazilian? = Você é brasileiro?; Where do you live? = Onde você mora?; Is it far? = É longe?; How are you? = Como você está?
+
+@pron link | Fala conectada | 🔗 | Juntar palavras como um nativo
+tip: Nativos juntam as palavras: consoante + vogal se unem (an apple = "anapple", turn it off = "turnitoff"). Em conversa informal, going to vira "gonna" e want to vira "wanna". Ouça e repita a frase inteira, como uma palavra longa.
+say: an apple; turn it off; pick it up; going to; want to; what do you
+sentences: Turn it off, please. = Desliga isso, por favor.; I'm going to eat an apple. = Vou comer uma maçã.; What do you want to do? = O que você quer fazer?

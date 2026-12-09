@@ -1,0 +1,69 @@
+# Formato: inglês | português | foco | alternativas (separadas por ;)
+@module a1m01 | Primeiro contato | 👋 | Cumprimentar, se apresentar e dizer como você está
+@boss Guardião das Saudações | 👾
+
+@lesson Oi e tchau | Cumprimentar e se despedir
+!g Cumprimentos | **Hi** e **Hello** = oi / olá. De dia: **Good morning** (bom dia) e **Good afternoon** (boa tarde). À noite, ao chegar: **Good evening**. Para ir embora: **Bye**, **See you** ou **Good night**. | | Good morning!=Bom dia!; See you tomorrow!=Até amanhã!
+Hello! | Olá! | Hello
+Hi, Ana! | Oi, Ana! | Hi
+Good morning! | Bom dia! | Good morning
+Good afternoon! | Boa tarde! | Good afternoon
+Good evening! | Boa noite! (ao chegar) | Good evening
+Good night! | Boa noite! (ao se despedir) | Good night
+Bye! See you tomorrow! | Tchau! Até amanhã! | See you
+See you later! | Até mais tarde! | later
+
+@lesson Eu sou... | Dizer seu nome e de onde você é
+!g Eu sou: I'm | **I'm** é a forma curta de **I am** = eu sou / eu estou. Use para dizer seu nome e sua origem: **I'm from** Brazil (sou do Brasil). | S:I'm C:Ana | I'm Leo.=Eu sou o Leo.; I'm from Brazil.=Eu sou do Brasil.
+Hello! I'm Ana. | Olá! Eu sou a Ana. | I'm
+Hi! I'm Leo. | Oi! Eu sou o Leo. | Hi
+I'm from Brazil. | Eu sou do Brasil. | from
+I'm Brazilian. | Eu sou brasileiro. | Brazilian
+I'm from São Paulo. | Eu sou de São Paulo. | São Paulo
+My name is Carla. | Meu nome é Carla. | My name is
+Nice to meet you! | Prazer em te conhecer! | Nice to meet you
+Nice to meet you too. | O prazer é meu. | too
+
+@lesson E você? | Perguntar e responder com "you are"
+!g Você é: you're | **You're** = **You are** = você é / você está. Para perguntar, o verbo vem primeiro: **Are you** Brazilian? Respostas curtas: **Yes, I am.** / **No, I'm not.** | Q:Are S:you C:Brazilian? | You're from Brazil.=Você é do Brasil.; Are you OK?=Você está bem?
+Are you Brazilian? | Você é brasileira? | Are you
+Yes, I am. | Sim, sou. | Yes
+No, I'm not. | Não, não sou. | not
+Where are you from? | De onde você é? | Where
+I'm from Rio. And you? | Sou do Rio. E você? | And you
+You're very nice. | Você é muito legal. | You're
+You're right! | Você tem razão! | right
+Are you from Canada? | Você é do Canadá? | Canada
+
+@lesson Como vai? | Perguntar e dizer como você está
+!g Estou...: I'm + adjetivo | Pergunte **How are you?** e responda com **I'm** + como você está. Atenção: fome e sede usam **be** em inglês: **I'm hungry** = estou com fome. | S:I'm C:hungry | I'm tired.=Estou cansado.; I'm happy.=Estou feliz.
+How are you? | Como você está? | How are you
+I'm fine, thanks. | Estou bem, obrigado. | fine | I'm fine, thank you.
+I'm great! | Estou ótimo! | great
+I'm tired. | Estou cansado. | tired
+I'm hungry. | Estou com fome. | hungry
+I'm thirsty. | Estou com sede. | thirsty
+I'm happy today. | Estou feliz hoje. | happy
+Not bad. | Nada mal. | bad
+
+@lesson Palavras mágicas | Agradecer, pedir desculpas e pedir com educação
+!g Educação em inglês | **Please** = por favor. **Thank you** / **Thanks** = obrigado. Resposta: **You're welcome!** = de nada. **Sorry** = desculpa. **Excuse me** = com licença (para chamar alguém ou passar). | | Excuse me!=Com licença!; I'm sorry.=Me desculpe.
+Thank you very much! | Muito obrigado! | Thank you
+Thanks! | Valeu! | Thanks
+You're welcome! | De nada! | welcome
+Water, please. | Água, por favor. | please
+Excuse me! | Com licença! | Excuse me
+I'm sorry. | Me desculpe. | sorry
+No problem! | Sem problema! | No problem
+Can you help me, please? | Você pode me ajudar, por favor? | help
+
+@lesson Números e idade | Contar e dizer a idade
+!g Idade usa "be" | Em inglês, idade usa **be**, não "ter": **I'm 20** ou **I'm 20 years old**. Nunca diga "I have 20 years". Para perguntar: **How old are you?** | S:I'm C:20 C:years_old | How old are you?=Quantos anos você tem?; I'm eighteen.=Tenho dezoito anos.
+How old are you? | Quantos anos você tem? | How old
+I'm twenty years old. | Eu tenho vinte anos. | years old
+I'm eighteen. | Tenho dezoito anos. | eighteen
+One, two, three! | Um, dois, três! | three
+Five minutes, please. | Cinco minutos, por favor. | Five
+I'm in room seven. | Estou no quarto sete. | seven
+Number four, please. | Número quatro, por favor. | four
+Table for two, please. | Mesa para dois, por favor. | two
