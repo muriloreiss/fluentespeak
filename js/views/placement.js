@@ -3,7 +3,7 @@ import { app, save, today, answer, addTime } from '../state.js';
 import { extra, nextStep } from '../content.js';
 import { LEVELS, LEVEL_NAMES } from '../core/stats.js';
 import { esc, shuffle, sample } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { bar } from '../ui/dom.js';
 import { say } from '../media/tts.js';
 import { sfx } from '../media/sfx.js';
@@ -17,7 +17,7 @@ export async function render(el) {
   const load = () => { qs = sample(bank[LEVELS[li]] || [], PER); qi = 0; okHere = 0; };
   const intro = () => {
     el.innerHTML = `<div class="onb"><div class="grow center stack" style="align-items:center">
-      <div style="font-size:64px">🎯</div><h1>Teste de nivelamento</h1>
+      <div class="big-ic">${icon('target')}</div><h1>Teste de nivelamento</h1>
       <p class="muted" style="font-size:17px">São até ${LEVELS.length * PER} perguntas, que ficam mais difíceis conforme você acerta. Se não souber, toque em <b>Não sei</b>: chutar só atrapalha o resultado.</p></div>
       <button class="btn primary lg block" type="button" data-go>Começar o teste</button>
       <button class="btn ghost block" type="button" data-skip>Prefiro começar do zero</button></div>`;
@@ -56,12 +56,12 @@ export async function render(el) {
     const next = passed ? LEVELS[Math.min(5, LEVELS.indexOf(passed) + 1)] : 'A1';
     const step = nextStep(s);
     const msg = !passed
-      ? 'Vamos começar do começo, com a base bem firme. Você vai avançar rápido!'
+      ? 'Você começará pelo início, para construir uma base sólida. O avanço será rápido.'
       : passed === 'C2'
         ? 'Impressionante! Você domina o inglês em nível avançado. Toda a trilha está liberada para você praticar o que quiser.'
         : `Liberamos todo o conteúdo até o ${passed} para você revisar quando quiser. Seu próximo objetivo é o ${next}.`;
     el.innerHTML = `<div class="onb"><div class="grow center stack" style="align-items:center">
-      <div class="result-hero"><div class="e">${passed ? '🏆' : '🌱'}</div></div>
+      <div class="result-hero"><div class="e">${icon(passed ? 'trophy' : 'leaf')}</div></div>
       <p class="muted">Seu nível estimado</p><div class="level-badge" style="font-size:24px;min-width:72px;height:72px;border-radius:20px">${passed || 'A0'}</div>
       <h1>${passed ? LEVEL_NAMES[passed] : 'Iniciante'}</h1><p class="muted" style="font-size:17px">${msg}</p>
       ${step && step.optional ? '<p class="small muted">Na Trilha, os módulos liberados ficam disponíveis para você revisar e praticar.</p>' : ''}</div>

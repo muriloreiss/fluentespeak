@@ -4,12 +4,12 @@ import { dailyMissions } from '../core/gamify.js';
 import { readBackup } from '../core/store.js';
 import { userItems } from '../content.js';
 import { esc } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji, emoName } from '../ui/icons.js';
 import { toast } from '../ui/dom.js';
 
 export const meta = { full: true };
 export const GOALS = [[5, 'Leve', '5 minutos por dia'], [10, 'Regular', '10 minutos por dia'], [15, 'Sério', '15 minutos por dia'], [20, 'Intenso', '20 minutos por dia'], [30, 'Máximo', '30 minutos ou mais']];
-export const INTERESTS = [['music', '🎵', 'Música'], ['series', '🎬', 'Séries e filmes'], ['games', '🎮', 'Games'], ['sports', '⚽', 'Esportes'], ['travel', '✈️', 'Viagem'], ['work', '💼', 'Trabalho e carreira'], ['tech', '💻', 'Tecnologia'], ['food', '🍕', 'Comida']];
+export const INTERESTS = [['music', '🎵', 'Música'], ['series', '🎬', 'Séries e filmes'], ['games', '🎮', 'Jogos'], ['sports', '⚽', 'Esportes'], ['travel', '✈️', 'Viagem'], ['work', '💼', 'Trabalho e carreira'], ['tech', '💻', 'Tecnologia'], ['food', '🍕', 'Comida']];
 
 export function render(el) {
   const p = app.s.profile;
@@ -20,20 +20,20 @@ export function render(el) {
     () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;font-size:42px;border-radius:24px">F</div>
       <h1>Fluente 2027</h1><p class="muted" style="font-size:17px">Do zero à fluência em inglês. Lições curtas, fala desde o primeiro dia e revisão inteligente para você não esquecer nada.</p></div>
       <div class="list">
-        <div class="li"><span class="emo">🧩</span><div><b>Gramática em blocos</b><div class="sub">Você monta frases como peças de Lego.</div></div></div>
-        <div class="li"><span class="emo">🎤</span><div><b>Fale desde o 1º dia</b><div class="sub">Nota de pronúncia palavra por palavra.</div></div></div>
-        <div class="li"><span class="emo">🧠</span><div><b>Revisão inteligente</b><div class="sub">O app lembra por você o que precisa revisar.</div></div></div>
+        <div class="li"><span class="emo">${icon('puzzle')}</span><div><b>Gramática em blocos</b><div class="sub">Você aprende a estrutura montando frases palavra por palavra.</div></div></div>
+        <div class="li"><span class="emo">${icon('mic')}</span><div><b>Fale desde o 1º dia</b><div class="sub">Nota de pronúncia palavra por palavra.</div></div></div>
+        <div class="li"><span class="emo">${icon('brain')}</span><div><b>Revisão inteligente</b><div class="sub">O app lembra por você o que precisa revisar.</div></div></div>
       </div>`,
     () => `<h1>Como podemos te chamar?</h1><p class="muted">Opcional. Fica só neste aparelho.</p>
       <input class="input" id="nm" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido" value="${esc(draft.name)}">`,
     () => `<h1>Qual é a sua meta diária?</h1><p class="muted">Dá para mudar depois. Constância vale mais que intensidade.</p>
-      <div class="pick">${GOALS.map(([m, t, d]) => `<button type="button" data-goal="${m}" class="${draft.goal === m ? 'on' : ''}"><span class="e">${m >= 30 ? '🚀' : m >= 20 ? '🔥' : m >= 15 ? '💪' : m >= 10 ? '🙂' : '🌱'}</span><div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>`,
-    () => `<h1>Do que você curte?</h1><p class="muted">Usamos isso para sugerir conversas, textos e temas. Escolha quantos quiser.</p>
-      <div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${draft.interests.includes(k) ? 'on' : ''}" data-int="${k}">${e} ${t}</button>`).join('')}</div>`,
+      <div class="pick">${GOALS.map(([m, t, d]) => `<button type="button" data-goal="${m}" class="${draft.goal === m ? 'on' : ''}"><span class="e">${icon(m >= 30 ? 'rocket' : m >= 20 ? 'flame' : m >= 15 ? 'dumbbell' : m >= 10 ? 'clock' : 'leaf')}</span><div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>`,
+    () => `<h1>Quais são seus interesses?</h1><p class="muted">Usamos isso para sugerir conversas, textos e temas. Escolha quantos quiser.</p>
+      <div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${draft.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${t}</button>`).join('')}</div>`,
     () => `<h1>Qual é o seu nível de inglês?</h1>
       <div class="pick">
-        <button type="button" data-lv="zero"><span class="e">🌱</span><div><b>Estou começando do zero</b><small>Começar pela primeira lição do A1</small></div></button>
-        <button type="button" data-lv="test"><span class="e">🎯</span><div><b>Já sei um pouco</b><small>Fazer o teste de nivelamento (até 5 minutos)</small></div></button>
+        <button type="button" data-lv="zero"><span class="e">${icon('leaf')}</span><div><b>Estou começando do zero</b><small>Começar pela primeira lição do A1</small></div></button>
+        <button type="button" data-lv="test"><span class="e">${icon('target')}</span><div><b>Já sei um pouco</b><small>Fazer o teste de nivelamento (até 5 minutos)</small></div></button>
       </div>`
   ];
   const footer = () => {

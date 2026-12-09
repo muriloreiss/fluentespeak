@@ -4,7 +4,7 @@ import { C, extra, ensureItems, loadModule, nextStep, currentLevel } from '../co
 import { LEVELS } from '../core/stats.js';
 import { esc, shuffle, sample, pick, uid, fmtDay, seedOf } from '../core/util.js';
 import { words } from '../core/text.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, confirmBox, bar } from '../ui/dom.js';
 import { sent, sayBtn, mountSpeak } from '../ui/widgets.js';
 import { say, stopSpeech, audioFile, fetchAudioBlob } from '../media/tts.js';
@@ -27,11 +27,11 @@ async function hub(el) {
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
     <div class="page-head"><h1>Pronúncia</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>
     <div class="grid2">
-      <a class="tile" href="#/pron/shadow" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('repeat')}</span><b>Shadowing</b><span>Repita junto, com velocidade ajustável</span></a>
+      <a class="tile" href="#/pron/shadow" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('repeat')}</span><b>Repetição guiada</b><span>Ouça e repita imitando o áudio, com velocidade ajustável</span></a>
       <a class="tile" href="#/pron/diary" style="text-decoration:none;color:inherit"><span class="t-ic c3">${icon('calendar')}</span><b>Diário de fala</b><span>1 minuto por dia e veja sua evolução</span></a>
     </div>
     <div class="sec-title"><h2>Sons difíceis</h2><span class="small muted">${Object.keys(s.done.pron).length}/${units.length}</span></div>
-    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${esc(u.icon)}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`;
+    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`;
 }
 
 async function unit(el, id) {
@@ -45,7 +45,7 @@ async function unit(el, id) {
   u.sentences.forEach(x => steps.push({ k: 'say', en: x.en, pt: x.pt }));
   let k = -1, scores = [], earScore = 0, sp = null;
   el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
-    <div class="row" style="gap:12px;margin-bottom:12px"><span class="mod-icon">${esc(u.icon)}</span><div><h1 style="font-size:24px">${esc(u.title)}</h1><p class="muted small">${esc(u.desc)}</p></div></div>
+    <div class="row" style="gap:12px;margin-bottom:12px"><span class="mod-icon">${glyph(u.icon, 'wave')}</span><div><h1 style="font-size:24px">${esc(u.title)}</h1><p class="muted small">${esc(u.desc)}</p></div></div>
     <div class="card stack"><div class="row" style="align-items:flex-start;gap:10px"><span style="color:var(--gold)">${icon('bulb')}</span><p>${esc(u.tip)}</p></div>
     <div class="chips">${u.say.map(w => `<button class="chip" type="button" data-say="${esc(w)}">${icon('vol', 'sm')} ${esc(w)}</button>`).join('')}</div></div>
     <div id="stage" style="margin-top:16px"></div>`;
@@ -94,7 +94,7 @@ async function unit(el, id) {
     const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
     s.done.pron[u.id] = { d: today(), score: avg };
     addXP(25); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
-    stage.innerHTML = `<div class="card center stack" style="align-items:center"><div style="font-size:48px">👅</div><h2>Unidade concluída!</h2><p class="muted">${avg != null ? `Pronúncia média: ${avg}%` : 'Continue praticando em voz alta.'}${u.pairs.length ? ` · Ouvido: ${earScore}/8` : ''} · +25 XP</p><div class="row"><button class="btn" type="button" data-again>Repetir</button><a class="btn primary" href="#/pron">Outros sons</a></div></div>`;
+    stage.innerHTML = `<div class="card center stack" style="align-items:center"><div class="big-ic">${icon('award')}</div><h2>Unidade concluída!</h2><p class="muted">${avg != null ? `Pronúncia média: ${avg}%` : 'Continue praticando em voz alta.'}${u.pairs.length ? ` · Ouvido: ${earScore}/8` : ''} · +25 XP</p><div class="row"><button class="btn" type="button" data-again>Repetir</button><a class="btn primary" href="#/pron">Outros sons</a></div></div>`;
   };
   el.addEventListener('click', e => {
     if (e.target.closest('[data-skip]')) next();
@@ -126,7 +126,7 @@ async function shadow(el) {
     if (sp) sp.cancel();
     const x = list[k];
     el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
-      <div class="page-head"><h1>Shadowing</h1><p>Ouça e repita junto, imitando o ritmo e a melodia. Comece devagar e vá acelerando.</p></div>
+      <div class="page-head"><h1>Repetição guiada</h1><p>Ouça cada frase e repita logo em seguida, imitando o ritmo e a entonação do áudio. Comece em velocidade reduzida e aumente aos poucos.</p></div>
       <div class="seg" data-src style="margin-bottom:14px">${[['mine', 'Minhas frases'], ['pron', 'Pronúncia'], ['talk', 'Conversas']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === src ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="card stack"><div class="tiny muted">Frase ${k + 1} de ${list.length}</div>
         <div class="big-en" style="font-size:23px">${sent(x.en)}</div><div class="ex-pt">${esc(x.pt)}</div>

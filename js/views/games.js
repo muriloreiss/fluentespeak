@@ -1,10 +1,10 @@
-// Minijogos: relâmpago, montar frases, pares, completar, caça ao erro, ouvido afiado e soletrando.
+// Jogos: tradução rápida, montar frases, pares, completar, identificar o erro, sons parecidos e ortografia.
 import { app, save, addXP, answer, addTime, bump, achievements, activity } from '../state.js';
 import { C, extra, ensureItems, loadModule, loadDict, nextStep, glossFocus, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
 import { esc, shuffle, sample, pick } from '../core/util.js';
 import { normalize, words, findFocus, checkAnswer, lookup } from '../core/text.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { bar } from '../ui/dom.js';
 import { sent, sayBtn } from '../ui/widgets.js';
 import { say, stopSpeech } from '../media/tts.js';
@@ -12,13 +12,13 @@ import { sfx } from '../media/sfx.js';
 import { go } from '../app.js';
 
 const GAMES = [
-  { id: 'flash', ic: '⚡', t: 'Rodada relâmpago', d: '60 segundos: acerte o máximo de traduções' },
-  { id: 'build', ic: '🧩', t: 'Montar frases', d: 'Monte 6 frases o mais rápido que puder' },
-  { id: 'pairs', ic: '🃏', t: 'Pares', d: 'Ligue as palavras às traduções' },
+  { id: 'flash', ic: '⚡', t: 'Tradução rápida', d: 'Acerte o máximo de traduções em 60 segundos' },
+  { id: 'build', ic: '🧩', t: 'Montar frases', d: 'Monte 6 frases no menor tempo possível' },
+  { id: 'pairs', ic: '🃏', t: 'Pares', d: 'Associe cada palavra à sua tradução' },
   { id: 'gap', ic: '✏️', t: 'Completar a frase', d: 'Escolha a palavra que falta' },
-  { id: 'errors', ic: '🔎', t: 'Caça ao erro', d: 'Ache o erro típico de brasileiro' },
-  { id: 'ear', ic: '👂', t: 'Ouvido afiado', d: 'Ship ou sheep? Diferencie sons parecidos' },
-  { id: 'spell', ic: '🔤', t: 'Soletrando', d: 'Ouça a palavra e escreva certinho' }
+  { id: 'errors', ic: '🔎', t: 'Identifique o erro', d: 'Encontre erros comuns de falantes de português' },
+  { id: 'ear', ic: '👂', t: 'Sons parecidos', d: 'Diferencie palavras como ship e sheep' },
+  { id: 'spell', ic: '🔤', t: 'Ortografia', d: 'Ouça a palavra e escreva corretamente' }
 ];
 
 async function pool() {
@@ -46,17 +46,17 @@ function end(el, g, score, label, t0) {
   const gain = Math.min(40, 8 + score * 2);
   addXP(gain); bump('games'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
   el.innerHTML = `<a class="back" href="#/games">${icon('left', 'sm')} Minijogos</a><div class="card center stack" style="align-items:center;margin-top:16px">
-    <div style="font-size:50px">${g.ic}</div><h2>${esc(g.t)}</h2><div class="score-big">${score}</div><p class="muted">${esc(label)}${rec ? ' · Novo recorde! 🏆' : ` · Recorde: ${best(g.id)}`} · +${gain} XP</p>
+    <div class="result-hero"><div class="e">${glyph(g.ic, 'gamepad')}</div></div><h2>${esc(g.t)}</h2><div class="score-big">${score}</div><p class="muted">${esc(label)}${rec ? ' · Novo recorde!' : ` · Recorde: ${best(g.id)}`} · +${gain} XP</p>
     <div class="row"><button class="btn" type="button" data-again>Jogar de novo</button><a class="btn primary" href="#/games">Outros jogos</a></div></div>`;
   el.querySelector('[data-again]').addEventListener('click', () => go('#/games/' + g.id));
 }
-const head = (g, extraHtml = '') => `<a class="back" href="#/games">${icon('left', 'sm')} Minijogos</a><div class="game-top"><b class="grow">${g.ic} ${esc(g.t)}</b>${extraHtml}</div>`;
+const head = (g, extraHtml = '') => `<a class="back" href="#/games">${icon('left', 'sm')} Jogos</a><div class="game-top"><b class="grow">${esc(g.t)}</b>${extraHtml}</div>`;
 
 export async function render(el, [id]) {
   const g = GAMES.find(x => x.id === id);
   if (!g) {
     el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a><div class="page-head"><h1>Minijogos</h1><p>Partidas rápidas que treinam o que você já aprendeu.</p></div>
-      <div class="list">${GAMES.map(x => `<a class="li click" href="#/games/${x.id}" style="text-decoration:none;color:inherit"><span class="emo">${x.ic}</span><div class="grow"><b>${x.t}</b><div class="sub">${x.d}${best(x.id) ? ` · recorde ${best(x.id)}` : ''}</div></div>${icon('right')}</a>`).join('')}</div>`;
+      <div class="list">${GAMES.map(x => `<a class="li click" href="#/games/${x.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(x.ic, 'gamepad')}</span><div class="grow"><b>${x.t}</b><div class="sub">${x.d}${best(x.id) ? ` · recorde ${best(x.id)}` : ''}</div></div>${icon('right')}</a>`).join('')}</div>`;
     return;
   }
   el.innerHTML = '<div class="empty">Carregando…</div>';
@@ -76,7 +76,7 @@ async function flash({ el, g, t0, timers }) {
     cur = pick(items);
     const wrong = pick(items.filter(x => normalize(x.pt) !== normalize(cur.pt)));
     const opts = shuffle([cur.pt, wrong ? wrong.pt : '—']);
-    el.innerHTML = `${head(g, `<span class="combo">${combo >= 2 ? '🔥' + combo : ''}</span><span class="timer ${left <= 10 ? 'low' : ''}" id="tm">${left}s</span>`)}${bar(left / 60, 'gold')}
+    el.innerHTML = `${head(g, `<span class="combo">${combo >= 2 ? icon('flame', 'sm') + combo : ''}</span><span class="timer ${left <= 10 ? 'low' : ''}" id="tm">${left}s</span>`)}${bar(left / 60, 'gold')}
       <div class="card" style="margin:18px 0;text-align:center;font-size:24px;font-weight:750">${esc(cur.en)}</div>
       <div class="opts">${opts.map(o => `<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="center score-big" style="font-size:36px;margin-top:14px">${score}</p>`;
   };
@@ -259,7 +259,7 @@ async function spell({ el, g, t0 }) {
       inp.disabled = true;
       answer({ ok, type: 'dictation', level: 'A1', skills: ['write', 'listen'] });
       if (ok) { score++; sfx.ok(); } else sfx.bad();
-      el.querySelector('#fb').innerHTML = `<p style="font-size:20px">${ok ? '✅' : '❌'} <b>${esc(w)}</b></p>`;
+      el.querySelector('#fb').innerHTML = `<p style="font-size:20px" class="${ok ? 'ok-text' : 'bad-text'}">${icon(ok ? 'check' : 'x', 'sm')} <b>${esc(w)}</b></p>`;
       const nb = el.querySelector('#ok');
       nb.textContent = 'Próxima';
       nb.onclick = () => { k++; draw(); };

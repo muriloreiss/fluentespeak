@@ -4,7 +4,7 @@ import { app } from '../state.js';
 import { shuffle, esc } from '../core/util.js';
 import { normalize, checkAnswer, findFocus, words, lookup } from '../core/text.js';
 import { sent, sayBtn, grammarCard, mountSpeak } from '../ui/widgets.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { say } from '../media/tts.js';
 import { sfx } from '../media/sfx.js';
 

@@ -8,24 +8,38 @@ let denied = false;
 const ERR = { 'not-allowed': 'denied', 'service-not-allowed': 'service', 'no-speech': 'no-speech', 'audio-capture': 'nomic', network: 'network', aborted: 'aborted', 'language-not-supported': 'service', 'bad-grammar': 'service' };
 
 // Reconhecimento pelo navegador (Chrome, Edge, Safari).
-export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, onInterim = null } = {}) {
+// expectWords: quantas palavras a frase esperada tem. O reconhecedor do navegador encerra na
+// primeira pausa; quem está aprendendo costuma pausar no meio da frase. Se ele parar cedo demais,
+// voltamos a ouvir e juntamos os pedaços, até a pessoa ficar em silêncio por endSilenceMs.
+export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, onInterim = null, expectWords = 0, endSilenceMs = 1800 } = {}) {
   if (!SR) return { promise: Promise.resolve({ ok: false, error: 'unsupported' }), stop() {} };
   let r;
   try { r = new SR(); } catch { return { promise: Promise.resolve({ ok: false, error: 'unsupported' }), stop() {} }; }
   r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = continuous;
   const finals = [];
-  let interim = '', done = false, timer = null, stopAsked = false, stopRef = null;
+  let interim = '', done = false, timer = null, stopAsked = false, stopRef = null, watch = 0, lastHeard = 0, resumed = false;
+  const keepGoing = expectWords > 0 && !continuous;
   const text = () => (finals.map(a => a[0].text).join(' ') + ' ' + interim).trim();
+  const heardWords = () => text().split(/\s+/).filter(Boolean).length;
   const promise = new Promise(resolve => {
-    const finish = res => { if (done) return; done = true; clearTimeout(timer); try { r.abort(); } catch { /* ok */ } resolve(res); };
+    const finish = res => { if (done) return; done = true; clearTimeout(timer); clearInterval(watch); try { r.abort(); } catch { /* ok */ } resolve(res); };
+    // Combina as alternativas de cada trecho (até 8 versões completas da frase).
     const result = () => {
-      if (!finals.length && interim) return [{ text: interim, conf: 0 }];
-      if (finals.length === 1) return finals[0];
-      const conf = finals.reduce((s, a) => s + (a[0].conf || 0), 0) / finals.length;
-      return [{ text: text(), conf }];
+      const segs = finals.slice();
+      if (interim) segs.push([{ text: interim, conf: 0 }]);
+      if (segs.length === 1) return segs[0];
+      let combos = [{ text: '', conf: 0, n: 0 }];
+      for (const alts of segs) {
+        const next = [];
+        for (const c of combos) for (const a of alts.slice(0, 3)) next.push({ text: (c.text + ' ' + a.text).trim(), conf: c.conf + (a.conf || 0), n: c.n + 1 });
+        next.sort((x, y) => y.conf - x.conf);
+        combos = next.slice(0, 8);
+      }
+      return combos.map(c => ({ text: c.text, conf: c.n ? c.conf / c.n : 0 }));
     };
     r.onresult = e => {
       interim = '';
+      lastHeard = Date.now();
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
         if (res.isFinal) {
@@ -41,11 +55,21 @@ export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, on
       finish({ ok: false, error: ERR[e.error] || 'service' });
     };
     r.onend = () => {
-      if (continuous && !stopAsked && !done && Date.now() - t0 < maxMs - 500) { try { r.start(); return; } catch { /* encerra */ } }
+      if (done) return;
+      const left = maxMs - (Date.now() - t0);
+      if (continuous && !stopAsked && left > 500) { try { r.start(); return; } catch { /* encerra */ } }
+      // Parou numa pausa antes de a frase acabar: continua ouvindo.
+      if (keepGoing && !stopAsked && left > 800 && heardWords() > 0 && heardWords() < Math.ceil(expectWords * 0.75) && Date.now() - lastHeard < endSilenceMs) {
+        if (interim) { finals.push([{ text: interim, conf: 0 }]); interim = ''; }
+        try { r.start(); resumed = true; return; } catch { /* encerra */ }
+      }
       if (finals.length || interim) finish({ ok: true, alts: result() });
       else finish({ ok: false, error: stopAsked ? 'aborted' : 'no-speech' });
     };
     const t0 = Date.now();
+    if (keepGoing) watch = setInterval(() => {
+      if (resumed && !stopAsked && Date.now() - lastHeard > endSilenceMs) { stopAsked = true; try { r.stop(); } catch { /* ok */ } setTimeout(() => finish(finals.length || interim ? { ok: true, alts: result() } : { ok: false, error: 'no-speech' }), 1500); }
+    }, 250);
     // Se o serviço travar e não responder depois de parar, encerra mesmo assim.
     const hardStop = () => {
       stopAsked = true;
@@ -60,7 +84,7 @@ export function recognize({ lang = 'en-US', maxMs = 9000, continuous = false, on
 }
 
 // Gravação do microfone (para ouvir a própria voz e para o reconhecimento no aparelho).
-// autoStop: para sozinho ~1,3 s depois que a pessoa termina de falar.
+// autoStop: para sozinho ~1,7 s depois que a pessoa termina de falar.
 export function record({ maxMs = 9000, onLevel = null, autoStop = false } = {}) {
   let stopAsked = false, doStop = () => { stopAsked = true; };
   const promise = (async () => {
@@ -89,7 +113,7 @@ export function record({ maxMs = 9000, onLevel = null, autoStop = false } = {}) 
         if (autoStop) iv = setInterval(() => {
           const l = level(), now = Date.now();
           if (l > 0.1) { spoke = true; quietSince = 0; }
-          else if (spoke && l < 0.04) { if (!quietSince) quietSince = now; else if (now - quietSince > 1300 && now - t0 > 900) doStop(); }
+          else if (spoke && l < 0.04) { if (!quietSince) quietSince = now; else if (now - quietSince > 1700 && now - t0 > 900) doStop(); }
         }, 100);
       } catch { /* sem medidor */ }
     }

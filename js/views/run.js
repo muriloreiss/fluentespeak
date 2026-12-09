@@ -6,7 +6,7 @@ import { XP } from '../core/gamify.js';
 import { MODULES_PER_LEVEL } from '../core/stats.js';
 import { shuffle, sample, uid, esc, pick } from '../core/util.js';
 import { diffMark, findFocus, words } from '../core/text.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, confirmBox, confetti, bar } from '../ui/dom.js';
 import { sent, sayBtn, scoredWords } from '../ui/widgets.js';
 import { sfx } from '../media/sfx.js';
@@ -17,7 +17,7 @@ import { go } from '../app.js';
 
 export const meta = { full: true };
 let R = null;
-const PRAISE = ['Isso aí!', 'Mandou bem!', 'Perfeito!', 'Boa!', 'Excelente!', 'Arrasou!', 'Show!', 'Muito bem!'];
+const PRAISE = ['Correto!', 'Muito bem!', 'Perfeito!', 'Excelente!', 'Ótimo!', 'Resposta correta!'];
 export const speakOK = () => voice.available() && (app.s.ui.micOffUntil || 0) < Date.now();
 const O = () => ({ speak: speakOK(), audio: true });
 
@@ -79,7 +79,7 @@ export async function startSession() {
   q = q.concat(revs.slice(half));
   if (!q.length) {
     if (step && step.type === 'boss') return startBoss(step.mod.id);
-    return toast('Tudo em dia por hoje! Que tal um minijogo ou uma conversa?', { emoji: '🎉', ms: 4000 });
+    return toast('Suas atividades de hoje estão em dia. Você pode praticar com um jogo ou uma conversa.', { kind: 'ok', ms: 4000 });
   }
   if (plan.backlog) toast(`Você tem ${plan.due} revisões acumuladas. Hoje o foco é recuperar a memória.`, { emoji: '🧠', ms: 5000 });
   begin(newRun({ kind: 'session', title: 'Sessão do dia', lesson: newIds.length ? lesson.id : null, mod: lesson ? lesson.mod : null, q, learn: newIds }));
@@ -92,7 +92,7 @@ export async function startReview(ids = null, title = 'Revisão') {
   let list = ids ? ids.filter(exists) : dueList(s.cards, today(), exists).slice(0, 20);
   if (!list.length) list = weakList(s.cards, today(), new Set(), exists).slice(0, 15);
   if (!list.length) list = sample(Object.keys(s.cards).filter(exists), 15);
-  if (!list.length) { toast('Você ainda não tem frases para revisar. Vamos aprender as primeiras!', { emoji: '🌱' }); return startSession(); }
+  if (!list.length) { toast('Você ainda não tem frases para revisar. Comece pelas primeiras lições.', { emoji: '🌱' }); return startSession(); }
   list.forEach(id => glossFocus(C.items[id]));
   const o = O();
   let last = null;
@@ -134,7 +134,7 @@ export async function startBoss(mid) {
     const t = pickType(k % 3 === 0 ? 2 : 3, it, o, Math.random, last); last = t;
     return { t, id: it.id, lvl: 3, rev: app.s.cards[it.id] ? 1 : 0 };
   });
-  begin(newRun({ kind: 'boss', title: m.boss.name, mod: mid, q, hearts: 3, hp: 100 }));
+  begin(newRun({ kind: 'boss', title: 'Avaliação: ' + m.title, mod: mid, q, hearts: 3, hp: 100 }));
 }
 export function resumeRun() { if (app.s.active) { R = app.s.active; go('#/run'); } }
 export function discardRun() { app.s.active = null; R = null; save(true); }
@@ -168,7 +168,7 @@ export async function render(el) {
   const boss = R.kind === 'boss' && C.mods[R.mod];
   el.innerHTML = `<div class="run" data-kind="${R.kind}"${boss ? ' data-notap' : ''}>
     <div class="run-top"><button class="icon-btn" type="button" data-quit aria-label="Sair">${icon('x')}</button><div class="bar" id="rbar"><i></i></div><div id="rmeta" class="row" style="gap:8px"></div></div>
-    ${boss ? `<div class="boss-bar"><div class="boss-ava" id="bava">${esc(boss.boss.icon)}</div><div class="grow"><div class="row between"><b>${esc(boss.boss.name)}</b><span class="tiny muted" id="bhpt"></span></div><div class="bar boss-hp" id="bhp"><i></i></div></div></div>` : ''}
+    ${boss ? `<div class="boss-bar"><div class="boss-ava" id="bava">${icon('award')}</div><div class="grow"><div class="row between"><b>Avaliação: ${esc(boss.title)}</b><span class="tiny muted" id="bhpt"></span></div><div class="bar boss-hp" id="bhp"><i></i></div></div></div>` : ''}
     <div class="run-body" id="rbody"></div><div class="run-foot" id="rfoot"></div></div>`;
   $('[data-quit]').addEventListener('click', quit);
   const onKey = e => {
@@ -300,7 +300,7 @@ function onResult(res) {
       sfx.hit();
       const a = $('#bava');
       if (a) { a.classList.remove('hit'); void a.offsetWidth; a.classList.add('hit'); }
-      if (crit) toast('Golpe crítico!', { emoji: '💥', ms: 1200 });
+      
       if (R.hp <= 0) bossEnd = 'win';
     } else { R.hearts--; if (R.hearts <= 0) bossEnd = 'lose'; }
   }
@@ -324,7 +324,7 @@ function feedback(res, spec, it, bossEnd) {
       <div class="ans">${sayBtn(en, { sm: true })}<span>${mark}</span></div><div class="ans-pt">${esc(it.pt)}</div>
       ${!ok && res.given && !res.words ? `<div class="small muted" style="margin:-6px 0 10px">Você respondeu: ${esc(res.given)}</div>` : ''}`;
   }
-  const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : spec.t === 'match' ? 'Vamos fixar esses pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Vamos praticar mais essa' : 'Resposta certa:';
+  const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
   foot.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${icon(ok ? 'check' : 'x')} ${esc(title)}</h3>${body}<button class="btn ${ok ? 'ok' : 'bad'} lg block" type="button" id="rnext">Continuar</button></div>`;
   $('#rnext').addEventListener('click', () => { if (bossEnd) return finish(bossEnd); R.i++; persist(); show(); });
   try { $('#rnext').focus({ preventScroll: true }); } catch { /* ok */ }
@@ -334,7 +334,7 @@ function feedback(res, spec, it, bossEnd) {
 async function quit() {
   if (!R) { location.hash = '#/home'; return; }
   if (R.kind === 'boss') {
-    if (await confirmBox('Desistir do chefão?', 'Você pode tentar de novo quando quiser.', 'Desistir', true)) { discardRun(); location.hash = '#/home'; }
+    if (await confirmBox('Encerrar a avaliação?', 'Você pode refazê-la quando quiser.', 'Encerrar', true)) { discardRun(); location.hash = '#/home'; }
     return;
   }
   if (await confirmBox('Sair agora?', 'Seu progresso nesta lição fica guardado. Você pode continuar depois pelo Início.', 'Sair')) { persist(); save(true); location.hash = '#/home'; }
@@ -376,16 +376,16 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   if (!root) return;
   const acc = run.ok + run.bad ? Math.round(run.ok * 100 / (run.ok + run.bad)) : 100;
   const lose = bossEnd === 'lose';
-  const emoji = lose ? '💥' : bossEnd === 'win' ? '🏆' : perfect ? '💯' : acc >= 80 ? '🎉' : '💪';
-  const title = lose ? 'O chefão venceu desta vez' : bossEnd === 'win' ? 'Chefão derrotado!' : run.kind === 'session' ? 'Sessão concluída!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
-  const sub = lose ? 'Revise o módulo e tente de novo. Cada tentativa deixa você mais forte.' : bossEnd === 'win' ? 'Módulo concluído. O próximo já está liberado!' : perfect ? 'Sem nenhum erro. Impressionante!' : acc >= 80 ? 'Ótimo ritmo. Continue assim!' : 'Errar faz parte. As frases difíceis vão voltar na revisão.';
+  const emoji = icon(lose ? 'refresh' : bossEnd === 'win' ? 'trophy' : perfect ? 'award' : acc >= 80 ? 'check' : 'trend');
+  const title = lose ? 'Avaliação não concluída' : bossEnd === 'win' ? 'Avaliação concluída!' : run.kind === 'session' ? 'Sessão concluída!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
+  const sub = lose ? 'Revise o módulo e tente novamente.' : bossEnd === 'win' ? 'Módulo concluído. O próximo módulo foi liberado.' : perfect ? 'Nenhum erro nesta atividade.' : acc >= 80 ? 'Ótimo desempenho. Continue assim.' : 'As frases com erro voltarão nas próximas revisões.';
   const secs = Math.round(run.ms / 1000);
   const time = secs < 60 ? `${secs}s` : `${Math.round(secs / 60)} min`;
   const st = nextStep(app.s);
   let buttons;
   if (lose) buttons = `<button class="btn primary lg block" type="button" data-again>Tentar de novo</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
   else if (st && st.type === 'lesson' && (run.kind === 'lesson' || run.kind === 'boss')) buttons = `<button class="btn primary lg block" type="button" data-next="${st.lesson.id}">Próxima lição ${icon('arrow', 'sm')}</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
-  else if (st && st.type === 'boss' && run.kind !== 'boss') buttons = `<button class="btn primary lg block" type="button" data-boss="${st.mod.id}">Enfrentar o chefão ${esc(st.mod.boss.icon)}</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
+  else if (st && st.type === 'boss' && run.kind !== 'boss') buttons = `<button class="btn primary lg block" type="button" data-boss="${st.mod.id}">Iniciar avaliação do módulo</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
   else buttons = `<button class="btn primary lg block" type="button" data-home>Continuar</button>`;
   root.innerHTML = `<div class="run"><div class="run-body" style="justify-content:center">
     <div class="result-hero"><div class="e">${emoji}</div><h1 style="margin-top:8px">${esc(title)}</h1><p class="muted" style="margin-top:6px">${esc(sub)}</p></div>
@@ -395,7 +395,7 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
       <div class="stat-card"><small>Tempo</small><div class="big-num">${time}</div></div>
       <div class="stat-card"><small>Maior sequência</small><div class="big-num">${run.best}</div></div>
     </div>
-    ${got.length ? `<div class="sec-title"><h2>Conquistas novas</h2></div><div class="ach">${got.map(a => `<div class="ach-it"><div class="e">${a.ic}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>` : ''}
+    ${got.length ? `<div class="sec-title"><h2>Conquistas novas</h2></div><div class="ach">${got.map(a => `<div class="ach-it"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>` : ''}
     </div><div class="run-foot stack">${buttons}</div></div>`;
   if (!lose) { sfx.done(); confetti(); }
   root.addEventListener('click', e => {

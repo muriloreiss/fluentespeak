@@ -4,7 +4,7 @@ import { C, knownStats, levelFractions, currentLevel } from '../content.js';
 import { SKILLS, LEVELS, LEVEL_NAMES, skillLevel, projection, pathHours, avgMinutes } from '../core/stats.js';
 import { levelInfo, ACH } from '../core/gamify.js';
 import { esc, nf, fmtDay, fmtDuration, sum } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { bar } from '../ui/dom.js';
 
 export function render(el) {
@@ -26,7 +26,7 @@ export function render(el) {
       <div class="stat-card"><small>Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
       <div class="stat-card"><small>Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
       <div class="stat-card"><small>Acertos</small><div class="big-num">${acc}%</div></div>
-      <div class="stat-card"><small>Maior ofensiva</small><div class="big-num">🔥${s.streak.best}</div></div>
+      <div class="stat-card"><small>Maior sequência</small><div class="big-num">${s.streak.best} ${s.streak.best === 1 ? 'dia' : 'dias'}</div></div>
       <div class="stat-card"><small>Lições concluídas</small><div class="big-num">${s.stats.lessons}</div></div>
       <div class="stat-card"><small>Chefões vencidos</small><div class="big-num">${s.stats.bosses}</div></div>
       <div class="stat-card"><small>Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
@@ -37,7 +37,7 @@ export function render(el) {
     <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div>
     <div class="sec-title"><h2>Atividade</h2><span class="tiny muted">últimas 16 semanas</span></div><div class="card"><div class="heat">${heat.join('')}</div></div>
     <div class="sec-title"><h2>Conquistas</h2><span class="small muted">${unlocked}/${ACH.length}</span></div>
-    <div class="ach">${ACH.map(a => `<div class="ach-it ${s.achievements[a.id] ? '' : 'locked'}"><div class="e">${a.ic}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>`;
+    <div class="ach">${ACH.map(a => `<div class="ach-it ${s.achievements[a.id] ? '' : 'locked'}"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>`;
 
   const planBox = el.querySelector('#plan');
   const studiedH = totalSec / 3600, pathH = pathHours(levelFractions(s));

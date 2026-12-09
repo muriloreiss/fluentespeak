@@ -4,7 +4,7 @@ import { C, extra, ensureItems, loadModule, nextStep, currentLevel } from '../co
 import { LEVELS } from '../core/stats.js';
 import { esc, shuffle, sample } from '../core/util.js';
 import { normalize } from '../core/text.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, bar } from '../ui/dom.js';
 import { sent } from '../ui/widgets.js';
 import { say, stopSpeech, availableAccents } from '../media/tts.js';
@@ -36,7 +36,7 @@ async function hub(el) {
     <div class="sec-title"><h2>Compreensão</h2><span class="small muted">seu nível: ${cur}</span></div>
     ${LEVELS.map(L => [L, all.filter(p => p.level === L)]).filter(([, a]) => a.length).map(([L, ps]) => `<div class="list" style="margin-bottom:12px">${ps.map(p => {
       const d = s.done.listens[p.id];
-      return `<a class="li click" href="#/listen/c/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">🎧</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${L} · ${esc(p.ctx)}${d ? ` · ${d.score}/${p.q.length}` : ''}</div></div>${d ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
+      return `<a class="li click" href="#/listen/c/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('headphones')}</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${L} · ${esc(p.ctx)}${d ? ` · ${d.score}/${p.q.length}` : ''}</div></div>${d ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
     }).join('')}</div>`).join('')}`;
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');
@@ -66,7 +66,7 @@ function passage(el, p) {
       const first = !s.done.listens[p.id];
       s.done.listens[p.id] = { score, d: today() };
       addXP(15 + score * 5); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
-      qBox.innerHTML = `<div class="card center stack" style="align-items:center"><div style="font-size:44px">${score === p.q.length ? '🎧' : '👂'}</div><h2>${score} de ${p.q.length} certas</h2><p class="muted">+${15 + score * 5} XP${first ? '' : ' · treino repetido'}</p><a class="btn primary" href="#/listen">Voltar à escuta</a></div>`;
+      qBox.innerHTML = `<div class="card center stack" style="align-items:center"><div class="big-ic">${icon(score === p.q.length ? 'trophy' : 'headphones')}</div><h2>${score} de ${p.q.length} certas</h2><p class="muted">+${15 + score * 5} XP${first ? '' : ' · treino repetido'}</p><a class="btn primary" href="#/listen">Voltar à escuta</a></div>`;
       return;
     }
     const q = p.q[qi], order = shuffle(q.o.map((_, i) => i));
@@ -121,7 +121,7 @@ async function speed(el) {
   const draw = () => {
     if (i >= rounds.length) {
       addXP(10 + score * 3); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
-      el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Escuta</a><div class="card center stack" style="align-items:center;margin-top:20px"><div style="font-size:52px">⚡</div><h2>${score} de ${rounds.length}</h2><p class="muted">Velocidade final: ${rateFor(rounds.length - 1).toFixed(2)}× · +${10 + score * 3} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/listen">Voltar</a></div></div>`;
+      el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Escuta</a><div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('zap')}</div><h2>${score} de ${rounds.length}</h2><p class="muted">Velocidade final: ${rateFor(rounds.length - 1).toFixed(2)}× · +${10 + score * 3} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/listen">Voltar</a></div></div>`;
       return;
     }
     const it = rounds[i];
@@ -147,7 +147,7 @@ async function speed(el) {
       el.querySelectorAll('.opt').forEach(x => { x.disabled = true; x.classList.add(x.dataset.id === it.id ? 'ok' : x === b ? 'bad' : 'dim'); });
       answer({ ok, type: 'listen_pick', level: it.lv, skills: ['listen'] });
       if (ok) { score++; sfx.ok(); setTimeout(() => { i++; draw(); }, 800); }
-      else { sfx.bad(); toast('Ouça devagar:', { emoji: '🐢', ms: 1800 }); say(it.en, { rate: 0.8, accent }).then(() => setTimeout(() => { i++; draw(); }, 400)); }
+      else { sfx.bad(); toast('Ouça em velocidade reduzida:', { emoji: '🐢', ms: 1800 }); say(it.en, { rate: 0.8, accent }).then(() => setTimeout(() => { i++; draw(); }, 400)); }
     }
   });
   draw();

@@ -4,7 +4,7 @@ import { extra, currentLevel } from '../content.js';
 import { bestOption } from '../core/scoring.js';
 import { LEVELS } from '../core/stats.js';
 import { esc } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, confetti } from '../ui/dom.js';
 import { sent, sayBtn } from '../ui/widgets.js';
 import { say, stopSpeech } from '../media/tts.js';
@@ -27,7 +27,7 @@ function list(el, dialogs) {
     <div class="page-head"><h1>Conversas</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>
     ${byLv.map(([L, ds]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ds.map(d => {
       const done = s.done.talks[d.id];
-      return `<a class="li click" href="#/talk/${d.id}" style="text-decoration:none;color:inherit"><span class="emo">${esc(d.icon)}</span><div class="grow"><b>${esc(d.title)}</b><div class="sub">${esc(d.scene)}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
+      return `<a class="li click" href="#/talk/${d.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(d.icon, 'chat')}</span><div class="grow"><b>${esc(d.title)}</b><div class="sub">${esc(d.scene)}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
     }).join('')}</div>`).join('')}`;
 }
 
@@ -37,7 +37,7 @@ function chat(el, d) {
   let showPt = LEVELS.indexOf(d.level) <= 1;
   const canSpeak = voice.understands && (s.ui.micOffUntil || 0) < Date.now();
   el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Conversas</a>
-    <div class="row between" style="margin-bottom:10px"><h1 style="font-size:22px">${esc(d.icon)} ${esc(d.title)}</h1><button class="chip ${showPt ? 'on' : ''}" type="button" data-pt>PT</button></div>
+    <div class="row between" style="margin-bottom:10px"><h1 style="font-size:22px">${esc(d.title)}</h1><button class="chip ${showPt ? 'on' : ''}" type="button" data-pt>PT</button></div>
     <div class="scene">${esc(d.scene)}</div>
     <div class="chat" id="chat" style="margin-top:14px"></div>
     <div id="ctl"></div>`;
@@ -60,7 +60,7 @@ function chat(el, d) {
     addTime((Date.now() - t0) / 1000);
     achievements(); save(true);
     sfx.done(); if (good) confetti(80);
-    ctl.innerHTML = `<div class="card center stack" style="margin-top:14px;align-items:center"><div style="font-size:48px">${good ? '🎉' : '🙂'}</div><h2>${good ? 'Conversa concluída!' : 'Fim da conversa'}</h2><p class="muted">${turns} respostas · +${gain} XP. Tente de novo e escolha outras respostas para ver outro caminho.</p>
+    ctl.innerHTML = `<div class="card center stack" style="margin-top:14px;align-items:center"><div class="big-ic">${icon(good ? 'trophy' : 'chat')}</div><h2>${good ? 'Conversa concluída!' : 'Fim da conversa'}</h2><p class="muted">${turns} respostas · +${gain} XP. Tente de novo e escolha outras respostas para ver outro caminho.</p>
       <div class="row wrap" style="justify-content:center"><button class="btn" type="button" data-again>${icon('repeat', 'sm')} De novo</button>${said.length ? '<button class="btn" type="button" data-add>Adicionar minhas frases à revisão</button>' : ''}<a class="btn primary" href="#/talk">Outras conversas</a></div></div>`;
     scroll();
   };
@@ -113,12 +113,12 @@ function chat(el, d) {
       busy = true; mic.classList.add('on');
       const st = ctl.querySelector('[data-st]'), lv = ctl.querySelector('[data-live]');
       if (st) st.textContent = 'Ouvindo… toque de novo para terminar';
-      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, maxMs: 9000, onStatus: x => { if (st) st.textContent = x; } });
+      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, maxMs: 14000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
       const r = await handle.promise;
       handle = null; busy = false; mic.classList.remove('on');
       if (lv) lv.textContent = '';
       if (r.ok) return tryMatch(r.alts, true);
-      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Não ouvi nada. Tente de novo.' : r.error === 'switch' && voice.local ? 'Toque no microfone de novo: vou usar o reconhecimento no aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
+      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Nenhuma fala foi detectada. Tente novamente.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
     }
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-txt]') && e.target.value.trim()) tryMatch([{ text: e.target.value }], false); });

@@ -2,7 +2,7 @@
 import { app, save, addXP, addTime, answer, activity, achievements } from '../state.js';
 import { C, ensureItems, loadModule, nextStep } from '../content.js';
 import { esc, sample } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { bar, toast } from '../ui/dom.js';
 import { say, stopSpeech, voicesFor, audioFile, fetchAudioBlob, hasFileVoice } from '../media/tts.js';
 import { decodeTo } from '../media/whisper.js';
@@ -41,7 +41,7 @@ export function render(el) {
       await loadModule(mid);
       const lid = st && st.type === 'lesson' ? st.lesson.id : null;
       items = (lid ? C.lessons[lid].items : C.mods[mid].lessons.flatMap(l => C.lessons[l.id].items || [])) || [];
-      if (cfg.src === 'rev') toast('Ainda há poucas frases na revisão: vamos usar a lição atual.', { emoji: 'ℹ️' });
+      if (cfg.src === 'rev') toast('Ainda há poucas frases na revisão. Será usada a lição atual.', { emoji: 'ℹ️' });
     }
     const list = sample(items, Math.min(cfg.n, items.length));
     // Com áudios gravados para tudo: uma faixa contínua que toca com a tela apagada.
@@ -121,7 +121,7 @@ export function render(el) {
     a.addEventListener('ended', () => {
       addTime(a.duration || 0); addXP(list.length * 2); activity(); achievements(); save(true);
       list.forEach(it => answer({ ok: true, type: 'listen_pick', level: it.lv, skills: ['listen', 'speak'] }));
-      el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div style="font-size:48px">🎧</div><h2>Treino concluído</h2><p class="muted">${list.length} frases praticadas · +${list.length * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
+      el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${list.length} frases praticadas · +${list.length * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
       URL.revokeObjectURL(url);
     });
     if ('mediaSession' in navigator) {
@@ -146,7 +146,7 @@ export function render(el) {
     addTime((Date.now() - t0) / 1000);
     if (done) { addXP(done * 2); activity(); achievements(); }
     save(true);
-    el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div style="font-size:48px">🎧</div><h2>Treino concluído</h2><p class="muted">${done} frases praticadas · +${done * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
+    el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${done} frases praticadas · +${done * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
     done = 0;
   }
   el.addEventListener('click', e => {

@@ -1,5 +1,6 @@
 // Componentes de interface: avisos, janelas, confete, balão de tradução, anel e barra.
 import { esc } from '../core/util.js';
+import { icon, emoName } from './icons.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -12,7 +13,8 @@ export function toast(msg, { kind = '', ms = 3000, action = null, onAction = nul
   const el = document.createElement('div');
   el.className = 'toast ' + kind;
   el.setAttribute('role', 'status');
-  el.innerHTML = `${emoji ? `<span class="t-ic">${esc(emoji)}</span>` : ''}<span class="t-msg">${esc(msg)}</span>${action ? `<button class="t-act">${esc(action)}</button>` : ''}`;
+  const ic = emoji ? emoName(emoji, 'info') : kind === 'ok' ? 'check' : kind === 'bad' ? 'alert' : '';
+  el.innerHTML = `${ic ? `<span class="t-ic">${icon(ic, 'sm')}</span>` : ''}<span class="t-msg">${esc(msg)}</span>${action ? `<button class="t-act">${esc(action)}</button>` : ''}`;
   box.appendChild(el);
   let closed = false;
   const close = () => { if (closed) return; closed = true; el.classList.add('out'); setTimeout(() => el.remove(), 260); };

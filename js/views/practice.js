@@ -1,7 +1,7 @@
 // Praticar: todos os modos de treino.
 import { app, today } from '../state.js';
 import { dueList } from '../core/session.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { startReview, startDrill } from './run.js';
 import { aiPossible } from '../media/ai.js';
 
@@ -14,25 +14,25 @@ export function render(el) {
     <div class="grid2 md3">
       ${T('', 'c1', 'refresh', 'Revisão livre', due ? `${due} frases esperando você` : 'Reforce as frases mais fracas', 'review')}
       ${T('', 'c5', 'pen', 'Treino de escrita', 'Traduza digitando', 'type')}
-      ${T('#/games', 'c4', 'gamepad', 'Minijogos', 'Relâmpago, pares, caça ao erro e mais')}
-      ${T('#/themes', 'c6', 'sparkles', 'Vocabulário por tema', 'Música, séries, games, esportes e mais')}
+      ${T('#/games', 'c4', 'gamepad', 'Jogos', 'Tradução rápida, pares, identificação de erros e outros')}
+      ${T('#/themes', 'c6', 'sparkles', 'Vocabulário por tema', 'Música, séries, jogos, esportes e outros')}
     </div>
     <div class="sec-title"><h2>Fala e pronúncia</h2></div>
     <div class="grid2 md3">
       ${T('', 'c6', 'mic', 'Treino de fala', 'Leia em voz alta e receba nota', 'speak')}
-      ${T('#/pron', 'c2', 'wave', 'Sons difíceis', 'TH, R, vogais, finais e mais')}
-      ${T('#/pron/shadow', 'c8', 'repeat', 'Shadowing', 'Repita junto, frase por frase')}
-      ${T('#/pron/diary', 'c3', 'calendar', 'Diário de fala', 'Fale 1 minuto e veja sua evolução')}
+      ${T('#/pron', 'c2', 'wave', 'Sons difíceis', 'TH, R, vogais, finais de palavra e outros')}
+      ${T('#/pron/shadow', 'c8', 'repeat', 'Repetição guiada', 'Ouça uma frase e repita imitando o áudio')}
+      ${T('#/pron/diary', 'c3', 'calendar', 'Diário de fala', 'Grave 1 minuto de fala e acompanhe sua evolução')}
       ${T('#/talk', 'c1', 'chat', 'Conversas', 'Situações reais por voz')}
       ${T('#/free', 'c7', 'headphones', 'Mãos livres', 'Ouça e repita sem olhar a tela')}
-      ${aiPossible() ? T('#/ai', 'c3', 'sparkles', 'Parceiro IA', 'Converse à vontade (opcional, no PC)') : ''}
+      ${aiPossible() ? T('#/ai', 'c3', 'sparkles', 'Parceiro IA', 'Conversação livre (opcional, no computador)') : ''}
     </div>
     <div class="sec-title"><h2>Escuta, leitura e escrita</h2></div>
     <div class="grid2 md3">
       ${T('#/listen', 'c5', 'headphones', 'Escuta', 'Ditado, compreensão e velocidade')}
       ${T('#/read', 'c3', 'book', 'Leitura', 'Textos com tradução ao toque')}
       ${T('#/write', 'c4', 'pen', 'Escrita', 'Escreva e compare com o modelo')}
-      ${T('#/yt', 'c8', 'youtube', 'Com o que eu gosto', 'Aprenda com músicas e vídeos')}
+      ${T('#/yt', 'c8', 'youtube', 'Música e vídeos', 'Estude com músicas e vídeos')}
     </div>`;
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');

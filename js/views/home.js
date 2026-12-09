@@ -5,7 +5,7 @@ import { suggestPack } from './themes.js';
 import { dueList } from '../core/session.js';
 import { streakNow, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startPack } from './run.js';
 
@@ -19,7 +19,7 @@ export async function render(el) {
   const secs = s.stats.secs[d] || 0, goal = s.profile.goal * 60;
   const st = streakNow(s.streak, d);
   const h = new Date().getHours();
-  const greet = h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const greet = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
   const name = s.profile.name ? `, ${esc(s.profile.name)}` : '';
   const nCards = Object.keys(s.cards).length;
   const notices = [];
@@ -29,9 +29,9 @@ export async function render(el) {
 
   let heroTitle, heroSub, heroBtn, heroAct, heroBtn2 = '';
   if (step && step.type === 'boss') {
-    heroTitle = 'Hora do chefão!';
-    heroSub = `${esc(step.mod.boss.icon)} ${esc(step.mod.boss.name)} guarda o fim do módulo “${esc(step.mod.title)}”.`;
-    heroBtn = 'Enfrentar o chefão'; heroAct = 'boss';
+    heroTitle = 'Avaliação do módulo';
+    heroSub = `Você concluiu as lições de “${esc(step.mod.title)}”. Faça a avaliação para liberar o próximo módulo.`;
+    heroBtn = 'Iniciar avaliação'; heroAct = 'boss';
     heroBtn2 = due ? `<button class="btn ghost" type="button" data-act="review" style="color:#fff;border-color:rgba(255,255,255,.35)">Revisar antes</button>` : '';
   } else {
     heroTitle = 'Sessão do dia';
@@ -41,7 +41,7 @@ export async function render(el) {
     heroSub = parts.join(' · ');
     heroBtn = s.daily.session ? 'Praticar mais' : 'Começar'; heroAct = 'session';
   }
-  const resume = s.active ? `<div class="card row" style="margin-bottom:14px"><span style="font-size:26px">⏸️</span><div class="grow"><b>Você parou no meio</b><div class="small muted">${esc(s.active.title || 'Lição')}</div></div><button class="btn sm" type="button" data-act="discard">Descartar</button><button class="btn sm primary" type="button" data-act="resume">Continuar</button></div>` : '';
+  const resume = s.active ? `<div class="card row" style="margin-bottom:14px"><span class="mod-icon sm">${icon('pause')}</span><div class="grow"><b>Atividade em andamento</b><div class="small muted">${esc(s.active.title || 'Lição')}</div></div><button class="btn sm" type="button" data-act="discard">Descartar</button><button class="btn sm primary" type="button" data-act="resume">Continuar</button></div>` : '';
   const missions = s.missions.list.map(m => {
     const def = missionDef(m.id); if (!def) return '';
     const p = missionProgress(m, s.daily), done = s.daily.claimed.includes(m.id);
@@ -51,29 +51,29 @@ export async function render(el) {
   if (step && step.type === 'lesson') {
     const l = step.lesson, m = step.mod, learned = lessonLearned(s, l);
     nextCard = `<div class="sec-title"><h2>Continuar a trilha</h2><a class="link small" href="#/path">Ver trilha</a></div>
-      <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${esc(m.icon)}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
+      <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${glyph(m.icon, 'book')}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
   }
   el.innerHTML = `
     ${notices.join('')}
     ${resume}
-    <div class="row between" style="margin:6px 2px 14px"><div><h1>${greet}${name}!</h1><p class="muted">${st ? `🔥 ${st} ${st === 1 ? 'dia' : 'dias'} de ofensiva${s.streak.freezes ? ` · 🛡️ ${s.streak.freezes}` : ''}` : 'Estude hoje para começar sua ofensiva.'}</p></div></div>
+    <div class="row between" style="margin:6px 2px 14px"><div><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
     <div class="card hero stack">
       <div class="row"><div class="grow"><h2 style="font-size:24px">${heroTitle}</h2><p class="muted" style="margin-top:4px">${heroSub}</p></div>${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 70, w: 7 })}</div>
       <div class="small muted">${Math.floor(secs / 60)} de ${s.profile.goal} min hoje</div>
       <div class="row"><button class="btn white lg grow" type="button" data-act="${heroAct}">${heroBtn} ${icon('arrow', 'sm')}</button>${heroBtn2}</div>
     </div>
-    <div class="sec-title"><h2>Missões do dia</h2><span class="chip" title="Escudos protegem a ofensiva em um dia sem estudo">🛡️ ${s.streak.freezes}</span></div>
-    <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Complete as 3 para ganhar um escudo de ofensiva.</p></div>
+    <div class="sec-title"><h2>Metas do dia</h2><span class="chip" title="Proteções mantêm sua sequência em um dia sem estudo">${icon('shield', 'sm')} ${s.streak.freezes}</span></div>
+    <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Cumpra as 3 metas para ganhar uma proteção de sequência.</p></div>
     ${nextCard}
     <div id="foryou"></div>
-    <div class="sec-title"><h2>Praticar agora</h2><a class="link small" href="#/practice">Ver tudo</a></div>
+    <div class="sec-title"><h2>Praticar</h2><a class="link small" href="#/practice">Ver tudo</a></div>
     <div class="grid2 md3">
       <a class="tile" href="#/talk" style="text-decoration:none;color:inherit"><span class="t-ic c2">${icon('chat')}</span><b>Conversar</b><span>Situações reais por voz</span></a>
-      <a class="tile" href="#/pron" style="text-decoration:none;color:inherit"><span class="t-ic c6">${icon('mic')}</span><b>Pronúncia</b><span>Sons difíceis e shadowing</span></a>
+      <a class="tile" href="#/pron" style="text-decoration:none;color:inherit"><span class="t-ic c6">${icon('mic')}</span><b>Pronúncia</b><span>Sons difíceis e repetição guiada</span></a>
       <a class="tile" href="#/listen" style="text-decoration:none;color:inherit"><span class="t-ic c5">${icon('headphones')}</span><b>Escuta</b><span>Ditado e compreensão</span></a>
-      <a class="tile" href="#/games" style="text-decoration:none;color:inherit"><span class="t-ic c4">${icon('gamepad')}</span><b>Minijogos</b><span>Rápidos e viciantes</span></a>
+      <a class="tile" href="#/games" style="text-decoration:none;color:inherit"><span class="t-ic c4">${icon('gamepad')}</span><b>Jogos</b><span>Exercícios curtos e dinâmicos</span></a>
       <a class="tile" href="#/read" style="text-decoration:none;color:inherit"><span class="t-ic c3">${icon('book')}</span><b>Leitura</b><span>Toque e traduza</span></a>
-      <a class="tile" href="#/yt" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('youtube')}</span><b>Com o que eu gosto</b><span>Música e vídeos</span></a>
+      <a class="tile" href="#/yt" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('youtube')}</span><b>Música e vídeos</b><span>Estude com conteúdo real</span></a>
     </div>
     <div class="sec-title"><h2>Sua compreensão</h2></div>
     <div class="card" id="cov">${nCards ? '<p class="muted small">Calculando…</p>' : '<p class="muted">Aprenda suas primeiras frases e veja aqui quanto de uma conversa real você já entende.</p>'}</div>`;
@@ -99,7 +99,7 @@ export async function render(el) {
       if (!p || !box) return;
       const n = p.items.filter(i => s.cards[i.id]).length;
       box.innerHTML = `<div class="sec-title"><h2>Para você</h2><a class="link small" href="#/themes">Todos os temas</a></div>
-        <button class="card click row" type="button" data-act="pack" data-id="${p.id}"><span class="mod-icon">${esc(p.icon)}</span><div class="grow"><div class="tiny muted">Do jeito que você curte · ${p.level}</div><b>${esc(p.title)}</b><div class="small muted">${n ? `${n} de ${p.items.length} frases aprendidas` : `${p.items.length} frases do mundo real sobre o tema`}</div></div>${icon('right')}</button>`;
+        <button class="card click row" type="button" data-act="pack" data-id="${p.id}"><span class="mod-icon">${glyph(p.icon, 'sparkles')}</span><div class="grow"><div class="tiny muted">Recomendado para você · ${p.level}</div><b>${esc(p.title)}</b><div class="small muted">${n ? `${n} de ${p.items.length} frases aprendidas` : `${p.items.length} frases sobre o tema`}</div></div>${icon('right')}</button>`;
     }).catch(() => {});
   }
   if (nCards) {

@@ -4,7 +4,7 @@ import { C, userItems } from '../content.js';
 import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
 import { dailyMissions } from '../core/gamify.js';
 import { esc, fmtDay } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji, emoName } from '../ui/icons.js';
 import { toast, modal, confirmBox, downloadText } from '../ui/dom.js';
 import { mountSpeak } from '../ui/widgets.js';
 import { availableAccents, say, hasTTS } from '../media/tts.js';
@@ -25,7 +25,7 @@ export function render(el) {
   const micOn = (s.ui.micOffUntil || 0) < Date.now();
   const micStatus = voice.denied ? 'Bloqueado pelo navegador' : voice.recognition ? 'Reconhecimento de voz disponível' : voice.canRecord ? 'Modo gravação (sem reconhecimento neste navegador)' : 'Nenhum microfone disponível';
   const pre = app.store.preRestore();
-  const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho. ✅</p>'
+  const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho.</p>'
     : isIOS() ? '<p class="small">No iPhone/iPad: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.</p>'
       : `<p class="small">No Android ou no computador, use o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>${app.installPrompt ? '<button class="btn sm primary" type="button" data-act="install">Instalar agora</button>' : ''}`;
   const user = cloudUser();
@@ -45,7 +45,7 @@ export function render(el) {
     <section class="card stack"><h3>Perfil</h3>
       <div class="field"><label for="nm">Nome</label><input class="input" id="nm" maxlength="30" value="${esc(s.profile.name)}" placeholder="Seu nome ou apelido"></div>
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
-      <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${e} ${t}</button>`).join('')}</div></div>
+      <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${t}</button>`).join('')}</div></div>
     </section>
     <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
     <section class="card"><h3>Som e voz</h3>
@@ -104,7 +104,7 @@ export function render(el) {
       const ok = await cloudPush();
       a.disabled = false;
       el.querySelector('#syncst').textContent = syncTxt();
-      toast(ok ? 'Progresso salvo na sua conta.' : 'Sem conexão agora. Tento de novo sozinho.', { emoji: ok ? '☁️' : '⚠️', kind: ok ? 'ok' : 'bad' });
+      toast(ok ? 'Progresso salvo na sua conta.' : 'Sem conexão no momento. Uma nova tentativa será feita automaticamente.', { emoji: ok ? '☁️' : '⚠️', kind: ok ? 'ok' : 'bad' });
     }
     if (act === 'newpass' && user) {
       try { await sendReset(user.email); toast(`Enviamos um link para ${user.email} criar uma senha nova.`, { emoji: '✉️', kind: 'ok', ms: 5000 }); }
@@ -168,7 +168,7 @@ export function render(el) {
       return commit();
     }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
-    if (t.dataset.sel === 'stt') { st.stt = t.value; commit(); toast(t.value === 'local' ? 'Vou usar o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Vou usar o reconhecimento do navegador.' : 'Vou escolher o melhor reconhecimento automaticamente.', { emoji: '🎤' }); }
+    if (t.dataset.sel === 'stt') { st.stt = t.value; commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
     if (t.dataset.act === 'import') {
       const f = t.files && t.files[0];
       if (!f) return;

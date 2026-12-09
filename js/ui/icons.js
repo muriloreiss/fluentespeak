@@ -54,8 +54,85 @@ const P = {
   bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
   mirror: '<circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M8 22h8"/>',
   calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
-  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
+  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+  flag: '<path d="M4 22V4"/><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+  briefcase: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  film: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>',
+  utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+  steth: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+  building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+  grad: '<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  brain: '<path d="M12 5a3 3 0 1 0-6 .1 4 4 0 0 0-2.5 5.8A4 4 0 0 0 6 18a4 4 0 0 0 6 1z"/><path d="M12 5a3 3 0 1 1 6 .1 4 4 0 0 1 2.5 5.8A4 4 0 0 1 18 18a4 4 0 0 1-6 1z"/><path d="M12 5v14"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  puzzle: '<path d="M19.4 14.2c-.4.4-.9.6-1.4.4a2 2 0 1 0 0 3.8c.5-.2 1 0 1.4.4l.6.6V20a2 2 0 0 1-2 2h-2.6l-.6-.6c-.4-.4-.6-.9-.4-1.4a2 2 0 1 0-3.8 0c.2.5 0 1-.4 1.4l-.6.6H6a2 2 0 0 1-2-2v-2.6l.6-.6c.4-.4.9-.6 1.4-.4a2 2 0 1 0 0-3.8c-.5.2-1 0-1.4-.4L4 11.6V9a2 2 0 0 1 2-2h2.6l.6-.6c.4-.4.6-.9.4-1.4a2 2 0 1 1 3.8 0c-.2.5 0 1 .4 1.4l.6.6H17a2 2 0 0 1 2 2v2.6z"/>',
+  ear: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+  type: '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+  smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',
+  save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
+  clipboard: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+  feather: '<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+  monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+  trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  pkg: '<path d="m7.5 4.3 9 5.2"/><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  shirt: '<path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-8h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>',
+  hourglass: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  quote: '<path d="M3 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2H4c-1.3 0-2 .8-2 2v6c0 1.3.8 2 2 2h3c0 4-3 6-4 6z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2h-4c-1.3 0-2 .8-2 2v6c0 1.3.8 2 2 2h3c0 4-3 6-4 6z"/>',
+  flask: '<path d="M9 3h6"/><path d="M10 3v6.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7 15h10"/>',
+  tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  drum: '<ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v8c0 2.2 4 4 9 4s9-1.8 9-4V8"/>',
+  up: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
+  down: '<path d="M7 7l10 10"/><path d="M17 7v10H7"/>',
+  mask: '<path d="M2 12a10 10 0 0 0 20 0V4c-3 1-6 1.5-10 1.5S5 5 2 4z"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M9 15c1.5 1.3 4.5 1.3 6 0"/>',
+  dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.7 21.5a2 2 0 1 1-2.8-2.8l-1.8 1.8a2 2 0 1 1-2.8-2.8l6.4-6.4a2 2 0 1 1 2.8 2.8l-1.8 1.8a2 2 0 1 1 2.8 2.8z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.4 12.8a2 2 0 1 1-2.8-2.8l1.8-1.8a2 2 0 1 1-2.8-2.8l2.8-2.8a2 2 0 1 1 2.8 2.8l1.8-1.8a2 2 0 1 1 2.8 2.8z"/>'
 };
 export function icon(name, cls = '') {
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.info}</svg>`;
 }
+
+// Os conteúdos trazem emojis; na tela eles viram ícones do mesmo estilo do app.
+const EMO = {
+  '👋': 'users', '👾': 'award', '👨‍👩‍👧': 'users', '👑': 'crown', '🏠': 'home', '🏗️': 'building', '⏰': 'clock', '⏱️': 'clock', '🔁': 'repeat',
+  '🕵️': 'search', '🛒': 'cart', '👩‍🍳': 'utensils', '🎯': 'target', '🌦️': 'cloud', '⏪': 'undo', '🦖': 'hourglass', '📖': 'book', '📜': 'quote',
+  '📅': 'calendar', '🔮': 'sparkles', '⚖️': 'scale', '🧑‍⚖️': 'scale', '✈️': 'plane', '🧭': 'compass', '📌': 'pin', '👮': 'shield', '🗺️': 'map',
+  '🧳': 'briefcase', '🩺': 'steth', '👩‍⚕️': 'steth', '🔗': 'link', '🧶': 'link', '🎬': 'film', '⏳': 'hourglass', '⌛': 'hourglass', '🤔': 'bulb',
+  '🦁': 'shield', '🗣️': 'chat', '🤫': 'micoff', '👷': 'tool', '🧩': 'puzzle', '🧙': 'sparkles', '💬': 'chat', '🎙️': 'mic', '💼': 'briefcase',
+  '👩‍💼': 'briefcase', '🕰️': 'clock', '🔀': 'repeat', '🌀': 'wind', '🔍': 'search', '⚙️': 'gear', '🏛️': 'building', '🧠': 'brain', '🧙‍♂️': 'sparkles',
+  '🎭': 'mask', '📧': 'mail', '🧱': 'blocks', '😈': 'mask', '🪶': 'feather', '🕊️': 'feather', '🦉': 'moon', '🎩': 'award', '🦈': 'trend',
+  '🛹': 'zap', '😎': 'smile', '🧬': 'flask', '⚗️': 'flask', '🎓': 'grad', '🔬': 'flask', '📚': 'book', '🖋️': 'pen', '😏': 'smile', '🤡': 'mask',
+  '🛠️': 'tool', '🌈': 'sparkles', '🌍': 'globe', '🏆': 'trophy', '🎵': 'music', '🎸': 'music', '🍿': 'film', '🎮': 'gamepad', '🕹️': 'gamepad',
+  '⚽': 'target', '📈': 'trend', '💻': 'monitor', '📱': 'phone', '🍕': 'utensils', '🍲': 'utensils', '🍝': 'utensils', '🏨': 'building',
+  '👕': 'shirt', '🏢': 'building', '📦': 'pkg', '🗳️': 'scale', '🍻': 'coffee', '🤝': 'users', '☕': 'coffee', '👅': 'wave', '👄': 'wave',
+  '💨': 'wind', '🐑': 'ear', '🌙': 'moon', '😮': 'wave', '✋': 'stop', '⏮️': 'undo', '🐍': 'wave', '🥛': 'coffee', '👃': 'wind', '😐': 'smile',
+  '🥁': 'drum', '↗': 'up', '↘': 'down', '🌱': 'leaf', '📘': 'book', '💯': 'check', '🔥': 'flame', '🏅': 'award', '💎': 'star', '⚡': 'zap',
+  '🌩️': 'zap', '🌟': 'star', '🌌': 'globe', '⚔️': 'shield', '🐉': 'crown', '☄️': 'flame', '🎤': 'mic', '🥇': 'award', '✍️': 'pen', '🪞': 'repeat',
+  '▶️': 'play', '🐓': 'sun', '🔄': 'refresh', '🥉': 'award', '🥈': 'award', '🎖️': 'award', '🃏': 'blocks', '✏️': 'pen', '🔎': 'search',
+  '👂': 'ear', '🔤': 'type', '✅': 'check', '❌': 'x', '🚀': 'rocket', '💪': 'dumbbell', '🙂': 'smile', '💡': 'bulb', '⚠️': 'alert',
+  '☁️': 'cloud', '✉️': 'mail', '💾': 'save', '📋': 'clipboard', '↩️': 'undo', '🗑️': 'trash', '🎧': 'headphones', '🐢': 'gauge', '🎉': 'sparkles',
+  'ℹ️': 'info', '✨': 'sparkles', '⭐': 'star', '🛡️': 'shield', '🔒': 'lock', '🔇': 'micoff', '💥': 'zap', '⏸️': 'pause'
+};
+const EMO_RX = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?)*/gu;
+const EMO_N = Object.fromEntries(Object.entries(EMO).map(([k, v]) => [k.replace(/️/g, ''), v]));
+export const emoName = (e, fallback = 'sparkles') => EMO_N[String(e || '').trim().replace(/️/g, '')] || fallback;
+// Ícone a partir de um emoji do conteúdo.
+export const glyph = (e, fallback = 'sparkles', cls = '') => icon(emoName(e, fallback), cls);
+// Remove emojis de um texto (para títulos que vêm com emoji na frente).
+export const noEmoji = s => String(s || '').replace(EMO_RX, '').replace(/\s{2,}/g, ' ').trim();

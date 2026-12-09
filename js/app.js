@@ -66,7 +66,7 @@ export function refreshTop() {
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>
-    <span class="stat fire ${st ? '' : 'off'}" title="Ofensiva: ${st} dia(s)">${icon('flame')}${st}</span>
+    <span class="stat fire ${st ? '' : 'off'}" title="Sequência: ${st} dia(s) seguidos de estudo">${icon('flame')}${st}</span>
     <span class="stat xp" title="Nível ${lv.level} · ${s.xp.total} XP">${icon('star')}${lv.level}</span>
     <button class="icon-btn" type="button" data-act="theme" aria-label="${dark ? 'Usar tema claro' : 'Usar tema escuro'}" title="${dark ? 'Tema claro' : 'Tema escuro'}">${icon(dark ? 'sun' : 'moon')}</button>`;
 }
@@ -112,7 +112,7 @@ async function route() {
 }
 function showError() {
   document.body.classList.remove('full');
-  document.getElementById('view').innerHTML = `<div class="empty stack" style="align-items:center"><div style="font-size:48px">🛠️</div>
+  document.getElementById('view').innerHTML = `<div class="empty stack" style="align-items:center"><div class="big-ic">${icon('tool')}</div>
     <h2>Ops! Algo deu errado nesta tela.</h2><p class="muted">Seu progresso está salvo. Tente de novo ou volte ao início.</p>
     <div class="row"><a class="btn" href="#/home">Início</a><button class="btn primary" type="button" onclick="location.reload()">Recarregar</button></div></div>`;
 }
@@ -126,7 +126,7 @@ let lastFriendly = 0;
 function friendly() {
   if (Date.now() - lastFriendly < 5000) return;
   lastFriendly = Date.now();
-  toast('Ops, algo deu errado, mas seu progresso está salvo.', { kind: 'bad', emoji: '⚠️' });
+  toast('Ocorreu um erro inesperado, mas seu progresso está salvo.', { kind: 'bad', emoji: '⚠️' });
 }
 const benign = r => r && /AbortError|NotAllowedError|NotSupportedError|interrupted|The play\(\) request/.test(String(r.name || '') + String(r.message || r));
 window.addEventListener('error', e => { if (benign(e.error || e.message) || /ResizeObserver/.test(e.message || '')) return; report(e.error || e.message); friendly(); });
@@ -270,12 +270,12 @@ function registerSW() {
 function bindEvents() {
   on('levelup', L => { sfx.level(); confetti(90); toast(`Você chegou ao nível ${L}!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
   on('achievement', a => { sfx.unlock(); toast(`Conquista: ${a.t}`, { emoji: a.ic, kind: 'ok', ms: 4000 }); });
-  on('mission', m => { const d = missionDef(m.id); toast(`Missão cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
-  on('allmissions', () => toast('Todas as missões de hoje! Você ganhou um escudo de ofensiva.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));
+  on('mission', m => { const d = missionDef(m.id); toast(`Meta cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
+  on('allmissions', () => toast('Todas as metas de hoje foram cumpridas. Você ganhou uma proteção de sequência.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));
   on('streak', r => {
     refreshTop();
-    if (r.used) toast(`Seu escudo protegeu a ofensiva! ${r.count} dias.`, { emoji: '🛡️' });
-    else if (r.count > 1) toast(`Ofensiva de ${r.count} dias!`, { emoji: '🔥' });
+    if (r.used) toast(`Sua proteção manteve a sequência: ${r.count} dias.`, { emoji: '🛡️' });
+    else if (r.count > 1) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
   });
   on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Ajustes.', { kind: 'bad', ms: 6000 }));
   on('saved', () => { diskSave(false); cloudSoon(); });
@@ -327,7 +327,7 @@ async function boot() {
   await route();
   loadDict().catch(() => {});
   registerSW();
-  if (app.from === 'backup') toast('Recuperei seu progresso da cópia de segurança automática.', { emoji: '💾', ms: 5000 });
+  if (app.from === 'backup') toast('Seu progresso foi recuperado da cópia de segurança automática.', { emoji: '💾', ms: 5000 });
   if (app.memoryOnly) toast('Este navegador está bloqueando o armazenamento (modo anônimo?). O progresso não ficará salvo.', { kind: 'bad', ms: 8000 });
 }
 boot();

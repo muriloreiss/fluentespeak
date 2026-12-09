@@ -2,7 +2,7 @@
 import { app } from '../state.js';
 import { signIn, signUp, sendReset } from '../cloud.js';
 import { esc } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { afterLogin } from '../app.js';
 
 export const meta = { full: true };

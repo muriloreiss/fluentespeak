@@ -3,7 +3,7 @@ import { app, save, today, addXP, addTime, answer, grade, bump, achievements, ac
 import { loadDict, loadFreq, userItems } from '../content.js';
 import { esc, uid } from '../core/util.js';
 import { words, lookup } from '../core/text.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, confirmBox, modal } from '../ui/dom.js';
 import { sent, mountSpeak } from '../ui/widgets.js';
 import { stopSpeech } from '../media/tts.js';
@@ -42,7 +42,7 @@ function list(el) {
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
     <div class="page-head"><h1>Aprender com o que eu gosto</h1><p>Cole o link de uma música, série ou vídeo do YouTube e a letra ou transcrição em inglês. O app guia você em 5 passos.</p></div>
     <a class="btn primary lg block" href="#/yt/new">${icon('plus', 'sm')} Novo vídeo</a>
-    ${ps.length ? `<div class="sec-title"><h2>Seus vídeos</h2></div><div class="list">${ps.map(p => `<a class="li click" href="#/yt/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">${p.done ? '✅' : '▶️'}</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${p.lines.length} linhas · ${p.lines.some(l => l.t != null) ? 'sincronizado' : 'sem sincronizar'}${p.lines.some(l => l.pt) ? ' · com tradução' : ''}</div></div>${icon('right')}</a>`).join('')}</div>` : '<div class="card" style="margin-top:16px"><p class="muted">Dica: procure a letra da música (ou a legenda do vídeo) em inglês, copie e cole aqui. Se encontrar a tradução, cole também: o app alinha linha por linha.</p></div>'}`;
+    ${ps.length ? `<div class="sec-title"><h2>Seus vídeos</h2></div><div class="list">${ps.map(p => `<a class="li click" href="#/yt/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon(p.done ? 'check' : 'play')}</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${p.lines.length} linhas · ${p.lines.some(l => l.t != null) ? 'sincronizado' : 'sem sincronizar'}${p.lines.some(l => l.pt) ? ' · com tradução' : ''}</div></div>${icon('right')}</a>`).join('')}</div>` : '<div class="card" style="margin-top:16px"><p class="muted">Dica: procure a letra da música (ou a legenda do vídeo) em inglês, copie e cole aqui. Se encontrar a tradução, cole também: o app alinha linha por linha.</p></div>'}`;
 }
 
 function form(el) {
@@ -111,7 +111,7 @@ function project(el, p, step) {
         if (rk > 150 && !seen.has(r.lemma)) seen.set(r.lemma, { w: r.lemma, pt: r.pt, rk });
       }
       const key = [...seen.values()].sort((a, b) => b.rk - a.rk).slice(0, 12);
-      body.innerHTML = `<div class="card stack"><h3>1. Entenda o contexto</h3><p class="small muted">Assista uma vez só curtindo. Antes, veja as palavras-chave e tente adivinhar do que se trata.</p>
+      body.innerHTML = `<div class="card stack"><h3>1. Entenda o contexto</h3><p class="small muted">Assista uma vez sem pausas, apenas para entender a ideia geral. Antes, veja as palavras-chave e tente adivinhar do que se trata.</p>
         ${key.length ? `<div class="list">${key.map(x => `<div class="li"><button class="say-btn sm" type="button" data-say="${esc(x.w)}" aria-label="Ouvir">${icon('vol', 'sm')}</button><div class="grow"><b>${esc(x.w)}</b><div class="sub">${esc(x.pt)}</div></div></div>`).join('')}</div>` : '<p class="small">O vocabulário deste texto é bem básico. Ótimo para começar!</p>'}
         <a class="btn primary block" href="#/yt/${p.id}/sync">Próximo passo ${icon('arrow', 'sm')}</a></div>`;
     }).catch(() => { body.innerHTML = '<div class="card"><p class="muted">Não consegui carregar o dicionário agora.</p></div>'; });
@@ -185,7 +185,7 @@ function project(el, p, step) {
       if (first) s.stats.yt++;
       addXP(30); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
       const withPt = p.lines.filter(l => l.pt).length;
-      body.innerHTML = `<div class="card center stack" style="align-items:center"><div style="font-size:48px">🎤</div><h2>Vídeo concluído!</h2><p class="muted">+30 XP</p>
+      body.innerHTML = `<div class="card center stack" style="align-items:center"><div class="big-ic">${icon('award')}</div><h2>Vídeo concluído!</h2><p class="muted">+30 XP</p>
         ${withPt ? `<button class="btn" type="button" data-addrev>Adicionar as ${withPt} linhas traduzidas à revisão</button>` : '<p class="small muted">Adicione traduções no passo 4 para poder revisar estas frases depois.</p>'}<a class="btn primary" href="#/yt">Meus vídeos</a></div>`;
       return;
     }

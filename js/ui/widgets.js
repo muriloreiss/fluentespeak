@@ -1,6 +1,6 @@
 // Peças reutilizáveis: frase tocável, botão de áudio, blocos de gramática e o fluxo de fala.
 import { esc, md } from '../core/util.js';
-import { tokens } from '../core/text.js';
+import { tokens, words } from '../core/text.js';
 import { scoreSpeech, wordClass } from '../core/scoring.js';
 import { voice } from '../media/voice.js';
 import { say } from '../media/tts.js';
@@ -55,15 +55,16 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     mic.classList.add('on');
     status('Ouvindo… toque de novo para terminar');
     live(''); res('');
-    handle = voice.listen({ onInterim: t => live(t), maxMs: 9000, onStatus: t => status(t) });
+    const nw = Math.max(...targets.map(x => words(x).length));
+    handle = voice.listen({ onInterim: t => live(t), maxMs: Math.min(20000, Math.max(9000, 4000 + nw * 700)), expectWords: nw, onStatus: t => status(t) });
     const r = await handle.promise;
     handle = null; busy = false;
     mic.classList.remove('on');
     if (finished) return;
     if (r.ok) return evaluate(r.alts);
-    if (r.error === 'no-speech' || r.error === 'aborted') return status('Não ouvi nada. Toque e fale de novo, perto do microfone.');
+    if (r.error === 'no-speech' || r.error === 'aborted') return status('Nenhuma fala foi detectada. Toque no microfone e fale novamente, mais perto do aparelho.');
     if (r.error === 'denied') return blocked();
-    if (r.error === 'switch') return status(voice.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone de novo: vou usar o reconhecimento no próprio aparelho.' : 'O reconhecimento de voz não respondeu (sem internet?). Toque no microfone para usar o modo gravação.');
+    if (r.error === 'switch') return status(voice.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone novamente para usar o reconhecimento do próprio aparelho.' : 'O reconhecimento de voz não respondeu (verifique a internet). Toque no microfone para usar o modo de gravação.');
     if (r.error === 'selfcheck' && r.rec) return selfCheck(r.rec);
     return noMic();
   }
@@ -74,8 +75,8 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     live('');
     res(`${scoredWords(best.words)}${scorePill(best.score)}`);
     if (best.score >= passAt) { status(best.score >= 90 ? 'Excelente pronúncia!' : 'Muito bem!'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }
-    if (tries >= maxTries) { status('Vamos praticar mais essa frase.'); return finish({ ok: false, score: best.score, words: best.words, heard: best.heard }); }
-    status(`Quase! Ouça de novo e repita. Você disse: "${best.heard}"`);
+    if (tries >= maxTries) { status('Esta frase voltará nas próximas revisões.'); return finish({ ok: false, score: best.score, words: best.words, heard: best.heard }); }
+    status(`Quase lá. Ouça novamente e repita. Foi entendido: "${best.heard}"`);
     say(targets[0], { rate: 0.85 });
   }
   function selfCheck(rec) {
@@ -96,8 +97,8 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     q('res').querySelector('[data-k="cont"]').addEventListener('click', () => (onSkip ? onSkip() : finish({ ok: true, skipped: true })));
   }
   function noMic() {
-    status('Não encontrei um microfone. Ouça e repita em voz alta:');
-    res(`<div class="row wrap" style="justify-content:center">${sayBtn(model || targets[0], { sm: true })}<button class="btn sm ok" type="button" data-k="did">Repeti!</button></div>`);
+    status('Nenhum microfone foi encontrado. Ouça e repita em voz alta:');
+    res(`<div class="row wrap" style="justify-content:center">${sayBtn(model || targets[0], { sm: true })}<button class="btn sm ok" type="button" data-k="did">Já repeti</button></div>`);
     q('res').querySelector('[data-k="did"]').addEventListener('click', () => finish({ ok: true, self: true, score: null }));
   }
   mic.addEventListener('click', go);

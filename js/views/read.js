@@ -3,7 +3,7 @@ import { app, save, today, addXP, answer, addTime, bump, grade, achievements, ac
 import { extra, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
 import { esc, shuffle } from '../core/util.js';
-import { icon } from '../ui/icons.js';
+import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast } from '../ui/dom.js';
 import { sent } from '../ui/widgets.js';
 import { say, stopSpeech } from '../media/tts.js';
@@ -24,7 +24,7 @@ function list(el, texts) {
     ${LEVELS.map(L => [L, texts.filter(t => t.level === L)]).filter(([, a]) => a.length).map(([L, ts]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ts.map(t => {
       const done = s.done.reads[t.id];
       const n = t.paras.reduce((a, p) => a + p.length, 0);
-      return `<a class="li click" href="#/read/${t.id}" style="text-decoration:none;color:inherit"><span class="emo">📖</span><div class="grow"><b>${esc(t.title)}</b><div class="sub">${n} frases · ${t.q.length} perguntas${done ? ` · ${done.score}/${t.q.length} acertos` : ''}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
+      return `<a class="li click" href="#/read/${t.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('book')}</span><div class="grow"><b>${esc(t.title)}</b><div class="sub">${n} frases · ${t.q.length} perguntas${done ? ` · ${done.score}/${t.q.length} acertos` : ''}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
     }).join('')}</div>`).join('')}`;
 }
 
@@ -58,7 +58,7 @@ function reader(el, r) {
     addTime((Date.now() - t0) / 1000);
     achievements(); save(true);
     sfx.done();
-    qBox.innerHTML = `<div class="card center stack" style="align-items:center"><div style="font-size:44px">${score === r.q.length ? '🏆' : '📚'}</div><h2>${score} de ${r.q.length} certas</h2><p class="muted">+${20 + score * 5} XP${first ? ' · texto concluído' : ''}</p>
+    qBox.innerHTML = `<div class="card center stack" style="align-items:center"><div class="big-ic">${icon(score === r.q.length ? 'trophy' : 'book')}</div><h2>${score} de ${r.q.length} certas</h2><p class="muted">+${20 + score * 5} XP${first ? ' · texto concluído' : ''}</p>
       ${touched.size ? `<button class="btn" type="button" data-add>Adicionar à revisão as ${touched.size} frases em que você consultou palavras</button>` : ''}<a class="btn primary" href="#/read">Outros textos</a></div>`;
   };
   el.addEventListener('click', async e => {
