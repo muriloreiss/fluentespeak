@@ -15,7 +15,7 @@ if (-not (Test-Path $exe)) {
 $env:OLLAMA_ORIGINS = 'https://*.github.io'
 $ok = $false
 for ($i = 0; $i -lt 30 -and -not $ok; $i++) {
-  try { Invoke-WebRequest 'http://localhost:11434/api/tags' -UseBasicParsing -TimeoutSec 2 | Out-Null; $ok = $true } catch { if ($i -eq 0) { Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden }; Start-Sleep 2 }
+  try { Invoke-WebRequest 'http://127.0.0.1:11434/api/tags' -UseBasicParsing -TimeoutSec 2 | Out-Null; $ok = $true } catch { if ($i -eq 0) { Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden }; Start-Sleep 2 }
 }
 if (-not $ok) { Write-Host 'Não consegui iniciar o Ollama. Abra o Ollama pelo menu Iniciar e rode este script de novo.'; exit 1 }
 Write-Host "Baixando o modelo $modelo (cerca de 3 GB)..."

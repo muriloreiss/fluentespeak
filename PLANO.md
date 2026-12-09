@@ -93,23 +93,23 @@ Extras por nível: conversas (restaurante, aeroporto, hotel, direções, médico
 - [x] Validação + testes unitários + e2e completo (Chromium e WebKit) + commit
 
 ### Publicação + LEIA-ME
-- [ ] Reconhecimento offline (Whisper) para iPhone e navegadores sem Web Speech
-- [ ] Script de publicação no GitHub Pages + guia passo a passo
-- [ ] LEIA-ME.md completo
-- [ ] Testes WebKit (Safari) + commit
+- [x] Reconhecimento offline (Whisper) para iPhone e navegadores sem Web Speech
+- [x] Script de publicação no GitHub Pages + guia passo a passo
+- [x] LEIA-ME.md completo
+- [x] Testes WebKit (Safari) + commit
 
 ### Fase 2 — vozes neurais
-- [ ] Kokoro (EUA/Reino Unido) + vozes extras para sotaques; gerar MP3 de todas as frases
-- [ ] Espelho de pronúncia com curva de entonação
-- [ ] Mãos livres em faixa contínua (tela apagada)
-- [ ] Testes + commit
+- [x] Kokoro (EUA/Reino Unido + voz em português); MP3 gerados por script local (tools/gen-audio.py)
+- [x] Espelho de pronúncia com curva de entonação
+- [x] Mãos livres em faixa contínua (tela apagada)
+- [x] Testes + commit
 
 ### Fase 4 — conteúdo B2 → C2
-- [ ] B2, C1, C2 (24 módulos) + extras
-- [ ] Áudios do novo conteúdo
-- [ ] Validação + testes + commit
+- [x] B2, C1, C2 (24 módulos, 1.152 frases) + extras (4 conversas, 6 leituras, 6 escutas, 6 redações, 24 erros)
+- [ ] Áudios do novo conteúdo (script rodando no PC; frases sem áudio usam a voz do aparelho)
+- [x] Validação + testes + commit
 
 ### IA local (opcional)
-- [ ] Ollama + modelo adequado à GTX 1660 Super (6 GB)
-- [ ] Parceiro de conversa e corretor de redação (só aparece quando conectado)
+- [x] Ollama + gemma3:4b (cabe nos 6 GB da GTX 1660 Super) — tools/instalar-ollama.ps1
+- [x] Parceiro de conversa e corretor de redação (no PC; explica como ativar quando o Ollama não está ligado)
 - [ ] Revisão final, LEIA-ME atualizado, commit

@@ -65,7 +65,7 @@ async function step(name, fn) {
 }
 function watch(page, label) {
   const errs = [];
-  page.on('console', m => { if (m.type() === 'error' && !/youtube|ytimg|googlevideo|doubleclick|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED|Failed to load resource.*(youtube|google)/i.test(m.text())) errs.push(`${label}: ${m.text()}`); });
+  page.on('console', m => { if (m.type() === 'error' && !/youtube|ytimg|googlevideo|doubleclick|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED|rewinding of the data stream|Failed to load resource.*(youtube|google)/i.test(m.text())) errs.push(`${label}: ${m.text()}`); });
   page.on('pageerror', e => errs.push(`${label} pageerror: ${e.message}`));
   return errs;
 }

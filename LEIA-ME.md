@@ -82,6 +82,15 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
   3. **Gravar e se autoavaliar**: se nada disso estiver disponível, você grava, ouve a si mesmo e o modelo, e diz como foi.
 - **Microfone bloqueado?** Toque no cadeado ao lado do endereço (computador) ou em **Ajustes do aparelho → Safari/Chrome → Microfone** e permita. Sem microfone, os exercícios de fala viram exercícios de escuta: nada trava.
 
+### Parceiro IA (opcional, só no computador)
+
+Em **Praticar → Parceiro IA** você conversa à vontade em inglês (escrevendo ou falando) e recebe dicas de correção, ou cola um texto para a IA corrigir. Tudo roda no seu próprio computador, de graça e sem internet, usando o **Ollama**.
+
+- Para ativar: na pasta `tools`, clique com o botão direito em **instalar-ollama.ps1** → **Executar com o PowerShell**. Ele instala o Ollama e baixa o modelo `gemma3:4b` (uns 3 GB).
+- Precisa de um PC com pelo menos 8 GB de memória (ideal: placa de vídeo com 6 GB).
+- Se o Ollama estiver desligado, a tela explica como ligar. O resto do app funciona igualzinho sem ele.
+- Respostas de IA podem conter erros: em caso de dúvida, confie no conteúdo do curso.
+
 ## 7. Problemas comuns
 
 | Problema | Solução |
