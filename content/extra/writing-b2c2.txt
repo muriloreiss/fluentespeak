@@ -1,0 +1,29 @@
+@write w-b2-01 | B2 | Uma decisão difícil | Conte uma decisão difícil que você tomou e o que teria acontecido se tivesse escolhido diferente (6 a 8 frases).
+use: had never; If I had; I would have; Looking back
+model: A few years ago, I had to decide whether to change careers. I had never worked in technology, and I was afraid of failing. In the end, I took an online course and applied for a junior position. If I had stayed in my old job, I would have been more comfortable, but I wouldn't have grown so much. Looking back, it was the best decision I've ever made.
+modelpt: Há alguns anos, tive que decidir se mudaria de carreira. Eu nunca tinha trabalhado com tecnologia e tinha medo de fracassar. No fim, fiz um curso online e me candidatei a uma vaga júnior. Se eu tivesse ficado no meu emprego antigo, estaria mais confortável, mas não teria crescido tanto. Olhando para trás, foi a melhor decisão que já tomei.
+
+@write w-b2-02 | B2 | E-mail profissional | Escreva um e-mail para um cliente pedindo uma reunião para discutir um atraso no projeto.
+use: I hope this email finds you well; I'm writing to; Could we; Looking forward to
+model: Dear Mr. Carter, I hope this email finds you well. I'm writing to update you on the project. Unfortunately, we are about two weeks behind schedule because of a problem with a supplier. Could we schedule a call this week to discuss a new timeline? Looking forward to hearing from you. Kind regards, Ana.
+modelpt: Prezado Sr. Carter, espero que esteja tudo bem. Escrevo para atualizá-lo sobre o projeto. Infelizmente, estamos cerca de duas semanas atrasados por causa de um problema com um fornecedor. Poderíamos marcar uma ligação esta semana para discutir um novo cronograma? Aguardo o seu retorno. Atenciosamente, Ana
+
+@write w-c1-01 | C1 | Prós e contras | Escreva um texto curto sobre as vantagens e desvantagens das redes sociais, com uma conclusão equilibrada.
+use: On the one hand; On the other hand; Admittedly; All in all
+model: Social media has transformed the way we communicate. On the one hand, it allows us to stay in touch with friends and discover new ideas. On the other hand, it can be addictive and harmful to our mental health. Admittedly, the problem is not the technology itself, but how we use it. All in all, social media is a useful tool, provided that we use it consciously.
+modelpt: As redes sociais transformaram o jeito como nos comunicamos. Por um lado, elas nos permitem manter contato com amigos e descobrir ideias novas. Por outro lado, podem viciar e fazer mal à nossa saúde mental. É verdade que o problema não é a tecnologia em si, mas como a usamos. No geral, as redes sociais são uma ferramenta útil, desde que as usemos com consciência.
+
+@write w-c1-02 | C1 | Reclamação formal | Escreva uma reclamação formal para uma empresa aérea que perdeu a sua bagagem.
+use: I wish to complain about; I would appreciate it if; I trust; Otherwise
+model: Dear Sir or Madam, I wish to complain about the loss of my luggage on flight 304 from Lisbon. Despite several calls, I have received no information for over a week. I would appreciate it if you could locate my suitcase urgently and reimburse my expenses. I trust this matter will be resolved promptly. Otherwise, I will have to take further action. Yours faithfully, Pedro Santos.
+modelpt: Prezados senhores, gostaria de reclamar da perda da minha bagagem no voo 304 vindo de Lisboa. Apesar de várias ligações, não recebi nenhuma informação há mais de uma semana. Agradeceria se pudessem localizar a minha mala com urgência e reembolsar as minhas despesas. Confio que este assunto será resolvido rapidamente. Caso contrário, terei que tomar outras providências. Atenciosamente, Pedro Santos
+
+@write w-c2-01 | C2 | Uma reflexão | Escreva uma reflexão sobre algo que você só entendeu com o tempo, usando estruturas avançadas.
+use: Little did I know; In hindsight; It dawned on me that; Only then
+model: When I started learning English, little did I know how much it would change my life. At first, I saw it as just another subject to pass. In hindsight, it was the key that opened countless doors. It dawned on me, years later, that a language is not a set of rules but a way of seeing the world. Only then did I start enjoying the process rather than fearing my mistakes.
+modelpt: Quando comecei a aprender inglês, mal sabia eu o quanto isso mudaria a minha vida. No começo, eu via como só mais uma matéria para passar. Pensando agora, foi a chave que abriu inúmeras portas. Caiu a ficha, anos depois, de que uma língua não é um conjunto de regras, mas um jeito de ver o mundo. Só então comecei a curtir o processo em vez de temer os meus erros.
+
+@write w-c2-02 | C2 | Discurso persuasivo | Escreva o começo de um discurso convencendo as pessoas a aprender uma nova língua.
+use: What if I told you; Imagine; not only; Together
+model: What if I told you that fifteen minutes a day could change your future? Imagine ordering dinner in Tokyo, making a friend in Berlin, or understanding your favorite movie without subtitles. Learning a language not only opens professional doors but also makes you more empathetic and curious. It isn't about talent; it's about consistency. Together, let's stop saying "someday" and start today.
+modelpt: E se eu te dissesse que quinze minutos por dia podem mudar o seu futuro? Imagine pedir o jantar em Tóquio, fazer um amigo em Berlim ou entender o seu filme favorito sem legenda. Aprender uma língua não só abre portas profissionais, como também te deixa mais empático e curioso. Não é questão de talento; é questão de constância. Juntos, vamos parar de dizer “um dia” e começar hoje.

@@ -25,6 +25,7 @@ const VIEWS = {
   games: () => import('./views/games.js'),
   yt: () => import('./views/youtube.js'),
   free: () => import('./views/handsfree.js'),
+  ai: () => import('./views/ai.js'),
   pron: () => import('./views/pron.js'),
   themes: () => import('./views/themes.js'),
   progress: () => import('./views/progress.js'),
@@ -68,7 +69,7 @@ export function refreshTop() {
     <button class="icon-btn" type="button" data-act="theme" aria-label="${dark ? 'Usar tema claro' : 'Usar tema escuro'}" title="${dark ? 'Tema claro' : 'Tema escuro'}">${icon(dark ? 'sun' : 'moon')}</button>`;
 }
 function renderShell(key) {
-  const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes'].includes(key) ? 'practice' : 'home');
+  const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
   document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
   document.getElementById('side').innerHTML = `<a class="brand" href="#/home"><span class="logo">F</span>Fluente 2027</a>` +
     TABS.map(t => `<a class="nav-item ${t.k === tab ? 'on' : ''}" href="#/${t.k}">${icon(t.ic)}${t.label}</a>`).join('');

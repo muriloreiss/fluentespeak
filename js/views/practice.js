@@ -3,6 +3,7 @@ import { app, today } from '../state.js';
 import { dueList } from '../core/session.js';
 import { icon } from '../ui/icons.js';
 import { startReview, startDrill } from './run.js';
+import { aiPossible } from '../media/ai.js';
 
 const T = (href, c, ic, t, d, act = '') => `<${act ? 'button type="button"' : 'a'} class="tile" ${act ? `data-act="${act}"` : `href="${href}"`} style="text-decoration:none;color:inherit"><span class="t-ic ${c}">${icon(ic)}</span><b>${t}</b><span>${d}</span></${act ? 'button' : 'a'}>`;
 
@@ -24,6 +25,7 @@ export function render(el) {
       ${T('#/pron/diary', 'c3', 'calendar', 'Diário de fala', 'Fale 1 minuto e veja sua evolução')}
       ${T('#/talk', 'c1', 'chat', 'Conversas', 'Situações reais por voz')}
       ${T('#/free', 'c7', 'headphones', 'Mãos livres', 'Ouça e repita sem olhar a tela')}
+      ${aiPossible() ? T('#/ai', 'c3', 'sparkles', 'Parceiro IA', 'Converse à vontade (opcional, no PC)') : ''}
     </div>
     <div class="sec-title"><h2>Escuta, leitura e escrita</h2></div>
     <div class="grid2 md3">

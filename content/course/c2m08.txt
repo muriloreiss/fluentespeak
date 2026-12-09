@@ -1,0 +1,68 @@
+@module c2m08 | Maestria | 👑 | Revisão final: nuances, opiniões complexas, abstrações, debates, reflexões e o inglês de quem domina o idioma
+@boss O Mestre Final | 👑
+
+@lesson Ideias abstratas | Falar de conceitos abstratos
+!g Falando de abstrações | Substantivos abstratos permitem discutir ideias: **freedom** (liberdade), **justice** (justiça), **identity** (identidade), **responsibility** (responsabilidade), **the notion that** … (a ideia de que…), **in essence** (em essência). | D:The C:notion_of_freedom V:varies X:across C:cultures | In essence, it's about trust.=Em essência, é uma questão de confiança.; Justice takes time.=A justiça leva tempo.
+The notion of freedom varies across cultures. | A noção de liberdade varia de cultura para cultura. | notion of freedom
+In essence, it all comes down to trust. | Em essência, tudo se resume à confiança. | comes down to
+Our identity is shaped by our experiences. | A nossa identidade é moldada pelas nossas experiências. | shaped by
+With great power comes great responsibility. | Com grandes poderes vêm grandes responsabilidades. | great responsibility
+Justice delayed is justice denied. | Justiça tardia é justiça negada. | Justice delayed
+Happiness is a state of mind. | A felicidade é um estado de espírito. | state of mind
+There's a fine line between confidence and arrogance. | Há uma linha tênue entre confiança e arrogância. | a fine line
+Success means different things to different people. | Sucesso significa coisas diferentes para pessoas diferentes. | different things to different people
+
+@lesson Opiniões complexas | Expressar posições com nuance
+!g Opiniões com nuance | **On the one hand** … **on the other hand** … (por um lado… por outro…), **It's not as simple as** … (não é tão simples quanto…), **I'm of two minds** (estou dividido), **It depends on how you look at it** (depende de como você vê). | S:It's N:not C:as_simple_as_that | I'm of two minds.=Estou dividido.; It depends on how you look at it.=Depende de como você vê.
+On the one hand, it's cheaper; on the other hand, it's slower. | Por um lado, é mais barato; por outro, é mais lento. | On the one hand
+It's not as simple as it seems. | Não é tão simples quanto parece. | not as simple as
+I'm of two minds about moving abroad. | Estou dividido sobre me mudar para o exterior. | of two minds
+It depends on how you look at it. | Depende de como você vê. | how you look at it
+There's some truth in both arguments. | Há alguma verdade nos dois argumentos. | some truth
+I used to think so, but I've changed my mind. | Eu achava isso, mas mudei de ideia. | changed my mind
+The answer probably lies somewhere in the middle. | A resposta provavelmente está em algum lugar no meio. | somewhere in the middle
+It's more complicated than that. | É mais complicado do que isso. | more complicated than that
+
+@lesson Debate | Debater com precisão e respeito
+!g Debatendo | **Let me play devil's advocate** (deixa eu bancar o advogado do diabo), **That's beside the point** (isso não vem ao caso), **To be fair** … (para ser justo…), **Where do you draw the line?** (onde fica o limite?), **I stand corrected** (reconheço o meu erro). | S:That's C:beside_the_point | I stand corrected.=Reconheço o meu erro.; To be fair...=Para ser justo…
+Let me play devil's advocate for a moment. | Deixa eu bancar o advogado do diabo por um momento. | devil's advocate
+That's beside the point. | Isso não vem ao caso. | beside the point
+To be fair, he did apologize. | Para ser justo, ele pediu desculpas. | To be fair
+Where do you draw the line? | Onde fica o limite? | draw the line
+I stand corrected. | Reconheço o meu erro. | I stand corrected
+You're missing the point. | Você não está entendendo a questão. | missing the point
+Let's stick to the facts. | Vamos nos ater aos fatos. | stick to the facts
+We'll have to agree to disagree on this one. | Vamos ter que concordar em discordar nesta. | agree to disagree on this one
+
+@lesson Reflexões | Refletir sobre experiências e escolhas
+!g Refletindo | **Looking back** … (olhando para trás…), **In hindsight** … (pensando agora…), **It dawned on me that** … (caiu a ficha de que…), **I've come to realize that** … (passei a perceber que…), **If I had to do it all over again** … (se eu tivesse que fazer tudo de novo…). | X:In_hindsight S:it V:was C:the_right_choice | It dawned on me.=Caiu a ficha.; Looking back, I'm grateful.=Olhando para trás, sou grato.
+Looking back, I wouldn't change a thing. | Olhando para trás, eu não mudaria nada. | Looking back
+In hindsight, it was the right decision. | Pensando agora, foi a decisão certa. | In hindsight
+It suddenly dawned on me that I was lost. | De repente caiu a ficha de que eu estava perdido. | dawned on me
+I've come to realize that time is precious. | Passei a perceber que o tempo é precioso. | I've come to realize
+If I had to do it all over again, I'd travel more. | Se eu tivesse que fazer tudo de novo, viajaria mais. | do it all over again
+Those years shaped who I am today. | Aqueles anos moldaram quem eu sou hoje. | who I am today
+It was a turning point in my life. | Foi um divisor de águas na minha vida. | turning point
+Every mistake taught me something. | Cada erro me ensinou alguma coisa. | taught me something
+
+@lesson Precisão total | Dizer exatamente o que se quer
+!g Precisão | Quem domina o idioma escolhe a palavra exata e qualifica o que diz: **strictly speaking** (a rigor), **so to speak** (por assim dizer), **for what it's worth** (pelo que vale), **as it were** (por assim dizer), **if anything** (se for o caso, na verdade até). | X:Strictly_speaking S:it's N:not C:a_fruit | For what it's worth, I agree.=Se servir de alguma coisa, eu concordo.; If anything, it got worse.=Na verdade, até piorou.
+Strictly speaking, a tomato is a fruit. | A rigor, o tomate é uma fruta. | Strictly speaking
+For what it's worth, I think you did the right thing. | Se serve de alguma coisa, acho que você fez a coisa certa. | For what it's worth
+He's the heart of the team, so to speak. | Ele é o coração do time, por assim dizer. | so to speak
+If anything, the situation got worse. | Na verdade, a situação até piorou. | If anything
+That's not quite what I meant. | Não foi bem isso que eu quis dizer. | not quite what I meant
+Let me rephrase that. | Deixa eu reformular. | rephrase
+To put it another way, we're out of options. | Dizendo de outra forma, estamos sem opções. | To put it another way
+More or less, but not exactly. | Mais ou menos, mas não exatamente. | not exactly
+
+@lesson Fluente de verdade | Celebrar a fluência
+!g O que é fluência | Fluência não é perfeição: é **comunicar com naturalidade, entender o contexto e continuar aprendendo**. Até nativos aprendem palavras novas a vida toda. **Practice makes progress** (a prática traz progresso). | S:Fluency V:is N:not C:perfection | Keep learning.=Continue aprendendo.; You've come a long way.=Você evoluiu muito.
+You've come a long way. | Você evoluiu muito. | come a long way
+Fluency is not perfection. | Fluência não é perfeição. | Fluency is not perfection
+I can finally think in English. | Finalmente consigo pensar em inglês. | think in English
+Mistakes are part of the process. | Erros fazem parte do processo. | part of the process
+I understand jokes, songs, and movies now. | Agora entendo piadas, músicas e filmes. | understand jokes
+Learning a language never really ends. | Aprender uma língua nunca termina de verdade. | never really ends
+I'm proud of how far I've come. | Tenho orgulho do quanto avancei. | how far I've come
+This is just the beginning. | Isto é só o começo. | just the beginning

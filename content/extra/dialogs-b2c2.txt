@@ -1,0 +1,73 @@
+@dialog interview-b2 | B2 | Entrevista de emprego avançada | 💼 | Você está numa entrevista para uma vaga numa empresa internacional.
+@npc Recrutadora
+[start] Thanks for coming in. So, tell me a bit about yourself. | Obrigada por vir. Então, me fale um pouco sobre você.
+> I've worked in marketing for five years, mostly in digital campaigns. | Trabalho com marketing há cinco anos, principalmente com campanhas digitais. | marketing, years | why
+> I'm a software developer, and I love solving complex problems. | Sou desenvolvedor de software e adoro resolver problemas complexos. | developer, problems | why
+[why] Interesting. And why do you want to work for us? | Interessante. E por que você quer trabalhar conosco?
+> I admire your company's values, and I'd like to grow in an international team. | Admiro os valores da sua empresa e gostaria de crescer numa equipe internacional. | values, international | challenge
+> To be honest, I'm looking for new challenges. | Para ser sincero, estou procurando novos desafios. | challenges | challenge
+[challenge] Tell me about a time when you faced a difficult challenge at work. | Fale de uma vez em que você enfrentou um desafio difícil no trabalho.
+> A project was behind schedule, so I reorganized the tasks, and we delivered on time. | Um projeto estava atrasado, então reorganizei as tarefas, e entregamos no prazo. | behind schedule, on time | weakness
+> We lost an important client, but I came up with a plan to win them back. | Perdemos um cliente importante, mas tive a ideia de um plano para reconquistá-lo. | client, plan | weakness
+[weakness] Good. What would you say is your biggest weakness? | Ótimo. Qual você diria que é o seu maior ponto fraco?
+> I sometimes take on too much, but I'm learning to delegate. | Às vezes assumo coisas demais, mas estou aprendendo a delegar. | too much, delegate | salary
+> I used to be nervous about public speaking, so I took a course. | Eu ficava nervoso para falar em público, então fiz um curso. | public speaking, course | salary
+[salary] That's a good answer. What are your salary expectations? | É uma boa resposta. Qual é a sua pretensão salarial?
+> I'm looking for something in line with the market, but I'm open to discussion. | Procuro algo de acordo com o mercado, mas estou aberto a conversar. | market, open | questions
+> I'd rather discuss that once I know more about the role. | Prefiro falar disso quando souber mais sobre a vaga. | rather, role | questions
+[questions] Fair enough. Do you have any questions for us? | Justo. Você tem alguma pergunta para nós?
+> What does a typical day look like in this role? | Como é um dia típico nesta função? | typical day | end_good
+> What are the next steps in the process? | Quais são os próximos passos do processo? | next steps | end_good
+[end_good] Great question. We'll be in touch by the end of the week. Thanks again! | Ótima pergunta. Entraremos em contato até o fim da semana. Obrigada de novo! | =good
+
+@dialog raise-c1 | C1 | Pedindo um aumento | 📈 | Você marcou uma conversa com a sua gerente para pedir um aumento.
+@npc Gerente
+[start] Hi, come in. You wanted to talk to me about something? | Oi, entre. Você queria falar comigo sobre alguma coisa?
+> Yes, I'd like to discuss my salary, if that's OK. | Sim, gostaria de conversar sobre o meu salário, se estiver tudo bem. | salary | results
+> I was wondering if we could talk about my future here. | Será que poderíamos conversar sobre o meu futuro aqui? | future | results
+[results] Sure. What did you have in mind? | Claro. O que você tem em mente?
+> Over the past year, I've taken on more responsibility and exceeded my targets. | No último ano, assumi mais responsabilidades e superei as minhas metas. | responsibility, targets | budget
+> I led the new project, and it increased sales by fifteen percent. | Liderei o projeto novo, e ele aumentou as vendas em quinze por cento. | project, sales | budget
+[budget] I appreciate everything you've done. The thing is, the budget is tight this year. | Agradeço tudo o que você fez. A questão é que o orçamento está apertado este ano.
+> I understand. Would you be willing to consider a smaller raise now and a review in six months? | Entendo. Você estaria disposta a considerar um aumento menor agora e uma revisão em seis meses? | smaller raise, review | deal
+> I see your point, but my salary is below the market average for this role. | Entendo, mas o meu salário está abaixo da média do mercado para esta função. | below, market | market
+[market] That's a fair point. Let me see what I can do. Could you send me some data on that? | É um bom argumento. Vou ver o que posso fazer. Você poderia me mandar alguns dados sobre isso? |
+> Of course, I'll send you a summary by tomorrow. | Claro, eu te mando um resumo até amanhã. | summary, tomorrow | deal
+[deal] I think we can work something out. I'll talk to HR this week. | Acho que conseguimos chegar a um acordo. Vou falar com o RH esta semana.
+> Thank you, I really appreciate it. | Obrigado, agradeço muito. | appreciate | end_good
+> Great. Could we put it in writing once it's decided? | Ótimo. Podemos colocar por escrito quando estiver decidido? | writing | end_good
+[end_good] Absolutely. Thanks for bringing this up. | Com certeza. Obrigada por trazer o assunto. | =good
+
+@dialog debate-c1 | C1 | Debate na reunião | 🗳️ | A equipe discute se a empresa deve adotar o trabalho remoto de vez.
+@npc Colega
+[start] Honestly, I think we should all go back to the office full-time. | Sinceramente, acho que todos deveríamos voltar ao escritório em tempo integral.
+> I see your point, but our productivity has actually gone up since we started working from home. | Entendo o seu ponto, mas a nossa produtividade na verdade aumentou desde que começamos a trabalhar de casa. | productivity, home | data
+> I'm not sure I agree. A lot of people would quit. | Não sei se concordo. Muita gente pediria demissão. | agree, quit | quit
+[data] Maybe, but what about team spirit? People barely know each other. | Talvez, mas e o espírito de equipe? As pessoas mal se conhecem.
+> That's a fair point. What if we met in person once a week? | É um bom argumento. E se a gente se encontrasse pessoalmente uma vez por semana? | once a week | hybrid
+> To be fair, we could organize more team events. | Para ser justo, poderíamos organizar mais eventos da equipe. | events | hybrid
+[quit] Do you really think so? Where's the evidence for that? | Você acha mesmo? Onde estão as provas disso?
+> According to our last survey, most people prefer working from home. | Segundo a nossa última pesquisa, a maioria prefere trabalhar de casa. | survey, prefer | hybrid
+[hybrid] Hmm, a hybrid model could work, I suppose. | Hum, um modelo híbrido poderia funcionar, eu acho.
+> Exactly. That way, we get the best of both worlds. | Exatamente. Assim, temos o melhor dos dois mundos. | best of both worlds | end_good
+> Shall we propose it to the director? | Vamos propor isso ao diretor? | propose | end_good
+[end_good] Alright, you've convinced me. Let's put together a proposal. | Tudo bem, você me convenceu. Vamos montar uma proposta. | =good
+
+@dialog slang-c2 | C2 | Papo com amigos nativos | 🍻 | Você está num pub em Londres com amigos britânicos.
+@npc Tom
+[start] Alright, mate? Long time no see! What have you been up to? | E aí, cara? Quanto tempo! O que você tem feito?
+> Not much, to be honest. Work's been mental. | Nada de mais, para ser sincero. O trabalho está uma loucura. | work, mental | work
+> I've just got back from a trip to Scotland! | Acabei de voltar de uma viagem para a Escócia! | trip, Scotland | trip
+[work] Tell me about it. I'm absolutely knackered. Fancy another drink? | Nem me fale. Estou morto de cansaço. Quer mais uma bebida?
+> Go on then, my round! | Tá bom, essa rodada é minha! | my round | round
+> I'd better not, I've got an early start tomorrow. | Melhor não, amanhã acordo cedo. | early start | early
+[trip] No way! How was it? Did you try haggis? | Sério? Como foi? Você provou haggis?
+> I did, and it was surprisingly good! | Provei, e foi surpreendentemente bom! | surprisingly good | round
+> I wasn't brave enough, to be honest. | Não tive coragem, para ser sincero. | brave enough | round
+[round] Brilliant. By the way, are you coming to the match on Saturday? | Ótimo. Aliás, você vai ao jogo no sábado?
+> I wouldn't miss it for the world! | Não perderia por nada neste mundo! | wouldn't miss it | end_good
+> I'm not sure yet. I'll let you know. | Ainda não sei. Eu te aviso. | let you know | end_ok
+[early] Fair enough. You're such a lightweight! | Justo. Você é muito fraco para bebida!
+> Says you! You fell asleep at nine last time. | Olha quem fala! Você dormiu às nove da última vez. | says you | end_good
+[end_good] Ha! Cheers, mate. Good to see you. | Ha! Saúde, cara. Bom te ver. | =good
+[end_ok] No worries. Catch you later! | Sem problema. A gente se vê! | =ok

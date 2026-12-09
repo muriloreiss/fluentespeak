@@ -1,0 +1,68 @@
+@module c2m05 | Linguagem figurada | 🌈 | Metáforas do dia a dia, comparações, hipérbole, eufemismos e linguagem poética
+@boss O Poeta | 🎭
+
+@lesson Metáforas do dia a dia | Entender metáforas comuns
+!g Metáforas | O inglês fala de ideias como se fossem coisas físicas: **time is money**, **a heated debate** (um debate acalorado), **a flood of emails** (uma enxurrada de e-mails), **bright idea** (ideia brilhante), **food for thought** (algo para refletir). | S:We V:had C:a_heated_debate | That's food for thought.=Isso dá o que pensar.; Time is money.=Tempo é dinheiro.
+We had a heated debate about politics. | Tivemos um debate acalorado sobre política. | heated debate
+I got a flood of emails this morning. | Recebi uma enxurrada de e-mails hoje de manhã. | a flood of emails
+Your comment gave me food for thought. | O seu comentário me deu o que pensar. | food for thought
+Time is money. | Tempo é dinheiro. | Time is money
+Her words cut deep. | As palavras dela machucaram muito. | cut deep
+He has a heart of stone. | Ele tem um coração de pedra. | heart of stone
+The news hit me like a ton of bricks. | A notícia caiu como uma bomba para mim. | like a ton of bricks
+She's drowning in work. | Ela está afogada em trabalho. | drowning in work
+
+@lesson Comparações | Usar comparações fixas
+!g Comparações fixas (as … as) | **as cool as a cucumber** (calmíssimo), **as busy as a bee** (ocupadíssimo), **as light as a feather** (leve como uma pluma), **as stubborn as a mule** (teimoso como uma mula), **like a fish out of water** (como um peixe fora d'água). | S:She V:was X:as_cool_as_a_cucumber | I felt like a fish out of water.=Eu me senti um peixe fora d'água.; It's as light as a feather.=É leve como uma pluma.
+She stayed as cool as a cucumber. | Ela ficou calmíssima. | as cool as a cucumber
+I've been as busy as a bee all week. | Estive ocupadíssimo a semana toda. | as busy as a bee
+This suitcase is as light as a feather. | Esta mala é leve como uma pluma. | as light as a feather
+My father is as stubborn as a mule. | O meu pai é teimoso como uma mula. | as stubborn as a mule
+I felt like a fish out of water. | Eu me senti como um peixe fora d'água. | like a fish out of water
+He eats like a horse. | Ele come como um leão. | eats like a horse
+She sleeps like a baby. | Ela dorme como um anjo. | sleeps like a baby
+The room was as quiet as a mouse. | O quarto estava num silêncio total. | as quiet as a mouse
+
+@lesson Exagero | Usar e entender hipérboles
+!g Hipérbole | Exagero para dar ênfase, muito comum na fala: **I've told you a million times** (já te disse mil vezes), **I'm starving** (estou morrendo de fome), **It weighs a ton** (pesa uma tonelada), **I could sleep for a week**. | S:I've V:told D:you C:a_million_times | I'm starving!=Estou morrendo de fome!; This bag weighs a ton.=Esta bolsa pesa uma tonelada.
+I've told you a million times! | Já te disse um milhão de vezes! | a million times
+I'm absolutely starving. | Estou morrendo de fome. | starving
+This bag weighs a ton. | Esta bolsa pesa uma tonelada. | weighs a ton
+I could sleep for a week. | Eu poderia dormir por uma semana. | sleep for a week
+We waited for ages. | Esperamos uma eternidade. | for ages
+My feet are killing me. | Os meus pés estão me matando. | killing me
+I've got a mountain of work to do. | Tenho uma montanha de trabalho para fazer. | a mountain of work
+Everybody and their mother was there. | Todo mundo e mais um pouco estava lá. | Everybody and their mother
+
+@lesson Eufemismos | Falar de temas delicados com tato
+!g Eufemismos | Palavras suaves para temas difíceis: **pass away** (falecer), **let go** (demitir), **between jobs** (desempregado), **senior citizens** (idosos), **restroom** (banheiro), **economical with the truth** (que mente). | S:My_grandfather V:passed_away T:last_year | She was let go.=Ela foi demitida.; I'm between jobs.=Estou entre um emprego e outro.
+My grandfather passed away last year. | O meu avô faleceu no ano passado. | passed away
+Fifty employees were let go. | Cinquenta funcionários foram desligados. | let go
+I'm between jobs at the moment. | Estou procurando emprego no momento. | between jobs
+There are discounts for senior citizens. | Há descontos para idosos. | senior citizens
+Excuse me, where's the restroom? | Com licença, onde fica o banheiro? | restroom
+He was a bit economical with the truth. | Ele omitiu parte da verdade. | economical with the truth
+The company is going through a difficult period. | A empresa está passando por um período difícil. | difficult period
+She's expecting a baby. | Ela está esperando um bebê. | expecting
+
+@lesson Imagens e sentidos | Descrever com linguagem sensorial
+!g Linguagem sensorial | Escritores descrevem pelos sentidos: **the smell of fresh bread** (o cheiro de pão fresco), **a deafening silence** (um silêncio ensurdecedor), **a bitter wind** (um vento cortante), **the sky was on fire** (o céu estava em chamas). | D:The C:silence V:was C:deafening | The sky was on fire.=O céu estava em chamas.; A bitter wind blew.=Soprava um vento cortante.
+The smell of fresh bread filled the kitchen. | O cheiro de pão fresco tomou conta da cozinha. | smell of fresh bread
+There was a deafening silence. | Houve um silêncio ensurdecedor. | deafening silence
+A bitter wind was blowing from the north. | Soprava um vento cortante do norte. | bitter wind
+At sunset, the sky was on fire. | No pôr do sol, o céu estava em chamas. | the sky was on fire
+Her voice was as smooth as silk. | A voz dela era suave como seda. | smooth as silk
+The city never sleeps. | A cidade nunca dorme. | never sleeps
+Memories came flooding back. | As lembranças voltaram com tudo. | came flooding back
+The leaves danced in the wind. | As folhas dançavam ao vento. | danced in the wind
+
+@lesson Linguagem poética | Ler textos literários
+!g Linguagem literária | A literatura usa palavras e estruturas menos comuns: **gaze** (olhar fixamente), **whisper** (sussurrar), **linger** (permanecer, demorar-se), **fade** (desaparecer aos poucos), **yearn** (ansiar). | D:Her C:smile V:lingered C:in_my_mind | The light faded.=A luz foi sumindo.; He yearned for home.=Ele ansiava por voltar para casa.
+She gazed out of the window. | Ela olhou fixamente pela janela. | gazed
+He whispered her name. | Ele sussurrou o nome dela. | whispered
+Her perfume lingered in the room. | O perfume dela permaneceu no quarto. | lingered
+The light slowly faded. | A luz foi sumindo aos poucos. | faded
+He yearned for the place where he was born. | Ele ansiava pelo lugar onde nasceu. | yearned
+Time heals all wounds. | O tempo cura todas as feridas. | heals all wounds
+The night was dark and full of stars. | A noite estava escura e cheia de estrelas. | full of stars
+Hope is the last thing to die. | A esperança é a última que morre. | Hope

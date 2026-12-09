@@ -1,0 +1,68 @@
+@module c2m07 | Retórica e persuasão | 🗣️ | Perguntas retóricas, regra de três, apelos emocionais, refutar argumentos, discursos e storytelling
+@boss O Grande Orador | 🏆
+
+@lesson Perguntas retóricas | Envolver o público com perguntas
+!g Perguntas retóricas | Perguntas que não esperam resposta, usadas para envolver quem ouve: **Who doesn't want to be happy?** **What if I told you** … (e se eu te dissesse…) **Isn't it time we** …? (não está na hora de…?) | Q:Who V:doesn't_want X:to V:be C:happy | What if I told you it's free?=E se eu te dissesse que é de graça?; Isn't it time we acted?=Não está na hora de agirmos?
+Who doesn't want to live a longer life? | Quem não quer viver mais? | Who doesn't want
+What if I told you there's a better way? | E se eu te dissesse que existe um jeito melhor? | What if I told you
+Isn't it time we did something about it? | Não está na hora de fazermos algo a respeito? | Isn't it time
+How many times have we heard that promise? | Quantas vezes já ouvimos essa promessa? | How many times
+Why settle for less? | Por que se contentar com menos? | settle for less
+Do we really want to go back to the past? | Será que queremos mesmo voltar ao passado? | Do we really want
+Can we afford to wait any longer? | Podemos nos dar ao luxo de esperar mais? | afford to wait
+What have we got to lose? | O que temos a perder? | What have we got to lose
+
+@lesson A regra de três | Usar listas de três para persuadir
+!g Regra de três | Listas de três soam completas e memoráveis: **faster, cheaper, and better**; **"Government of the people, by the people, for the people."** Use estruturas paralelas e termine com a mais forte. | C:faster,_cheaper,_and_better | We came, we saw, we won.=Viemos, vimos e vencemos.; Simple, fast, and free.=Simples, rápido e grátis.
+Our product is faster, cheaper, and better. | O nosso produto é mais rápido, mais barato e melhor. | faster, cheaper, and better
+We came, we saw, we won. | Viemos, vimos e vencemos. | we saw
+It's simple, fast, and completely free. | É simples, rápido e totalmente grátis. | completely free
+Learn it, practice it, and live it. | Aprenda, pratique e viva isso. | practice it
+We need courage, vision, and hard work. | Precisamos de coragem, visão e muito trabalho. | courage, vision, and hard work
+Stop, look, and listen. | Pare, olhe e escute. | Stop, look, and listen
+Be brave, be kind, be yourself. | Seja corajoso, seja gentil, seja você mesmo. | be yourself
+Reduce, reuse, recycle. | Reduza, reutilize, recicle. | Reduce, reuse, recycle
+
+@lesson Apelos | Persuadir com lógica, emoção e credibilidade
+!g Logos, pathos, ethos | Para convencer: **lógica** (The numbers speak for themselves.), **emoção** (Imagine your children's future.), **credibilidade** (In my twenty years as a doctor…). Os melhores discursos combinam os três. | D:The C:numbers V:speak C:for_themselves | Imagine a world without hunger.=Imagine um mundo sem fome.; Trust me, I've been there.=Confie em mim, eu já passei por isso.
+The numbers speak for themselves. | Os números falam por si. | speak for themselves
+Imagine a world without hunger. | Imagine um mundo sem fome. | Imagine a world
+In my twenty years as a doctor, I've never seen this. | Nos meus vinte anos como médico, nunca vi isso. | In my twenty years
+Think about your children's future. | Pense no futuro dos seus filhos. | your children's future
+Studies consistently show the same result. | Os estudos mostram sempre o mesmo resultado. | consistently show
+Trust me, I've been there. | Confie em mim, eu já passei por isso. | I've been there
+This is not just about money; it's about dignity. | Não se trata só de dinheiro; trata-se de dignidade. | it's about dignity
+The evidence is overwhelming. | As evidências são esmagadoras. | overwhelming
+
+@lesson Refutando argumentos | Rebater argumentos com elegância
+!g Refutando | **Some people argue that** … **However,** … (alguns argumentam que… porém…), **While it's true that** … (embora seja verdade que…), **This argument overlooks** … (esse argumento ignora…), **On closer inspection** … (examinando melhor…). | X:Some_people_argue_that S:it's C:too_expensive | That argument overlooks the risks.=Esse argumento ignora os riscos.; On closer inspection...=Examinando melhor…
+Some people argue that it's too expensive. However, it saves money in the long run. | Alguns argumentam que é caro demais. Porém, economiza dinheiro a longo prazo. | Some people argue
+While it's true that change is hard, it's necessary. | Embora seja verdade que mudar é difícil, é necessário. | While it's true
+This argument overlooks one key fact. | Esse argumento ignora um fato fundamental. | overlooks
+On closer inspection, the data tell a different story. | Examinando melhor, os dados contam outra história. | On closer inspection
+That's a common misconception. | Esse é um equívoco comum. | misconception
+There's no evidence to support that claim. | Não há provas que sustentem essa afirmação. | support that claim
+That may have been true in the past, but not anymore. | Isso pode ter sido verdade no passado, mas não mais. | not anymore
+Let's look at the facts. | Vamos olhar os fatos. | look at the facts
+
+@lesson Discursos | Abrir e fechar um discurso com impacto
+!g Estrutura de discurso | Abra com algo que prenda a atenção (**a story, a question, a surprising fact**) e feche com uma chamada para a ação (**call to action**): **Let's** …, **I urge you to** … (peço a vocês que…), **Together, we can** … | X:Together S:we A:can V:make C:a_difference | I urge you to vote.=Peço a vocês que votem.; Let me start with a story.=Deixem-me começar com uma história.
+Let me start with a story. | Deixem-me começar com uma história. | start with a story
+Here's a surprising fact. | Aqui vai um fato surpreendente. | surprising fact
+I urge you to think carefully before voting. | Peço a vocês que pensem bem antes de votar. | I urge you
+Together, we can make a difference. | Juntos, podemos fazer a diferença. | make a difference
+The time to act is now. | A hora de agir é agora. | The time to act is now
+Thank you all for being here today. | Obrigado a todos por estarem aqui hoje. | for being here today
+I'll leave you with one final thought. | Vou deixar vocês com um último pensamento. | one final thought
+Let's not waste this opportunity. | Não vamos desperdiçar esta oportunidade. | waste this opportunity
+
+@lesson Contando histórias | Narrar para prender a atenção
+!g Storytelling | Uma boa história tem **contexto** (Picture this: …), **conflito** (Then, out of nowhere, …), **virada** (That's when I realized …) e **lição** (What I learned is that …). | X:That's_when S:I V:realized | Picture this.=Imagine a cena.; Out of nowhere...=Do nada…
+Picture this: it's midnight, and you're alone. | Imagine a cena: é meia-noite, e você está sozinho. | Picture this
+Then, out of nowhere, the lights went out. | Então, do nada, as luzes se apagaram. | out of nowhere
+That's when I realized something had to change. | Foi aí que percebi que algo tinha que mudar. | That's when I realized
+To make a long story short, I got the job. | Resumindo, consegui o emprego. | To make a long story short
+Little by little, things started to improve. | Pouco a pouco, as coisas começaram a melhorar. | Little by little
+I'll never forget the look on her face. | Nunca vou esquecer a cara que ela fez. | the look on her face
+What I learned is that failure isn't final. | O que aprendi é que o fracasso não é definitivo. | What I learned is
+And the rest, as they say, is history. | E o resto, como dizem, é história. | as they say

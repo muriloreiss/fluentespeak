@@ -65,7 +65,7 @@ async function step(name, fn) {
 }
 function watch(page, label) {
   const errs = [];
-  page.on('console', m => { if (m.type() === 'error' && !/youtube|ytimg|googlevideo|doubleclick|ERR_INTERNET_DISCONNECTED|Failed to load resource.*(youtube|google)/i.test(m.text())) errs.push(`${label}: ${m.text()}`); });
+  page.on('console', m => { if (m.type() === 'error' && !/youtube|ytimg|googlevideo|doubleclick|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED|Failed to load resource.*(youtube|google)/i.test(m.text())) errs.push(`${label}: ${m.text()}`); });
   page.on('pageerror', e => errs.push(`${label} pageerror: ${e.message}`));
   return errs;
 }
@@ -366,6 +366,15 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('[data-start]');
     await page.waitForSelector('[data-stop], #hfa', { timeout: 60000 });
     await page.locator('[data-stop], [data-again]').first().click();
+  });
+  await step(`${label}: parceiro IA`, async () => {
+    await go(page, '#/practice');
+    await page.waitForSelector('a[href="#/ai"]');
+    await go(page, '#/ai');
+    await page.waitForSelector('[data-retry], [data-m]', { timeout: 15000 });
+    if (await page.locator('[data-retry]').count()) await page.click('[data-retry]');
+    else { await page.click('[data-m="fix"]'); await page.waitForSelector('#fx'); await page.click('[data-m="chat"]'); await page.waitForSelector('#msg'); }
+    await page.waitForSelector('[data-retry], [data-m]');
   });
   await step(`${label}: pronúncia, shadowing e diário`, async () => {
     await go(page, '#/pron/u/th0');

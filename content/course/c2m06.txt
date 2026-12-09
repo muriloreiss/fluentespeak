@@ -1,0 +1,68 @@
+@module c2m06 | Sotaques e variantes | 🌍 | Inglês americano x britânico, australiano, irlandês, escocês, indiano e inglês global
+@boss A Viajante do Mundo | 🌍
+
+@lesson Americano x britânico: palavras | Conhecer palavras diferentes nos EUA e no Reino Unido
+!g Palavras EUA x Reino Unido | **apartment / flat**, **elevator / lift**, **truck / lorry**, **cookie / biscuit**, **vacation / holiday**, **sidewalk / pavement**, **line / queue**, **pants / trousers**. Os dois são corretos: entenda ambos. | S:We V:took D:the C:lift | We waited in the queue.=Esperamos na fila.; I'm on vacation.=Estou de férias.
+We live in a small flat in London. | Moramos num apartamento pequeno em Londres. | flat
+The elevator is out of order. | O elevador está quebrado. | elevator
+Let's take the lift. | Vamos pegar o elevador. | lift
+I waited in the queue for an hour. | Esperei na fila por uma hora. | queue
+We're going on holiday next week. | Vamos sair de férias semana que vem. | on holiday
+Would you like a biscuit with your tea? | Você quer um biscoito com o chá? | biscuit
+Walk on the sidewalk, not the street. | Ande na calçada, não na rua. | sidewalk
+I need new trousers for work. | Preciso de calças novas para o trabalho. | trousers
+
+@lesson Americano x britânico: gramática | Perceber diferenças de gramática e grafia
+!g Diferenças de gramática e grafia | EUA: **Did you eat yet?** / Reino Unido: **Have you eaten yet?** EUA: **on the weekend** / Reino Unido: **at the weekend**. Grafias: **color / colour**, **center / centre**, **organize / organise**. | Q:Have S:you V:eaten T:yet | I'll see you at the weekend.=Te vejo no fim de semana.; What's your favourite colour?=Qual é a sua cor favorita?
+Have you eaten yet? | Você já comeu? (Reino Unido) | Have you eaten yet
+Did you eat yet? | Você já comeu? (EUA) | Did you eat yet
+See you at the weekend. | Te vejo no fim de semana. (Reino Unido) | at the weekend
+See you on the weekend. | Te vejo no fim de semana. (EUA) | on the weekend
+What's your favourite colour? | Qual é a sua cor favorita? | favourite colour
+The theatre is in the city centre. | O teatro fica no centro da cidade. | city centre
+I've got a new car. | Eu tenho um carro novo. | I've got
+The team are playing well. | O time está jogando bem. | The team are
+
+@lesson Austrália e Nova Zelândia | Entender o inglês australiano
+!g Inglês australiano | Australianos encurtam palavras: **arvo** (afternoon, tarde), **brekkie** (breakfast, café da manhã), **barbie** (churrasco), **mate** (amigo). Expressões: **No worries!** (sem problema), **G'day!** (bom dia, oi). | X:No_worries,_mate! | See you this arvo.=Te vejo à tarde.; Let's have a barbie.=Vamos fazer um churrasco.
+G'day, mate! How are you going? | Oi, cara! Como vai? | G'day
+No worries, mate! | Sem problema, cara! | No worries
+See you this arvo. | Te vejo hoje à tarde. | arvo
+Let's have a barbie on Sunday. | Vamos fazer um churrasco no domingo. | barbie
+What do you want for brekkie? | O que você quer de café da manhã? | brekkie
+That's a fair dinkum Aussie accent. | Esse é um sotaque australiano de verdade. | fair dinkum
+She'll be right. | Vai dar tudo certo. | She'll be right
+I'm stuffed after that meal. | Estou cheio depois daquela refeição. | stuffed
+
+@lesson Irlanda e Escócia | Entender expressões irlandesas e escocesas
+!g Irlanda e Escócia | Irlanda: **What's the craic?** (e aí, quais as novidades?), **grand** (ótimo, tudo bem), **eejit** (bobo). Escócia: **wee** (pequeno), **aye** (sim), **bonnie** (bonito), **loch** (lago). | S:It's C:grand,_thanks | It's a wee bit cold.=Está um pouquinho frio.; Aye, that's right.=Sim, isso mesmo.
+What's the craic? | E aí, quais as novidades? | craic
+I'm grand, thanks. | Estou ótimo, obrigado. | grand
+Don't be an eejit. | Não seja bobo. | eejit
+It's a wee bit cold today. | Está um pouquinho frio hoje. | wee
+Aye, that's right. | Sim, isso mesmo. | Aye
+What a bonnie view! | Que vista linda! | bonnie
+We went for a walk around the loch. | Fomos dar uma volta pelo lago. | loch
+We had great craic last night. | Nos divertimos muito ontem à noite. | great craic
+
+@lesson Inglês global | Entender o inglês da Índia, da África e do mundo
+!g Inglês global | O inglês tem centenas de milhões de falantes não nativos. Na Índia: **prepone** (antecipar), **do the needful** (fazer o necessário), **out of station** (fora da cidade). Em todo lugar: fale devagar, com clareza e sem gírias. | S:I'm C:out_of_station T:this_week | Please do the needful.=Por favor, providencie o necessário.; Can we prepone the meeting?=Podemos antecipar a reunião?
+Can we prepone the meeting to Monday? | Podemos antecipar a reunião para segunda? | prepone
+Kindly do the needful. | Por gentileza, providencie o necessário. | do the needful
+I'm out of station this week. | Estou fora da cidade esta semana. | out of station
+English is spoken by over a billion people. | O inglês é falado por mais de um bilhão de pessoas. | over a billion people
+Most English speakers are not native speakers. | A maioria dos falantes de inglês não é nativa. | native speakers
+Could you speak a bit more slowly, please? | Você poderia falar um pouco mais devagar, por favor? | more slowly
+Sorry, I didn't catch that. | Desculpe, não entendi. | didn't catch that
+Your accent is part of who you are. | O seu sotaque faz parte de quem você é. | accent
+
+@lesson Sotaque e compreensão | Lidar com sotaques diferentes
+!g Estratégias de compreensão | Para entender qualquer sotaque: peça para repetir (**Sorry, could you say that again?**), confirme (**So what you mean is** …), e ouça a ideia geral, não cada palavra. O objetivo é ser claro, não soar nativo. | S:Could V:you_say C:that_again | So what you mean is...=Então o que você quer dizer é…; I got the gist.=Entendi a ideia geral.
+Sorry, could you say that again? | Desculpe, você poderia repetir? | say that again
+So what you mean is that the store is closed? | Então você quer dizer que a loja está fechada? | So what you mean is
+I didn't understand every word, but I got the gist. | Não entendi todas as palavras, mas peguei a ideia geral. | got the gist
+Her accent was hard to understand at first. | O sotaque dela era difícil de entender no começo. | hard to understand
+You'll get used to it. | Você vai se acostumar. | get used to it
+Where is your accent from? | De onde é o seu sotaque? | Where is your accent from
+He speaks with a strong Scottish accent. | Ele fala com um sotaque escocês carregado. | strong Scottish accent
+Being clear matters more than sounding native. | Ser claro importa mais do que soar nativo. | sounding native

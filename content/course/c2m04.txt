@@ -1,0 +1,68 @@
+@module c2m04 | Inglês técnico | 🛠️ | Tecnologia, saúde, direito, finanças, ciência e instruções técnicas
+@boss O Engenheiro-Chefe | 🛠️
+
+@lesson Tecnologia | Falar de software e tecnologia
+!g Vocabulário de tecnologia | **bug** (erro no programa), **update** (atualização), **backup** (cópia de segurança), **crash** (travar, cair), **deploy** (publicar uma versão), **user-friendly** (fácil de usar), **data breach** (vazamento de dados). | D:The C:app V:keeps_crashing | Back up your files.=Faça backup dos seus arquivos.; It's very user-friendly.=É muito fácil de usar.
+The app keeps crashing on my phone. | O aplicativo vive travando no meu celular. | crashing
+We found a bug in the payment system. | Encontramos um erro no sistema de pagamento. | bug
+Always back up your files. | Sempre faça backup dos seus arquivos. | back up
+The new update fixed the problem. | A nova atualização resolveu o problema. | update
+We'll deploy the new version tonight. | Vamos publicar a nova versão hoje à noite. | deploy
+The interface is very user-friendly. | A interface é muito fácil de usar. | user-friendly
+The company suffered a data breach. | A empresa sofreu um vazamento de dados. | data breach
+Have you tried turning it off and on again? | Você já tentou desligar e ligar de novo? | turning it off and on again
+
+@lesson Saúde | Conversar com médicos
+!g Vocabulário médico | **symptoms** (sintomas), **diagnosis** (diagnóstico), **prescription** (receita médica), **side effects** (efeitos colaterais), **allergic to** (alérgico a), **check-up** (exame de rotina), **recover** (se recuperar). | S:I'm C:allergic_to_penicillin | What are the side effects?=Quais são os efeitos colaterais?; I need a prescription.=Preciso de uma receita.
+I'm allergic to penicillin. | Sou alérgico à penicilina. | allergic to
+What are the symptoms? | Quais são os sintomas? | symptoms
+Are there any side effects? | Há algum efeito colateral? | side effects
+You'll need a prescription for this medicine. | Você vai precisar de receita para este remédio. | prescription
+The diagnosis took several weeks. | O diagnóstico levou várias semanas. | diagnosis
+It's time for my annual check-up. | Está na hora do meu exame anual. | check-up
+She's recovering well after the surgery. | Ela está se recuperando bem depois da cirurgia. | recovering
+I've had a sore throat for three days. | Estou com dor de garganta há três dias. | sore throat
+
+@lesson Direito | Entender termos jurídicos básicos
+!g Vocabulário jurídico | **lawyer** (advogado), **lawsuit** (processo), **sue** (processar), **guilty / innocent** (culpado / inocente), **evidence** (provas), **breach of contract** (quebra de contrato), **settle out of court** (fazer acordo fora da justiça). | S:They V:sued D:the C:company | He was found guilty.=Ele foi considerado culpado.; We need a lawyer.=Precisamos de um advogado.
+We need to talk to a lawyer. | Precisamos falar com um advogado. | lawyer
+They decided to sue the company. | Eles decidiram processar a empresa. | sue
+He was found not guilty. | Ele foi considerado inocente. | not guilty
+There wasn't enough evidence. | Não havia provas suficientes. | evidence
+This is a clear breach of contract. | Isso é uma clara quebra de contrato. | breach of contract
+They settled out of court. | Eles fizeram um acordo fora da justiça. | settled out of court
+The lawsuit could take years. | O processo pode levar anos. | lawsuit
+You have the right to remain silent. | Você tem o direito de permanecer calado. | right to remain silent
+
+@lesson Finanças pessoais | Falar de dinheiro e investimentos
+!g Finanças pessoais | **interest rate** (taxa de juros), **mortgage** (financiamento imobiliário), **savings** (poupança), **debt** (dívida), **stocks** (ações), **inflation** (inflação), **tax return** (declaração de imposto). | D:Interest C:rates V:went_up T:again | I'm in debt.=Estou endividado.; Inflation is high.=A inflação está alta.
+Interest rates went up again. | As taxas de juros subiram de novo. | Interest rates
+We took out a thirty-year mortgage. | Fizemos um financiamento imobiliário de trinta anos. | mortgage
+I'm trying to build up my savings. | Estou tentando aumentar a minha poupança. | savings
+He's been in debt for years. | Ele está endividado há anos. | in debt
+Inflation is eating into our income. | A inflação está corroendo a nossa renda. | Inflation
+I need to file my tax return. | Preciso entregar a minha declaração de imposto. | tax return
+She invested in stocks and bonds. | Ela investiu em ações e títulos. | stocks and bonds
+Don't put all your eggs in one basket. | Não coloque todos os ovos na mesma cesta. | all your eggs in one basket
+
+@lesson Ciência | Falar de ciência e pesquisa
+!g Vocabulário científico | **hypothesis** (hipótese), **experiment** (experimento), **evidence** (evidência), **peer-reviewed** (revisado por pares), **breakthrough** (avanço, descoberta importante), **conduct research** (fazer pesquisa). | S:Scientists V:made C:a_breakthrough | The study was peer-reviewed.=O estudo foi revisado por pares.; Let's test the hypothesis.=Vamos testar a hipótese.
+Scientists have made a major breakthrough. | Os cientistas fizeram uma descoberta importante. | breakthrough
+We need to test this hypothesis. | Precisamos testar esta hipótese. | hypothesis
+The experiment was repeated many times. | O experimento foi repetido muitas vezes. | experiment
+The study was published in a peer-reviewed journal. | O estudo foi publicado numa revista revisada por pares. | peer-reviewed
+They are conducting research on new vaccines. | Eles estão fazendo pesquisas sobre novas vacinas. | conducting research
+The results are statistically significant. | Os resultados são estatisticamente significativos. | statistically significant
+The theory has been widely accepted. | A teoria foi amplamente aceita. | theory
+Climate change is supported by strong evidence. | As mudanças climáticas são sustentadas por fortes evidências. | strong evidence
+
+@lesson Instruções técnicas | Ler e dar instruções precisas
+!g Linguagem de instruções | Manuais usam o imperativo e a passiva: **Make sure** … (certifique-se de…), **Do not** … (não…), **Press and hold** (pressione e segure), **is required** (é necessário), **Follow the steps below** (siga os passos abaixo). | V:Press_and_hold D:the C:power_button | Make sure it's plugged in.=Certifique-se de que está ligado na tomada.; Do not open the case.=Não abra a caixa.
+Press and hold the power button for ten seconds. | Pressione e segure o botão de ligar por dez segundos. | Press and hold
+Make sure the device is plugged in. | Certifique-se de que o aparelho está ligado na tomada. | Make sure
+Follow the steps below. | Siga os passos abaixo. | Follow the steps below
+Do not remove the battery while charging. | Não remova a bateria durante o carregamento. | Do not remove
+An internet connection is required. | É necessária uma conexão com a internet. | is required
+Tighten the screws, but not too much. | Aperte os parafusos, mas não demais. | Tighten the screws
+Store in a cool, dry place. | Guarde em local fresco e seco. | cool, dry place
+If the problem persists, contact support. | Se o problema persistir, entre em contato com o suporte. | If the problem persists

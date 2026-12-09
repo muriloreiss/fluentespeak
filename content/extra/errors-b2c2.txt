@@ -1,0 +1,24 @@
+B2 | If I *would have known*, I would have helped you. | If I had known, I would have helped you. | No third conditional, depois de “if” vem had + particípio.
+B2 | When I arrived, the train *already left*. | When I arrived, the train had already left. | Para algo que aconteceu antes de outro fato passado, use o past perfect.
+B2 | She *must to be* tired. | She must be tired. | Depois de must, o verbo vem sem “to”.
+B2 | I *have my hair cut* yesterday. | I had my hair cut yesterday. | Com yesterday, use o passado: had my hair cut.
+B2 | *Despite of* the rain, we went out. | Despite the rain, we went out. | Despite não leva “of”; in spite of leva.
+B2 | It's time we *go* home. | It's time we went home. | Depois de “it's time we”, use o passado.
+B2 | You *should told* me. | You should have told me. | Para críticas sobre o passado: should have + particípio.
+B2 | I'm used to *wake* up early. | I'm used to waking up early. | Em “be used to”, o verbo vai com -ing.
+B2 | *Although* the rain, the game continued. | Despite the rain, the game continued. | Although vem antes de uma frase completa; antes de um nome, use despite.
+B2 | He suggested *me to go*. | He suggested that I go. | Suggest não segue o padrão “alguém + to”: suggested that I go / suggested going.
+C1 | *Never I have seen* such a mess. | Never have I seen such a mess. | Depois de um advérbio negativo no início, inverta: have I seen.
+C1 | *Not only he lied*, but he also stole money. | Not only did he lie, but he also stole money. | Com “not only” no início, use a inversão: did he lie.
+C1 | It's worth *to try*. | It's worth trying. | Depois de “worth”, use -ing.
+C1 | I look forward to *hear* from you. | I look forward to hearing from you. | “Look forward to” pede -ing.
+C1 | The informations *are* wrong. | The information is wrong. | Information é incontável: sem -s e com verbo no singular.
+C1 | She gave me *an advice*. | She gave me some advice. | Advice é incontável: some advice / a piece of advice.
+C1 | I *made* my homework. | I did my homework. | Com tarefas, use do: do my homework.
+C1 | *Had I know*, I would have come. | Had I known, I would have come. | Na inversão condicional, use o particípio: had I known.
+C2 | I suggest that he *goes* to the doctor. | I suggest that he go to the doctor. | No subjuntivo formal, depois de suggest that, o verbo fica na forma base.
+C2 | So strong *the wind was* that trees fell. | So strong was the wind that trees fell. | Com “so” + adjetivo no início, inverta: was the wind.
+C2 | *Having finished* the report, the computer crashed. | Having finished the report, I turned off the computer. | O sujeito da frase principal deve ser quem fez a ação do particípio.
+C2 | The news *are* shocking. | The news is shocking. | News é singular em inglês.
+C2 | It was a success, *albeit it was* small. | It was a success, albeit a small one. | Albeit vem seguido de adjetivo ou expressão curta, não de frase completa.
+C2 | I *inferred* that you think I'm wrong? | Are you implying that I'm wrong? | Quem fala insinua (imply); quem ouve deduz (infer).

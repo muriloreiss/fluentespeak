@@ -1,0 +1,68 @@
+@module c2m01 | Sutilezas de significado | 🔬 | Sinônimos que não são iguais, falsos cognatos avançados, conotação e palavras com vários sentidos
+@boss O Lexicógrafo | 📚
+
+@lesson Quase sinônimos | Escolher a palavra exata
+!g Sinônimos com nuances | Palavras parecidas mudam o tom: **thin** (magro, neutro) x **skinny** (magricela) x **slim** (esbelto, elogio). **stubborn** (teimoso, crítica) x **determined** (determinado, elogio). Escolha pela conotação. | S:She V:is C:slim_not_skinny | He's determined, not stubborn.=Ele é determinado, não teimoso.; She's slim.=Ela é esbelta.
+She's slim and very elegant. | Ela é esbelta e muito elegante. | slim
+He's not stubborn, he's determined. | Ele não é teimoso, é determinado. | determined
+I'm thrifty, not stingy. | Eu sou econômico, não pão-duro. | thrifty
+The room was cozy rather than cramped. | O quarto era aconchegante, não apertado. | cozy
+She's assertive without being aggressive. | Ela é assertiva sem ser agressiva. | assertive
+He's confident, but some people find him arrogant. | Ele é confiante, mas algumas pessoas o acham arrogante. | confident
+It was a modest house, not a cheap one. | Era uma casa simples, não barata. | modest
+The plan is ambitious, perhaps even unrealistic. | O plano é ambicioso, talvez até irrealista. | ambitious
+
+@lesson Falsos cognatos | Evitar armadilhas avançadas
+!g Falsos cognatos avançados | **eventually** = finalmente, com o tempo (não "eventualmente"). **actually** = na verdade. **pretend** = fingir. **attend** = comparecer. **sensible** = sensato. **sensitive** = sensível. **library** = biblioteca. **push** = empurrar. | S:He V:eventually_agreed | She pretended to be asleep.=Ela fingiu que estava dormindo.; That's a sensible decision.=É uma decisão sensata.
+Eventually, they agreed to sign. | Com o tempo, eles concordaram em assinar. | Eventually
+She pretended to be asleep. | Ela fingiu que estava dormindo. | pretended
+That's a very sensible decision. | É uma decisão muito sensata. | sensible
+He's quite sensitive about his weight. | Ele é bem sensível em relação ao peso. | sensitive
+I'll attend the conference next month. | Vou participar da conferência no mês que vem. | attend
+The exquisite dinner was a nice surprise. | O jantar requintado foi uma bela surpresa. | exquisite
+She's a very sympathetic listener. | Ela é uma ouvinte muito compreensiva. | sympathetic
+The prices are quite reasonable. | Os preços são bem razoáveis. | reasonable
+
+@lesson Conotação | Perceber o tom das palavras
+!g Positivo, neutro, negativo | A mesma ideia pode soar bem ou mal: **curious** (curioso) x **nosy** (enxerido). **inexpensive** (barato, positivo) x **cheap** (barato, às vezes de má qualidade). **childlike** (puro) x **childish** (infantil, crítica). | S:Don't V:be C:so_nosy | It's inexpensive but good.=É barato, mas bom.; Don't be childish.=Não seja infantil.
+Don't be so nosy! | Não seja tão enxerido! | nosy
+It's inexpensive but good quality. | É barato, mas de boa qualidade. | inexpensive
+Stop being so childish. | Para de ser tão infantil. | childish
+She has a childlike sense of wonder. | Ela tem um encantamento de criança. | childlike
+He's very frank, sometimes too blunt. | Ele é muito franco, às vezes direto demais. | blunt
+The hotel was a bit shabby. | O hotel era meio decadente. | shabby
+She's a seasoned diplomat. | Ela é uma diplomata experiente. | seasoned
+That's a rather naive assumption. | É uma suposição um tanto ingênua. | naive
+
+@lesson Uma palavra, vários sentidos | Entender palavras polissêmicas
+!g Polissemia | Uma palavra comum pode ter muitos sentidos: **run** a company (administrar), my nose is **running** (escorrendo), the play **ran** for years (ficou em cartaz). **charge** = cobrar, carregar, acusar. O contexto decide. | S:She V:runs D:a C:small_business | They charged him with fraud.=Eles o acusaram de fraude.; My phone is charging.=O meu celular está carregando.
+She runs a small business. | Ela administra uma pequena empresa. | runs
+My nose is running. | O meu nariz está escorrendo. | running
+They charged me twenty dollars. | Eles me cobraram vinte dólares. | charged
+He was charged with fraud. | Ele foi acusado de fraude. | charged with
+My phone is charging. | O meu celular está carregando. | charging
+Can you spare a minute? | Você tem um minutinho? | spare
+I don't mind. | Não me importo. | mind
+That doesn't add up. | Isso não faz sentido. | add up
+
+@lesson Palavras fortes | Trocar palavras comuns por palavras precisas
+!g Vocabulário preciso | Em vez de **very big**, diga **huge / vast**; em vez de **very tired**, **exhausted / drained**; em vez de **very surprised**, **astonished / stunned**. Verbos precisos: **stroll** (passear), **glance** (dar uma olhada), **mutter** (resmungar). | S:We V:strolled C:along_the_beach | She glanced at her watch.=Ela deu uma olhada no relógio.; I was astonished.=Fiquei pasmo.
+We strolled along the beach. | Passeamos pela praia. | strolled
+She glanced at her watch. | Ela deu uma olhada no relógio. | glanced
+He muttered something under his breath. | Ele resmungou alguma coisa baixinho. | muttered
+I was absolutely astonished. | Fiquei completamente pasmo. | astonished
+The building is vast. | O prédio é enorme. | vast
+I feel completely drained. | Estou completamente esgotado. | drained
+She stared at me in disbelief. | Ela me encarou sem acreditar. | stared
+The child grabbed my hand. | A criança agarrou a minha mão. | grabbed
+
+@lesson Precisão na escolha | Distinguir pares confusos
+!g Pares que confundem | **affect** (verbo, afetar) x **effect** (substantivo, efeito). **lie** (deitar) x **lay** (colocar). **rise** (subir sozinho) x **raise** (levantar algo). **imply** (insinuar) x **infer** (deduzir). | S:Stress V:affects D:your C:health | Raise your hand.=Levante a mão.; What are you implying?=O que você está insinuando?
+Stress affects your health. | O estresse afeta a sua saúde. | affects
+The new law had no effect. | A nova lei não teve efeito. | effect
+Raise your hand if you agree. | Levante a mão se você concorda. | Raise
+The sun rises in the east. | O sol nasce no leste. | rises
+I need to lie down for a bit. | Preciso me deitar um pouco. | lie down
+Lay the baby on the bed gently. | Coloque o bebê na cama com cuidado. | Lay
+What are you implying? | O que você está insinuando? | implying
+I inferred from his tone that he was upset. | Deduzi pelo tom dele que ele estava chateado. | inferred

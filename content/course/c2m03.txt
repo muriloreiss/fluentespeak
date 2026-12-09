@@ -1,0 +1,68 @@
+@module c2m03 | Humor e ironia | 😏 | Sarcasmo, understatement britânico, trocadilhos, autodepreciação e como entender piadas
+@boss O Comediante | 🤡
+
+@lesson Sarcasmo | Reconhecer e usar o sarcasmo
+!g Sarcasmo | Diz o contrário do que se pensa, com entonação exagerada: **Oh, great.** (que ótimo — quando algo dá errado), **Thanks a lot.** (muito obrigado — com ironia), **Yeah, right.** (até parece). O tom é tudo. | X:Oh S:great D:another C:meeting | Yeah, right.=Até parece.; Thanks a lot.=Valeu mesmo, hein.
+Oh, great. Another meeting. | Ah, ótimo. Mais uma reunião. | Oh, great
+It's raining on my day off. Just perfect. | Está chovendo na minha folga. Perfeito. | Just perfect
+He says he'll be on time. Yeah, right. | Ele diz que vai chegar na hora. Até parece. | Yeah, right
+Thanks a lot for waking me up. | Valeu mesmo por me acordar. | Thanks a lot
+Wow, you're a genius. | Nossa, você é um gênio. | you're a genius
+That went well, didn't it? | Isso foi ótimo, não foi? | That went well
+I just love being stuck in traffic. | Eu simplesmente adoro ficar preso no trânsito. | I just love
+What a surprise. He's late again. | Que surpresa. Ele está atrasado de novo. | What a surprise
+
+@lesson Understatement | Entender o “dizer de menos” britânico
+!g Understatement | O humor britânico adora minimizar: **not bad** (muito bom), **a bit of a problem** (um problemão), **not exactly cheap** (caríssimo), **I've had better days** (está sendo um dia horrível). | X:It's N:not C:exactly_cheap | That was a bit of a disaster.=Aquilo foi um desastre.; Not bad at all.=Nada mal.
+It's not exactly cheap. | Não é exatamente barato. | not exactly cheap
+We have a bit of a problem. | Temos um probleminha. | a bit of a problem
+I've had better days. | Já tive dias melhores. | had better days
+That was not the best idea. | Aquela não foi a melhor das ideias. | not the best idea
+The food was not bad at all. | A comida não estava nada mal. | not bad at all
+He's not the brightest person I know. | Ele não é a pessoa mais inteligente que eu conheço. | not the brightest
+It's a little chilly today. | Está um pouquinho frio hoje. | a little chilly
+I wasn't overly impressed. | Não fiquei lá muito impressionado. | overly impressed
+
+@lesson Trocadilhos | Entender jogos de palavras
+!g Trocadilhos (puns) | Muitas piadas em inglês brincam com palavras de som igual ou duplo sentido: **I'm reading a book about anti-gravity. It's impossible to put down.** (put down = largar / pôr no chão). Entender a piada é sinal de nível avançado. | S:It's V:impossible X:to V:put_down | Time flies like an arrow.=O tempo voa como uma flecha.; I'm on a seafood diet.=Estou na dieta do “vejo comida”.
+I'm reading a book about anti-gravity. It's impossible to put down. | Estou lendo um livro sobre antigravidade. Não dá para largar. | impossible to put down
+I used to be a banker, but I lost interest. | Eu era bancário, mas perdi o interesse. | lost interest
+I'm on a seafood diet. I see food and I eat it. | Estou na dieta do “vi, comi”. | seafood diet
+Why can't a bicycle stand on its own? It's two tired. | Por que a bicicleta não fica em pé sozinha? Está cansada demais. | two tired
+I would tell you a joke about construction, but I'm still working on it. | Eu contaria uma piada sobre construção, mas ainda estou trabalhando nela. | still working on it
+That joke went right over my head. | Não entendi a piada. | over my head
+Get it? | Sacou? | Get it
+I don't get it. | Não entendi. | I don't get it
+
+@lesson Rindo de si mesmo | Usar humor autodepreciativo
+!g Humor autodepreciativo | Rir de si mesmo é muito valorizado em inglês: **I'm not much of a cook** (não sou lá grande cozinheiro), **My sense of direction is terrible** (o meu senso de direção é péssimo), **Don't ask me, I'm hopeless with** … | S:I'm N:not C:much_of_a_cook | I'm hopeless with computers.=Sou um desastre com computadores.; Story of my life.=A história da minha vida.
+I'm not much of a cook. | Não sou lá grande cozinheiro. | not much of a cook
+I'm hopeless with technology. | Sou um desastre com tecnologia. | hopeless with
+I have the memory of a goldfish. | Tenho memória de peixinho dourado. | memory of a goldfish
+I'm a morning person. Said no one ever. | Sou uma pessoa matinal. Disse ninguém nunca. | Said no one ever
+I tried to be healthy, but pizza happened. | Tentei ser saudável, mas aí apareceu uma pizza. | pizza happened
+Story of my life. | A história da minha vida. | Story of my life
+I have two left feet. | Sou desajeitado para dançar. | two left feet
+Don't worry, I'm used to embarrassing myself. | Não se preocupe, estou acostumado a passar vergonha. | embarrassing myself
+
+@lesson Brincando com amigos | Provocar com carinho
+!g Banter | **Banter** é a troca de provocações amigáveis, comum entre amigos no Reino Unido e na Austrália: **Look who finally showed up!** (olha quem finalmente apareceu!), **Says you!** (falou o especialista!). Responder no mesmo tom mostra intimidade. | X:Look Q:who V:finally_showed_up | Says you!=Olha quem fala!; Very funny.=Muito engraçado.
+Look who finally showed up! | Olha quem finalmente apareceu! | Look who finally showed up
+Says you! | Olha quem fala! | Says you
+Very funny. | Muito engraçadinho. | Very funny
+You wish! | Até parece! Vai sonhando! | You wish
+Nice try. | Boa tentativa. | Nice try
+I'm only pulling your leg. | Só estou brincando com você. | pulling your leg
+Don't flatter yourself. | Não se ache. | Don't flatter yourself
+You're one to talk! | Você não tem moral para falar! | You're one to talk
+
+@lesson Entendendo piadas | Reagir ao humor
+!g Reagindo ao humor | **That's hilarious!** (hilário!), **You crack me up.** (você me mata de rir), **I was in stitches.** (morri de rir), **That's not funny.** (não tem graça), **I'm just kidding.** (só estou brincando). | S:You V:crack C:me_up | I was in stitches.=Morri de rir.; Just kidding!=Brincadeira!
+That's hilarious! | Isso é hilário! | hilarious
+You crack me up. | Você me mata de rir. | crack me up
+I was in stitches. | Eu morri de rir. | in stitches
+That's not funny at all. | Isso não tem graça nenhuma. | not funny
+Relax, I'm just kidding. | Relaxa, só estou brincando. | just kidding
+He has a dry sense of humor. | Ele tem um humor seco. | dry sense of humor
+The punchline was brilliant. | O final da piada foi genial. | punchline
+I laughed so hard I cried. | Ri tanto que chorei. | laughed so hard

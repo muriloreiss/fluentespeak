@@ -1,0 +1,68 @@
+@module c2m02 | Estilo e estruturas raras | 🖋️ | Subjuntivo, frases participiais, inversões com so e such, elipse e ritmo da frase
+@boss O Estilista | 🖋️
+
+@lesson O subjuntivo | Usar o subjuntivo em inglês formal
+!g Subjuntivo | Depois de **suggest, insist, recommend, demand, it's essential that**, o verbo fica na forma base, sem -s: She insisted that he **leave**. It's vital that everyone **be** on time. Também em fórmulas: **God save the King**, **be that as it may**. | S:I V:suggest X:that S:he V:see C:a_doctor | It's essential that she be informed.=É essencial que ela seja informada.; Be that as it may...=Seja como for…
+I suggest that he see a doctor. | Sugiro que ele procure um médico. | suggest that he see
+She insisted that I stay for dinner. | Ela insistiu que eu ficasse para o jantar. | insisted that I stay
+It's essential that everyone be on time. | É essencial que todos cheguem na hora. | be on time
+The doctor recommended that she rest. | O médico recomendou que ela descansasse. | recommended that she rest
+They demanded that the manager resign. | Eles exigiram que o gerente renunciasse. | demanded
+Be that as it may, we still need a plan. | Seja como for, ainda precisamos de um plano. | Be that as it may
+If need be, we'll work over the weekend. | Se for preciso, trabalharemos no fim de semana. | If need be
+So be it. | Que assim seja. | So be it
+
+@lesson Frases com particípio | Condensar ideias com -ing e particípio
+!g Orações participiais | Una duas ações numa frase só: **Having finished** the report, she went home (depois de terminar…). **Seen** from above, the city is beautiful (vista de cima…). **Not knowing** what to say, I smiled (sem saber o que dizer…). | V:Having_finished D:the C:report S:she V:left | Not knowing what to do, I waited.=Sem saber o que fazer, esperei.; Built in 1900, the house is old.=Construída em 1900, a casa é antiga.
+Having finished the report, she went home. | Depois de terminar o relatório, ela foi para casa. | Having finished
+Not knowing what to say, I just smiled. | Sem saber o que dizer, só sorri. | Not knowing
+Seen from above, the city looks tiny. | Vista de cima, a cidade parece minúscula. | Seen from above
+Built in 1890, the bridge is still in use. | Construída em 1890, a ponte ainda está em uso. | Built in
+Feeling tired, he went to bed early. | Sentindo-se cansado, ele foi dormir cedo. | Feeling tired
+Having lived abroad, she understands other cultures. | Por ter morado fora, ela entende outras culturas. | Having lived abroad
+Given the circumstances, we did our best. | Dadas as circunstâncias, fizemos o nosso melhor. | Given the circumstances
+Generally speaking, people are kind. | De modo geral, as pessoas são gentis. | Generally speaking
+
+@lesson Tão… que | Inverter com so, such e only
+!g Inversão com so e such | **So** + adjetivo + auxiliar + sujeito + **that**: **So strong was the wind that** trees fell. **Such was** + nome + **that**: **Such was his anger that** he left. Soa literário e muito enfático. | X:So V:strong A:was D:the C:wind X:that | Such was the noise that I couldn't sleep.=Tamanho era o barulho que eu não consegui dormir.; So great was her joy...=Tão grande era a sua alegria…
+So strong was the wind that trees fell down. | O vento estava tão forte que árvores caíram. | So strong was the wind
+Such was his anger that he left the room. | Tamanha era a raiva dele que ele saiu da sala. | Such was his anger
+So rare is this bird that few have seen it. | Este pássaro é tão raro que poucos o viram. | So rare is this bird
+Such was the demand that tickets sold out in minutes. | A procura foi tanta que os ingressos se esgotaram em minutos. | Such was the demand
+So little did he care that he didn't even call. | Ele se importava tão pouco que nem ligou. | So little did he care
+Only by working together can we succeed. | Só trabalhando juntos podemos ter sucesso. | Only by working together
+Nowhere is this more obvious than in politics. | Em nenhum lugar isso é mais evidente do que na política. | Nowhere is this
+In no way am I responsible for this. | De modo algum sou responsável por isso. | In no way
+
+@lesson Menos é mais | Omitir palavras com elegância
+!g Elipse e substituição | Nativos evitam repetir: **I'd love to** (sem repetir o verbo), **I hope so / I'm afraid not**, **So do I / Neither have I**, **if necessary**, **if so / if not**. | S:I'd V:love X:to | If so, call me.=Se for o caso, me ligue.; I'm afraid not.=Infelizmente, não.
+Thanks for the invitation. I'd love to. | Obrigado pelo convite. Adoraria. | I'd love to
+Will it rain? I hope not. | Vai chover? Espero que não. | I hope not
+Is it serious? I'm afraid so. | É grave? Infelizmente, sim. | I'm afraid so
+She loves jazz, and so does her husband. | Ela adora jazz, e o marido dela também. | so does her husband
+I haven't seen it, and neither has she. | Eu não vi, e ela também não. | neither has she
+Call me if necessary. | Me ligue se for necessário. | if necessary
+Are you free tonight? If so, let's eat out. | Você está livre hoje à noite? Se estiver, vamos jantar fora. | If so
+He said he'd help, but he didn't. | Ele disse que ia ajudar, mas não ajudou. | but he didn't
+
+@lesson Ritmo e equilíbrio | Construir frases elegantes
+!g Paralelismo e ritmo | Frases elegantes repetem a mesma estrutura: **not only** … **but also** …, **the more** …, **the more** …, **whether** … **or** …, listas de três. "The more you read, the more you learn." | X:The_more S:you V:read X:the_more S:you V:learn | Whether you like it or not...=Quer você goste ou não…; The sooner, the better.=Quanto antes, melhor.
+The more you read, the more you learn. | Quanto mais você lê, mais aprende. | The more you read
+The sooner, the better. | Quanto antes, melhor. | The sooner, the better
+Whether you like it or not, it's happening. | Quer você goste ou não, vai acontecer. | Whether you like it or not
+It was fast, cheap, and surprisingly good. | Foi rápido, barato e surpreendentemente bom. | surprisingly good
+The older I get, the less I worry. | Quanto mais velho fico, menos me preocupo. | The older I get
+It's not what you say but how you say it. | Não é o que você diz, mas como você diz. | how you say it
+Easy to learn, hard to master. | Fácil de aprender, difícil de dominar. | hard to master
+Come rain or shine, we'll be there. | Faça chuva ou faça sol, estaremos lá. | Come rain or shine
+
+@lesson Palavras de ligação refinadas | Usar conectores sofisticados
+!g Conectores refinados | **notwithstanding** (não obstante), **albeit** (embora, ainda que), **insofar as** (na medida em que), **hence** (daí, por isso), **thereby** (com isso), **whereby** (pelo qual). | S:It V:was C:a_success X:albeit C:a_small_one | Hence the delay.=Daí o atraso.; He resigned, thereby avoiding a scandal.=Ele renunciou, evitando assim um escândalo.
+It was a success, albeit a small one. | Foi um sucesso, ainda que pequeno. | albeit
+The roads were icy, hence the delay. | As estradas estavam congeladas, daí o atraso. | hence
+He resigned, thereby avoiding a scandal. | Ele renunciou, evitando assim um escândalo. | thereby
+Notwithstanding the risks, they went ahead. | Não obstante os riscos, eles seguiram em frente. | Notwithstanding
+I agree, insofar as the facts are correct. | Concordo, na medida em que os fatos estão corretos. | insofar as
+They created a system whereby users can vote. | Criaram um sistema pelo qual os usuários podem votar. | whereby
+The project, moreover, is behind schedule. | Além disso, o projeto está atrasado. | moreover
+Nonetheless, we remain optimistic. | Ainda assim, continuamos otimistas. | Nonetheless
