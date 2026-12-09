@@ -60,7 +60,19 @@ Sempre que o app for atualizado nesta pasta, rode **Publicar no celular.bat** de
 
 > Alternativas sem GitHub: Netlify (arraste a pasta em https://app.netlify.com/drop) ou Cloudflare Pages. Qualquer hospedagem com HTTPS serve.
 
-## 5. Backup e levar o progresso entre computador e celular
+## 5. Conta, login e progresso entre aparelhos
+
+O app pede **e-mail e senha** (crie a conta na primeira vez). O progresso fica salvo na conta e aparece em qualquer aparelho em que você entrar.
+
+- **Esqueci minha senha**: na tela de login, toque em "Esqueci minha senha" e digite o e-mail. Chega um e-mail com um link para criar uma senha nova (olhe também o spam).
+- **Ajustes → Conta**: "Salvar agora", "Trocar senha" (envia o mesmo e-mail) e "Sair da conta" (apaga o progresso só deste aparelho; ele continua na conta).
+- Depois de entrar, o app funciona sem internet e sincroniza quando a internet voltar.
+- As contas ficam no Firebase (Google, plano grátis), projeto **fluente-2027**, em https://console.firebase.google.com — lá você vê a lista de usuários em *Authentication*. As regras de segurança estão em `tools/firestore.rules` (cada pessoa só lê o próprio progresso).
+- Para voltar a usar sem login, deixe vazios os campos de `js/config.js` e publique de novo.
+
+O backup em arquivo (abaixo) continua funcionando como cópia extra.
+
+## 5b. Backup e levar o progresso entre computador e celular
 
 Em **Ajustes → Backup e transferência**:
 
