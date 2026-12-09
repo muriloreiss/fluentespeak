@@ -10,7 +10,8 @@ import { mountSpeak } from '../ui/widgets.js';
 import { availableAccents, say, hasTTS } from '../media/tts.js';
 import { voice } from '../media/voice.js';
 import { localSupported, localReady, loadWhisper } from '../media/whisper.js';
-import { applySettings, refreshTop } from '../app.js';
+import { applySettings, refreshTop, logout, cloudPush, sync } from '../app.js';
+import { cloudEnabled, cloudUser, sendReset } from '../cloud.js';
 import { GOALS, INTERESTS } from './onboarding.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -27,8 +28,20 @@ export function render(el) {
   const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho. ✅</p>'
     : isIOS() ? '<p class="small">No iPhone/iPad: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.</p>'
       : `<p class="small">No Android ou no computador, use o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>${app.installPrompt ? '<button class="btn sm primary" type="button" data-act="install">Instalar agora</button>' : ''}`;
-  el.innerHTML = `<div class="page-head"><h1>Ajustes</h1><p>Tudo fica salvo só neste aparelho.</p></div>
+  const user = cloudUser();
+  const syncTxt = () => sync.state === 'fail' ? 'Não consegui salvar na nuvem agora (sem internet?). Tento de novo sozinho.'
+    : sync.last ? `Progresso salvo na nuvem às ${new Date(sync.last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : 'O progresso é salvo na sua conta automaticamente.';
+  el.innerHTML = `<div class="page-head"><h1>Ajustes</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
   <div class="stack lg">
+    ${user ? `<section class="card stack"><h3>Conta</h3>
+      <div class="kv"><span>E-mail</span><b class="small" style="word-break:break-all">${esc(user.email)}</b></div>
+      <p class="small muted" id="syncst">${syncTxt()}</p>
+      <div class="row wrap">
+        <button class="btn sm primary" type="button" data-act="syncnow">${icon('refresh', 'sm')} Salvar agora</button>
+        <button class="btn sm" type="button" data-act="newpass">${icon('key', 'sm')} Trocar senha</button>
+        <button class="btn sm danger" type="button" data-act="logout">Sair da conta</button>
+      </div>
+    </section>` : ''}
     <section class="card stack"><h3>Perfil</h3>
       <div class="field"><label for="nm">Nome</label><input class="input" id="nm" maxlength="30" value="${esc(s.profile.name)}" placeholder="Seu nome ou apelido"></div>
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
@@ -65,7 +78,7 @@ export function render(el) {
     <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
     <section class="card"><h3>Nivelamento</h3><p class="small muted" style="margin-bottom:10px">Nível do teste: ${s.profile.placed || 'iniciante (A1)'}.</p><a class="btn sm" href="#/placement">Refazer o teste</a></section>
     <section class="card"><h3>Dados</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
-    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente 2027 · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.</p></section>
+    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente 2027 · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
   </div>`;
 
   const commit = () => { save(); applySettings(); refreshTop(); };
@@ -86,6 +99,22 @@ export function render(el) {
     const a = t.closest('[data-act]');
     if (!a || a.tagName === 'INPUT') return;
     const act = a.dataset.act;
+    if (act === 'syncnow') {
+      a.disabled = true; save(true);
+      const ok = await cloudPush();
+      a.disabled = false;
+      el.querySelector('#syncst').textContent = syncTxt();
+      toast(ok ? 'Progresso salvo na sua conta.' : 'Sem conexão agora. Tento de novo sozinho.', { emoji: ok ? '☁️' : '⚠️', kind: ok ? 'ok' : 'bad' });
+    }
+    if (act === 'newpass' && user) {
+      try { await sendReset(user.email); toast(`Enviamos um link para ${user.email} criar uma senha nova.`, { emoji: '✉️', kind: 'ok', ms: 5000 }); }
+      catch (err) { toast(err.message, { kind: 'bad' }); }
+    }
+    if (act === 'logout') {
+      if (!(await confirmBox('Sair da conta?', 'Seu progresso fica salvo na conta. Para continuar, é só entrar de novo com seu e-mail e senha.', 'Sair'))) return;
+      a.disabled = true;
+      await logout();
+    }
     if (act === 'testvoice') say('Hello! This is how I sound. Nice to meet you!', { rate: st.rate, accent: st.accent });
     if (act === 'testmic') {
       const box = el.querySelector('#mictest');

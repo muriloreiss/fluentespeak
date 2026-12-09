@@ -36,6 +36,7 @@ export function replaceState(next) {
 let timer = null;
 export function save(now = false) {
   clearTimeout(timer);
+  if (app.frozen) return;
   const run = () => {
     try { app.store.save(app.s); app.saveFailed = false; emit('saved'); }
     catch (e) { app.saveFailed = true; emit('savefail', e); }

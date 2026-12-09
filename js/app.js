@@ -1,5 +1,5 @@
 // Fluente 2027 — inicialização, rotas, layout e proteção contra erros.
-import { app, initState, save, on, today, replaceState } from './state.js';
+import { app, initState, save, on, emit, today, replaceState } from './state.js';
 import { initContent, loadDict, userItems, C } from './content.js';
 import { initTTS, say, stopSpeech, loadAudioIndex, unlockPlayer } from './media/tts.js';
 import { setSfx, unlockAudio, sfx } from './media/sfx.js';
@@ -10,8 +10,10 @@ import { streakNow, levelInfo, missionDef } from './core/gamify.js';
 import { lookup, lookupPhrase, words } from './core/text.js';
 import { sanitize } from './core/store.js';
 import { voice } from './media/voice.js';
+import { cloudEnabled, cloudUser, pull, push, signOut } from './cloud.js';
 
 const VIEWS = {
+  login: () => import('./views/login.js'),
   onboarding: () => import('./views/onboarding.js'),
   placement: () => import('./views/placement.js'),
   home: () => import('./views/home.js'),
@@ -83,7 +85,9 @@ async function route() {
   const raw = location.hash.replace(/^#\/?/, '');
   const [name, ...args] = raw.split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } });
   let key = name || 'home';
-  if (!app.s.profile.onboarded && key !== 'onboarding' && key !== 'placement') key = 'onboarding';
+  if (cloudEnabled() && !cloudUser()) key = 'login';
+  else if (key === 'login') key = 'home';
+  if (key !== 'login' && !app.s.profile.onboarded && key !== 'onboarding' && key !== 'placement') key = 'onboarding';
   if (!VIEWS[key]) key = 'home';
   try { if (cleanup) cleanup(); } catch (e) { report(e); }
   cleanup = null;
@@ -188,6 +192,60 @@ function diskSave(force = false) {
   diskTimer = setTimeout(run, Math.max(0, 15000 - (Date.now() - lastDisk)));
 }
 
+// ---------- conta na nuvem ----------
+export const sync = { state: 'idle', last: 0 };
+let cloudTimer = null;
+function setSync(st) { sync.state = st; if (st === 'ok') sync.last = Date.now(); emit('sync', st); }
+export async function cloudPush(opts = {}) {
+  if (!cloudUser()) return false;
+  clearTimeout(cloudTimer);
+  try { await push(app.s, opts); setSync('ok'); return true; }
+  catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); return false; }
+}
+function cloudSoon() { if (!cloudUser()) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 20000); }
+function expired() { setSync('fail'); app.authMsg = 'Sua sessão expirou. Entre de novo.'; route(); }
+// Busca a versão da conta e fica com a mais recente.
+export async function cloudPull() {
+  if (!cloudUser()) return;
+  try {
+    const remote = await pull();
+    if (!remote) return void (await cloudPush());
+    const r = sanitize(remote);
+    if (r.updated > app.s.updated + 5000) {
+      replaceState(r); applySettings();
+      if (window.__fluenteBooted) { userItems(app.s); route(); toast('Progresso atualizado da sua conta.', { emoji: '☁️' }); }
+    }
+    else if (app.s.updated > r.updated + 5000) await cloudPush();
+    else setSync('ok');
+  } catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); }
+}
+// Depois de entrar: a conta manda; numa conta nova, o progresso deste aparelho vai para ela.
+export async function afterLogin(isNew) {
+  let remote = null;
+  if (!isNew) { try { remote = await pull(); } catch { remote = null; } }
+  if (remote) {
+    app.store.keepPreRestore();
+    replaceState(sanitize(remote));
+    userItems(app.s);
+    applySettings();
+  } else {
+    save(true);
+    await cloudPush();
+  }
+  toast(isNew ? 'Conta criada! Seu progresso fica salvo nela.' : 'Bem-vindo de volta!', { emoji: '👋', kind: 'ok' });
+  go(app.s.profile.onboarded ? '#/home' : '#/onboarding');
+}
+export async function logout() {
+  save(true);
+  await cloudPush();
+  signOut();
+  app.frozen = true;
+  app.store.clear();
+  try { localStorage.removeItem('fluente2027.theme'); } catch { /* ok */ }
+  location.hash = '#/login';
+  location.reload();
+}
+
 // ---------- serviço offline ----------
 function registerSW() {
   if (!('serviceWorker' in navigator) || /[?&]nosw/.test(location.search)) return;
@@ -220,7 +278,7 @@ function bindEvents() {
     else if (r.count > 1) toast(`Ofensiva de ${r.count} dias!`, { emoji: '🔥' });
   });
   on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Ajustes.', { kind: 'bad', ms: 6000 }));
-  on('saved', () => diskSave(false));
+  on('saved', () => { diskSave(false); cloudSoon(); });
 }
 
 async function boot() {
@@ -228,12 +286,14 @@ async function boot() {
   applySettings();
   initTTS();
   await diskLoad();
+  const pulling = cloudUser() ? cloudPull() : null;
   try { await initContent(); }
   catch (e) {
     report(e);
     document.getElementById('boot').innerHTML = '<div class="boot-logo">F</div><p>Não consegui carregar o conteúdo do app.<br>Verifique a conexão e tente de novo.</p><button class="btn primary" onclick="location.reload()">Tentar de novo</button>';
     return;
   }
+  if (pulling) await Promise.race([pulling, new Promise(r => setTimeout(r, 4000))]);
   userItems(app.s);
   await loadAudioIndex();
   window.__fluenteBooted = true;
@@ -254,7 +314,7 @@ async function boot() {
   }, { once: true, capture: true });
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (app.s.settings.theme === 'system') { applyTheme(); refreshTop(); } });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { save(true); diskSave(true); }
+    if (document.visibilityState === 'hidden') { save(true); diskSave(true); if (!app.frozen) cloudPush({ keepalive: true }); }
     else { const before = app.today; today(); if (app.today !== before) route(); }
   });
   window.addEventListener('pagehide', () => { save(true); diskSave(true); });

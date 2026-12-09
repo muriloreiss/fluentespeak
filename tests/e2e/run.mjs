@@ -558,9 +558,99 @@ async function placementTest() {
   await browser.close();
 }
 
+// Conta na nuvem com um Firebase simulado (cadastro, senha errada, esqueci a senha, sincronizar, sair).
+async function cloudTest() {
+  const browser = await chromium.launch();
+  const users = {}, docs = {}, resets = [];
+  let n = 0;
+  const fake = async route => {
+    const req = route.request(), u = new URL(req.url());
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }, body: JSON.stringify(body) });
+    if (req.method() === 'OPTIONS') return json(200, {});
+    const body = req.postData() ? (() => { try { return JSON.parse(req.postData()); } catch { return {}; } })() : {};
+    const ok = us => json(200, { localId: us.uid, email: us.email, idToken: 'tok-' + us.uid, refreshToken: 'ref-' + us.uid, expiresIn: '3600' });
+    if (u.pathname.endsWith('accounts:signUp')) {
+      if (users[body.email]) return json(400, { error: { message: 'EMAIL_EXISTS' } });
+      users[body.email] = { uid: 'u' + (++n), email: body.email, pw: body.password };
+      return ok(users[body.email]);
+    }
+    if (u.pathname.endsWith('accounts:signInWithPassword')) {
+      const us = users[body.email];
+      if (!us || us.pw !== body.password) return json(400, { error: { message: 'INVALID_LOGIN_CREDENTIALS' } });
+      return ok(us);
+    }
+    if (u.pathname.endsWith('accounts:sendOobCode')) { resets.push(body); return json(200, { email: body.email }); }
+    const m = u.pathname.match(/documents\/users\/(\w+)$/);
+    if (m) {
+      if (req.headers().authorization !== 'Bearer tok-' + m[1]) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      if (req.method() === 'PATCH') { docs[m[1]] = body.fields; return json(200, { fields: body.fields }); }
+      return docs[m[1]] ? json(200, { fields: docs[m[1]] }) : json(404, { error: { status: 'NOT_FOUND' } });
+    }
+    return json(404, {});
+  };
+  const open = async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+    await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p' };" }));
+    await ctx.route(/googleapis\.com/, fake);
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(10000);
+    diagPage = page;
+    return page;
+  };
+  const a = await open(), errsA = watch(a, 'conta-A');
+  await step('conta: login aparece, senha errada avisa, cadastro e nivelamento', async () => {
+    await a.goto(BASE);
+    await a.waitForSelector('#em');
+    await a.fill('#em', 'ana@teste.com'); await a.fill('#pw', 'errada1'); await a.click('form [type=submit]');
+    await a.waitForSelector('.bad-text');
+    expect(/incorretos/.test(await a.locator('.bad-text').textContent()), 'mensagem de senha errada');
+    errsA.length = 0; // o 400 da senha errada é esperado
+    await a.click('[data-mode="up"]');
+    await a.fill('#em', 'ana@teste.com'); await a.fill('#pw', '123'); await a.click('form [type=submit]');
+    expect(/6 caracteres/.test(await a.locator('.bad-text').textContent()), 'senha curta deveria avisar');
+    await a.fill('#pw', 'segredo1'); await a.click('form [type=submit]');
+    await a.waitForSelector('.onb [data-next]');
+    await a.click('[data-next]'); await a.fill('#nm', 'Ana'); await a.click('[data-next]');
+    await a.click('[data-goal="10"]'); await a.click('[data-next]'); await a.click('[data-next]'); await a.click('[data-lv="zero"]');
+    await a.waitForSelector('.hero');
+    expect(docs.u1 && docs.u1.data, 'conta nova deveria receber o progresso');
+  });
+  await step('conta: salvar agora envia o progresso', async () => {
+    await a.evaluate(() => { window.__fluente.app.s.xp.total = 777; });
+    await go(a, '#/settings');
+    await a.click('[data-act="syncnow"]');
+    await a.waitForFunction(() => /salvo na nuvem/.test(document.getElementById('syncst').textContent));
+    expect(JSON.parse(docs.u1.data.stringValue).xp.total === 777, 'XP não chegou na nuvem');
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  const b = await open(), errsB = watch(b, 'conta-B');
+  await step('conta: esqueci minha senha envia o e-mail', async () => {
+    await b.goto(BASE);
+    await b.click('[data-mode="reset"]');
+    await b.fill('#em', 'ana@teste.com'); await b.click('form [type=submit]');
+    await b.waitForSelector('.ok-text');
+    expect(resets.length === 1 && resets[0].requestType === 'PASSWORD_RESET' && resets[0].email === 'ana@teste.com', 'pedido de nova senha não enviado');
+  });
+  await step('conta: outro aparelho entra e recebe o progresso; sair limpa o aparelho', async () => {
+    await b.fill('#em', 'ana@teste.com'); await b.fill('#pw', 'segredo1'); await b.click('form [type=submit]');
+    await b.waitForSelector('.hero');
+    const s = await state(b);
+    expect(s.xp.total === 777 && s.profile.name === 'Ana', 'progresso da conta não veio');
+    await go(b, '#/settings');
+    await b.click('[data-act="logout"]');
+    await b.locator('.modal-wrap button', { hasText: 'Sair' }).click();
+    await b.waitForSelector('#em');
+    const left = await b.evaluate(() => localStorage.getItem('fluente2027.state'));
+    expect(!left, 'progresso ficou no aparelho depois de sair');
+    expect(!errsB.length, errsB.join(' || '));
+  });
+  await browser.close();
+}
+
 const t0 = Date.now();
 const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
-const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper');
+const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud');
+if (process.argv.includes('--cloud')) await cloudTest();
 if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
 if (process.argv.includes('--whisper')) await whisperTest();
 if (!ONLY) await suite(chromium, 'pc-escuro', { theme: 'dark', args: chromeArgs });
@@ -568,6 +658,7 @@ if (!QUICK && !ONLY) {
   await whisperTest();
   await suite(chromium, 'celular-claro', { mobile: true, theme: 'light', args: chromeArgs });
   await placementTest();
+  await cloudTest();
   await micDenied();
   await (async () => {
     const browser = await chromium.launch({ args: chromeArgs });
