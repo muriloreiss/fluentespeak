@@ -1,0 +1,51 @@
+@listen l-a2-01 | A2 | No restaurante | Um casal faz o pedido.
+A: Are you ready to order? | Vocês já podem pedir?
+B: Yes. I'll have the chicken with rice, please. | Sim. Vou querer o frango com arroz, por favor.
+C: And I'd like the vegetable soup. | E eu queria a sopa de legumes.
+A: Anything to drink? | Algo para beber?
+B: Two orange juices, please. | Dois sucos de laranja, por favor.
+? What does the man order to eat? | O que o homem pede para comer? | *Chicken with rice | Vegetable soup | Fish
+? What do they drink? | O que eles bebem? | *Orange juice | Water | Coffee
+
+@listen l-a2-02 | A2 | Planos de fim de semana | Dois amigos combinam o fim de semana.
+A: What are you doing this weekend? | O que você vai fazer neste fim de semana?
+B: I'm going to visit my grandparents on Saturday. | Vou visitar os meus avós no sábado.
+A: And on Sunday? Do you want to go to the beach? | E no domingo? Quer ir à praia?
+B: I'd love to, but it might rain. | Eu adoraria, mas pode ser que chova.
+A: If it rains, we'll go to the movies instead. | Se chover, a gente vai ao cinema.
+? What is B doing on Saturday? | O que B vai fazer no sábado? | *Visiting his grandparents | Going to the beach | Working
+? What will they do if it rains on Sunday? | O que eles vão fazer se chover no domingo? | *Go to the movies | Stay home | Go to the beach anyway
+
+@listen l-a2-03 | A2 | Na farmácia | Uma cliente pede ajuda ao farmacêutico.
+A: Hi, can I help you? | Oi, posso ajudar?
+B: Yes, I have a terrible cold and a sore throat. | Sim, estou com um resfriado horrível e dor de garganta.
+A: How long have you had it? | Há quanto tempo você está assim?
+B: Since Monday. | Desde segunda.
+A: Take these twice a day, and drink lots of hot tea. | Tome estes duas vezes por dia e beba bastante chá quente.
+? What is the woman's problem? | Qual é o problema da mulher? | *A cold and a sore throat | A headache | A broken arm
+? What does the pharmacist recommend? | O que o farmacêutico recomenda? | *Taking the pills twice a day and drinking hot tea | Going to the hospital | Staying in bed for a week
+
+@listen l-b1-01 | B1 | Entrevista na rádio | Um chef famoso fala sobre a carreira.
+A: So, how did you become a chef? | Então, como você virou chef?
+B: Well, I used to work in an office, but I hated it. | Bom, eu trabalhava num escritório, mas odiava.
+B: Cooking was always my passion, so I decided to quit and go to culinary school. | Cozinhar sempre foi a minha paixão, então decidi largar tudo e fazer escola de culinária.
+A: Was it hard to start over? | Foi difícil recomeçar?
+B: Definitely. For the first two years, I worked twelve hours a day. But I've never regretted it. | Com certeza. Nos dois primeiros anos, trabalhei doze horas por dia. Mas nunca me arrependi.
+? What did the chef do before? | O que o chef fazia antes? | *He worked in an office. | He was a teacher. | He was a doctor.
+? How does he feel about his decision? | Como ele se sente sobre a decisão? | *He has never regretted it. | He regrets it. | He wants to go back to the office.
+
+@listen l-b1-02 | B1 | Recado de voz | Uma amiga deixa um recado.
+A: Hi Tom, it's Rachel. I'm calling about Saturday. | Oi Tom, é a Rachel. Estou ligando sobre o sábado.
+A: The concert has been moved to Sunday because of the weather. | O show foi transferido para domingo por causa do tempo.
+A: I've already changed our tickets, so don't worry. | Eu já troquei os nossos ingressos, então não se preocupe.
+A: Could you pick me up at six instead of seven? Call me back when you get this. Bye! | Você poderia me buscar às seis em vez das sete? Me liga quando ouvir isto. Tchau!
+? Why was the concert moved? | Por que o show foi transferido? | *Because of the weather | Because the singer was sick | Because there were no tickets
+? What does Rachel want Tom to do? | O que a Rachel quer que o Tom faça? | *Pick her up at six | Buy new tickets | Cancel their plans
+
+@listen l-b1-03 | B1 | Trabalhar de casa? | Duas colegas debatem.
+A: I really love working from home. I don't waste time in traffic. | Eu amo trabalhar de casa. Não perco tempo no trânsito.
+B: I see your point, but I miss my coworkers. It can get lonely. | Entendo, mas sinto falta dos meus colegas. Pode ficar solitário.
+A: That's true. Maybe a hybrid model is the best option. | É verdade. Talvez um modelo híbrido seja a melhor opção.
+B: I couldn't agree more. Two days at the office would be perfect. | Concordo plenamente. Dois dias no escritório seria perfeito.
+? What does A like about working from home? | Do que A gosta em trabalhar de casa? | *Not wasting time in traffic | Seeing her coworkers | The office coffee
+? What do they agree on in the end? | Com o que elas concordam no final? | *A hybrid model | Working only from home | Working only at the office

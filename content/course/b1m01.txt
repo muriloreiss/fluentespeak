@@ -1,0 +1,73 @@
+@module b1m01 | Contando histórias | 🎬 | Past continuous, when x while, used to, conectores de tempo e adjetivos -ed / -ing
+@boss O Roteirista | 🎬
+
+@lesson Estava fazendo | Usar o past continuous
+!g Estava fazendo: past continuous | **was / were + -ing** = o que estava acontecendo num momento do passado: At 8 p.m., I **was cooking**. | S:I V:was_cooking T:at_eight | What were you doing?=O que você estava fazendo?; It was raining.=Estava chovendo.
+At eight o'clock, I was cooking dinner. | Às oito horas, eu estava fazendo o jantar. | was cooking
+What were you doing last night? | O que você estava fazendo ontem à noite? | were you doing
+It was raining all day. | Estava chovendo o dia todo. | was raining
+We were watching TV. | Nós estávamos vendo TV. | were watching
+She wasn't listening. | Ela não estava prestando atenção. | wasn't listening
+The kids were sleeping. | As crianças estavam dormindo. | were sleeping
+I was thinking about you. | Eu estava pensando em você. | thinking about
+Everyone was dancing. | Todo mundo estava dançando. | dancing
+
+@lesson Quando e enquanto | Combinar past continuous e past simple
+!g Ação interrompida | A ação longa (**was + -ing**) é interrompida por uma curta (passado simples): I **was cooking when** the phone **rang**. **while** = enquanto (ação longa). | S:I V:was_cooking X:when S:the_phone V:rang | While I was driving, it started to rain.=Enquanto eu dirigia, começou a chover.; She called while I was sleeping.=Ela ligou enquanto eu dormia.
+!opts when, while
+I was cooking when the phone rang. | Eu estava cozinhando quando o telefone tocou. | when
+She called while I was sleeping. | Ela ligou enquanto eu dormia. | while
+While I was driving, it started to rain. | Enquanto eu dirigia, começou a chover. | While
+I met my wife when I was living in Rio. | Conheci a minha esposa quando morava no Rio. | met
+We were having dinner when the lights went out. | Estávamos jantando quando a luz acabou. | went out
+He fell while he was running. | Ele caiu enquanto corria. | fell
+What were you doing when I called? | O que você estava fazendo quando eu liguei? | called
+I saw an accident while I was walking home. | Vi um acidente enquanto voltava a pé para casa. | accident
+
+@lesson Antigamente | Falar de hábitos antigos com used to
+!g Costumava: used to | **used to** + verbo = hábito ou situação do passado que não existe mais: I **used to** play soccer. Pergunta: **Did you use to**…? Negativa: I **didn't use to**… | S:I A:used_to V:play C:soccer | I didn't use to like coffee.=Eu não gostava de café.; Did you use to live here?=Você morava aqui?
+I used to play soccer every weekend. | Eu jogava futebol todo fim de semana. | used to
+She used to live in Japan. | Ela morava no Japão. | used to live
+I didn't use to like coffee. | Eu não gostava de café. | didn't use to
+Did you use to have long hair? | Você tinha cabelo comprido? | long hair
+There used to be a cinema here. | Antigamente tinha um cinema aqui. | There used to be
+We used to go camping. | A gente costumava acampar. | camping
+My dad used to smoke. | O meu pai fumava. | smoke
+Things used to be different. | As coisas eram diferentes. | different
+
+@lesson Assim que | Usar conectores de tempo
+!g Conectores de tempo | **as soon as** (assim que), **during** + nome (durante), **meanwhile** (enquanto isso), **by the time** (quando, até o momento em que), **before long** (pouco depois). | X:As_soon_as S:I V:arrived S:I V:called D:you | During the movie, I fell asleep.=Durante o filme, eu dormi.; Meanwhile, she was waiting.=Enquanto isso, ela estava esperando.
+As soon as I arrived, I called you. | Assim que cheguei, eu te liguei. | As soon as
+During the movie, I fell asleep. | Durante o filme, eu dormi. | During
+Meanwhile, my friends were waiting outside. | Enquanto isso, os meus amigos esperavam lá fora. | Meanwhile
+By the time we got there, the show was over. | Quando chegamos lá, o show já tinha acabado. | By the time
+I'll text you as soon as I land. | Te mando mensagem assim que pousar. | land
+We talked for hours. | Nós conversamos por horas. | for hours
+Before long, it was dark. | Pouco depois, já estava escuro. | Before long
+At the same time, I was very happy. | Ao mesmo tempo, eu estava muito feliz. | At the same time
+
+@lesson Entediado ou chato? | Diferenciar adjetivos -ed e -ing
+!g -ed x -ing | **-ed** = como a pessoa se sente: I'm **bored** (entediado). **-ing** = o que causa o sentimento: The movie is **boring** (chato). O mesmo vale para interested / interesting, tired / tiring, excited / exciting. | S:The_class V:was C:boring | I'm interested in art.=Eu me interesso por arte.; It was exciting!=Foi emocionante!
+!opts bored, boring
+!opts interested, interesting
+!opts tired, tiring
+!opts excited, exciting
+I'm bored. | Estou entediado. | bored
+The class was boring. | A aula foi chata. | boring
+I'm interested in history. | Eu me interesso por história. | interested
+This book is really interesting. | Este livro é muito interessante. | interesting
+I'm always tired after work. | Eu sempre fico cansado depois do trabalho. | tired
+It was a tiring day. | Foi um dia cansativo. | tiring
+The kids are excited about the trip. | As crianças estão animadas com a viagem. | excited
+The game was exciting! | O jogo foi emocionante! | exciting
+
+@lesson Como um contador de histórias | Narrar com expressões naturais
+!g Contando como um nativo | **all of a sudden** (de repente), **unfortunately** (infelizmente), **eventually** (no fim das contas, e não “eventualmente”!), **it turned out that** (acabou que), **long story short** (resumindo). | T:Eventually S:we V:found D:the C:hotel | Unfortunately, it was closed.=Infelizmente, estava fechado.; It turned out that he was right.=Acabou que ele estava certo.
+All of a sudden, the dog started barking. | De repente, o cachorro começou a latir. | All of a sudden
+Unfortunately, the store was closed. | Infelizmente, a loja estava fechada. | Unfortunately
+Eventually, we found the hotel. | No fim, encontramos o hotel. | Eventually
+It turned out that he was right. | Acabou que ele estava certo. | turned out
+To my surprise, she said yes. | Para a minha surpresa, ela disse sim. | To my surprise
+Long story short, we missed the flight. | Resumindo, perdemos o voo. | Long story short
+I'll never forget that day. | Eu nunca vou esquecer aquele dia. | forget
+What happened next? | E o que aconteceu depois? | next

@@ -1,0 +1,49 @@
+@write w-a2-01 | A2 | Meu último fim de semana | Conte o que você fez no último fim de semana (5 a 7 frases).
+use: On Saturday; Then; After that; It was
+model: On Saturday, I woke up late and had a big breakfast. Then I went to the park with my sister. After that, we watched a movie at home. On Sunday, I visited my grandparents. It was a relaxing weekend.
+modelpt: No sábado, acordei tarde e tomei um café da manhã reforçado. Depois fui ao parque com a minha irmã. Depois disso, assistimos a um filme em casa. No domingo, visitei os meus avós. Foi um fim de semana tranquilo.
+
+@write w-a2-02 | A2 | Meus planos | Escreva sobre os seus planos para o próximo ano.
+use: I'm going to; I want to; I'll probably; Maybe
+model: Next year, I'm going to study English every day. I want to travel to Canada in July. I'll probably look for a new job, too. Maybe I'll learn to play the guitar. I'm very excited!
+modelpt: No ano que vem, vou estudar inglês todo dia. Quero viajar para o Canadá em julho. Provavelmente vou procurar um emprego novo também. Talvez eu aprenda a tocar violão. Estou muito animado!
+
+@write w-a2-03 | A2 | Comparando cidades | Compare a sua cidade com outra que você conhece.
+use: than; more; the best; as
+model: My city is smaller than São Paulo, but it's more beautiful. São Paulo is more expensive, and the traffic is worse. My city isn't as exciting as São Paulo, but it's safer. The best thing about my city is the beach.
+modelpt: A minha cidade é menor que São Paulo, mas é mais bonita. São Paulo é mais cara, e o trânsito é pior. A minha cidade não é tão emocionante quanto São Paulo, mas é mais segura. O melhor da minha cidade é a praia.
+
+@write w-a2-04 | A2 | Mensagem de conselho | Um amigo está estressado com o trabalho. Escreva uma mensagem com conselhos.
+use: You should; Why don't you; Don't worry; If I were you
+model: Hi Paulo! I'm sorry you're so stressed. You should take a few days off. Why don't you go to the beach this weekend? Don't worry about work for a while. If I were you, I'd talk to your boss. Take care!
+modelpt: Oi Paulo! Sinto muito que você esteja tão estressado. Você deveria tirar uns dias de folga. Por que você não vai à praia neste fim de semana? Não se preocupe com o trabalho por um tempo. Se eu fosse você, conversaria com o seu chefe. Se cuida!
+
+@write w-a2-05 | A2 | Uma experiência marcante | Conte algo que você já fez e que foi marcante.
+use: I've been; I've never; I went; It was
+model: I've been to the beach many times, but last year I went surfing for the first time. It was scary at first, but then it was amazing. I've never laughed so much! I want to do it again soon.
+modelpt: Já fui à praia muitas vezes, mas no ano passado surfei pela primeira vez. No começo foi assustador, mas depois foi incrível. Nunca ri tanto! Quero fazer de novo em breve.
+
+@write w-b1-01 | B1 | E-mail formal | Escreva um e-mail para uma escola pedindo informações sobre um curso.
+use: I'm writing to; I was wondering if; Could you; I look forward to
+model: Dear Sir or Madam, I'm writing to ask about your online English course. I was wondering if there are classes in the evening. Could you also tell me how much it costs? I look forward to hearing from you.
+modelpt: Prezados, escrevo para perguntar sobre o curso de inglês on-line de vocês. Gostaria de saber se há aulas à noite. Vocês também poderiam me informar quanto custa? Aguardo o retorno.
+
+@write w-b1-02 | B1 | Sua opinião | Dê a sua opinião: é melhor trabalhar de casa ou no escritório?
+use: In my opinion; On the one hand; On the other hand; That's why
+model: In my opinion, working from home is better for most people. On the one hand, you save time and money because you don't have to commute. On the other hand, it can be lonely, and it's harder to separate work from personal life. That's why I think a hybrid model is the best solution.
+modelpt: Na minha opinião, trabalhar de casa é melhor para a maioria das pessoas. Por um lado, você economiza tempo e dinheiro porque não precisa se deslocar. Por outro lado, pode ser solitário, e é mais difícil separar o trabalho da vida pessoal. É por isso que acho que um modelo híbrido é a melhor solução.
+
+@write w-b1-03 | B1 | Uma história | Conte uma história que aconteceu com você usando o past continuous.
+use: I was; when; Suddenly; In the end
+model: Last summer, I was walking on the beach when I found a wallet in the sand. Suddenly, a woman ran towards me. She was crying because she couldn't find it. I gave it back to her, and she hugged me. In the end, she invited me for a coffee.
+modelpt: No verão passado, eu estava andando na praia quando encontrei uma carteira na areia. De repente, uma mulher correu na minha direção. Ela estava chorando porque não conseguia encontrá-la. Eu devolvi, e ela me abraçou. No fim, ela me convidou para um café.
+
+@write w-b1-04 | B1 | Se eu pudesse… | O que você faria se pudesse morar em qualquer lugar do mundo?
+use: If I could; I would; because; I wish
+model: If I could live anywhere, I would move to Vancouver. I would go hiking every weekend because I love nature. I would also improve my English a lot. I wish I could go there next year!
+modelpt: Se eu pudesse morar em qualquer lugar, eu me mudaria para Vancouver. Faria trilha todo fim de semana porque amo a natureza. Também melhoraria muito o meu inglês. Quem dera eu pudesse ir no ano que vem!
+
+@write w-b1-05 | B1 | Avaliação de produto | Escreva uma avaliação de algo que você comprou.
+use: I bought; made of; However; I'd recommend
+model: I bought these headphones a month ago, and I'm very happy with them. The sound is amazing, and they're made of really good materials. However, the battery doesn't last as long as I expected. Overall, I'd recommend them to anyone who loves music.
+modelpt: Comprei estes fones de ouvido há um mês e estou muito feliz com eles. O som é incrível, e eles são feitos de materiais muito bons. Porém, a bateria não dura tanto quanto eu esperava. No geral, eu recomendaria para qualquer pessoa que ame música.

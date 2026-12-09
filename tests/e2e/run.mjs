@@ -326,6 +326,17 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await go(page, '#/games');
     await shot('09-games');
   });
+  await step(`${label}: vocabulário por tema`, async () => {
+    await go(page, '#/themes');
+    await page.waitForSelector('[data-pack]');
+    await noOverflow(page, 'temas');
+    await page.locator('[data-pack]').first().click();
+    await page.waitForSelector('.run');
+    await playRun(page);
+    expect(Object.keys((await state(page)).cards).some(k => k.startsWith('pk:')), 'frases do pacote não foram aprendidas');
+    await page.click('[data-home]');
+    await page.waitForSelector('.hero');
+  });
   await step(`${label}: modo YouTube`, async () => {
     await go(page, '#/yt/new');
     await page.fill('#u', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
@@ -425,11 +436,13 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   });
   await step(`${label}: estado corrompido não trava o app`, async () => {
     // Corrompe o armazenamento numa página do mesmo site sem o app rodando.
+    await page.waitForLoadState('networkidle');
     await page.goto(BASE + 'manifest.webmanifest');
     await page.evaluate(() => localStorage.setItem('fluente2027.state', '{quebrado'));
     await page.goto(BASE);
     await page.waitForSelector('.hero');
     await page.waitForSelector('.toast');
+    await page.waitForLoadState('networkidle');
     await page.goto(BASE + 'manifest.webmanifest');
     await page.evaluate(() => { localStorage.setItem('fluente2027.state', 'x'); localStorage.setItem('fluente2027.bak', 'y'); });
     await page.goto(BASE);

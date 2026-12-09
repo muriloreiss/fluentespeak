@@ -1,0 +1,265 @@
+@dialog restaurant | A2 | No restaurante | 🍝 | Você vai jantar num restaurante em Londres com um amigo.
+@npc Garçom
+[start] Good evening! Do you have a reservation? | Boa noite! Vocês têm reserva?
+> Yes, a table for two under the name Silva. | Sim, uma mesa para dois no nome Silva. | reservation, name | seated
+> No, we don't. Do you have a table for two? | Não. Vocês têm uma mesa para dois? | no, table | wait
+[wait] Let me check... You'll have to wait about fifteen minutes. Is that OK? | Deixa eu ver... Vocês vão ter que esperar uns quinze minutos. Tudo bem?
+> That's fine, we'll wait. | Tudo bem, a gente espera. | fine, wait | seated
+> Oh, that's too long. Never mind, thanks. | Ah, é muito tempo. Deixa para lá, obrigado. | too long, never mind | end_leave
+[seated] Right this way, please. Here are your menus. Can I get you something to drink? | Por aqui, por favor. Aqui estão os cardápios. Posso trazer algo para beber?
+> Two sparkling waters, please. | Duas águas com gás, por favor. | water | order
+> Could we see the wine list? | Podemos ver a carta de vinhos? | wine | wine
+[wine] Of course. I'd recommend the Chilean red. | Claro. Eu recomendaria o tinto chileno.
+> Sounds great. We'll take a bottle. | Parece ótimo. Vamos levar uma garrafa. | bottle | order
+> Just a glass for me, please. | Só uma taça para mim, por favor. | glass | order
+[order] Are you ready to order? | Vocês já podem pedir?
+> I'll have the steak, medium rare. | Vou querer o bife, ao ponto para mal passado. | steak | sides
+> What do you recommend? | O que você recomenda? | recommend | recommend
+> Is the fish fresh today? | O peixe está fresco hoje? | fish, fresh | fish
+[recommend] Our pasta with shrimp is very popular. | A nossa massa com camarão faz muito sucesso.
+> Great, I'll have that. | Ótimo, vou querer essa. | have that | sides
+> I'm allergic to seafood. Do you have a vegetarian option? | Tenho alergia a frutos do mar. Vocês têm opção vegetariana? | allergic, vegetarian | veggie
+[fish] Yes, it arrived this morning. It comes with salad. | Sim, chegou hoje de manhã. Vem com salada.
+> Perfect, I'll have the fish. | Perfeito, vou querer o peixe. | fish | sides
+[veggie] Of course. The mushroom risotto is excellent. | Claro. O risoto de cogumelos é excelente.
+> I'll try it, thank you. | Vou experimentar, obrigado. | try | sides
+[sides] Would you like any sides? Fries or salad? | Gostaria de algum acompanhamento? Batata frita ou salada?
+> Fries, please. | Batata frita, por favor. | fries | later
+> A salad, please. | Uma salada, por favor. | salad | later
+[later] Here you are. Enjoy your meal! Later... How was everything? | Aqui está. Bom apetite! Mais tarde... Como estava tudo?
+> It was delicious, thank you! Can we have the check? | Estava delicioso, obrigado! Pode trazer a conta? | delicious, check | bill
+> It was good, but my food was a little cold. | Estava bom, mas a minha comida estava um pouco fria. | cold | sorry
+[sorry] I'm so sorry about that. Let me take it off your bill. | Sinto muito por isso. Vou tirar da sua conta.
+> That's very kind of you. Thanks. | Muito gentil da sua parte. Obrigado. | kind | bill
+[bill] Here's your check. You can pay here or at the counter. | Aqui está a conta. Pode pagar aqui ou no caixa.
+> Can we split the bill? | Podemos dividir a conta? | split | end_good
+> I'll pay by card. Is service included? | Vou pagar com cartão. O serviço está incluído? | card, service | end_good
+[end_good] Thank you, have a lovely evening! | Obrigado, tenham uma ótima noite! | =good
+[end_leave] No problem. Have a good night! | Sem problema. Boa noite! | =ok
+
+@dialog hotel | A2 | Check-in no hotel | 🏨 | Você chegou ao hotel em Nova York depois de um voo longo.
+@npc Recepcionista
+[start] Hello, welcome to the Grand Hotel. How can I help you? | Olá, bem-vindo ao Grand Hotel. Como posso ajudar?
+> Hi, I have a reservation under the name Costa. | Oi, tenho uma reserva no nome Costa. | reservation | found
+> Hi, do you have any rooms available tonight? | Oi, vocês têm quartos disponíveis para hoje? | rooms, available | available
+[available] Let me see... We have a double room for 150 dollars a night. | Deixa eu ver... Temos um quarto de casal por 150 dólares a diária.
+> I'll take it. | Vou ficar com ele. | take it | passport
+> Do you have anything cheaper? | Vocês têm algo mais barato? | cheaper | cheaper
+[cheaper] We have a single room for 110 dollars, but it doesn't have a view. | Temos um quarto de solteiro por 110 dólares, mas não tem vista.
+> That's fine. I'll take the single room. | Tudo bem. Vou ficar com o de solteiro. | single, fine | passport
+[found] Yes, here it is. Three nights in a double room. Can I see your passport, please? | Sim, aqui está. Três noites num quarto de casal. Posso ver o seu passaporte, por favor?
+> Sure, here it is. | Claro, aqui está. | here | breakfast
+[passport] Can I see your passport and a credit card, please? | Posso ver o seu passaporte e um cartão de crédito, por favor?
+> Here you go. | Aqui está. | here | breakfast
+[breakfast] Thank you. Breakfast is served from seven to ten on the first floor. | Obrigado. O café da manhã é servido das sete às dez no primeiro andar.
+> Is breakfast included? | O café da manhã está incluído? | included | included
+> What's the Wi-Fi password? | Qual é a senha do Wi-Fi? | password | wifi
+[included] Yes, it's included in your rate. | Sim, está incluído na sua diária.
+> Great. What's the Wi-Fi password? | Ótimo. Qual é a senha do Wi-Fi? | password | wifi
+> Great. What time is check-out? | Ótimo. Qual é o horário do check-out? | check-out, time | checkout
+[wifi] It's on this card, with your room key. You're in room 512. | Está neste cartão, junto com a chave do quarto. Você está no quarto 512.
+> Thank you. What time is check-out? | Obrigado. Qual é o horário do check-out? | check-out, time | checkout
+> Thanks. Could someone help me with my bags? | Obrigado. Alguém poderia me ajudar com as malas? | bags | bags
+[checkout] Check-out is at noon. Do you need anything else? | O check-out é ao meio-dia. Precisa de mais alguma coisa?
+> No, that's all. Thank you! | Não, é só isso. Obrigado! | that's all, no | end
+> Could I get a late check-out? | Eu poderia fazer o check-out mais tarde? | late | late
+[late] I can give you until two in the afternoon at no extra charge. | Posso deixar até as duas da tarde sem custo extra.
+> Perfect, thank you so much! | Perfeito, muito obrigado! | perfect | end
+[bags] Of course. Our bellhop will take them up to your room. | Claro. O nosso carregador vai levar até o seu quarto.
+> Thank you very much. | Muito obrigado. | thank | end
+[end] Enjoy your stay! | Aproveite a sua estadia! | =good
+
+@dialog directions | A2 | Pedindo direções | 🗺️ | Você está em Londres e quer chegar ao museu.
+@npc Morador
+[start] You look a bit lost. Can I help you? | Você parece meio perdido. Posso ajudar?
+> Yes, please. How do I get to the British Museum? | Sim, por favor. Como eu chego ao Museu Britânico? | museum | far
+> Yes! Is there a subway station near here? | Sim! Tem uma estação de metrô aqui perto? | station | station
+[far] It's about fifteen minutes on foot. Do you want to walk or take the tube? | Fica a uns quinze minutos a pé. Você quer ir andando ou de metrô?
+> I'd like to walk. | Eu prefiro ir a pé. | walk | walk
+> The tube, please. Where's the station? | De metrô, por favor. Onde fica a estação? | tube, station | station
+[walk] OK. Go straight down this street and turn left at the second traffic light. | Ok. Siga reto nesta rua e vire à esquerda no segundo semáforo.
+> Second traffic light, then left. And then? | Segundo semáforo, depois à esquerda. E depois? | then | walk2
+> Sorry, could you repeat that more slowly? | Desculpe, pode repetir mais devagar? | repeat, slowly | slow
+[slow] Sure. Go straight. At the second traffic light, turn left. | Claro. Siga reto. No segundo semáforo, vire à esquerda.
+> Got it, thanks. And then? | Entendi, obrigado. E depois? | got it | walk2
+[walk2] Walk past a big bookstore. The museum is on your right. You can't miss it. | Passe por uma livraria grande. O museu fica à sua direita. Não tem como errar.
+> Thank you so much! | Muito obrigado! | thank | end
+> Is it open on Mondays? | Ele abre às segundas? | open | open
+[open] Yes, it's open every day, and it's free! | Sim, abre todos os dias, e é de graça!
+> Great, thanks a lot! | Ótimo, muito obrigado! | great, thanks | end
+[station] The station is just around the corner. Take the Central line for two stops. | A estação fica logo ali na esquina. Pegue a linha Central por duas paradas.
+> Which stop do I get off at? | Em qual parada eu desço? | stop, get off | stop
+> Thanks, that's very helpful. | Obrigado, ajudou muito. | helpful | end
+[stop] Get off at Tottenham Court Road. The museum is a five-minute walk from there. | Desça na Tottenham Court Road. O museu fica a cinco minutos a pé de lá.
+> Perfect. Thanks for your help! | Perfeito. Obrigado pela ajuda! | perfect, help | end
+[end] You're welcome. Enjoy London! | De nada. Aproveite Londres! | =good
+
+@dialog doctor | A2 | No médico | 🩺 | Você ficou doente durante uma viagem e foi a uma clínica.
+@npc Médica
+[start] Hello, please have a seat. What seems to be the problem? | Olá, sente-se, por favor. Qual parece ser o problema?
+> I have a terrible headache and a fever. | Estou com uma dor de cabeça horrível e febre. | headache, fever | howlong
+> I have a sore throat and I can't stop coughing. | Estou com dor de garganta e não paro de tossir. | throat, coughing | howlong
+[howlong] I see. How long have you felt like this? | Entendo. Há quanto tempo você se sente assim?
+> Since yesterday morning. | Desde ontem de manhã. | yesterday | allergies
+> For about three days. | Há uns três dias. | days | allergies
+[allergies] Are you allergic to any medicine? | Você tem alergia a algum remédio?
+> No, I'm not. | Não, não tenho. | no | exam
+> Yes, I'm allergic to penicillin. | Sim, tenho alergia a penicilina. | penicillin, yes | noted
+[noted] OK, thank you for telling me. That's important. | Ok, obrigada por me contar. Isso é importante.
+> No problem. | Sem problema. | problem | exam
+[exam] Let me take a look... It's just a bad cold. Nothing serious. | Deixa eu dar uma olhada... É só um resfriado forte. Nada grave.
+> That's a relief! What should I do? | Que alívio! O que eu devo fazer? | relief, should | advice
+> Do I need any medicine? | Eu preciso de algum remédio? | medicine | advice
+[advice] Rest, drink plenty of water and take this twice a day. | Descanse, beba bastante água e tome isto duas vezes por dia.
+> Can I still travel on Friday? | Ainda posso viajar na sexta? | travel | travel
+> Thank you, doctor. | Obrigado, doutora. | thank | end
+[travel] If you feel better, yes. But don't forget to rest. | Se você se sentir melhor, sim. Mas não esqueça de descansar.
+> I won't. Thank you very much! | Não vou esquecer. Muito obrigado! | thank | end
+[end] You're welcome. Get well soon! | De nada. Melhoras! | =good
+
+@dialog shopping | A2 | Na loja de roupas | 👕 | Você quer comprar uma jaqueta numa loja.
+@npc Vendedora
+[start] Hi there! Can I help you find something? | Oi! Posso ajudar a encontrar alguma coisa?
+> Yes, I'm looking for a jacket. | Sim, estou procurando uma jaqueta. | jacket, looking | size
+> No, thanks. I'm just looking. | Não, obrigado. Só estou olhando. | just looking | browse
+[browse] No problem. Let me know if you need anything. | Sem problema. Me avise se precisar de algo.
+> Actually, do you have this jacket in black? | Na verdade, vocês têm esta jaqueta em preto? | black | size
+[size] Sure. What size are you? | Claro. Qual é o seu tamanho?
+> Medium, I think. | Médio, eu acho. | medium | try
+> I'm not sure. Small or medium. | Não tenho certeza. Pequeno ou médio. | small, not sure | try
+[try] Here you go. The fitting rooms are over there. | Aqui está. Os provadores ficam ali.
+> Thanks, I'll try it on. | Obrigado, vou experimentar. | try | fits
+[fits] How does it fit? | Como ficou?
+> It fits perfectly! How much is it? | Serviu perfeitamente! Quanto custa? | fits, how much | price
+> It's a bit too big. Do you have a smaller size? | Está um pouco grande. Vocês têm um tamanho menor? | big, smaller | smaller
+[smaller] Let me check... Yes, here's a small. | Deixa eu ver... Sim, aqui está um pequeno.
+> This one's perfect. How much is it? | Este está perfeito. Quanto custa? | perfect, how much | price
+[price] It's 80 dollars, but it's 20% off today. | Custa 80 dólares, mas hoje tem 20% de desconto.
+> Great! I'll take it. | Ótimo! Vou levar. | take it | pay
+> Hmm, that's a bit expensive. I'll think about it. | Hmm, está um pouco caro. Vou pensar. | expensive, think | end_ok
+[pay] Will that be cash or card? | Vai ser em dinheiro ou cartão?
+> Card, please. | Cartão, por favor. | card | end
+> Cash. Here you go. | Dinheiro. Aqui está. | cash | end
+[end] Here's your receipt. Thank you for shopping with us! | Aqui está o seu recibo. Obrigada pela compra! | =good
+[end_ok] Sure, no problem. Have a nice day! | Claro, sem problema. Tenha um bom dia! | =ok
+
+@dialog interview | B1 | Entrevista de emprego | 💼 | Você está numa entrevista para uma vaga numa empresa internacional.
+@npc Entrevistadora
+[start] Thanks for coming in. Could you tell me a little about yourself? | Obrigada por vir. Você poderia me falar um pouco sobre você?
+> Sure. I'm a designer and I've worked in marketing for five years. | Claro. Sou designer e trabalho com marketing há cinco anos. | designer, marketing | why
+> Of course. I recently graduated in computer science. | Claro. Eu me formei recentemente em ciência da computação. | graduated, computer | why
+[why] Interesting. Why do you want to work for us? | Interessante. Por que você quer trabalhar conosco?
+> I admire your products and I want to grow professionally. | Admiro os produtos de vocês e quero crescer profissionalmente. | admire, grow | strength
+> I'm looking for new challenges in an international company. | Estou procurando novos desafios numa empresa internacional. | challenges, international | strength
+[strength] What would you say is your greatest strength? | Qual você diria que é o seu maior ponto forte?
+> I'm a fast learner and I work well in a team. | Aprendo rápido e trabalho bem em equipe. | learner, team | weakness
+> I'm very organized and I always meet deadlines. | Sou muito organizado e sempre cumpro prazos. | organized, deadlines | weakness
+[weakness] And what about your weaknesses? | E quanto aos seus pontos fracos?
+> Sometimes I'm too much of a perfectionist, but I'm working on it. | Às vezes sou perfeccionista demais, mas estou trabalhando nisso. | perfectionist | situation
+> My English isn't perfect yet, but I'm improving every day. | O meu inglês ainda não é perfeito, mas estou melhorando todo dia. | english, improving | situation
+[situation] Can you tell me about a difficult situation at work and how you handled it? | Você pode me contar sobre uma situação difícil no trabalho e como lidou com ela?
+> Once, a client was very unhappy, so I listened carefully and found a solution. | Uma vez, um cliente estava muito insatisfeito, então ouvi com atenção e encontrei uma solução. | client, solution | questions
+> We had a tight deadline, so I organized the team and we finished on time. | Tivemos um prazo apertado, então organizei a equipe e terminamos no prazo. | deadline, team | questions
+[questions] Great. Do you have any questions for us? | Ótimo. Você tem alguma pergunta para nós?
+> Yes. What would a typical day look like in this role? | Sim. Como seria um dia típico nesta função? | typical, day | end_good
+> When can I expect to hear from you? | Quando posso esperar um retorno? | hear, expect | end_good
+[end_good] Thank you, it was a pleasure. We'll get back to you by Friday. | Obrigada, foi um prazer. Daremos um retorno até sexta. | =good
+
+@dialog firstday | B1 | Primeiro dia no trabalho | 🏢 | É o seu primeiro dia num escritório em Toronto.
+@npc Gerente
+[start] Good morning! You must be the new team member. Welcome aboard! | Bom dia! Você deve ser o novo membro da equipe. Seja bem-vindo!
+> Thank you! I'm really excited to be here. | Obrigado! Estou muito animado de estar aqui. | excited | tour
+> Good morning! Yes, I'm a bit nervous, to be honest. | Bom dia! Sim, estou um pouco nervoso, para ser sincero. | nervous | nervous
+[nervous] That's totally normal. Don't worry, everyone here is very friendly. | É totalmente normal. Não se preocupe, todo mundo aqui é muito simpático.
+> That's good to hear. | Que bom saber. | good to hear | tour
+[tour] Let me show you around. This is your desk, and the kitchen is over there. | Deixa eu te mostrar tudo. Esta é a sua mesa, e a cozinha fica ali.
+> Great. Where can I find the meeting rooms? | Ótimo. Onde ficam as salas de reunião? | meeting rooms | meetings
+> Do we have a dress code? | Tem código de vestimenta? | dress code | dresscode
+[dresscode] Not really. Business casual is fine, and on Fridays you can wear jeans. | Não exatamente. Esporte fino está ótimo, e às sextas você pode usar jeans.
+> Good to know! Where are the meeting rooms? | Bom saber! Onde ficam as salas de reunião? | meeting rooms | meetings
+[meetings] They're on the second floor. We have a team meeting every Monday at nine. | Ficam no segundo andar. Temos uma reunião de equipe toda segunda às nove.
+> Got it. Who should I ask if I have questions? | Entendi. Para quem eu pergunto se tiver dúvidas? | questions | buddy
+> Will I get a laptop today? | Vou receber um notebook hoje? | laptop | laptop
+[laptop] Yes, the IT team will set it up for you this morning. | Sim, a equipe de TI vai configurar para você hoje de manhã.
+> Perfect. Who should I ask if I have questions? | Perfeito. Para quem eu pergunto se tiver dúvidas? | questions | buddy
+[buddy] Sarah will be your buddy for the first few weeks. She sits right next to you. | A Sarah vai ser a sua parceira nas primeiras semanas. Ela senta bem do seu lado.
+> Great, I'll introduce myself. | Ótimo, vou me apresentar. | introduce | lunch
+[lunch] By the way, a few of us are going out for lunch. Would you like to join us? | Aliás, alguns de nós vamos sair para almoçar. Quer vir com a gente?
+> I'd love to, thanks! | Eu adoraria, obrigado! | love to | end_good
+> Thanks, but I brought lunch today. Maybe tomorrow? | Obrigado, mas trouxe almoço hoje. Amanhã, quem sabe? | brought, tomorrow | end_ok
+[end_good] Awesome. Let's meet at the entrance at noon! | Demais. Vamos nos encontrar na entrada ao meio-dia! | =good
+[end_ok] Sure, no worries. Have a great first day! | Claro, tranquilo. Tenha um ótimo primeiro dia! | =ok
+
+@dialog slang | B1 | Papo com gírias | 😎 | Seu amigo americano te chama para sair no sábado.
+@npc Jake
+[start] Hey, what's up? Long time no see! | E aí, beleza? Quanto tempo!
+> Not much. What's up with you? | Nada demais. E você? | not much | plans
+> I know, right? I've been super busy lately. | Pois é! Tenho andado super ocupado. | busy | busy
+[busy] Tell me about it. Work is crazy right now. | Nem me fale. O trabalho está uma loucura.
+> Totally. So, what's new? | Total. E aí, quais as novidades? | new | plans
+[plans] So, are you down to hang out on Saturday? | Então, topa sair no sábado?
+> Sure, I'm down! What do you have in mind? | Claro, topo! O que você tem em mente? | down, mind | idea
+> I can't, I'm kind of broke this month. | Não posso, estou meio sem grana este mês. | broke | broke
+[broke] No worries, it's my treat! Let's just grab some pizza. | Relaxa, eu pago! Vamos só comer uma pizza.
+> Are you sure? That's really nice of you. | Tem certeza? Muito legal da sua parte. | sure, nice | idea
+> Awesome, thanks, man! | Demais, valeu, cara! | awesome, thanks | idea
+[idea] There's this new burger place downtown. It's supposed to be amazing. | Tem uma hamburgueria nova no centro. Dizem que é incrível.
+> Sounds awesome. What time? | Parece demais. Que horas? | time | time
+> I'm in! Can I bring a friend? | Tô dentro! Posso levar um amigo? | bring, friend | friend
+[friend] Sure, the more the merrier! | Claro, quanto mais gente, melhor!
+> Cool. What time should we meet? | Legal. Que horas a gente se encontra? | time, meet | time
+[time] Let's say seven? I'll text you the address. | Pode ser às sete? Te mando o endereço por mensagem.
+> Perfect. See you then! | Perfeito. Até lá! | perfect, see you | end
+> Could we make it eight? I get off work late. | Pode ser às oito? Eu saio tarde do trabalho. | eight, late | end_late
+[end_late] No problem, eight works. Catch you later! | Sem problema, oito está ótimo. Até mais! | =good
+[end] Cool, see you Saturday! It's gonna be epic. | Beleza, até sábado! Vai ser épico. | =good
+
+@dialog complaint | B1 | Resolvendo um problema | 📦 | Sua encomenda chegou errada e você liga para o atendimento.
+@npc Atendente
+[start] Thank you for calling customer service. My name is Lisa. How can I help you today? | Obrigada por ligar para o atendimento. Meu nome é Lisa. Como posso ajudar hoje?
+> Hi, I received the wrong item in my order. | Oi, recebi o item errado no meu pedido. | wrong, item | number
+> Hi, my package arrived damaged. | Oi, a minha encomenda chegou danificada. | damaged, package | number
+[number] I'm sorry to hear that. Could you give me your order number, please? | Sinto muito. Você poderia me passar o número do pedido, por favor?
+> Sure, it's 45721. | Claro, é 45721. | sure, number | check
+> Hold on, let me find it. | Espera, deixa eu encontrar. | hold on, find | check
+[check] Thank you. I can see your order here. I apologize for the inconvenience. | Obrigada. Estou vendo o seu pedido aqui. Peço desculpas pelo transtorno.
+> What can you do to fix this? | O que vocês podem fazer para resolver isso? | fix | options
+> I'd like a refund, please. | Eu gostaria de um reembolso, por favor. | refund | refund
+[options] We can send you a replacement or give you a full refund. Which would you prefer? | Podemos enviar um substituto ou fazer o reembolso total. O que você prefere?
+> Please send me a replacement. | Por favor, me enviem um substituto. | replacement | replace
+> I'd prefer a refund. | Eu prefiro o reembolso. | refund | refund
+[replace] No problem. The new item will arrive in three to five business days. | Sem problema. O item novo vai chegar em três a cinco dias úteis.
+> Do I need to send the wrong one back? | Preciso devolver o errado? | send, back | return
+> Great, thank you for your help. | Ótimo, obrigado pela ajuda. | thank | end
+[refund] Sure. The refund will appear on your card within a week. | Claro. O reembolso vai aparecer no seu cartão em até uma semana.
+> Do I need to send the item back? | Preciso devolver o item? | send, back | return
+> Perfect, thanks. | Perfeito, obrigado. | perfect, thanks | end
+[return] Yes, we'll email you a free return label. | Sim, vamos mandar por e-mail uma etiqueta de devolução grátis.
+> That's great. Thanks for your help! | Ótimo. Obrigado pela ajuda! | great, thanks | end
+[end] You're welcome! Thanks for your patience, and have a great day! | De nada! Obrigada pela paciência e tenha um ótimo dia! | =good
+
+@dialog travelplan | B1 | Planejando uma viagem | 🧳 | Você e uma amiga estão planejando uma viagem juntas.
+@npc Mia
+[start] So, where should we go on vacation this year? | Então, para onde a gente deveria ir nas férias este ano?
+> How about the beach? I need some sun. | Que tal a praia? Estou precisando de sol. | beach, sun | beach
+> I'd love to go somewhere with mountains. | Eu adoraria ir para algum lugar com montanhas. | mountains | mountains
+[beach] Good idea! What about the northeast of Brazil? I've heard it's beautiful. | Boa ideia! Que tal o Nordeste do Brasil? Ouvi dizer que é lindo.
+> Yes! The beaches there are amazing. | Sim! As praias de lá são incríveis. | beaches, amazing | budget
+> It's a bit expensive in high season, though. | Mas é um pouco caro na alta temporada. | expensive, season | budget
+[mountains] Oh, nice! We could go hiking and stay in a cabin. | Ah, legal! A gente poderia fazer trilha e ficar num chalé.
+> That sounds perfect. I love hiking. | Parece perfeito. Eu amo fazer trilha. | hiking, perfect | budget
+> Hmm, I'm not very fit. Is it hard? | Hmm, não estou muito em forma. É difícil? | fit, hard | easy
+[easy] Don't worry, we can choose easy trails. | Não se preocupe, a gente pode escolher trilhas fáceis.
+> OK, I'm in! | Ok, tô dentro! | in | budget
+[budget] How much do you want to spend? | Quanto você quer gastar?
+> Not too much. Let's look for cheap flights. | Não muito. Vamos procurar voos baratos. | cheap, flights | dates
+> I've been saving, so I can spend a bit more. | Andei economizando, então posso gastar um pouco mais. | saving, spend | dates
+[dates] When are you free? I'm thinking about the second week of July. | Quando você está livre? Estou pensando na segunda semana de julho.
+> That works for me. | Para mim funciona. | works | book
+> I can't in July. What about August? | Em julho eu não posso. E agosto? | august | august
+[august] August is fine too. It's usually cheaper. | Agosto também está ótimo. Geralmente é mais barato.
+> Perfect, let's go in August then. | Perfeito, vamos em agosto então. | august, perfect | book
+[book] Great! Should I book the tickets tonight? | Ótimo! Eu compro as passagens hoje à noite?
+> Yes, please! I'll find a place to stay. | Sim, por favor! Eu procuro onde ficar. | yes, stay | end
+> Let's wait until the weekend to compare prices. | Vamos esperar até o fim de semana para comparar preços. | wait, compare | end
+[end] Deal! This is going to be the best trip ever. | Fechado! Vai ser a melhor viagem de todas. | =good

@@ -1,0 +1,71 @@
+@module b1m08 | Trabalho e estudo | 💼 | -ing ou to, make x do, take e have, vocabulário de trabalho, pedidos formais e estudos
+@boss A Chefe Exigente | 👩‍💼
+
+@lesson -ing ou to? | Escolher entre verbo com -ing e com to
+!g -ing ou to? | Alguns verbos pedem **-ing**: enjoy, finish, avoid, mind, keep (I **enjoy reading**). Outros pedem **to**: want, need, decide, plan, hope, learn (I **want to learn**). | S:I V:enjoy C:working X:with_people | I decided to quit.=Decidi pedir demissão.; Keep going!=Continue!
+I enjoy working with people. | Eu gosto de trabalhar com pessoas. | working
+I want to learn Spanish. | Eu quero aprender espanhol. | to learn
+She decided to quit her job. | Ela decidiu pedir demissão. | to quit
+Have you finished writing the report? | Você já terminou de escrever o relatório? | writing
+I'm planning to study abroad. | Estou planejando estudar fora. | to study
+Try to avoid making the same mistake. | Tente evitar cometer o mesmo erro. | making
+Keep going! | Continue! | going
+Would you mind waiting a moment? | Você se importaria de esperar um momento? | waiting
+
+@lesson Make ou do? | Diferenciar make e do
+!g Make x do | **make** = criar / produzir: make a mistake, make money, make a decision, make a plan. **do** = executar tarefas: do homework, do the dishes, do a favor, do your best. | S:I V:made D:a C:mistake | Can you do me a favor?=Pode me fazer um favor?; Do your best!=Faça o seu melhor!
+!opts make, do
+!opts made, did
+I made a mistake. | Eu cometi um erro. | made
+Can you do me a favor? | Você pode me fazer um favor? | do
+We need to make a decision. | Precisamos tomar uma decisão. | make
+I have to do the dishes. | Eu tenho que lavar a louça. | do the dishes
+She makes a lot of money. | Ela ganha muito dinheiro. | makes
+Just do your best. | Só faça o seu melhor. | do your best
+Let's make a plan. | Vamos fazer um plano. | make a plan
+I did my homework last night. | Fiz a lição de casa ontem à noite. | did
+
+@lesson Take ou have? | Usar collocations com take e have
+!g Collocations com take e have | **take** a break, a picture, a seat, an exam. **have** a meeting, a good time, a look, an idea. Decore o par inteiro! | V:Let's V:take D:a C:break | Have a look!=Dá uma olhada!; Take a seat, please.=Sente-se, por favor.
+!opts take, have
+Let's take a break. | Vamos fazer uma pausa. | take
+I have a meeting at ten. | Tenho uma reunião às dez. | have
+Take a seat, please. | Sente-se, por favor. | Take a seat
+Have a look at this. | Dá uma olhada nisso. | Have a look
+Can you take a picture of us? | Você pode tirar uma foto da gente? | take a picture
+We had a great time. | A gente se divertiu muito. | had a great time
+I have an idea! | Tenho uma ideia! | idea
+She's taking an exam tomorrow. | Ela vai fazer uma prova amanhã. | taking an exam
+
+@lesson No trabalho | Falar de emprego e trabalho
+!g No trabalho | **apply for a job** (candidatar-se), **job interview** (entrevista de emprego), **deadline** (prazo), **coworker** (colega de trabalho), **raise** (aumento), **to be in charge of** (ser responsável por). | S:I'm V:applying X:for D:a C:new_job | The deadline is Friday.=O prazo é sexta.; She's in charge of sales.=Ela é responsável pelas vendas.
+I'm applying for a new job. | Estou me candidatando a um novo emprego. | applying for
+I have a job interview tomorrow. | Tenho uma entrevista de emprego amanhã. | job interview
+The deadline is on Friday. | O prazo é na sexta. | deadline
+She's in charge of the sales team. | Ela é responsável pela equipe de vendas. | in charge of
+My coworkers are really nice. | Os meus colegas de trabalho são muito legais. | coworkers
+I got a raise! | Ganhei um aumento! | raise
+He works from home on Fridays. | Ele trabalha de casa às sextas. | works from home
+I'm off today. | Estou de folga hoje. | off today
+
+@lesson Pedidos formais | Pedir com educação no trabalho
+!g Pedidos formais | **Could you…?**, **Would you mind + -ing?** (você se importaria de…?), **I was wondering if…** (eu queria saber se…), **Let me know** (me avise). | Q:Would S:you V:mind V:sending D:me C:the_file? | I was wondering if you could help me.=Eu queria saber se você poderia me ajudar.; Could you send it by Friday?=Você poderia enviar até sexta?
+Would you mind sending me the file? | Você se importaria de me enviar o arquivo? | mind sending
+I was wondering if you could help me. | Eu queria saber se você poderia me ajudar. | I was wondering
+Could you send it by Friday? | Você poderia enviar até sexta? | by Friday
+Could we reschedule the meeting? | Poderíamos remarcar a reunião? | reschedule
+Let me know if you have any questions. | Me avise se tiver alguma dúvida. | Let me know
+Thank you for your help. | Obrigado pela ajuda. | Thank you for
+Sorry for the delay. | Desculpe pela demora. | delay
+I'll get back to you soon. | Retorno em breve. | get back to you
+
+@lesson Estudos | Falar de provas, cursos e faculdade
+!g Estudos | **take an exam** (fazer prova), **pass / fail** (passar / reprovar), **graduate** (formar-se), **major in** (cursar), **scholarship** (bolsa de estudos), **college** (faculdade). | S:I V:passed D:the C:exam | She's majoring in law.=Ela está cursando direito.; He got a scholarship.=Ele ganhou uma bolsa de estudos.
+I passed the exam! | Passei na prova! | passed
+He failed math. | Ele reprovou em matemática. | failed
+She's majoring in law. | Ela está cursando direito. | majoring in
+I graduated in 2020. | Eu me formei em 2020. | graduated
+He got a scholarship to study abroad. | Ele ganhou uma bolsa para estudar fora. | scholarship
+I need to study for my finals. | Preciso estudar para as provas finais. | finals
+What did you study in college? | O que você estudou na faculdade? | college
+I'm taking an online course. | Estou fazendo um curso on-line. | online course

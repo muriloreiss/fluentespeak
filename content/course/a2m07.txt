@@ -1,0 +1,68 @@
+@module a2m07 | Saúde e bem-estar | 🩺 | Corpo e dor, sintomas, no médico, conselhos de saúde, sentimentos e hábitos
+@boss A Doutora Sabe-Tudo | 👩‍⚕️
+
+@lesson Onde dói | Falar de dor e partes do corpo
+!g Onde dói | Para dor: **My head hurts** (minha cabeça dói) ou **I have a headache / a stomachache / a backache**. Plural: My feet **hurt**. | S:My_back V:hurts | My feet hurt.=Os meus pés doem.; I have a headache.=Estou com dor de cabeça.
+I have a headache. | Estou com dor de cabeça. | headache
+My back hurts. | As minhas costas doem. | back
+My feet hurt. | Os meus pés doem. | feet
+I have a stomachache. | Estou com dor de barriga. | stomachache | I have a stomach ache.
+I hurt my hand. | Machuquei a mão. | hand
+My eyes are tired. | Os meus olhos estão cansados. | eyes
+I have a sore throat. | Estou com dor de garganta. | sore throat
+Does your leg hurt? | A sua perna dói? | leg
+
+@lesson Sintomas | Descrever o que você está sentindo
+!g Sintomas | **I have a fever** (estou com febre), **a cold** (resfriado), **the flu** (gripe), **a cough** (tosse). **I feel sick** (estou enjoado / passando mal). | S:I V:have D:a C:fever | I feel dizzy.=Estou tonto.; I'm allergic to peanuts.=Tenho alergia a amendoim.
+I have a fever. | Estou com febre. | fever
+I think I have the flu. | Acho que estou com gripe. | flu
+I have a bad cold. | Estou com um resfriado forte. | cold
+I feel sick. | Estou passando mal. | sick
+I feel dizzy. | Estou tonto. | dizzy
+I've had a cough for three days. | Estou com tosse há três dias. | cough
+I can't stop sneezing. | Não consigo parar de espirrar. | sneezing
+I'm allergic to peanuts. | Tenho alergia a amendoim. | allergic
+
+@lesson No médico | Conversar com o médico
+!g No médico | O médico pergunta: **What's the matter?** (o que houve?), **Where does it hurt?** (onde dói?). Você pergunta: **Is it serious?** (é grave?). | Q:What's C:the_matter? | Take this twice a day.=Tome isto duas vezes por dia.; Is it serious?=É grave?
+What's the matter? | O que houve? | the matter
+Where does it hurt? | Onde dói? | Where does it hurt
+How long have you felt like this? | Há quanto tempo você se sente assim? | How long
+Is it serious? | É grave? | serious
+Take this medicine twice a day. | Tome este remédio duas vezes por dia. | medicine
+I need a prescription. | Eu preciso de uma receita. | prescription
+I'd like to make an appointment. | Eu gostaria de marcar uma consulta. | appointment
+You need to rest for a few days. | Você precisa descansar por alguns dias. | a few days
+
+@lesson Cuide-se | Dar conselhos de saúde
+!g Cuidando da saúde | Para recomendar, use o imperativo (**Drink** more water) ou **You should** + verbo. Para proibir: **Don't** + verbo. | V:Drink C:more_water | Get some rest.=Descanse um pouco.; Don't skip breakfast.=Não pule o café da manhã.
+Drink more water. | Beba mais água. | Drink
+Get some rest. | Descanse um pouco. | rest
+Don't skip breakfast. | Não pule o café da manhã. | skip
+You should eat more vegetables. | Você deveria comer mais legumes. | vegetables
+Try to sleep eight hours. | Tente dormir oito horas. | Try to
+Stay away from sugar. | Fique longe do açúcar. | Stay away
+Take a deep breath. | Respire fundo. | deep breath
+Go for a walk every day. | Faça uma caminhada todo dia. | walk
+
+@lesson Sentimentos | Dizer como você se sente
+!g Como você se sente | **I feel** ou **I'm** + adjetivo: **stressed** (estressado), **worried** (preocupado), **excited** (animado), **nervous** (nervoso), **lonely** (solitário), **upset** (chateado), **proud** (orgulhoso). | S:I V:feel C:stressed | I'm worried about you.=Estou preocupado com você.; I'm so excited!=Estou muito animado!
+I feel stressed. | Estou estressado. | stressed
+I'm worried about you. | Estou preocupado com você. | worried
+I'm so excited! | Estou muito animado! | excited
+She's nervous about the test. | Ela está nervosa com a prova. | nervous
+I feel lonely sometimes. | Às vezes eu me sinto sozinho. | lonely
+Now I feel relaxed. | Agora estou relaxado. | relaxed
+Are you upset? | Você está chateado? | upset
+I'm proud of you. | Estou orgulhoso de você. | proud
+
+@lesson Hábitos saudáveis | Falar de hábitos e frequência
+!g Hábitos | Para a frequência: **once a day** (uma vez por dia), **three times a week** (três vezes por semana). **I try to** = eu tento. **I stopped + -ing** = parei de… | S:I V:go T:to_the_gym T:three_times_a_week | I try to eat well.=Eu tento comer bem.; I stopped smoking.=Eu parei de fumar.
+I go to the gym three times a week. | Vou à academia três vezes por semana. | three times a week
+I try to eat well. | Eu tento comer bem. | eat well
+I walk to work every day. | Eu vou a pé para o trabalho todo dia. | walk to work
+I meditate once a day. | Eu medito uma vez por dia. | once a day
+I stopped smoking last year. | Parei de fumar no ano passado. | stopped smoking
+I go to bed early on weekdays. | Durante a semana eu durmo cedo. | weekdays
+I'm trying to drink less coffee. | Estou tentando tomar menos café. | less
+Health comes first. | A saúde vem em primeiro lugar. | Health

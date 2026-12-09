@@ -1,0 +1,70 @@
+@module a1m06 | Comida e compras | 🛒 | Pedir comida, perguntar preços, some e any, quantidades e números grandes
+@boss A Chef Exigente | 👩‍🍳
+
+@lesson No restaurante | Pedir com educação
+!g Pedindo com educação | Para pedir: **I'd like** (eu queria / gostaria) ou **Can I have…?** (pode me ver…?). Para escolher do cardápio: **I'll have** (vou querer). **I'd** = I would. | S:I'd V:like C:a_salad | Can I have the menu, please?=Pode me trazer o cardápio, por favor?; I'll have the fish.=Vou querer o peixe.
+I'd like a salad, please. | Eu queria uma salada, por favor. | I'd like
+Can I have the menu, please? | Pode me trazer o cardápio, por favor? | menu
+Can I have the check, please? | A conta, por favor. | check | Can I have the bill, please?
+I'll have the chicken. | Vou querer o frango. | I'll have
+What do you recommend? | O que você recomenda? | recommend
+Is it spicy? | É apimentado? | spicy
+A table for four, please. | Uma mesa para quatro, por favor. | four
+Everything was delicious! | Estava tudo delicioso! | delicious
+
+@lesson Quanto custa? | Perguntar preços e pagar
+!g Preço: How much…? | **How much is it?** ou **How much does it cost?** = Quanto custa? Para pagar: **in cash** (em dinheiro) ou **by card** (no cartão). | Q:How_much V:is C:this? | It's fifteen dollars.=Custa quinze dólares.; That's expensive!=Isso é caro!
+How much is this shirt? | Quanto custa esta camisa? | How much
+It's twenty-five dollars. | Custa vinte e cinco dólares. | twenty-five
+That's too expensive. | Isso é caro demais. | expensive
+It's very cheap! | Está muito barato! | cheap
+Do you take credit cards? | Vocês aceitam cartão de crédito? | credit cards
+Can I pay in cash? | Posso pagar em dinheiro? | in cash
+Here's your change. | Aqui está o seu troco. | change
+I'm just looking, thanks. | Só estou olhando, obrigado. | just looking
+
+@lesson Some e any | Falar de quantidades indefinidas
+!g some e any | **some** = algum / um pouco, em frases afirmativas e em ofertas: I need **some** water. **any** = em perguntas e negativas: Do you have **any** milk? There isn't **any** bread. | S:I V:need D:some C:water | Do you have any eggs?=Você tem ovos?; I don't have any money.=Eu não tenho dinheiro nenhum.
+!opts some, any
+I need some water. | Eu preciso de um pouco de água. | some
+Do you have any eggs? | Você tem ovos? | any
+There isn't any bread. | Não tem pão. | any
+Can I have some sugar? | Pode me dar um pouco de açúcar? | some
+We need some apples. | Precisamos de algumas maçãs. | some
+I don't have any money. | Eu não tenho dinheiro nenhum. | any
+Would you like some tea? | Você aceita um chá? | some
+Are there any questions? | Alguma pergunta? | any
+
+@lesson Comidas e bebidas | Falar do que você come e bebe
+!g Gostos e preferências | Fale do que você come com **eat**, do que bebe com **drink** e do que prefere com **prefer … to …**: I **prefer** tea **to** coffee. | S:I V:prefer C:tea X:to C:coffee | I eat rice and beans every day.=Eu como arroz e feijão todo dia.; I don't drink alcohol.=Eu não bebo álcool.
+I eat rice and beans every day. | Eu como arroz e feijão todo dia. | rice
+I prefer tea to coffee. | Eu prefiro chá a café. | prefer
+Orange juice, please. | Suco de laranja, por favor. | Orange juice
+I'm vegetarian. | Eu sou vegetariano. | vegetarian
+This soup is delicious. | Esta sopa está deliciosa. | soup
+Chocolate cake is my favorite dessert. | Bolo de chocolate é a minha sobremesa favorita. | dessert
+I don't drink alcohol. | Eu não bebo álcool. | alcohol
+Fruit is good for you. | Fruta faz bem para você. | Fruit
+
+@lesson Números grandes | Contar até cem e além
+!g De 20 a 100 | 20 twenty · 30 thirty · 40 forty · 50 fifty · 60 sixty · 70 seventy · 80 eighty · 90 ninety · 100 **a hundred**. Atenção: thir**TEEN** (13) x **THIR**ty (30): a sílaba forte muda! | C:forty-five X:dollars | It's ninety dollars.=São noventa dólares.; I'm thirty.=Tenho trinta anos.
+I'm thirty years old. | Eu tenho trinta anos. | thirty
+It's fifty dollars. | São cinquenta dólares. | fifty
+My grandma is ninety. | A minha avó tem noventa anos. | ninety
+There are forty students in my class. | Tem quarenta alunos na minha turma. | forty
+It costs a hundred dollars. | Custa cem dólares. | hundred
+Thirteen or thirty? | Treze ou trinta? | Thirteen
+The bus number is sixty-two. | O número do ônibus é sessenta e dois. | sixty-two
+I have about eighty songs on my phone. | Eu tenho umas oitenta músicas no celular. | about
+
+@lesson No mercado | Pedir quantidades
+!g Quantidades | **a bottle of** (uma garrafa de), **a cup of** (uma xícara de), **a piece of** (um pedaço de), **a kilo of** (um quilo de). Para perguntar: **How much** (coisas que não se contam) e **How many** (coisas que se contam). | X:a_bottle_of C:water | How many apples?=Quantas maçãs?; A piece of cake.=Um pedaço de bolo.
+!opts How much, How many
+A bottle of water, please. | Uma garrafa de água, por favor. | bottle
+I'd like a cup of tea. | Eu queria uma xícara de chá. | cup
+Can I have a piece of cake? | Pode me ver um pedaço de bolo? | piece
+I need a kilo of rice. | Eu preciso de um quilo de arroz. | kilo
+How many apples do you want? | Quantas maçãs você quer? | How many
+How much milk do we need? | Quanto leite a gente precisa? | How much
+Where are the eggs? | Onde ficam os ovos? | eggs
+Do you need a bag? | Você precisa de sacola? | bag

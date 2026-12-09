@@ -14,6 +14,7 @@ export function render(el) {
       ${T('', 'c1', 'refresh', 'Revisão livre', due ? `${due} frases esperando você` : 'Reforce as frases mais fracas', 'review')}
       ${T('', 'c5', 'pen', 'Treino de escrita', 'Traduza digitando', 'type')}
       ${T('#/games', 'c4', 'gamepad', 'Minijogos', 'Relâmpago, pares, caça ao erro e mais')}
+      ${T('#/themes', 'c6', 'sparkles', 'Vocabulário por tema', 'Música, séries, games, esportes e mais')}
     </div>
     <div class="sec-title"><h2>Fala e pronúncia</h2></div>
     <div class="grid2 md3">

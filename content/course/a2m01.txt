@@ -1,0 +1,68 @@
+@module a2m01 | Histórias do passado | 📖 | Mais verbos irregulares, perguntas no passado, viagens, infância e imprevistos
+@boss A Contadora de Histórias | 📜
+
+@lesson Mais irregulares | Usar mais verbos irregulares no passado
+!g Mais verbos irregulares | take → **took**, give → **gave**, find → **found**, lose → **lost**, leave → **left**, meet → **met**, tell → **told**, think → **thought**, forget → **forgot**. | S:I V:lost D:my C:keys | She told me the truth.=Ela me contou a verdade.; We met in 2020.=Nós nos conhecemos em 2020.
+I lost my keys this morning. | Perdi as minhas chaves hoje de manhã. | lost
+She told me the truth. | Ela me contou a verdade. | told
+We met at a party. | Nós nos conhecemos numa festa. | met
+I found a great restaurant. | Encontrei um restaurante ótimo. | found
+He left early. | Ele saiu cedo. | left
+I thought it was easy. | Eu achei que era fácil. | thought
+She gave me a gift. | Ela me deu um presente. | gave
+I forgot her name. | Esqueci o nome dela. | forgot
+
+@lesson Perguntas no passado | Perguntar o que aconteceu
+!g Perguntas no passado | Com palavra de pergunta: **Where did you** go? **What did she** say? Quando a pergunta é sobre quem fez, não use did: **Who called** you? **What happened**? | Q:Where A:did S:you V:go? | Who called you?=Quem te ligou?; What happened?=O que aconteceu?
+Where did you go on vacation? | Para onde você foi nas férias? | vacation
+What did she say? | O que ela disse? | say
+Who called you? | Quem te ligou? | Who
+What happened? | O que aconteceu? | happened
+How did you meet? | Como vocês se conheceram? | How
+Why did you leave? | Por que você foi embora? | Why
+When did you arrive? | Quando você chegou? | arrive
+Who won the game? | Quem ganhou o jogo? | won
+
+@lesson Viagens | Contar uma viagem
+!g Viagem no passado | Para viagens: **went to** (fui para), **flew** (voei), **stayed at** (fiquei em), **took photos** (tirei fotos), **visited** (visitei), **rented** (aluguei). | S:We V:stayed T:at_a_small_hotel | We flew to Chile.=Voamos para o Chile.; I took a lot of photos.=Eu tirei muitas fotos.
+We flew to Chile in July. | Nós voamos para o Chile em julho. | flew
+We stayed at a small hotel. | Ficamos num hotel pequeno. | stayed
+I took a lot of photos. | Eu tirei muitas fotos. | took
+We visited three cities. | Nós visitamos três cidades. | visited
+The food was amazing. | A comida era incrível. | amazing
+It rained every day! | Choveu todo dia! | rained
+We rented a car. | Nós alugamos um carro. | rented
+I bought souvenirs for my family. | Comprei lembrancinhas para a minha família. | souvenirs
+
+@lesson Quando eu era criança | Falar da infância
+!g Infância | Para falar da infância: **When I was a kid**, I + passado: When I was a kid, I **lived** in a small town. Em português costumamos usar o imperfeito (“morava”, “brincava”). | T:When_I_was_a_kid S:I V:lived T:in_a_small_town | When I was ten, I had a dog.=Quando eu tinha dez anos, eu tinha um cachorro.; I was very shy.=Eu era muito tímido.
+When I was a kid, I lived in a small town. | Quando eu era criança, eu morava numa cidade pequena. | When I was a kid
+I had a dog called Max. | Eu tinha um cachorro chamado Max. | called
+I was very shy. | Eu era muito tímido. | shy
+My favorite toy was a red bike. | O meu brinquedo favorito era uma bicicleta vermelha. | toy
+We played in the street. | Nós brincávamos na rua. | street
+I hated vegetables. | Eu odiava legumes. | hated
+My grandma made the best cookies. | A minha avó fazia os melhores biscoitos. | cookies
+I didn't like school. | Eu não gostava da escola. | school
+
+@lesson Deu errado | Contar imprevistos
+!g Imprevistos | Para contar problemas: I **missed** the bus (perdi o ônibus), I **forgot** my wallet (esqueci a carteira), I **broke** my phone (quebrei o celular), I **got lost** (me perdi). | S:I V:missed D:the C:bus | I got lost.=Eu me perdi.; I broke my phone.=Eu quebrei o celular.
+I missed the bus. | Eu perdi o ônibus. | missed
+I forgot my wallet at home. | Esqueci a minha carteira em casa. | wallet
+I broke my phone. | Eu quebrei o meu celular. | broke
+We got lost in the city. | Nós nos perdemos na cidade. | got lost
+The train was late. | O trem atrasou. | train
+I fell and hurt my knee. | Eu caí e machuquei o joelho. | fell
+My flight was cancelled. | O meu voo foi cancelado. | cancelled
+It was a terrible day. | Foi um dia horrível. | terrible
+
+@lesson Contando histórias | Dar vida a uma história
+!g Dando vida à história | **At first** (no começo), **suddenly** (de repente), **luckily** (por sorte), **in the end** (no fim). | T:Suddenly S:the_lights V:went C:out | Luckily, nobody was hurt.=Por sorte, ninguém se machucou.; In the end, we laughed a lot.=No fim, rimos muito.
+At first, I was nervous. | No começo, eu estava nervoso. | At first
+Suddenly, the lights went out. | De repente, as luzes se apagaram. | Suddenly
+Luckily, nobody was hurt. | Por sorte, ninguém se machucou. | Luckily
+In the end, everything was OK. | No fim, deu tudo certo. | In the end
+We laughed a lot. | Nós rimos muito. | laughed
+It was the best day of my life. | Foi o melhor dia da minha vida. | life
+I couldn't believe it! | Eu não conseguia acreditar! | believe
+And that's what happened. | E foi isso que aconteceu. | that's what happened

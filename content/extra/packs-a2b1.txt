@@ -1,0 +1,192 @@
+# @pack tema-nível | nível | título | ícone      (o tema antes do hífen liga o pacote aos interesses)
+@pack music-a2 | A2 | Música | 🎵
+I love this song! | Eu amo essa música! | song
+Who sings this song? | Quem canta essa música? | sings
+Turn up the volume! | Aumenta o volume! | volume
+She has an amazing voice. | Ela tem uma voz incrível. | voice
+I listen to music every day. | Eu escuto música todo dia. | listen to
+What kind of music do you like? | Que tipo de música você curte? | kind of
+They're playing live tonight. | Eles vão tocar ao vivo hoje à noite. | live
+I know all the lyrics. | Eu sei a letra inteira. | lyrics
+This song is stuck in my head. | Essa música não sai da minha cabeça. | stuck in my head
+Let's go to a concert! | Vamos a um show! | concert
+
+@pack music-b1 | B1 | Música | 🎸
+Their new album is coming out next week. | O álbum novo deles sai na semana que vem. | coming out
+The chorus is so catchy! | O refrão é muito chiclete! | catchy
+I've been listening to this band since I was a teenager. | Escuto essa banda desde a adolescência. | teenager
+She wrote the lyrics, and he composed the melody. | Ela escreveu a letra, e ele compôs a melodia. | melody
+The show sold out in an hour. | O show esgotou em uma hora. | sold out
+I can't sing in tune, but I love singing. | Eu sou desafinado, mas amo cantar. | in tune
+This song brings back so many memories. | Essa música traz tantas lembranças. | brings back
+He's been playing the guitar for ten years. | Ele toca violão há dez anos. | playing the guitar
+The crowd went wild when they started playing. | A plateia foi à loucura quando eles começaram a tocar. | went wild
+Do you prefer streaming or vinyl? | Você prefere streaming ou vinil? | vinyl
+
+@pack series-a2 | A2 | Séries e filmes | 🎬
+Have you seen the new season? | Você já viu a nova temporada? | season
+Don't tell me the ending! | Não me conta o final! | ending
+I watched three episodes last night. | Assisti a três episódios ontem à noite. | episodes
+Who's your favorite character? | Quem é o seu personagem favorito? | character
+This show is so funny. | Essa série é muito engraçada. | show
+I prefer watching with subtitles. | Prefiro assistir com legenda. | subtitles
+The actors are amazing. | Os atores são incríveis. | actors
+It's based on a true story. | É baseado numa história real. | true story
+Let's watch a movie tonight. | Vamos ver um filme hoje à noite. | watch a movie
+The ending was so sad! | O final foi tão triste! | sad
+
+@pack series-b1 | B1 | Séries e filmes | 🍿
+No spoilers, please! | Sem spoilers, por favor! | spoilers
+I binge-watched the whole season in one weekend. | Maratonei a temporada inteira em um fim de semana. | binge-watched
+The plot twist at the end was unbelievable. | A reviravolta no final foi inacreditável. | plot twist
+It was renewed for a third season. | Foi renovada para uma terceira temporada. | renewed
+The main character is played by a Brazilian actress. | A personagem principal é interpretada por uma atriz brasileira. | played by
+I couldn't stop watching. | Eu não conseguia parar de assistir. | couldn't stop
+The series is set in the eighties. | A série se passa nos anos oitenta. | set in
+That cliffhanger left me speechless. | Aquele gancho no final me deixou sem palavras. | speechless
+It's worth watching, trust me. | Vale a pena assistir, confia em mim. | worth watching
+I'm trying to watch without subtitles now. | Agora estou tentando assistir sem legenda. | without subtitles
+
+@pack games-a2 | A2 | Games | 🎮
+Do you want to play online? | Você quer jogar on-line? | play online
+I'm stuck on this level. | Estou travado nesta fase. | level
+We won the match! | Ganhamos a partida! | match
+My character has three lives left. | O meu personagem tem três vidas sobrando. | lives
+Press start to begin. | Aperte start para começar. | Press
+I need to save the game. | Preciso salvar o jogo. | save
+He's really good at this game. | Ele é muito bom nesse jogo. | good at
+Let's play one more round! | Vamos jogar mais uma rodada! | round
+I lost again! | Perdi de novo! | lost again
+This game is too hard. | Esse jogo é difícil demais. | too hard
+
+@pack games-b1 | B1 | Games | 🕹️
+Watch out, there's an enemy behind you! | Cuidado, tem um inimigo atrás de você! | enemy
+We need to work as a team to win. | Precisamos jogar em equipe para ganhar. | as a team
+I finally beat the final boss! | Finalmente venci o chefão final! | beat
+The graphics are incredible. | Os gráficos são incríveis. | graphics
+My internet is lagging. | A minha internet está travando. | lagging
+Can you cover me while I heal? | Você pode me cobrir enquanto eu me curo? | cover me
+I unlocked a new skin. | Desbloqueei uma skin nova. | unlocked
+He rage quit after losing three times. | Ele saiu do jogo com raiva depois de perder três vezes. | rage quit
+Good game, well played! | Bom jogo, bem jogado! | well played
+I've been playing this game for hours. | Estou jogando esse jogo há horas. | for hours
+
+@pack sports-a2 | A2 | Esportes | ⚽
+My favorite team is Flamengo. | O meu time favorito é o Flamengo. | team
+He scored two goals! | Ele fez dois gols! | scored
+Let's watch the match together. | Vamos assistir à partida juntos. | match
+I go running in the park. | Eu corro no parque. | go running
+It was a draw. | Foi um empate. | draw
+The referee was terrible. | O juiz foi péssimo. | referee
+I play basketball on weekends. | Eu jogo basquete nos fins de semana. | basketball
+Come on! Run! | Vamos! Corre! | Come on
+We lost three to one. | Perdemos de três a um. | three to one
+Who's winning? | Quem está ganhando? | winning
+
+@pack sports-b1 | B1 | Esportes | 🏆
+That was clearly a penalty! | Aquilo foi pênalti, claramente! | penalty
+The coach has made some changes to the team. | O técnico fez algumas mudanças no time. | coach
+They're top of the league this season. | Eles estão em primeiro no campeonato nesta temporada. | league
+He's been injured for two months. | Ele está machucado há dois meses. | injured
+I'm training for a half marathon. | Estou treinando para uma meia maratona. | half marathon
+What a save by the goalkeeper! | Que defesa do goleiro! | goalkeeper
+The final will be played on Sunday. | A final vai ser disputada no domingo. | final
+I can't believe they missed that chance. | Não acredito que eles perderam essa chance. | chance
+She broke the world record. | Ela quebrou o recorde mundial. | world record
+Our team was knocked out in the semifinals. | O nosso time foi eliminado na semifinal. | knocked out
+
+@pack travel-a2 | A2 | Viagem | ✈️
+Where's the check-in desk? | Onde fica o balcão de check-in? | check-in desk
+My suitcase is too heavy. | A minha mala está pesada demais. | suitcase
+Is this seat free? | Este lugar está livre? | seat
+What's the exchange rate? | Qual é a cotação? | exchange rate
+I'd like a city map, please. | Eu queria um mapa da cidade, por favor. | city map
+How much is a ticket to the city center? | Quanto custa uma passagem para o centro? | city center
+Could you take a photo of us? | Você poderia tirar uma foto da gente? | take a photo
+We're here on vacation. | Estamos aqui de férias. | on vacation
+The flight is delayed. | O voo está atrasado. | delayed
+I lost my passport! | Perdi o meu passaporte! | passport
+
+@pack travel-b1 | B1 | Viagem | 🧳
+I'd like to book a window seat. | Eu gostaria de reservar um assento na janela. | book
+My luggage didn't arrive. | A minha bagagem não chegou. | luggage
+We missed our connecting flight. | Perdemos o voo de conexão. | connecting flight
+Is it safe to walk around here at night? | É seguro andar por aqui à noite? | safe
+I always travel light. | Eu sempre viajo com pouca bagagem. | travel light
+What do you recommend seeing here? | O que você recomenda ver por aqui? | recommend seeing
+We got upgraded to business class! | Ganhamos um upgrade para a classe executiva! | upgraded
+I'm still jet-lagged. | Ainda estou com jet lag. | jet-lagged
+Do I need a visa to go there? | Eu preciso de visto para ir para lá? | visa
+It was the trip of a lifetime. | Foi a viagem da minha vida. | of a lifetime
+
+@pack work-a2 | A2 | Trabalho e carreira | 💼
+I work in an office downtown. | Eu trabalho num escritório no centro. | office
+The meeting starts at ten. | A reunião começa às dez. | meeting
+My boss is very nice. | O meu chefe é muito legal. | boss
+I start work at nine. | Eu começo a trabalhar às nove. | start work
+Can you send me an email? | Você pode me mandar um e-mail? | email
+I'm busy right now. | Estou ocupado agora. | busy
+We finish at six. | A gente termina às seis. | finish
+I'm on vacation next week. | Estou de férias na semana que vem. | next week
+It's my lunch break. | É o meu horário de almoço. | lunch break
+I work part-time. | Eu trabalho meio período. | part-time
+
+@pack work-b1 | B1 | Trabalho e carreira | 📈
+I'll forward you the email. | Eu te encaminho o e-mail. | forward
+Let's schedule a call for tomorrow. | Vamos marcar uma ligação para amanhã. | schedule
+Could you give me some feedback? | Você poderia me dar um retorno? | feedback
+We need to meet the deadline. | Precisamos cumprir o prazo. | meet the deadline
+I'm working on a new project. | Estou trabalhando num projeto novo. | project
+She got promoted last month. | Ela foi promovida no mês passado. | promoted
+I'll keep you posted. | Vou te mantendo informado. | keep you posted
+Can we go over the numbers? | Podemos repassar os números? | go over
+The client approved the proposal. | O cliente aprovou a proposta. | approved
+I'm taking the day off tomorrow. | Vou tirar folga amanhã. | day off
+
+@pack tech-a2 | A2 | Tecnologia | 💻
+My phone is dead. | O meu celular descarregou. | dead
+Can I charge my phone here? | Posso carregar o meu celular aqui? | charge
+I forgot my password. | Esqueci a minha senha. | password
+Send me a message. | Me manda uma mensagem. | message
+The internet is very slow today. | A internet está muito lenta hoje. | slow
+Click on this link. | Clique neste link. | link
+I need to download the app. | Preciso baixar o aplicativo. | download
+My computer isn't working. | O meu computador não está funcionando. | computer
+Let's take a selfie! | Vamos tirar uma selfie! | selfie
+Follow me on social media. | Me segue nas redes sociais. | social media
+
+@pack tech-b1 | B1 | Tecnologia | 📱
+Have you tried turning it off and on again? | Você já tentou desligar e ligar de novo? | turning it off
+I need to update my phone. | Preciso atualizar o meu celular. | update
+The battery doesn't last long. | A bateria não dura muito. | battery
+Make sure you back up your files. | Lembre de fazer backup dos seus arquivos. | back up
+My screen is cracked. | A minha tela está trincada. | cracked
+This app keeps crashing. | Esse aplicativo fica travando. | crashing
+I'll share my screen. | Vou compartilhar a minha tela. | share my screen
+You're on mute! | Você está no mudo! | on mute
+The video went viral overnight. | O vídeo viralizou da noite para o dia. | overnight
+Never share your password with anyone. | Nunca compartilhe a sua senha com ninguém. | share
+
+@pack food-a2 | A2 | Comida | 🍕
+I'm starving! | Estou morrendo de fome! | starving
+This is too salty. | Isso está salgado demais. | salty
+Can I have some more? | Posso pegar mais um pouco? | some more
+Let's order a pizza. | Vamos pedir uma pizza. | order
+I'm full. | Estou satisfeito. | full
+Breakfast is ready! | O café da manhã está pronto! | ready
+It smells delicious. | Está com um cheiro delicioso. | smells
+I don't eat pork. | Eu não como carne de porco. | pork
+Would you like some dessert? | Você aceita uma sobremesa? | dessert
+I'll do the dishes. | Eu lavo a louça. | dishes
+
+@pack food-b1 | B1 | Comida | 🍲
+This recipe is really easy to follow. | Esta receita é bem fácil de seguir. | recipe
+Could you pass me the salt, please? | Você pode me passar o sal, por favor? | pass me
+I'm trying to cut down on sugar. | Estou tentando diminuir o açúcar. | cut down on
+The steak is a bit overcooked. | O bife passou um pouco do ponto. | overcooked
+Let's grab a bite to eat. | Vamos comer alguma coisa. | grab a bite
+It's my mom's secret recipe. | É a receita secreta da minha mãe. | secret recipe
+Help yourself! | Pode se servir à vontade! | Help yourself
+I'm on a diet. | Estou de dieta. | on a diet
+This place has the best street food. | Este lugar tem a melhor comida de rua. | street food
+Leftovers again? | Sobras de novo? | Leftovers

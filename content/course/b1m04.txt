@@ -1,0 +1,69 @@
+@module b1m04 | Disseram que… | 🗣️ | Say x tell, discurso indireto, perguntas indiretas, pedidos, verbos de relato e recados
+@boss O Fofoqueiro do Escritório | 🤫
+
+@lesson Say ou tell? | Diferenciar say e tell
+!g Say x tell | **say** + algo: She **said** (that) she was tired. **tell** + pessoa + algo: She **told me** (that) she was tired. Nunca “said me”. | S:She V:told D:me X:that S:she_was_tired | He said hello.=Ele disse oi.; Tell me a story.=Me conte uma história.
+!opts said, told
+She said she was tired. | Ela disse que estava cansada. | said
+She told me she was tired. | Ela me disse que estava cansada. | told
+He said hello to everyone. | Ele disse oi para todo mundo. | said hello
+Tell me a story. | Me conte uma história. | Tell
+Can you tell me the time? | Você pode me dizer as horas? | tell me
+What did he say? | O que ele disse? | say
+I told you so! | Eu te avisei! | told you so
+Don't tell anyone. | Não conta para ninguém. | anyone
+
+@lesson Ele disse que… | Contar o que alguém disse
+!g Discurso indireto | Ao contar o que alguém disse, o verbo costuma “voltar” um tempo: “I **am** tired” → She said she **was** tired. “I **will** call” → He said he **would** call. | S:He V:said X:that S:he V:would_call | She said she loved the gift.=Ela disse que amou o presente.; They said they were coming.=Eles disseram que estavam vindo.
+He said he would call me. | Ele disse que ia me ligar. | would call
+She said she loved the gift. | Ela disse que amou o presente. | loved
+They said they were coming. | Eles disseram que estavam vindo. | were coming
+He told me he had a new job. | Ele me contou que tinha um emprego novo. | had a new job
+She said she didn't know. | Ela disse que não sabia. | didn't know
+I thought you were busy. | Achei que você estava ocupado. | thought
+You said it was easy! | Você disse que era fácil! | was easy
+He said he'd been there before. | Ele disse que já tinha ido lá antes. | been there
+
+@lesson Ela perguntou… | Fazer perguntas indiretas
+!g Perguntas indiretas | Na pergunta indireta, a ordem é de frase normal (sem do / did): “Where **do you live**?” → She asked me where **I lived**. Para sim / não: **if** ou **whether**. | S:She V:asked D:me X:where S:I V:lived | He asked if I was OK.=Ele perguntou se eu estava bem.; Do you know where she is?=Você sabe onde ela está?
+She asked me where I lived. | Ela me perguntou onde eu morava. | asked
+He asked if I was OK. | Ele perguntou se eu estava bem. | if
+They asked me what I did for a living. | Eles me perguntaram o que eu fazia da vida. | for a living
+Do you know where she is? | Você sabe onde ela está? | where she is
+Can you tell me what time it is? | Você pode me dizer que horas são? | what time it is
+I wonder why he left. | Eu me pergunto por que ele foi embora. | wonder
+She asked whether I could help. | Ela perguntou se eu podia ajudar. | whether
+I don't know what you mean. | Não sei o que você quer dizer. | what you mean
+
+@lesson Pediu para… | Contar pedidos e ordens
+!g Pedidos e ordens | **tell / ask + pessoa + to + verbo**: She **told me to wait**. Negativa: He **asked me not to** call. | S:She V:asked D:me X:to V:wait | My boss told me to finish it.=O meu chefe mandou eu terminar.; He asked me not to tell anyone.=Ele me pediu para não contar a ninguém.
+She asked me to wait. | Ela me pediu para esperar. | asked me to
+My boss told me to finish the report. | O meu chefe mandou eu terminar o relatório. | told me to
+He asked me not to tell anyone. | Ele me pediu para não contar a ninguém. | not to
+The doctor told her to rest. | O médico disse para ela descansar. | told her
+Mom told us to be quiet. | A mamãe mandou a gente ficar quieto. | be quiet
+They asked us to leave. | Eles pediram para a gente sair. | asked us
+I asked him to help me. | Eu pedi para ele me ajudar. | asked him
+She told me not to worry. | Ela me disse para não me preocupar. | not to worry
+
+@lesson Mais que say | Usar verbos de relato
+!g Verbos de relato | **explain** (explicar), **promise** (prometer), **suggest** (sugerir), **admit** (admitir), **complain** (reclamar), **refuse** (recusar-se), **agree** (combinar), **deny** (negar). | S:He V:promised X:to V:help | She admitted she was wrong.=Ela admitiu que estava errada.; He suggested going by train.=Ele sugeriu ir de trem.
+He promised to help me. | Ele prometeu me ajudar. | promised
+She admitted she was wrong. | Ela admitiu que estava errada. | admitted
+He suggested going by train. | Ele sugeriu ir de trem. | suggested
+They complained about the noise. | Eles reclamaram do barulho. | complained
+She explained how it works. | Ela explicou como funciona. | explained
+He refused to pay. | Ele se recusou a pagar. | refused
+We agreed to meet at six. | Combinamos de nos encontrar às seis. | agreed
+She denied taking the money. | Ela negou ter pegado o dinheiro. | denied
+
+@lesson Recados | Passar e deixar recados
+!g Passando recados | **Can you tell him that…?** (pode dizer a ele que…?), **She says hi** (ela mandou um oi), **He wants to know if…** (ele quer saber se…), **Can I take a message?** (quer deixar recado?) | Q:Can S:you V:tell D:him X:I_called? | She says hi.=Ela mandou um oi.; Can I take a message?=Quer deixar um recado?
+Can you tell him I called? | Você pode dizer a ele que eu liguei? | tell him
+She says hi. | Ela mandou um oi. | says hi
+He wants to know if you're coming. | Ele quer saber se você vem. | wants to know
+Can I take a message? | Quer deixar um recado? | take a message
+I'll let her know. | Eu aviso ela. | let her know
+Apparently, the meeting was cancelled. | Pelo jeito, a reunião foi cancelada. | Apparently
+According to Ana, it's free. | Segundo a Ana, é de graça. | According to
+Rumor has it that they broke up. | Dizem por aí que eles terminaram. | Rumor has it | Rumour has it that they broke up.

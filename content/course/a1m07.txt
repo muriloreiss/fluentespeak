@@ -1,0 +1,69 @@
+@module a1m07 | Agora e habilidades | 🎯 | O que está acontecendo agora, o que você sabe fazer, o tempo, roupas e convites
+@boss O Meteorologista Maluco | 🌦️
+
+@lesson Agora mesmo | Falar do que está acontecendo agora
+!g Agora: be + -ing | Para o que está acontecendo **agora**, use **am / is / are + verbo com -ing**: I**'m working**. She**'s sleeping**. | S:I'm V:watching C:a_movie | They're playing outside.=Eles estão brincando lá fora.; What are you doing?=O que você está fazendo?
+I'm working right now. | Estou trabalhando agora. | working
+She's sleeping. | Ela está dormindo. | sleeping
+What are you doing? | O que você está fazendo? | doing
+We're watching a movie. | Estamos assistindo a um filme. | watching
+It's raining. | Está chovendo. | raining
+They're playing outside. | Eles estão brincando lá fora. | outside
+He's talking on the phone. | Ele está falando no telefone. | talking
+I'm coming! | Já vou! | coming
+
+@lesson Não agora | Negar e perguntar no presente contínuo
+!g Negativa e pergunta | Negativa: I'**m not** working. She **isn't** listening. Pergunta: **Are you** coming? **Is it** raining? | Q:Are S:you V:listening? | I'm not joking.=Não estou brincando.; Is she waiting for me?=Ela está me esperando?
+I'm not joking. | Não estou brincando. | joking
+She isn't listening. | Ela não está ouvindo. | listening
+Are you coming with us? | Você vem com a gente? | with us
+Is it raining? | Está chovendo? | Is it
+Are you waiting for the bus? | Você está esperando o ônibus? | waiting for
+We aren't doing anything. | Não estamos fazendo nada. | anything
+Is anyone sitting here? | Tem alguém sentado aqui? | sitting
+Why are you laughing? | Por que você está rindo? | laughing
+
+@lesson Eu sei fazer | Falar de habilidades com can
+!g Habilidade: can | **can** = saber / conseguir / poder. Ele nunca muda e o verbo vem sem “to”: I **can swim**. She **can't drive**. Pergunta: **Can you** help me? | S:I A:can V:swim | She can't drive.=Ela não sabe dirigir.; Can you cook?=Você sabe cozinhar?
+!opts can, can't
+I can swim. | Eu sei nadar. | can
+She can't drive. | Ela não sabe dirigir. | can't
+Can you cook? | Você sabe cozinhar? | cook
+I can speak a little English. | Eu falo um pouco de inglês. | a little
+He can play the piano. | Ele sabe tocar piano. | piano
+I can't hear you. | Não consigo te ouvir. | hear
+Can I come in? | Posso entrar? | come in
+We can do it! | A gente consegue! | do it
+
+@lesson O tempo | Falar do clima
+!g Clima | Para o tempo, use **It's**: **It's sunny** (ensolarado), **It's cloudy** (nublado), **It's hot / cold**. Chuva e neve agora: **It's raining**, **It's snowing**. | X:It's C:sunny T:today | It's cold outside.=Está frio lá fora.; What's the weather like?=Como está o tempo?
+It's sunny today. | Está ensolarado hoje. | sunny
+It's very hot! | Está muito quente! | very
+It's cold outside. | Está frio lá fora. | cold
+It's cloudy. | Está nublado. | cloudy
+What's the weather like? | Como está o tempo? | weather
+It's snowing! | Está nevando! | snowing
+It's windy today. | Está ventando hoje. | windy
+Take an umbrella. | Leve um guarda-chuva. | umbrella
+
+@lesson Roupas | Falar de roupas e compras
+!g Vestindo: wear | **wear** = usar / vestir (roupa). Agora: I'**m wearing** a jacket. Numa loja: **Can I try it on?** (posso experimentar?) | S:She's V:wearing C:a_red_dress | I need new shoes.=Preciso de sapatos novos.; Can I try it on?=Posso experimentar?
+She's wearing a red dress. | Ela está usando um vestido vermelho. | dress
+I need new shoes. | Eu preciso de sapatos novos. | shoes
+Can I try it on? | Posso experimentar? | try it on
+Do you have this in medium? | Vocês têm este no tamanho M? | medium
+These jeans are too small. | Esta calça jeans está pequena demais. | jeans
+I usually wear T-shirts. | Eu geralmente uso camiseta. | T-shirts
+Put on your jacket. | Coloque a sua jaqueta. | Put on
+It's cold. Take a coat. | Está frio. Leve um casaco. | coat
+
+@lesson Convites | Convidar, aceitar e recusar
+!g Convites | Para convidar: **Do you want to…?** ou **Let's…!** (vamos…!). Para aceitar: **Sure!**, **Sounds good!** Para recusar com educação: **Sorry, I can't.** | X:Let's V:go T:to_the_beach! | Do you want to come?=Você quer vir?; Sorry, I can't.=Desculpa, não posso.
+Let's go to the beach! | Vamos à praia! | Let's
+Do you want to come? | Você quer vir? | want to
+Sounds good! | Boa ideia! | Sounds good
+Sorry, I can't. I'm working. | Desculpa, não posso. Estou trabalhando. | Sorry
+Maybe next time. | Fica para a próxima. | next time
+Are you free tonight? | Você está livre hoje à noite? | free
+What are you doing this weekend? | O que você vai fazer neste fim de semana? | this weekend
+See you there! | Te vejo lá! | there

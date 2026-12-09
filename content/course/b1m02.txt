@@ -1,0 +1,70 @@
+@module b1m02 | Já, ainda, desde | ⏳ | Just, already, yet, for x since, how long, present perfect x passado e notícias
+@boss A Relojoeira do Tempo | ⌛
+
+@lesson Já e ainda | Usar just, already e yet
+!g Já, ainda: just, already, yet | **just** = acabou de: I've **just** eaten. **already** = já: She's **already** left. **yet** = ainda (na negativa) / já (na pergunta), sempre no fim: I haven't finished **yet**. | S:I've X:just V:arrived | Have you finished yet?=Você já terminou?; Not yet.=Ainda não.
+!opts just, already, yet
+I've just arrived. | Acabei de chegar. | just
+She's already left. | Ela já foi embora. | already
+I haven't finished yet. | Ainda não terminei. | yet
+Have you eaten yet? | Você já comeu? | eaten
+Not yet. | Ainda não. | Not yet
+We've already seen that movie. | Nós já vimos esse filme. | seen that movie
+He's just woken up. | Ele acabou de acordar. | woken up
+Has the package arrived yet? | A encomenda já chegou? | package
+
+@lesson For e since | Dizer há quanto tempo
+!g Há quanto tempo: for x since | Com o present perfect: **for** + período (há / por): **for** ten years. **since** + ponto inicial (desde): **since** 2015, **since** Monday. | S:I've V:lived T:here T:for_ten_years | We've known each other since school.=A gente se conhece desde a escola.; It's been ages!=Quanto tempo!
+!opts for, since
+I've lived here for ten years. | Eu moro aqui há dez anos. | for
+I've lived here since 2015. | Eu moro aqui desde 2015. | since
+We've known each other since school. | A gente se conhece desde a escola. | known each other
+She's worked here for six months. | Ela trabalha aqui há seis meses. | six months
+I haven't seen him since Christmas. | Não vejo ele desde o Natal. | Christmas
+They've been married for twenty years. | Eles são casados há vinte anos. | married
+I've had this car since I was eighteen. | Tenho este carro desde os dezoito anos. | had this car
+It's been ages! | Quanto tempo! | ages
+
+@lesson Há quanto tempo? | Perguntar e falar de ações que continuam
+!g Ações que continuam | **How long have you** + particípio? Para ações que continuam até agora: **have been + -ing**: I'**ve been waiting** for an hour (estou esperando há uma hora). | Q:How_long A:have S:you V:been_waiting? | I've been studying English for a year.=Estudo inglês há um ano.; How long have you lived here?=Há quanto tempo você mora aqui?
+How long have you lived here? | Há quanto tempo você mora aqui? | How long
+I've been waiting for an hour. | Estou esperando há uma hora. | been waiting
+I've been studying English for a year. | Estudo inglês há um ano. | been studying
+How long have you been working here? | Há quanto tempo você trabalha aqui? | been working
+It's been raining since this morning. | Está chovendo desde hoje de manhã. | been raining
+She's been feeling sick all week. | Ela está se sentindo mal a semana toda. | all week
+What have you been doing lately? | O que você tem feito ultimamente? | lately
+I've been thinking about it. | Eu tenho pensado nisso. | thinking about it
+
+@lesson Tempo terminado ou não? | Escolher entre present perfect e passado simples
+!g Tempo terminado ou não? | Tempo que **já terminou** (yesterday, last year, in 2010) → passado simples. Tempo que **ainda não terminou** (today, this week, recently) → present perfect: I'**ve worked** a lot **this week**. | S:I've V:worked X:a_lot T:this_week | I worked a lot last week.=Trabalhei muito na semana passada.; Have you seen her today?=Você viu ela hoje?
+I've worked a lot this week. | Trabalhei muito esta semana. | this week
+I worked a lot last week. | Trabalhei muito na semana passada. | last week
+Have you seen her today? | Você viu ela hoje? | today
+Did you see her yesterday? | Você viu ela ontem? | yesterday
+I've never been so happy. | Eu nunca estive tão feliz. | so happy
+She started the course in March. | Ela começou o curso em março. | March
+Prices have gone up recently. | Os preços subiram recentemente. | recently
+When did you two meet? | Quando vocês dois se conheceram? | you two
+
+@lesson O melhor que já… | Usar o superlativo com ever
+!g O melhor que já… | Superlativo + present perfect com **ever**: It's **the best** movie **I've ever seen** (o melhor filme que já vi). Também: **the first time I've** + particípio. | S:It's C:the_best_movie S:I've X:ever V:seen | This is the first time I've been here.=É a primeira vez que venho aqui.; He's the nicest person I've ever met.=Ele é a pessoa mais legal que já conheci.
+It's the best movie I've ever seen. | É o melhor filme que eu já vi. | ever seen
+This is the first time I've been here. | É a primeira vez que venho aqui. | first time
+He's the nicest person I've ever met. | Ele é a pessoa mais legal que eu já conheci. | ever met
+That was the worst meal I've ever had. | Foi a pior refeição que eu já comi. | worst meal
+It's the most beautiful place I've ever visited. | É o lugar mais lindo que eu já visitei. | most beautiful place
+I've never laughed so much. | Nunca ri tanto. | laughed
+Is this your first time in Brazil? | É a sua primeira vez no Brasil? | first time in
+It's the hardest thing I've ever done. | É a coisa mais difícil que eu já fiz. | hardest
+
+@lesson Novidades | Dar e pedir notícias
+!g Dando notícias | Para novidades, o present perfect é natural: **Guess what? I've got a new job!** **Have you heard?** (ficou sabendo?). Os detalhes vêm depois, no passado simples. | X:Guess_what? S:I've V:got D:a C:new_job | Have you heard the news?=Você ficou sabendo da notícia?; She's had a baby!=Ela teve um bebê!
+Guess what? I've got a new job! | Adivinha só? Consegui um emprego novo! | Guess what
+Have you heard? They're getting married! | Você ficou sabendo? Eles vão se casar! | Have you heard
+She's had a baby! | Ela teve um bebê! | baby
+I've lost my phone again. | Perdi o meu celular de novo. | again
+Someone has stolen my bike! | Alguém roubou a minha bicicleta! | stolen
+Have you finished the report? | Você já terminou o relatório? | report
+The price has gone up. | O preço subiu. | gone up
+What's happened? | O que aconteceu? | What's happened

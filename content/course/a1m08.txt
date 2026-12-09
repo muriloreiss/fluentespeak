@@ -1,0 +1,71 @@
+@module a1m08 | Ontem | ⏪ | Falar do passado: was / were, verbos regulares e irregulares, did e expressões de tempo
+@boss O Guardião do Passado | 🦖
+
+@lesson Era e estava | Usar was e were
+!g Passado de be | **was** (I, he, she, it) e **were** (you, we, they) = era / estava / foi. Negativas: **wasn't**, **weren't**. | S:I V:was T:at_home | We were tired.=Nós estávamos cansados.; Where were you?=Onde você estava?
+!opts was, were
+!opts wasn't, weren't
+I was at home yesterday. | Eu estava em casa ontem. | was
+We were very tired. | Nós estávamos muito cansados. | were
+Where were you last night? | Onde você estava ontem à noite? | Where
+The movie was great. | O filme foi ótimo. | great
+It wasn't my fault. | Não foi culpa minha. | wasn't
+They weren't at the party. | Eles não estavam na festa. | weren't
+Was it expensive? | Foi caro? | Was
+I was born in 2005. | Eu nasci em 2005. | born
+
+@lesson Passado regular | Usar verbos com -ed
+!g Passado: -ed | Verbos regulares ganham **-ed** no passado, igual para todas as pessoas: work → work**ed**, play → play**ed**, study → stud**ied**. O -ed tem três sons (worked = “workt”, played = “playd”, wanted = “wan-tid”). | S:I V:watched C:a_movie T:yesterday | She called me.=Ela me ligou.; We played soccer.=Nós jogamos futebol.
+I watched a movie yesterday. | Eu assisti a um filme ontem. | watched
+She called me last night. | Ela me ligou ontem à noite. | called
+We played soccer on Sunday. | Nós jogamos futebol no domingo. | played
+I worked all day. | Eu trabalhei o dia todo. | worked
+He studied a lot. | Ele estudou muito. | studied
+They lived in Canada. | Eles moraram no Canadá. | lived
+I visited my grandma. | Eu visitei a minha avó. | visited
+The class started at nine. | A aula começou às nove. | started
+
+@lesson Passado irregular | Usar os verbos irregulares mais comuns
+!g Verbos irregulares | Os verbos mais usados são irregulares: go → **went**, have → **had**, see → **saw**, eat → **ate**, buy → **bought**, get → **got**, make → **made**, come → **came**. Aprenda dentro de frases! | S:I V:went T:to_the_beach | I had a great day.=Eu tive um ótimo dia.; We saw a movie.=Nós vimos um filme.
+I went to the beach on Saturday. | Eu fui à praia no sábado. | went
+I had a great day. | Eu tive um ótimo dia. | had
+We saw a movie. | Nós vimos um filme. | saw
+She bought a new phone. | Ela comprou um celular novo. | bought
+I ate too much! | Eu comi demais! | ate
+He got home late. | Ele chegou em casa tarde. | got
+I made a cake. | Eu fiz um bolo. | made
+They came to my party. | Eles vieram à minha festa. | came
+
+@lesson Fez? Não fiz | Perguntar e negar com did
+!g Perguntas e negativas no passado | Use **did** + verbo **na forma básica**: **Did you** go? I **didn't** go (nunca “didn't went”). | A:Did S:you V:sleep X:well? | I didn't see it.=Eu não vi.; What did you do?=O que você fez?
+!opts did, didn't
+Did you sleep well? | Você dormiu bem? | sleep
+What did you do yesterday? | O que você fez ontem? | did
+I didn't see the message. | Eu não vi a mensagem. | didn't
+Did you like the movie? | Você gostou do filme? | like
+We didn't go out. | Nós não saímos. | go out
+Where did you buy that? | Onde você comprou isso? | buy
+She didn't call me. | Ela não me ligou. | call
+Did they win? | Eles ganharam? | win
+
+@lesson Quando foi? | Marcar o tempo no passado
+!g Marcando o passado | **yesterday** (ontem), **last night / week / year** (ontem à noite / semana passada / ano passado) e **ago** (atrás): two days **ago** = há dois dias. | S:I V:moved T:two_years_ago | I saw her last week.=Eu a vi na semana passada.; It happened ages ago.=Isso aconteceu há séculos.
+I moved here two years ago. | Eu me mudei para cá há dois anos. | ago
+I saw her last week. | Eu a vi na semana passada. | last week
+We met last year. | Nós nos conhecemos no ano passado. | last year
+I talked to him yesterday morning. | Eu falei com ele ontem de manhã. | yesterday morning
+She arrived an hour ago. | Ela chegou há uma hora. | hour
+Last night was amazing! | Ontem à noite foi incrível! | Last night
+When did you start? | Quando você começou? | When
+It happened a long time ago. | Isso aconteceu há muito tempo. | a long time ago
+
+@lesson Meu fim de semana | Contar o que aconteceu
+!g Contando uma história curta | Organize com **first** (primeiro), **then** (depois) e **finally** (por fim). | T:First S:we V:had C:lunch | Then we went to the park.=Depois fomos ao parque.; Finally, we went home.=Por fim, fomos para casa.
+How was your weekend? | Como foi o seu fim de semana? | How was
+It was great, thanks! | Foi ótimo, obrigado! | It was great
+First, we had lunch with my parents. | Primeiro, almoçamos com os meus pais. | First
+Then we went to the park. | Depois fomos ao parque. | park
+Finally, we got home at ten. | Por fim, chegamos em casa às dez. | Finally
+I stayed home and relaxed. | Eu fiquei em casa e relaxei. | stayed
+We had a lot of fun. | Nós nos divertimos muito. | had a lot of fun
+Nothing special. | Nada de especial. | Nothing

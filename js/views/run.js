@@ -1,6 +1,6 @@
 // Player: lições, sessão do dia, revisão, treinos e chefão.
 import { app, save, today, addXP, answer, grade, addTime, bump, maxDaily, achievements, activity, speakScore } from '../state.js';
-import { C, loadModule, loadDict, ensureItems, glossFocus, nextStep } from '../content.js';
+import { C, loadModule, loadDict, ensureItems, glossFocus, nextStep, extra } from '../content.js';
 import { lessonQueue, reviewSpec, planSession, pickType, dueList, weakList } from '../core/session.js';
 import { XP } from '../core/gamify.js';
 import { MODULES_PER_LEVEL } from '../core/stats.js';
@@ -39,6 +39,21 @@ export async function startLesson(lid) {
   if (fresh.length) { learn = fresh; q = lessonQueue({ lesson: l, ids: fresh, items: C.items, o: O(), withGrammar: true }); }
   else { let last = null; q = shuffle(l.items).map(it => { const sp = reviewSpec(app.s.cards[it.id], it, O(), Math.random, last); last = sp.t; return sp; }); }
   begin(newRun({ kind: 'lesson', title: l.title, lesson: lid, mod: l.mod, q, learn }));
+}
+
+// Pacote temático: aprende as frases novas (ou pratica, se já aprendeu todas).
+export async function startPack(pid) {
+  let packs;
+  try { packs = await extra('packs'); await prepare(); } catch { return fail(); }
+  const p = packs.find(x => x.id === pid);
+  if (!p) return toast('Pacote não encontrado.', { kind: 'bad' });
+  const items = p.items.map(i => C.items[i.id]).filter(Boolean);
+  items.forEach(glossFocus);
+  const fresh = items.filter(i => !app.s.cards[i.id]).map(i => i.id);
+  let q, learn = [];
+  if (fresh.length) { learn = fresh; q = lessonQueue({ lesson: null, ids: fresh, items: C.items, o: O(), withGrammar: false }); }
+  else { let last = null; q = shuffle(items).map(it => { const sp = reviewSpec(app.s.cards[it.id], it, O(), Math.random, last); last = sp.t; return sp; }); }
+  begin(newRun({ kind: 'lesson', title: `${p.title} · ${p.level}`, q, learn }));
 }
 
 export async function startSession() {

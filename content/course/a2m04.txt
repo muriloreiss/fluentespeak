@@ -1,0 +1,69 @@
+@module a2m04 | Experiências | ✈️ | Present perfect para experiências: ever, never, particípios e a diferença para o passado simples
+@boss O Explorador Lendário | 🧭
+
+@lesson Você já…? | Perguntar sobre experiências com ever
+!g Já fez? Have you ever…? | Para experiências na vida (sem dizer quando): **have / has + particípio**. **Have you ever** been to…? = Você já foi a…? Respostas: **Yes, I have.** / **No, I haven't.** | A:Have S:you X:ever V:been T:to_Paris? | Have you ever tried sushi?=Você já experimentou sushi?; No, never.=Não, nunca.
+!opts Have, Has
+Have you ever been to Paris? | Você já foi a Paris? | been
+Have you ever tried sushi? | Você já experimentou sushi? | tried
+Yes, I have. | Sim, já. | have
+No, I haven't. | Não, nunca. | haven't
+Has she ever lived abroad? | Ela já morou fora do país? | abroad
+Have you ever seen snow? | Você já viu neve? | seen
+Have you ever met a famous person? | Você já conheceu alguém famoso? | famous
+Has he ever played golf? | Ele já jogou golfe? | golf
+
+@lesson Eu já… / eu nunca… | Contar suas experiências
+!g Contando experiências | **I've** (I have) + particípio: **I've been** to Chile. Para “nunca”: **I've never** + particípio. Com he / she: **She's** (she has) **been**… | S:I've X:never V:been T:abroad | I've been to Chile twice.=Já fui ao Chile duas vezes.; She's never flown.=Ela nunca andou de avião.
+I've been to Chile twice. | Eu já fui ao Chile duas vezes. | twice
+I've never been abroad. | Eu nunca saí do país. | never
+She's never flown before. | Ela nunca andou de avião. | flown
+We've visited many countries. | Nós já visitamos muitos países. | countries
+He's lived here all his life. | Ele mora aqui a vida toda. | all his life
+I've seen this movie three times. | Eu já vi este filme três vezes. | three times
+They've never eaten Brazilian food. | Eles nunca comeram comida brasileira. | eaten
+I've always wanted to go there. | Eu sempre quis ir lá. | always wanted
+
+@lesson Particípios | Usar particípios irregulares
+!g Particípios irregulares | Muitos verbos têm particípio especial: see → **seen**, eat → **eaten**, do → **done**, write → **written**, meet → **met**, buy → **bought**, go → **gone**, hear → **heard**. | S:I've V:done D:my C:homework | Have you eaten?=Você já comeu?; She's written a book.=Ela já escreveu um livro.
+I've done my homework. | Eu já fiz a minha lição de casa. | done
+Have you eaten? | Você já comeu? | eaten
+She's written a book. | Ela já escreveu um livro. | written
+We've met before. | Nós já nos conhecemos. | met
+I've bought the tickets. | Eu já comprei os ingressos. | bought
+He's gone to the gym. | Ele foi para a academia. | gone
+I've forgotten his name. | Esqueci o nome dele. | forgotten
+Have you heard the news? | Você ficou sabendo da notícia? | heard
+
+@lesson Já x quando | Diferenciar o present perfect do passado simples
+!g Já x quando | Sem dizer quando: **present perfect** (I've been to Rome). Dizendo quando: **passado simples** (I went there **in 2019**). | S:I've V:been T:to_Rome | I've met her. I met her last year.=Eu já a conheço. Conheci no ano passado.; When did you go?=Quando você foi?
+I've been to Rome. I went there in 2019. | Eu já fui a Roma. Fui em 2019. | went there
+Have you seen the new movie? | Você já viu o filme novo? | new movie
+Yes, I saw it last weekend. | Sim, eu vi no fim de semana passado. | saw it
+When did you go? | Quando você foi? | When did
+I've lost my keys. | Perdi as minhas chaves. | keys
+I lost my keys yesterday. | Perdi as minhas chaves ontem. | yesterday
+We've known each other for years. | A gente se conhece há anos. | known
+She moved to London in May. | Ela se mudou para Londres em maio. | moved
+
+@lesson Experiências de vida | Falar de momentos marcantes
+!g Experiências marcantes | Fale do que você já viveu: I've **tried** (experimentei), I've **learned** (aprendi), I've **broken** (quebrei), I've **won** (ganhei), I've **ridden** (andei a cavalo / de moto). | S:I've V:broken D:my C:arm | I've won a prize.=Eu já ganhei um prêmio.; I've learned a lot.=Eu aprendi muito.
+I've broken my arm twice. | Eu já quebrei o braço duas vezes. | broken
+I've won a prize. | Eu já ganhei um prêmio. | won
+I've learned a lot this year. | Aprendi muito este ano. | learned | I've learnt a lot this year.
+She's run a marathon. | Ela já correu uma maratona. | marathon
+We've moved house three times. | Nós já nos mudamos três vezes. | moved house | We've moved three times.
+I've never ridden a horse. | Eu nunca andei a cavalo. | ridden
+Have you ever been on TV? | Você já apareceu na TV? | on TV
+It's been an amazing experience. | Tem sido uma experiência incrível. | experience
+
+@lesson Como foi? | Perguntar e contar como foi uma experiência
+!g Como foi? | **What was it like?** = Como foi? / Como era? **How was it?** = Como foi? Responda com detalhes: It was **amazing / scary / boring**. | Q:What V:was S:it X:like? | It was scary!=Foi assustador!; I'd love to go back.=Eu adoraria voltar.
+What was it like? | Como foi? | What was it like
+It was scary but fun. | Foi assustador, mas divertido. | scary
+Would you do it again? | Você faria de novo? | again
+I'd love to go back. | Eu adoraria voltar. | go back
+It wasn't as good as I expected. | Não foi tão bom quanto eu esperava. | expected
+Tell me everything! | Me conta tudo! | Tell me
+That sounds amazing! | Que incrível! | sounds amazing
+I can't wait to try it. | Mal posso esperar para experimentar. | can't wait

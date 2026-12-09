@@ -1,0 +1,70 @@
+@module b1m06 | Phrasal verbs essenciais | 🧩 | Os phrasal verbs que nativos usam o tempo todo: get, look, turn, put, take, give e outros
+@boss O Mestre das Partículas | 🧙
+
+@lesson Com get | Usar phrasal verbs com get
+!g Phrasal verbs com get | Verbo + partícula muda o sentido: **get along with** (dar-se bem com), **get back** (voltar), **get over** (superar), **get on / off** (subir / descer de transporte), **get together** (reunir-se). | S:I V:get_along X:with D:my C:sister | When did you get back?=Quando você voltou?; She got over it.=Ela superou.
+I get along well with my sister. | Eu me dou bem com a minha irmã. | get along
+When did you get back? | Quando você voltou? | get back
+It took me months to get over it. | Levei meses para superar. | get over
+Get on the bus! | Sobe no ônibus! | Get on
+We got off at the wrong stop. | Descemos na parada errada. | got off
+I can't get through to him. | Não consigo falar com ele por telefone. | get through
+Let's get together this weekend. | Vamos nos reunir neste fim de semana. | get together
+I need to get rid of these old clothes. | Preciso me livrar destas roupas velhas. | get rid of
+
+@lesson Com look | Usar phrasal verbs com look
+!g Phrasal verbs com look | **look for** (procurar), **look after** (cuidar de), **look forward to** (estar ansioso por), **look up** (pesquisar), **look up to** (admirar), **look into** (investigar), **look out!** (cuidado!). | S:I'm V:looking_for D:my C:keys | Look out!=Cuidado!; I'm looking forward to it.=Estou ansioso por isso.
+I'm looking for my keys. | Estou procurando as minhas chaves. | looking for
+Can you look after my dog? | Você pode cuidar do meu cachorro? | look after
+I'm looking forward to the weekend. | Estou ansioso pelo fim de semana. | looking forward to
+Look it up in the dictionary. | Procure no dicionário. | Look it up
+Look out! A car! | Cuidado! Um carro! | Look out
+Things are looking up. | As coisas estão melhorando. | looking up
+I look up to my father. | Eu admiro o meu pai. | look up to
+Could you look into the problem? | Você poderia investigar o problema? | look into
+
+@lesson Liga, desliga | Usar phrasal verbs com turn, put e take
+!g Ligar, desligar, vestir | **turn on / off** (ligar / desligar), **turn up / down** (aumentar / abaixar o volume), **put on** (vestir), **take off** (tirar a roupa), **put away** (guardar), **turn down** (recusar). | V:Turn_down C:the_music | Put on your coat.=Vista o casaco.; Turn off the lights.=Apague as luzes.
+!opts on, off
+!opts up, down
+Turn off the lights, please. | Apague as luzes, por favor. | off
+Can you turn on the TV? | Você pode ligar a TV? | on
+Turn the music down! | Abaixa a música! | down
+Turn it up, I love this song! | Aumenta, eu amo essa música! | up
+Put on your coat. | Vista o casaco. | Put on
+Take off your shoes. | Tire os sapatos. | Take off
+Put your toys away. | Guarde os seus brinquedos. | away
+She turned down the offer. | Ela recusou a oferta. | turned down
+
+@lesson Desistir e cuidar | Usar phrasal verbs com give e take
+!g Phrasal verbs com give e take | **give up** (desistir / parar de), **give back** (devolver), **give away** (doar), **take care of** (cuidar de), **take after** (puxar a alguém), **take off** (decolar). | S:Never V:give_up | The plane took off.=O avião decolou.; She takes after her mom.=Ela puxou a mãe.
+Never give up. | Nunca desista. | give up
+I gave up sugar last year. | Eu parei de comer açúcar no ano passado. | gave up
+Can you give it back tomorrow? | Você pode devolver amanhã? | give it back
+I'll take care of everything. | Eu cuido de tudo. | take care of
+She takes after her mother. | Ela puxou a mãe. | takes after
+The plane took off on time. | O avião decolou no horário. | took off
+He gave away all his old clothes. | Ele doou todas as roupas velhas. | gave away
+Can you take out the trash? | Você pode levar o lixo para fora? | take out
+
+@lesson Descobrir e resolver | Usar find out, figure out, work out e outros
+!g Do dia a dia | **find out** (descobrir), **figure out** (entender / resolver), **work out** (malhar / dar certo), **come back** (voltar), **go out** (sair), **hang out** (ficar junto, passar tempo), **show up** (aparecer). | S:I V:found_out D:the C:truth | It worked out!=Deu certo!; Let's hang out.=Vamos sair juntos.
+I found out the truth. | Eu descobri a verdade. | found out
+I can't figure out this problem. | Não consigo resolver este problema. | figure out
+I work out four times a week. | Eu malho quatro vezes por semana. | work out
+Don't worry, it'll work out. | Não se preocupe, vai dar certo. | it'll work out
+When are you coming back? | Quando você volta? | coming back
+Let's go out tonight. | Vamos sair hoje à noite. | go out
+We hung out at the mall. | A gente ficou de bobeira no shopping. | hung out
+She showed up late. | Ela apareceu atrasada. | showed up
+
+@lesson Problemas e soluções | Usar run out of, pick up, break down e outros
+!g Problemas e soluções | **run out of** (ficar sem), **pick up** (buscar / pegar), **break down** (quebrar, pifar), **set up** (montar / configurar), **fill in** (preencher), **sort out** (resolver), **hold on** (esperar), **calm down** (acalmar-se). | S:We've V:run_out_of C:milk | The car broke down.=O carro quebrou.; I'll pick you up at eight.=Te pego às oito.
+We've run out of milk. | Acabou o leite. | run out of
+I'll pick you up at eight. | Te pego às oito. | pick you up
+My car broke down. | O meu carro quebrou. | broke down
+Can you help me set up my phone? | Você pode me ajudar a configurar o celular? | set up
+Please fill in this form. | Por favor, preencha este formulário. | fill in
+Don't worry, I'll sort it out. | Não se preocupe, eu resolvo. | sort it out
+Hold on a second. | Espera um segundo. | Hold on
+Calm down! | Calma! | Calm down

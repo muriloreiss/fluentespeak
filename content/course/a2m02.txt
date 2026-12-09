@@ -1,0 +1,68 @@
+@module a2m02 | Planos e futuro | 📅 | Going to, will, compromissos marcados, talvez e como combinar encontros
+@boss O Vidente do Amanhã | 🔮
+
+@lesson Vou fazer | Falar de planos com going to
+!g Planos: going to | Para planos e intenções: **am / is / are + going to** + verbo: I'**m going to** travel. Na fala rápida, “going to” vira “gonna”. | S:I'm A:going_to V:travel T:next_month | We're going to buy a car.=Vamos comprar um carro.; What are you going to do?=O que você vai fazer?
+I'm going to travel next month. | Eu vou viajar no mês que vem. | going to
+We're going to buy a car. | Nós vamos comprar um carro. | buy
+She's going to study medicine. | Ela vai estudar medicina. | medicine
+What are you going to do tonight? | O que você vai fazer hoje à noite? | tonight
+I'm not going to give up. | Eu não vou desistir. | give up
+Are you going to call her? | Você vai ligar para ela? | call her
+It's going to rain. | Vai chover. | rain
+They're going to get married. | Eles vão se casar. | get married
+
+@lesson Eu faço! | Decidir na hora, prometer e oferecer com will
+!g Decisões e promessas: will | Use **will** (’ll) para decidir na hora, prometer e oferecer ajuda: I'**ll** help you. A negativa é **won't** (will not). | S:I'll V:help C:you | I'll call you later.=Eu te ligo mais tarde.; I won't forget.=Não vou esquecer.
+I'll help you. | Eu te ajudo. | I'll
+I'll call you later. | Eu te ligo mais tarde. | call you
+I won't tell anyone. | Não vou contar para ninguém. | won't
+I'll have a coffee, please. | Vou querer um café, por favor. | coffee
+Don't worry, I'll be there. | Não se preocupe, eu vou estar lá. | be there
+I think it will be fine. | Acho que vai dar tudo certo. | fine
+Will you marry me? | Você quer casar comigo? | marry
+I promise I'll study more. | Prometo que vou estudar mais. | promise
+
+@lesson Já está marcado | Falar de compromissos com o presente contínuo
+!g Compromissos marcados | Para algo já combinado, use o presente contínuo: I'**m meeting** Ana tomorrow. We'**re flying** on Friday. | S:I'm V:meeting C:Ana T:tomorrow | What are you doing on Saturday?=O que você vai fazer no sábado?; We're having a party.=Vamos dar uma festa.
+I'm meeting Ana tomorrow. | Vou me encontrar com a Ana amanhã. | meeting
+We're flying to Miami on Friday. | Vamos voar para Miami na sexta. | flying
+What are you doing on Saturday? | O que você vai fazer no sábado? | doing
+I'm seeing the doctor at three. | Vou ao médico às três. | seeing
+We're having a party tonight. | Vamos dar uma festa hoje à noite. | having a party
+She's starting a new job on Monday. | Ela começa num emprego novo na segunda. | starting
+Are you coming to the wedding? | Você vem ao casamento? | wedding
+I'm not working tomorrow. | Eu não vou trabalhar amanhã. | not working
+
+@lesson Quando vai ser? | Usar expressões de futuro
+!g Expressões de futuro | **tomorrow** (amanhã), **next week / month / year** (semana / mês / ano que vem), **in two days** (daqui a dois dias), **soon** (logo), **later** (mais tarde). | S:I'll V:see C:you T:in_two_days | See you next week!=Até a semana que vem!; I'll be back soon.=Eu volto logo.
+See you next week! | Até a semana que vem! | next week
+I'll finish it tomorrow. | Eu termino amanhã. | finish
+The concert is in two days. | O show é daqui a dois dias. | in two days
+I'll be back soon. | Eu volto logo. | soon
+Next year I'm going to learn French. | No ano que vem eu vou aprender francês. | Next year
+Call me later. | Me liga mais tarde. | later
+The store opens in ten minutes. | A loja abre daqui a dez minutos. | minutes
+One day I'll visit Japan. | Um dia eu vou visitar o Japão. | One day
+
+@lesson Talvez | Falar de possibilidades
+!g Talvez: maybe, probably, might | **maybe** = talvez (no começo da frase). **probably** = provavelmente. **might** = pode ser que: It **might** rain. | S:I A:might V:go T:tomorrow | Maybe I'll stay home.=Talvez eu fique em casa.; It will probably be hot.=Provavelmente vai fazer calor.
+Maybe I'll stay home. | Talvez eu fique em casa. | Maybe
+It might rain later. | Pode ser que chova mais tarde. | might
+I'll probably be late. | Eu provavelmente vou me atrasar. | probably
+She might not come. | Pode ser que ela não venha. | might not
+We'll see. | Vamos ver. | We'll see
+I'm not sure yet. | Ainda não tenho certeza. | sure
+Perhaps next time. | Quem sabe da próxima vez. | Perhaps
+It depends on the weather. | Depende do tempo. | depends on
+
+@lesson Combinando | Marcar encontros
+!g Marcando encontros | **Are you free on…?** (você está livre na…?), **How about…?** (que tal…?), **Let's meet at…** (vamos nos encontrar às…). | Q:How_about T:Friday? | Let's meet at six.=Vamos nos encontrar às seis.; Is that OK with you?=Tudo bem para você?
+Are you free on Friday? | Você está livre na sexta? | free
+How about dinner tomorrow? | Que tal jantar amanhã? | How about
+Let's meet at six. | Vamos nos encontrar às seis. | meet
+Where should we meet? | Onde a gente se encontra? | should
+Is that OK with you? | Tudo bem para você? | OK with you
+Perfect, see you then! | Perfeito, até lá! | see you then
+Can we make it a bit later? | Dá para ser um pouco mais tarde? | a bit later
+I'll send you the address. | Eu te mando o endereço. | address

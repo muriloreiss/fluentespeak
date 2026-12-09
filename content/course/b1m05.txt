@@ -1,0 +1,69 @@
+@module b1m05 | Voz passiva | 🏗️ | A passiva no presente e no passado, by, notícias, made of / from / in e processos
+@boss A Engenheira Invisível | 👷
+
+@lesson É feito | Usar a passiva no presente
+!g Voz passiva: is / are + particípio | Quando o importante é a ação, e não quem faz: **is / are + particípio**: English **is spoken** here (fala-se inglês aqui). | S:English V:is_spoken T:here | Coffee is grown in Brazil.=Café é cultivado no Brasil.; Breakfast is served at seven.=O café da manhã é servido às sete.
+English is spoken here. | Fala-se inglês aqui. | is spoken
+Coffee is grown in Brazil. | Café é cultivado no Brasil. | is grown
+Breakfast is served at seven. | O café da manhã é servido às sete. | is served
+These phones are made in China. | Estes celulares são fabricados na China. | are made
+The museum is visited by millions of people. | O museu é visitado por milhões de pessoas. | is visited
+Is service included? | O serviço está incluído? | service
+The room is cleaned every day. | O quarto é limpo todo dia. | is cleaned
+Smoking is not allowed. | Não é permitido fumar. | not allowed
+
+@lesson Foi feito | Usar a passiva no passado
+!g Passiva no passado: was / were + particípio | **was / were + particípio**: The bridge **was built** in 1990. My bike **was stolen**. | S:This_house V:was_built T:in_1950 | My bike was stolen.=A minha bicicleta foi roubada.; The movie was filmed in Rio.=O filme foi gravado no Rio.
+This house was built in 1950. | Esta casa foi construída em 1950. | was built
+My bike was stolen yesterday. | A minha bicicleta foi roubada ontem. | was stolen
+The movie was filmed in Rio. | O filme foi gravado no Rio. | was filmed
+The telephone was invented by Bell. | O telefone foi inventado por Bell. | was invented
+We were invited to the wedding. | Nós fomos convidados para o casamento. | were invited
+The flight was delayed. | O voo atrasou. | was delayed
+I was born in Fortaleza. | Eu nasci em Fortaleza. | born in
+The tickets were sold out in minutes. | Os ingressos esgotaram em minutos. | sold out
+
+@lesson Feito por | Dizer quem fez com by
+!g Quem fez: by | Se quiser dizer quem fez, use **by**: The book **was written by** Machado de Assis. | S:The_Mona_Lisa V:was_painted X:by C:Leonardo | The song was written by her.=A música foi escrita por ela.; It was made by hand.=Foi feito à mão.
+The Mona Lisa was painted by Leonardo da Vinci. | A Mona Lisa foi pintada por Leonardo da Vinci. | painted by
+This song was written by my brother. | Esta música foi escrita pelo meu irmão. | written by
+The window was broken by the kids. | A janela foi quebrada pelas crianças. | broken by
+He was bitten by a dog. | Ele foi mordido por um cachorro. | bitten
+The letter was signed by the director. | A carta foi assinada pelo diretor. | signed
+The decision was made by the whole team. | A decisão foi tomada pelo time todo. | decision
+It was made by hand. | Foi feito à mão. | by hand
+We were surprised by the news. | Ficamos surpresos com a notícia. | surprised
+
+@lesson Nas notícias | Entender a passiva nas notícias
+!g Passiva nas notícias | As notícias usam muito a passiva: Two people **were injured**. A man **has been arrested**. The road **will be closed**. The building **is being repaired**. | S:Two_people V:were_injured | The road will be closed.=A estrada vai ser fechada.; A man has been arrested.=Um homem foi preso.
+Two people were injured in the accident. | Duas pessoas ficaram feridas no acidente. | injured
+A man has been arrested. | Um homem foi preso. | arrested
+The road will be closed tomorrow. | A estrada vai ser fechada amanhã. | will be closed
+The results will be announced on Friday. | Os resultados serão anunciados na sexta. | announced
+The building is being repaired. | O prédio está sendo reformado. | being repaired
+Thousands of trees have been planted. | Milhares de árvores foram plantadas. | planted
+The suspect was seen near the bank. | O suspeito foi visto perto do banco. | suspect
+The match has been postponed. | A partida foi adiada. | postponed
+
+@lesson Feito de | Usar made of, made from e made in
+!g Feito de… | **made of** (o material continua visível): made of wood. **made from** (o material se transforma): Wine is made from grapes. **made in** (o lugar): made in Italy. | S:This_table V:is_made_of C:wood | Wine is made from grapes.=Vinho é feito de uva.; It's made in Brazil.=É feito no Brasil.
+!opts made of, made from, made in
+This table is made of wood. | Esta mesa é feita de madeira. | made of
+Wine is made from grapes. | Vinho é feito de uva. | made from
+My shoes were made in Italy. | Os meus sapatos foram feitos na Itália. | made in
+What's it made of? | É feito de quê? | What's it made of
+Paper is made from trees. | O papel é feito de árvores. | Paper
+The ring is made of gold. | O anel é de ouro. | gold
+Cheese is made from milk. | Queijo é feito de leite. | Cheese
+Everything here is handmade. | Tudo aqui é feito à mão. | handmade
+
+@lesson Como é feito | Descrever um processo
+!g Descrevendo um processo | Para explicar como algo é feito, use a passiva com **first, then, after that, finally**: **First**, the beans **are picked**. **Then** they **are dried**. | T:First S:the_beans V:are_picked | Then they are roasted.=Depois eles são torrados.; Finally, it is packed.=Por fim, é embalado.
+First, the coffee beans are picked. | Primeiro, os grãos de café são colhidos. | picked
+Then they are dried in the sun. | Depois eles são secos ao sol. | dried
+After that, they are roasted. | Depois disso, eles são torrados. | roasted
+Finally, the coffee is packed and sold. | Por fim, o café é embalado e vendido. | packed
+The bread is baked every morning. | O pão é assado toda manhã. | baked
+The water is filtered twice. | A água é filtrada duas vezes. | filtered
+The data is stored online. | Os dados são armazenados na internet. | stored
+Your order will be delivered tomorrow. | O seu pedido será entregue amanhã. | delivered

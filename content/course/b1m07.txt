@@ -1,0 +1,70 @@
+@module b1m07 | Opiniões | 💬 | Dar opinião, concordar e discordar, who / which / that, where / whose, justificar e debater
+@boss O Debatedor Implacável | 🎙️
+
+@lesson Na minha opinião | Dar a sua opinião
+!g Dando opinião | **I think** (acho que), **I don't think** (acho que não…: repare que o “não” vai no think), **In my opinion** (na minha opinião), **I believe** (acredito que), **It seems to me** (me parece). | S:I N:don't V:think S:it's C:a_good_idea | In my opinion, it's too expensive.=Na minha opinião, é caro demais.; I believe we can win.=Acredito que podemos ganhar.
+I don't think it's a good idea. | Acho que não é uma boa ideia. | don't think
+In my opinion, it's too expensive. | Na minha opinião, é caro demais. | In my opinion
+I believe we can win. | Acredito que podemos ganhar. | believe
+I think so. | Acho que sim. | I think so
+I don't think so. | Acho que não. | don't think so
+Personally, I prefer the first one. | Pessoalmente, prefiro o primeiro. | Personally
+It seems to me that he's right. | Me parece que ele tem razão. | seems to me
+What do you think about it? | O que você acha disso? | What do you think
+
+@lesson Concordo, discordo | Concordar e discordar com educação
+!g Concordando e discordando | **I totally agree** (concordo totalmente), **I'm not so sure** (não tenho tanta certeza), **I see your point, but…** (entendo, mas…), **I'm afraid I don't agree** (sinto muito, mas não concordo). | S:I V:see D:your C:point X:but | That's true.=É verdade.; Exactly!=Exatamente!
+I totally agree with you. | Concordo totalmente com você. | agree
+I'm not so sure about that. | Não tenho tanta certeza disso. | not so sure
+I see your point, but I disagree. | Entendo o seu ponto, mas discordo. | see your point
+That's true. | É verdade. | That's true
+Exactly! | Exatamente! | Exactly
+You have a point. | Você tem razão nisso. | have a point
+I couldn't agree more. | Concordo plenamente. | couldn't agree more
+I'm afraid I don't agree. | Sinto muito, mas não concordo. | I'm afraid
+
+@lesson Que: who, which, that | Juntar frases com pronomes relativos
+!g Juntando frases: who, which, that | **who** = que (pessoas), **which** = que (coisas), **that** = que (pessoas ou coisas, mais informal): The woman **who** called… The book **that** I read… | S:She's C:the_woman X:who V:helped D:me | This is the phone that I bought.=Este é o celular que eu comprei.; The movie which won the Oscar.=O filme que ganhou o Oscar.
+!opts who, which
+She's the woman who helped me. | Ela é a mulher que me ajudou. | who
+This is the phone that I bought. | Este é o celular que eu comprei. | that
+The movie which won the Oscar is great. | O filme que ganhou o Oscar é ótimo. | which
+I have a friend who speaks five languages. | Tenho um amigo que fala cinco idiomas. | friend who
+The bus that goes downtown is late. | O ônibus que vai para o centro está atrasado. | goes downtown
+People who exercise live longer. | Pessoas que fazem exercício vivem mais. | People who
+Is this the book you told me about? | Este é o livro de que você me falou? | told me about
+The song I like the most is this one. | A música de que eu mais gosto é esta. | like the most
+
+@lesson Onde e cujo | Usar where, whose, when e why
+!g Onde e cujo: where, whose | **where** = onde (lugares): the city **where** I was born. **whose** = cujo / de quem: the girl **whose** dad is a pilot. Também: the day **when**…, the reason **why**… | S:That's C:the_house X:where S:I V:grew_up | He's the guy whose car was stolen.=Ele é o cara cujo carro foi roubado.; The café where we met.=O café onde nos conhecemos.
+!opts where, whose
+That's the house where I grew up. | Aquela é a casa onde eu cresci. | where
+He's the guy whose car was stolen. | Ele é o cara cujo carro foi roubado. | whose
+I remember the day when we met. | Eu me lembro do dia em que nos conhecemos. | when we met
+This is the café where we met. | Este é o café onde nos conhecemos. | café
+She's the singer whose song went viral. | Ela é a cantora cuja música viralizou. | went viral
+Do you know a place where we can eat? | Você conhece um lugar onde a gente possa comer? | a place
+The town where I live is very quiet. | A cidade onde eu moro é muito tranquila. | quiet
+That's the reason why I called. | Esse é o motivo pelo qual eu liguei. | reason why
+
+@lesson Justificando | Explicar os seus motivos
+!g Justificando | **The reason is that…** (o motivo é que…), **since** (já que), **as** (como), **due to** (devido a), **for one thing** (para começar). | X:Since S:you're V:here T:let's_start | Due to the rain, the event was cancelled.=Devido à chuva, o evento foi cancelado.; As it was late, we left.=Como era tarde, fomos embora.
+The reason is that I don't have time. | O motivo é que eu não tenho tempo. | The reason is
+Since you're here, let's start. | Já que você está aqui, vamos começar. | Since
+As it was late, we went home. | Como era tarde, fomos para casa. | As it was late
+Due to the rain, the event was cancelled. | Devido à chuva, o evento foi cancelado. | Due to
+That's the main reason. | Esse é o principal motivo. | main reason
+For one thing, it's too far. | Para começar, é longe demais. | For one thing
+It's not just about money. | Não é só uma questão de dinheiro. | about money
+It makes sense. | Faz sentido. | makes sense
+
+@lesson Debatendo | Debater com educação
+!g Debatendo com educação | **To be honest** (para ser sincero), **It depends** (depende), **On the one hand… on the other hand…** (por um lado… por outro…), **Let me finish** (deixa eu terminar), **Fair enough** (justo). | X:To_be_honest S:I'm C:not_sure | Fair enough.=Justo.; It depends on the situation.=Depende da situação.
+To be honest, I'm not sure. | Para ser sincero, não tenho certeza. | To be honest
+It depends on the situation. | Depende da situação. | It depends
+On the one hand, it's cheap. | Por um lado, é barato. | On the one hand
+Let me finish, please. | Deixa eu terminar, por favor. | Let me finish
+Fair enough. | Justo. | Fair enough
+That's a good point. | Esse é um bom argumento. | good point
+Can I add something? | Posso acrescentar uma coisa? | add something
+Let's agree to disagree. | Vamos concordar em discordar. | agree to disagree

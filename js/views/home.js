@@ -1,12 +1,13 @@
 // Início: sessão do dia, missões, próxima lição, atalhos e compreensão.
 import { app, today, save } from '../state.js';
-import { C, nextStep, knownStats, lessonLearned } from '../content.js';
+import { C, nextStep, knownStats, lessonLearned, extra } from '../content.js';
+import { suggestPack } from './themes.js';
 import { dueList } from '../core/session.js';
 import { streakNow, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
-import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun } from './run.js';
+import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startPack } from './run.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -64,6 +65,7 @@ export async function render(el) {
     <div class="sec-title"><h2>Missões do dia</h2><span class="chip" title="Escudos protegem a ofensiva em um dia sem estudo">🛡️ ${s.streak.freezes}</span></div>
     <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Complete as 3 para ganhar um escudo de ofensiva.</p></div>
     ${nextCard}
+    <div id="foryou"></div>
     <div class="sec-title"><h2>Praticar agora</h2><a class="link small" href="#/practice">Ver tudo</a></div>
     <div class="grid2 md3">
       <a class="tile" href="#/talk" style="text-decoration:none;color:inherit"><span class="t-ic c2">${icon('chat')}</span><b>Conversar</b><span>Situações reais por voz</span></a>
@@ -87,9 +89,19 @@ export async function render(el) {
     if (act === 'boss') return startBoss(step.mod.id);
     if (act === 'review') return startReview();
     if (act === 'lesson') return startLesson(a.dataset.id);
+    if (act === 'pack') return startPack(a.dataset.id);
     if (act === 'resume') return resumeRun();
     if (act === 'discard') { discardRun(); const c = a.closest('.card'); if (c) c.remove(); }
   });
+  if (s.profile.interests.length && nCards >= 8) {
+    extra('packs').then(packs => {
+      const p = suggestPack(s, packs), box = el.querySelector('#foryou');
+      if (!p || !box) return;
+      const n = p.items.filter(i => s.cards[i.id]).length;
+      box.innerHTML = `<div class="sec-title"><h2>Para você</h2><a class="link small" href="#/themes">Todos os temas</a></div>
+        <button class="card click row" type="button" data-act="pack" data-id="${p.id}"><span class="mod-icon">${esc(p.icon)}</span><div class="grow"><div class="tiny muted">Do jeito que você curte · ${p.level}</div><b>${esc(p.title)}</b><div class="small muted">${n ? `${n} de ${p.items.length} frases aprendidas` : `${p.items.length} frases do mundo real sobre o tema`}</div></div>${icon('right')}</button>`;
+    }).catch(() => {});
+  }
   if (nCards) {
     knownStats(s).then(k => {
       const box = el.querySelector('#cov');

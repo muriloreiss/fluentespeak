@@ -1,0 +1,72 @@
+@module a2m05 | Regras e conselhos | 📌 | Have to, must, should, pedidos educados, placas e conselhos
+@boss O Fiscal das Regras | 👮
+
+@lesson Tenho que… | Falar de obrigações com have to
+!g Obrigação: have to | **have to** = ter que: I **have to** work. Com he / she: **has to**. **don't have to** = não precisa (não é obrigatório). No passado: **had to**. | S:I A:have_to V:work T:tomorrow | You don't have to pay.=Você não precisa pagar.; She has to study.=Ela tem que estudar.
+!opts have to, has to
+!opts don't have to, doesn't have to
+I have to work tomorrow. | Eu tenho que trabalhar amanhã. | have to
+She has to study tonight. | Ela tem que estudar hoje à noite. | has to
+You don't have to pay. | Você não precisa pagar. | don't have to
+He doesn't have to wear a suit. | Ele não precisa usar terno. | doesn't have to
+Do I have to sign here? | Eu tenho que assinar aqui? | sign
+We had to wait two hours. | Tivemos que esperar duas horas. | had to
+I have to go now. | Eu tenho que ir agora. | go now
+You don't have to do it today. | Você não precisa fazer isso hoje. | do it today
+
+@lesson Regras | Usar must e mustn't
+!g Regras: must / mustn't | **must** = é obrigatório (regras, avisos). **mustn't** = é proibido! Cuidado: **mustn't** (proibido) ≠ **don't have to** (não precisa). | S:You N:mustn't V:smoke T:here | You must wear a helmet.=É obrigatório usar capacete.; You mustn't park here.=É proibido estacionar aqui.
+!opts must, mustn't
+You must wear a seat belt. | É obrigatório usar cinto de segurança. | must
+You mustn't smoke here. | É proibido fumar aqui. | mustn't
+Passengers must show their tickets. | Os passageiros devem mostrar a passagem. | show
+You mustn't touch the paintings. | Não é permitido tocar nos quadros. | touch
+I must remember to call her. | Eu preciso me lembrar de ligar para ela. | remember
+You must be tired! | Você deve estar cansado! | must be
+Students mustn't use phones in class. | Os alunos não podem usar o celular na aula. | phones
+All visitors must sign in. | Todos os visitantes devem se registrar. | sign in
+
+@lesson Conselhos | Dar conselhos com should
+!g Conselhos: should | **should** = deveria (conselho): You **should** rest. **shouldn't** = não deveria. Para pedir conselho: **What should I do?** | S:You A:should V:see C:a_doctor | You shouldn't worry.=Você não deveria se preocupar.; What should I do?=O que eu devo fazer?
+!opts should, shouldn't
+You should see a doctor. | Você deveria ir ao médico. | should
+You shouldn't drink so much coffee. | Você não deveria tomar tanto café. | shouldn't
+What should I do? | O que eu devo fazer? | What should
+You should try it! | Você deveria experimentar! | try it
+Should I bring anything? | Eu devo levar alguma coisa? | bring
+We should leave now. | A gente deveria ir agora. | leave
+You should get some sleep. | Você deveria dormir um pouco. | sleep
+He should apologize. | Ele deveria pedir desculpas. | apologize | He should apologise.
+
+@lesson Posso? | Pedir e dar permissão com educação
+!g Pedindo com educação | **Can I…?** = Posso…? (informal). **Could you…?** = Você poderia…? (mais educado). **May I…?** = Posso…? (formal). Respostas: **Sure!**, **Of course.**, **Go ahead.** | Q:Could S:you V:help D:me? | Can I open the window?=Posso abrir a janela?; Of course.=Claro.
+Can I open the window? | Posso abrir a janela? | window
+Could you help me, please? | Você poderia me ajudar, por favor? | Could you
+May I come in? | Com licença, posso entrar? | May I
+Could you repeat that, please? | Você poderia repetir, por favor? | repeat
+Can you speak more slowly? | Você pode falar mais devagar? | slowly
+Of course. Go ahead. | Claro. Pode ir em frente. | Go ahead
+Could I use your phone? | Eu poderia usar o seu telefone? | use your phone
+Sorry, you can't park here. | Desculpe, você não pode estacionar aqui. | park
+
+@lesson Placas e avisos | Entender placas e avisos
+!g Placas e avisos | Placas usam frases curtas: **No smoking** (proibido fumar), **Keep out** (não entre), **Push / Pull** (empurre / puxe), **Out of order** (com defeito). | X:No_parking | Please wait here.=Aguarde aqui, por favor.; Wet floor.=Piso molhado.
+No smoking. | Proibido fumar. | No smoking
+Keep out! | Não entre! | Keep out
+Push the door. | Empurre a porta. | Push
+The elevator is out of order. | O elevador está com defeito. | out of order
+Wet floor. | Piso molhado. | Wet floor
+Please turn off your phone. | Por favor, desligue o celular. | turn off
+Please wait here. | Aguarde aqui, por favor. | wait
+Watch your step! | Cuidado com o degrau! | Watch your step
+
+@lesson O que eu faço? | Pedir e dar conselhos
+!g Mais jeitos de aconselhar | **Why don't you…?** (por que você não…?), **You'd better…** (é melhor você…), **If I were you, I'd…** (se eu fosse você, eu…). | Q:Why A:don't S:you V:call D:her? | You'd better hurry.=É melhor você se apressar.; Why don't you ask him?=Por que você não pergunta para ele?
+Why don't you call her? | Por que você não liga para ela? | Why don't you
+You'd better hurry. | É melhor você se apressar. | You'd better
+If I were you, I'd wait. | Se eu fosse você, eu esperaria. | If I were you
+What do you think I should do? | O que você acha que eu devo fazer? | think
+That's good advice. | Esse é um bom conselho. | advice
+Don't worry about it. | Não se preocupe com isso. | worry about
+Take it easy. | Vai com calma. | Take it easy
+It's not worth it. | Não vale a pena. | worth it

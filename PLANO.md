@@ -86,11 +86,11 @@ Extras por nível: conversas (restaurante, aeroporto, hotel, direções, médico
 - [x] PWA offline + ícones (PNG, maskable, apple-touch, ICO)
 - [x] 11 testes unitários + e2e (Chromium PC/celular/paisagem, WebKit iPhone, nivelamento, mic negado, offline, backup corrompido, retomada, muitos dias fora) — tudo passando
 
-### Fase 3 — conteúdo A1 → B1
-- [ ] A1 módulos 3–8, A2 1–8, B1 1–8
-- [ ] Conversas, leituras, escuta, escrita, pacotes temáticos, caça ao erro A2–B1
-- [ ] Dicionário e lista de frequência ampliados
-- [ ] Validação + testes + commit
+### Fase 3 — conteúdo A1 → B1 ✅
+- [x] A1 módulos 3–8, A2 1–8, B1 1–8 (24 módulos, 144 lições, 1.152 frases)
+- [x] 13 conversas, 11 leituras, 9 escutas, 15 escritas, 16 pacotes temáticos (tela “Vocabulário por tema” + card “Para você”), 48 erros
+- [x] Dicionário (1.645 entradas, 0 palavras sem tradução) e lista de frequência (~2.000 palavras)
+- [x] Validação + testes unitários + e2e completo (Chromium e WebKit) + commit
 
 ### Publicação + LEIA-ME
 - [ ] Reconhecimento offline (Whisper) para iPhone e navegadores sem Web Speech

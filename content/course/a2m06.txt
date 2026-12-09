@@ -1,0 +1,69 @@
+@module a2m06 | Pela cidade | 🗺️ | Lugares, pedir e dar direções, transporte, preposições de movimento e hotel
+@boss O Guia Perdido | 🧳
+
+@lesson Lugares da cidade | Falar dos lugares da cidade
+!g Lugares da cidade | **the post office** (correio), **the pharmacy** (farmácia), **the train station** (estação de trem), **the mall** (shopping), **downtown** (no centro). | S:The_pharmacy V:is T:near_here | Is there a mall near here?=Tem um shopping aqui perto?; I'm at the train station.=Estou na estação de trem.
+Is there a pharmacy near here? | Tem uma farmácia aqui perto? | pharmacy
+I'm at the train station. | Estou na estação de trem. | train station
+The post office closes at five. | O correio fecha às cinco. | post office
+Let's meet at the mall. | Vamos nos encontrar no shopping. | mall
+The supermarket is open 24 hours. | O supermercado fica aberto 24 horas. | supermarket
+There's a nice park downtown. | Tem um parque legal no centro. | downtown
+The museum is free on Sundays. | O museu é grátis aos domingos. | museum
+Where's the nearest ATM? | Onde fica o caixa eletrônico mais próximo? | ATM
+
+@lesson Pedindo direções | Perguntar o caminho
+!g Pedindo direções | **Excuse me, how do I get to…?** (como eu chego a…?), **Is it far from here?** (é longe daqui?), **Could you show me on the map?** (pode me mostrar no mapa?) | Q:How A:do S:I V:get T:to_the_station? | Is it far from here?=É longe daqui?; I'm lost.=Estou perdido.
+Excuse me, how do I get to the station? | Com licença, como eu chego à estação? | get to
+Is it far from here? | É longe daqui? | far from here
+Is it within walking distance? | Dá para ir a pé? | walking distance
+I'm lost. | Estou perdido. | lost
+Could you show me on the map? | Você poderia me mostrar no mapa? | map
+How long does it take to walk there? | Quanto tempo leva para ir a pé? | walk there
+Which way is the beach? | Para que lado fica a praia? | Which way
+Is this the right way to downtown? | Este é o caminho certo para o centro? | right way
+
+@lesson Dando direções | Explicar o caminho
+!g Dando direções | Use o imperativo (o verbo sozinho): **Go straight** (siga reto), **Turn left / right** (vire à esquerda / direita), **Cross the street** (atravesse a rua), **It's on your left** (fica à sua esquerda). | V:Turn T:left T:at_the_corner | Go straight ahead.=Siga em frente.; It's on your right.=Fica à sua direita.
+Go straight ahead. | Siga em frente. | straight
+Turn left at the corner. | Vire à esquerda na esquina. | corner
+Turn right at the traffic lights. | Vire à direita no semáforo. | traffic lights
+Cross the street. | Atravesse a rua. | Cross
+It's on your left. | Fica à sua esquerda. | on your left
+Take the second street on the right. | Pegue a segunda rua à direita. | second street
+Walk two blocks. | Ande dois quarteirões. | blocks
+You can't miss it. | Não tem como errar. | can't miss it
+
+@lesson Transporte | Usar ônibus, metrô e táxi
+!g Transporte | **take the bus / subway** (pegar o ônibus / metrô), **get on / get off** (subir / descer), **by car / bus / train** (de carro / ônibus / trem). Para duração: **It takes** twenty minutes. | S:I V:take D:the C:subway T:to_work | Get off at the next stop.=Desça na próxima parada.; How long does it take?=Quanto tempo leva?
+I take the subway to work. | Eu pego o metrô para ir trabalhar. | subway
+Get off at the next stop. | Desça na próxima parada. | Get off
+Which bus goes to the airport? | Qual ônibus vai para o aeroporto? | Which bus
+How long does it take? | Quanto tempo leva? | How long does it take
+It takes about twenty minutes. | Leva uns vinte minutos. | takes
+A one-way ticket, please. | Uma passagem só de ida, por favor. | one-way
+I usually go by bike. | Eu geralmente vou de bicicleta. | by bike
+Let's take a taxi. | Vamos pegar um táxi. | taxi
+
+@lesson Por onde | Usar preposições de movimento
+!g Preposições de movimento | **across** (atravessando), **along** (ao longo de), **past** (passando por), **through** (por dentro de), **into** (para dentro de), **out of** (para fora de), **over** (por cima de). | V:Walk T:across_the_bridge | Go through the park.=Passe pelo parque.; Get out of the car!=Saia do carro!
+!opts across, through, along, past
+Walk across the bridge. | Atravesse a ponte a pé. | across
+Go along this street. | Siga por esta rua. | along
+Go past the church. | Passe pela igreja. | past
+Go through the park. | Passe pelo parque. | through
+She walked into the room. | Ela entrou na sala. | into
+Get out of the car! | Saia do carro! | out of
+The cat jumped over the wall. | O gato pulou o muro. | over
+We drove around the city. | Nós rodamos de carro pela cidade. | around
+
+@lesson No hotel | Resolver tudo no hotel
+!g No hotel | **I have a reservation** (tenho uma reserva), **check in / check out** (fazer o check-in / check-out), **Is breakfast included?** (o café da manhã está incluído?) | S:I V:have D:a C:reservation | What time is check-out?=Qual é o horário do check-out?; The air conditioning isn't working.=O ar-condicionado não está funcionando.
+I have a reservation under the name Silva. | Tenho uma reserva no nome Silva. | reservation
+I'd like to check in, please. | Eu gostaria de fazer o check-in, por favor. | check in
+Is breakfast included? | O café da manhã está incluído? | included
+What time is check-out? | Qual é o horário do check-out? | check-out
+The air conditioning isn't working. | O ar-condicionado não está funcionando. | air conditioning
+Could I have another towel? | Poderia me trazer outra toalha? | towel
+What's the Wi-Fi password? | Qual é a senha do Wi-Fi? | password
+Can you call a taxi for me? | Você pode chamar um táxi para mim? | call a taxi

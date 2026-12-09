@@ -1,0 +1,72 @@
+@module a2m08 | Conectando ideias | 🔗 | And, but, so, because, when, before, after, if, pronomes e organização do texto
+@boss O Mestre das Conexões | 🧶
+
+@lesson E, mas, então | Ligar frases com and, but, or e so
+!g Conectando: and, but, or, so | **and** (e), **but** (mas), **or** (ou / senão), **so** (então / por isso): I was tired, **so** I went to bed. | S:I_was_tired X:so S:I V:slept | I like it, but it's expensive.=Eu gosto, mas é caro.; Tea or coffee?=Chá ou café?
+!opts and, but, or, so
+I was tired, so I went to bed. | Eu estava cansado, então fui dormir. | so
+I like it, but it's expensive. | Eu gosto, mas é caro. | but
+Tea or coffee? | Chá ou café? | or
+She sings and plays the guitar. | Ela canta e toca violão. | and
+It was raining, so we stayed home. | Estava chovendo, então ficamos em casa. | stayed home
+I called, but nobody answered. | Eu liguei, mas ninguém atendeu. | answered
+Hurry up, or we'll be late. | Anda logo, senão a gente vai se atrasar. | Hurry up
+He's smart and very funny. | Ele é inteligente e muito engraçado. | smart
+
+@lesson Porque | Explicar motivos com because
+!g Por quê? because | **because** + frase (porque): I stayed home **because** I was sick. **because of** + nome (por causa de): **because of** the rain. **That's why** = é por isso que. | S:I_stayed_home X:because S:I_was_sick | Because of the traffic.=Por causa do trânsito.; That's why I'm late.=É por isso que estou atrasado.
+!opts because, because of
+I stayed home because I was sick. | Fiquei em casa porque estava doente. | because
+We were late because of the traffic. | Nós nos atrasamos por causa do trânsito. | because of
+That's why I'm tired. | É por isso que estou cansado. | That's why
+Why are you smiling? | Por que você está sorrindo? | smiling
+I'm learning English because I love music. | Estou aprendendo inglês porque amo música. | love music
+The game was cancelled because of the rain. | O jogo foi cancelado por causa da chuva. | the rain
+I called you because I need help. | Liguei porque preciso de ajuda. | need help
+Thanks to you, I passed the test. | Graças a você, passei na prova. | Thanks to
+
+@lesson Quando, antes, depois | Ordenar acontecimentos
+!g Quando, antes, depois | **when** (quando), **before** (antes de), **after** (depois de), **while** (enquanto), **until** (até). Depois de before / after, use **-ing** ou uma frase: before **going**. | X:Call_me X:when S:you V:arrive | Brush your teeth before going to bed.=Escove os dentes antes de dormir.; Wait until I come back.=Espere até eu voltar.
+!opts before, after
+Call me when you arrive. | Me liga quando chegar. | when
+Brush your teeth before going to bed. | Escove os dentes antes de dormir. | before
+I'll call you after the meeting. | Te ligo depois da reunião. | after
+Wait here until I come back. | Espere aqui até eu voltar. | until
+I read while I eat breakfast. | Eu leio enquanto tomo café da manhã. | while
+When I got home, I took a shower. | Quando cheguei em casa, tomei banho. | got home
+Think before you speak. | Pense antes de falar. | Think
+After lunch, we went for a walk. | Depois do almoço, fomos caminhar. | After lunch
+
+@lesson Se… | Falar de possibilidades reais com if
+!g Se… então: if + presente, will | Para possibilidades reais: **If** + presente, **will** + verbo: **If** it rains, I'**ll** stay home. Atenção: depois de if não se usa will. | X:If S:it V:rains S:I'll V:stay T:home | If you need help, call me.=Se precisar de ajuda, me ligue.; I'll go if you go.=Eu vou se você for.
+If it rains, I'll stay home. | Se chover, eu fico em casa. | If it rains
+If you need help, call me. | Se precisar de ajuda, me ligue. | If you need
+I'll go if you go. | Eu vou se você for. | if you go
+If we hurry, we'll catch the bus. | Se a gente se apressar, pega o ônibus. | catch
+What will you do if you don't pass? | O que você vai fazer se não passar? | pass
+If I have time, I'll call you. | Se eu tiver tempo, eu te ligo. | have time
+If you heat ice, it melts. | Se você esquenta o gelo, ele derrete. | melts
+Tell me if you need anything. | Me avisa se precisar de alguma coisa. | need anything
+
+@lesson Me, him, mine | Usar pronomes depois do verbo e possessivos
+!g Pronomes depois do verbo | Depois do verbo ou de preposição: **me, you, him, her, it, us, them**. Para “o meu / o seu” sem substantivo: **mine, yours, his, hers, ours, theirs**. | S:She V:called D:me | Is this yours?=Isto é seu?; Give it to them.=Dê para eles.
+!opts him, her, them
+She called me yesterday. | Ela me ligou ontem. | me
+I love him. | Eu amo ele. | him
+Can you help us? | Você pode nos ajudar? | us
+I don't know them. | Eu não conheço eles. | them
+Tell her the truth. | Conte a verdade para ela. | her
+Is this yours? | Isto é seu? | yours
+That bag is mine. | Aquela bolsa é minha. | mine
+Our car is old, but theirs is new. | O nosso carro é velho, mas o deles é novo. | theirs
+
+@lesson Organizando ideias | Organizar um texto ou uma fala
+!g Organizando ideias | **First of all** (antes de tudo), **Also** (além disso), **However** (porém), **On the other hand** (por outro lado), **For example** (por exemplo), **In conclusion** (em conclusão). | T:First_of_all S:I V:want X:to_thank C:you | However, it's expensive.=Porém, é caro.; Also, it's very fast.=Além disso, é muito rápido.
+First of all, thank you for coming. | Antes de tudo, obrigado por vir. | First of all
+Also, the food was great. | Além disso, a comida estava ótima. | Also
+However, the hotel was expensive. | Porém, o hotel era caro. | However
+On the other hand, it's very safe. | Por outro lado, é muito seguro. | On the other hand
+For example, you can take the bus. | Por exemplo, você pode pegar o ônibus. | For example
+In fact, I loved it. | Na verdade, eu adorei. | In fact
+Anyway, let's go! | Enfim, vamos lá! | Anyway
+In conclusion, it was a great trip. | Em conclusão, foi uma ótima viagem. | In conclusion

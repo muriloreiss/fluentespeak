@@ -1,0 +1,68 @@
+@module a1m04 | Minha rotina | ⏰ | Falar do dia a dia com o presente simples, horas e dias da semana
+@boss O Relógio Implacável | ⏱️
+
+@lesson Eu trabalho | Falar de hábitos com o presente simples
+!g Rotina: presente simples | Para hábitos e verdades, use o verbo na forma básica: I **work**, you **live**, we **study**. Com I, you, we e they ele não muda. | S:I V:work T:in_a_bank | I live in Recife.=Eu moro em Recife.; We study English.=Nós estudamos inglês.
+I work in a bank. | Eu trabalho num banco. | work
+I live in Curitiba. | Eu moro em Curitiba. | live
+We study English every day. | Nós estudamos inglês todo dia. | study
+They play soccer on Sundays. | Eles jogam futebol aos domingos. | play
+I drink coffee in the morning. | Eu tomo café de manhã. | drink
+You speak English very well. | Você fala inglês muito bem. | speak
+I wake up at seven. | Eu acordo às sete. | wake up
+We have dinner at eight. | Nós jantamos às oito. | have dinner
+
+@lesson Eu não... | Negar com don't
+!g Negativa: don't | Para negar, coloque **don't** (do not) antes do verbo: I **don't** like fish. You **don't** work here. | S:I N:don't V:like C:fish | We don't have a car.=Nós não temos carro.; They don't speak Spanish.=Eles não falam espanhol.
+I don't like fish. | Eu não gosto de peixe. | don't
+We don't have a car. | Nós não temos carro. | have
+They don't live here. | Eles não moram aqui. | live
+I don't understand. | Eu não entendo. | understand
+I don't know. | Eu não sei. | know
+You don't need a ticket. | Você não precisa de ingresso. | need
+I don't eat meat. | Eu não como carne. | eat
+We don't work on Saturdays. | Nós não trabalhamos aos sábados. | Saturdays
+
+@lesson Você...? | Perguntar com do
+!g Pergunta: do you…? | Para perguntar, comece com **Do**: **Do you** like pizza? Respostas curtas: **Yes, I do.** / **No, I don't.** Com palavra de pergunta: **Where do you** live? | A:Do S:you V:like C:pizza? | Do you speak English?=Você fala inglês?; Where do you work?=Onde você trabalha?
+Do you like pizza? | Você gosta de pizza? | Do you
+Yes, I do. | Sim, gosto. | do
+No, I don't. | Não, não gosto. | don't
+Where do you live? | Onde você mora? | Where
+What do you do on weekends? | O que você faz nos fins de semana? | weekends
+Do you have a pen? | Você tem uma caneta? | pen
+What time do you get up? | A que horas você se levanta? | get up
+Do they speak Portuguese? | Eles falam português? | Portuguese
+
+@lesson Que horas são? | Perguntar e dizer as horas
+!g Horas | **What time is it?** = Que horas são? **It's** seven **o'clock** (sete em ponto). **half past** = e meia, **a quarter to** = quinze para. Para o horário de algo: **at** + hora. | X:It's C:seven T:o'clock | It's half past six.=São seis e meia.; The class is at nine.=A aula é às nove.
+What time is it? | Que horas são? | What time
+It's three o'clock. | São três horas. | o'clock
+It's half past six. | São seis e meia. | half past
+It's a quarter to nine. | São quinze para as nove. | quarter
+The movie starts at eight. | O filme começa às oito. | starts
+I have lunch at noon. | Eu almoço ao meio-dia. | noon
+See you at ten! | Te vejo às dez! | ten
+I'm always late! | Eu sempre me atraso! | always
+
+@lesson Dias da semana | Falar dos dias com on
+!g Dias e “on” | Dias da semana começam com letra maiúscula e usam **on**: **on** Monday (na segunda). Para “toda segunda”: **on Mondays**. | S:I V:work T:on_Mondays | See you on Friday!=Até sexta!; I rest on Sundays.=Eu descanso aos domingos.
+Today is Monday. | Hoje é segunda-feira. | Monday
+See you on Friday! | Até sexta! | Friday
+I go to the gym on Tuesdays. | Eu vou à academia às terças. | Tuesdays
+We have English class on Wednesday. | Temos aula de inglês na quarta. | Wednesday
+The party is on Saturday. | A festa é no sábado. | Saturday
+I rest on Sundays. | Eu descanso aos domingos. | Sundays
+What day is it today? | Que dia é hoje? | What day
+Thursday is my favorite day. | Quinta é o meu dia favorito. | Thursday
+
+@lesson Meu dia a dia | Contar a sua rotina
+!g Contando a rotina | Ligue as ações com **then** (depois) e **after that** (depois disso): I get up, **then** I have breakfast. | S:I V:get_up T:at_seven | Then I go to work.=Depois eu vou trabalhar.; After that, I study.=Depois disso, eu estudo.
+I get up at six thirty. | Eu me levanto às seis e meia. | get up
+Then I take a shower. | Depois eu tomo banho. | take a shower
+I have breakfast at seven. | Eu tomo café da manhã às sete. | have breakfast
+I go to work by bus. | Eu vou para o trabalho de ônibus. | by bus
+I usually have lunch at home. | Eu geralmente almoço em casa. | usually
+After that, I study English. | Depois disso, eu estudo inglês. | After that
+I watch TV in the evening. | Eu assisto TV à noite. | watch TV
+I go to bed at eleven. | Eu vou dormir às onze. | go to bed

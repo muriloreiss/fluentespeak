@@ -1,0 +1,72 @@
+@module a1m03 | Coisas e lugares | 🏠 | Apontar coisas, plural, cores, "there is / there are" e onde as coisas estão
+@boss O Arquiteto Confuso | 🏗️
+
+@lesson Isto e aquilo | Apontar coisas perto e longe
+!g Isto e aquilo: this, that | **This** = este / esta / isto (perto de você). **That** = esse / aquele / aquilo (longe). **That's** = That is. | D:This V:is D:my C:phone | What's that?=O que é aquilo?; This is my bag.=Esta é a minha bolsa.
+!opts This, That
+This is my phone. | Este é o meu celular. | This
+That is my car. | Aquele é o meu carro. | That
+What's this? | O que é isto? | this
+What's that? | O que é aquilo? | that
+Is this your bag? | Esta bolsa é sua? | this
+That's my house. | Aquela é a minha casa. | That's
+This coffee is great! | Este café está ótimo! | coffee
+I like that song. | Eu gosto daquela música. | song
+
+@lesson Plural | Falar de mais de uma coisa
+!g Mais de um: plural | Para o plural, acrescente **-s**: car → car**s**. Alguns mudam: man → **men**, woman → **women**, child → **children**, person → **people**. **These** = estes / estas e **those** = esses / aqueles. | D:These V:are D:my C:books | Those are my friends.=Aqueles são os meus amigos.; Two children.=Duas crianças.
+!opts These, Those
+These are my books. | Estes são os meus livros. | These
+Those are my friends. | Aqueles são os meus amigos. | Those
+I have two cats. | Eu tenho dois gatos. | cats
+The children are at school. | As crianças estão na escola. | children
+Those men are doctors. | Aqueles homens são médicos. | men
+These women are teachers. | Estas mulheres são professoras. | women
+Are these your keys? | Estas chaves são suas? | these
+Many people are here. | Tem muita gente aqui. | people
+
+@lesson Cores e tamanhos | Descrever coisas com cores e tamanhos
+!g O adjetivo vem antes | Em inglês, o adjetivo vem **antes** do substantivo: a **red** car (um carro vermelho). E ele nunca vai para o plural: two **red** cars. | D:a C:blue X:bag | I have a black cat.=Eu tenho um gato preto.; The sky is blue.=O céu é azul.
+I have a red car. | Eu tenho um carro vermelho. | red
+My bag is black. | A minha bolsa é preta. | black
+The sky is blue today. | O céu está azul hoje. | blue
+She has green eyes. | Ela tem olhos verdes. | green
+I like white shoes. | Eu gosto de sapatos brancos. | white
+This is a big house. | Esta é uma casa grande. | big
+It's a small room. | É um quarto pequeno. | small
+What color is your phone? | De que cor é o seu celular? | What color
+
+@lesson Tem e há | Dizer o que existe num lugar
+!g Existe: there is / there are | Para o nosso “tem” / “há”: **There is** (ou There's) + uma coisa, **There are** + várias. Perguntas: **Is there…? / Are there…?** | X:There V:is D:a C:bank T:here | There are two beds.=Tem duas camas.; Is there a café here?=Tem um café aqui?
+!opts There is, There are
+There is a bank near here. | Tem um banco perto daqui. | There is
+There are two beds in the room. | Tem duas camas no quarto. | There are
+Is there a pharmacy here? | Tem uma farmácia aqui? | Is there
+There's a problem. | Tem um problema. | There's
+There are a lot of people at the party. | Tem muita gente na festa. | There are
+There isn't any milk. | Não tem leite. | isn't
+Are there any good restaurants here? | Tem algum restaurante bom aqui? | Are there
+There's a cat on the sofa. | Tem um gato no sofá. | sofa
+
+@lesson Onde está? | Dizer onde as coisas estão
+!g Onde fica: in, on, under | **in** = dentro (in the bag), **on** = em cima / sobre (on the table), **under** = embaixo (under the bed), **next to** = ao lado de, **between** = entre. | S:The_keys V:are T:on_the_table | The cat is under the bed.=O gato está embaixo da cama.; It's in my bag.=Está na minha bolsa.
+!opts in, on, under
+My keys are on the table. | As minhas chaves estão em cima da mesa. | on
+The phone is in my bag. | O celular está na minha bolsa. | in
+The cat is under the bed. | O gato está embaixo da cama. | under
+The bank is next to the hotel. | O banco fica ao lado do hotel. | next to
+The café is between the bank and the school. | O café fica entre o banco e a escola. | between
+Where is the bathroom? | Onde fica o banheiro? | bathroom
+It's on the left. | Fica à esquerda. | left
+It's on the right. | Fica à direita. | right
+
+@lesson Minha casa | Descrever sua casa
+!g Partes da casa | Descreva sua casa com **there is / there are** e **my**: **There are** three bedrooms. The kitchen **is** big. | X:There V:are C:three_bedrooms | My kitchen is small.=A minha cozinha é pequena.; The bathroom is downstairs.=O banheiro fica no andar de baixo.
+My house has three bedrooms. | A minha casa tem três quartos. | bedrooms
+The kitchen is very big. | A cozinha é muito grande. | kitchen
+The living room is next to the kitchen. | A sala fica ao lado da cozinha. | living room
+There's a small garden. | Tem um jardim pequeno. | garden
+I live in an apartment. | Eu moro num apartamento. | apartment
+My room is upstairs. | O meu quarto fica no andar de cima. | upstairs
+The bathroom is downstairs. | O banheiro fica no andar de baixo. | downstairs
+Welcome to my home! | Bem-vindo à minha casa! | Welcome

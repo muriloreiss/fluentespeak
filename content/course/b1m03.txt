@@ -1,0 +1,69 @@
+@module b1m03 | E se…? | 🤔 | Condicionais zero, primeira e segunda, unless, if I were you e wish
+@boss A Esfinge das Hipóteses | 🦁
+
+@lesson Sempre que | Falar de verdades gerais com o zero conditional
+!g Sempre que: zero conditional | Para verdades e regras gerais: **If / When** + presente, presente: **If** you heat water, it **boils**. | X:If S:you V:mix C:red_and_blue S:you V:get C:purple | If I drink coffee at night, I can't sleep.=Se eu tomo café à noite, não consigo dormir.; Plants die if they don't get water.=As plantas morrem se não recebem água.
+If you heat water, it boils. | Se você esquenta água, ela ferve. | boils
+If I drink coffee at night, I can't sleep. | Se eu tomo café à noite, não consigo dormir. | can't sleep
+Plants die if they don't get water. | As plantas morrem se não recebem água. | die
+If you mix red and blue, you get purple. | Se você mistura vermelho e azul, dá roxo. | purple
+When I'm stressed, I eat chocolate. | Quando estou estressado, como chocolate. | stressed
+If it's sunny, we go to the beach. | Se faz sol, a gente vai à praia. | sunny
+If you press this button, the machine starts. | Se você aperta este botão, a máquina liga. | button
+If you don't sleep, you get tired. | Se você não dorme, fica cansado. | get tired
+
+@lesson Se acontecer… | Usar o first conditional e unless
+!g Possibilidade real: first conditional | **If** + presente, **will** + verbo: **If** I **get** the job, I'**ll** move. **unless** = a menos que (= if not): I won't go **unless** you come. | X:If S:I V:get C:the_job S:I'll V:move | Unless you hurry, you'll miss the bus.=A menos que você se apresse, vai perder o ônibus.; What will you do if it rains?=O que você vai fazer se chover?
+!opts if, unless
+If I get the job, I'll move to São Paulo. | Se eu conseguir o emprego, vou me mudar para São Paulo. | get the job
+I won't go unless you come with me. | Eu não vou a menos que você venha comigo. | unless
+Unless you hurry, you'll miss the bus. | A menos que você se apresse, vai perder o ônibus. | Unless
+If you study, you'll pass. | Se você estudar, vai passar. | study
+If she calls, tell her I'm busy. | Se ela ligar, diga que estou ocupado. | busy
+We'll go to the beach if it's sunny. | Nós vamos à praia se fizer sol. | if
+If you don't hurry, we'll be late. | Se você não se apressar, a gente vai se atrasar. | hurry
+I'll buy it if it's on sale. | Eu compro se estiver em promoção. | on sale
+
+@lesson E se fosse assim? | Imaginar com o second conditional
+!g Situações imaginárias: second conditional | **If** + passado, **would** + verbo: **If** I **won** the lottery, I **would** travel (se eu ganhasse…, eu viajaria). **I'd** = I would. | X:If S:I V:won C:the_lottery S:I'd V:travel | If I had more time, I'd learn to cook.=Se eu tivesse mais tempo, aprenderia a cozinhar.; What would you do?=O que você faria?
+If I won the lottery, I'd travel the world. | Se eu ganhasse na loteria, viajaria pelo mundo. | won
+If I had more time, I'd learn to cook. | Se eu tivesse mais tempo, aprenderia a cozinhar. | had more time
+What would you do if you lost your job? | O que você faria se perdesse o emprego? | would you do
+If I lived near the beach, I'd go every day. | Se eu morasse perto da praia, iria todo dia. | lived
+I'd buy a house if I had the money. | Eu compraria uma casa se tivesse o dinheiro. | I'd buy
+If she knew the truth, she'd be angry. | Se ela soubesse a verdade, ficaria brava. | knew
+Would you move abroad for a job? | Você se mudaria para o exterior por um emprego? | move abroad
+If I could speak five languages, I'd work as a translator. | Se eu falasse cinco idiomas, trabalharia como tradutor. | could speak
+
+@lesson Se eu fosse você | Aconselhar com if I were you
+!g Se eu fosse você | **If I were you, I'd…** = Se eu fosse você, eu… Em situações imaginárias, o inglês usa **were** para todas as pessoas: If she **were** here… | X:If_I_were_you S:I'd V:accept | If I were you, I'd say yes.=Se eu fosse você, diria sim.; If I were rich…=Se eu fosse rico…
+If I were you, I'd accept the offer. | Se eu fosse você, aceitaria a oferta. | If I were you
+If I were you, I wouldn't worry. | Se eu fosse você, não me preocuparia. | wouldn't worry
+If I were rich, I'd help my family. | Se eu fosse rico, ajudaria a minha família. | rich
+If she were here, she'd know what to do. | Se ela estivesse aqui, saberia o que fazer. | were here
+I wouldn't do that if I were you. | Eu não faria isso se fosse você. | wouldn't do that
+If it were up to me, we'd stay. | Se dependesse de mim, a gente ficaria. | up to me
+What would you do in my position? | O que você faria no meu lugar? | in my position
+I'd think twice about it. | Eu pensaria duas vezes. | think twice
+
+@lesson Quem dera | Desejar com wish
+!g Quem dera: wish + passado | Para desejar algo diferente do presente: **I wish** + passado: **I wish** I **had** more time (quem dera eu tivesse mais tempo). **I wish** I **could**… = quem dera eu pudesse… | S:I V:wish S:I V:had C:more_time | I wish I could sing.=Quem dera eu soubesse cantar.; I wish it were Friday.=Queria que fosse sexta.
+I wish I had more time. | Quem dera eu tivesse mais tempo. | wish
+I wish I could sing. | Quem dera eu soubesse cantar. | could sing
+I wish it were Friday. | Queria que fosse sexta. | were Friday
+I wish you were here. | Queria que você estivesse aqui. | you were here
+She wishes she lived closer to work. | Ela queria morar mais perto do trabalho. | wishes
+I wish I didn't have to work today. | Queria não ter que trabalhar hoje. | didn't have to
+Don't you wish you could fly? | Você não queria poder voar? | fly
+I wish I knew the answer. | Quem dera eu soubesse a resposta. | knew the answer
+
+@lesson Perguntas hipotéticas | Puxar conversa com hipóteses
+!g Perguntas hipotéticas | Para puxar conversa: **What would you do if…?**, **Would you rather…?** (você preferiria…?), **Imagine if…** (imagina se…). | Q:Would S:you X:rather V:be C:rich_or_famous? | Would you rather be rich or famous?=Você preferiria ser rico ou famoso?; Imagine if we lived in Paris!=Imagina se a gente morasse em Paris!
+Would you rather be rich or famous? | Você preferiria ser rico ou famoso? | Would you rather
+What would you do with a million dollars? | O que você faria com um milhão de dólares? | million
+Imagine if we lived in Paris! | Imagina se a gente morasse em Paris! | Imagine if
+If you could meet anyone, who would it be? | Se você pudesse conhecer qualquer pessoa, quem seria? | anyone
+I'd probably travel first. | Eu provavelmente viajaria primeiro. | probably
+That would be amazing. | Isso seria incrível. | would be
+It wouldn't make sense. | Isso não faria sentido. | make sense
+I'd never do that! | Eu nunca faria isso! | never do that

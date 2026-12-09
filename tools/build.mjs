@@ -118,7 +118,8 @@ course.levels.sort((a, b) => LEVELS.indexOf(a.id) - LEVELS.indexOf(b.id));
 
 // ---------------- Extras ----------------
 const X = name => P('content', 'extra', name);
-const exists = name => fs.existsSync(X(name));
+// Cada tipo pode ter vários arquivos: dialogs.txt, dialogs-a2b1.txt, dialogs-b2c2.txt...
+const extraFiles = base => fs.readdirSync(P('content', 'extra')).filter(f => f.endsWith('.txt') && (f === base + '.txt' || f.startsWith(base + '-'))).sort();
 
 function parseQ(t, f, n) {
   const [q, qpt, ...opts] = split(t.slice(1));
@@ -128,14 +129,14 @@ function parseQ(t, f, n) {
 }
 
 function parseDialogs() {
-  const f = 'dialogs.txt', out = [];
-  if (!exists(f)) return out;
+  const out = [];
+  for (const f of extraFiles('dialogs')) {
   let d = null, node = null;
   for (const { t, n } of readLines(X(f))) {
     if (!t || t.startsWith('#')) continue;
     if (t.startsWith('@dialog')) {
       const [id, level, title, icon, scene] = split(t.slice(7));
-      d = { id, level, title, icon, scene, npc: 'NPC', start: null, nodes: {}, _n: n };
+      d = { id, level, title, icon, scene, npc: 'NPC', start: null, nodes: {}, _n: n, _f: f };
       out.push(d); node = null; continue;
     }
     if (!d) { E(f, n, 'conteúdo antes de @dialog'); continue; }
@@ -160,7 +161,12 @@ function parseDialogs() {
     }
     E(f, n, 'linha não reconhecida: ' + t);
   }
+  }
+  const seenD = new Set();
   for (const d of out) {
+    const f = d._f;
+    if (seenD.has(d.id)) E(f, d._n, `conversa repetida: ${d.id}`);
+    seenD.add(d.id);
     const ids = Object.keys(d.nodes);
     if (!LEVELS.includes(d.level)) E(f, d._n, `nível inválido em ${d.id}`);
     for (const [k, nd] of Object.entries(d.nodes)) {
@@ -174,21 +180,24 @@ function parseDialogs() {
     let changed = true;
     while (changed) { changed = false; for (const k of ids) if (!canEnd.has(k) && d.nodes[k].opts.some(o => canEnd.has(o.next))) { canEnd.add(k); changed = true; } }
     for (const k of ids) if (!canEnd.has(k)) E(f, d._n, `${d.id}: do nó [${k}] não dá para chegar a um fim`);
-    delete d._n;
+    delete d._n; delete d._f;
   }
   return out;
 }
 
 function parseBlocks(file, tag, onLine) {
   const out = [];
-  if (!exists(file)) return out;
-  let cur = null;
-  for (const { t, n } of readLines(X(file))) {
-    if (t.startsWith('#')) continue;
-    if (t.startsWith('@' + tag)) { cur = { head: split(t.slice(tag.length + 1)), n }; out.push(cur); cur.data = onLine(cur, null, n, true); continue; }
-    if (!cur) { if (t) E(file, n, `conteúdo antes de @${tag}`); continue; }
-    onLine(cur, t, n, false);
+  for (const fname of extraFiles(file.replace(/\.txt$/, ''))) {
+    let cur = null;
+    for (const { t, n } of readLines(X(fname))) {
+      if (t.startsWith('#')) continue;
+      if (t.startsWith('@' + tag)) { cur = { head: split(t.slice(tag.length + 1)), n }; out.push(cur); cur.data = onLine(cur, null, n, true); continue; }
+      if (!cur) { if (t) E(fname, n, `conteúdo antes de @${tag}`); continue; }
+      onLine(cur, t, n, false);
+    }
   }
+  const ids = new Set();
+  for (const b of out) { if (b.data && b.data.id) { if (ids.has(b.data.id)) E(file, b.n, `id repetido: ${b.data.id}`); ids.add(b.data.id); } }
   return out.map(b => b.data);
 }
 
@@ -248,8 +257,9 @@ function parsePron() {
 }
 function parseSimple(file, fn) {
   const out = [];
-  if (!exists(file)) return out;
-  for (const { t, n } of readLines(X(file))) { if (!t || t.startsWith('#')) continue; const r = fn(split(t), n); if (r) out.push(r); }
+  for (const fname of extraFiles(file.replace(/\.txt$/, ''))) {
+    for (const { t, n } of readLines(X(fname))) { if (!t || t.startsWith('#')) continue; const r = fn(split(t), n); if (r) out.push(r); }
+  }
   return out;
 }
 const placement = {};
@@ -296,18 +306,20 @@ const pron = parsePron(), packs = parsePacks();
 
 // ---------------- Dicionário e frequência ----------------
 const dict = {}, names = new Set();
-for (const { t, n } of readLines(P('content', 'dict.txt'))) {
-  if (!t || t.startsWith('#')) continue;
-  if (t.startsWith('~')) { t.slice(1).split(/[\s,]+/).filter(Boolean).forEach(x => names.add(x.toLowerCase())); continue; }
-  const i = t.indexOf('=');
-  if (i < 1) { E('dict.txt', n, 'formato: palavra = tradução'); continue; }
-  const k = t.slice(0, i).trim().toLowerCase(), v = t.slice(i + 1).trim();
-  if (dict[k] && dict[k] !== v) Wn('dict.txt', n, `entrada repetida: ${k}`);
-  dict[k] = v;
+for (const df of fs.readdirSync(P('content')).filter(x => /^dict.*\.txt$/.test(x)).sort()) {
+  for (const { t, n } of readLines(P('content', df))) {
+    if (!t || t.startsWith('#')) continue;
+    if (t.startsWith('~')) { t.slice(1).split(/[\s,]+/).filter(Boolean).forEach(x => names.add(x.toLowerCase())); continue; }
+    const i = t.indexOf('=');
+    if (i < 1) { E(df, n, 'formato: palavra = tradução'); continue; }
+    const k = t.slice(0, i).trim().toLowerCase(), v = t.slice(i + 1).trim();
+    if (dict[k] && dict[k] !== v) Wn(df, n, `entrada repetida: ${k}`);
+    dict[k] = v;
+  }
 }
-const freq = fs.existsSync(P('content', 'freq.txt'))
-  ? [...new Set(fs.readFileSync(P('content', 'freq.txt'), 'utf8').split(/\s+/).map(x => x.trim().toLowerCase()).filter(x => x && !x.startsWith('#')))]
-  : [];
+const freq = [...new Set(fs.readdirSync(P('content')).filter(x => /^freq.*\.txt$/.test(x)).sort()
+  .flatMap(f => fs.readFileSync(P('content', f), 'utf8').split(/\r?\n/).filter(l => !l.trim().startsWith('#')).join(' ').split(/\s+/))
+  .map(x => x.trim().toLowerCase()).filter(Boolean))];
 
 // Toda palavra em inglês precisa de tradução ao tocar.
 const missing = new Map();

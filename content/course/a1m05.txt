@@ -1,0 +1,79 @@
+@module a1m05 | Ele faz assim | 🔁 | He, she e it no presente: -s, does, doesn't, frequência e hobbies
+@boss O Detetive da Rotina | 🕵️
+
+@lesson Ele trabalha | Usar o -s com he, she e it
+!g Ele, ela: verbo + s | Com **he, she, it**, o verbo ganha **-s**: she work**s**, he live**s**. Atenção: go → **goes**, do → **does**, have → **has**, watch → watch**es**, study → stud**ies**. | S:She V:works T:in_a_hospital | He lives in Rio.=Ele mora no Rio.; My dad has a car.=Meu pai tem um carro.
+!opts works, work
+!opts lives, live
+!opts has, have
+!opts goes, go
+!opts watches, watch
+!opts studies, study
+!opts costs, cost
+!opts speaks, speak
+She works in a hospital. | Ela trabalha num hospital. | works
+He lives with his parents. | Ele mora com os pais. | lives
+My mom has a new job. | A minha mãe tem um emprego novo. | has
+He goes to school by bike. | Ele vai para a escola de bicicleta. | goes
+She watches movies every night. | Ela assiste a filmes toda noite. | watches
+My brother studies medicine. | O meu irmão estuda medicina. | studies
+It costs ten dollars. | Custa dez dólares. | costs
+Ana speaks three languages. | A Ana fala três idiomas. | speaks
+
+@lesson Ela não... | Negar com doesn't
+!g Negativa: doesn't | Com he, she e it, use **doesn't** + verbo **sem -s**: She **doesn't like** coffee (nunca “doesn't likes”). | S:He N:doesn't V:eat C:meat | She doesn't work today.=Ela não trabalha hoje.; It doesn't matter.=Não importa.
+!opts doesn't, don't
+He doesn't eat meat. | Ele não come carne. | doesn't
+She doesn't like coffee. | Ela não gosta de café. | like
+My dad doesn't drive. | O meu pai não dirige. | drive
+It doesn't work. | Não funciona. | work
+It doesn't matter. | Não importa. | matter
+She doesn't speak Spanish. | Ela não fala espanhol. | Spanish
+He doesn't have time. | Ele não tem tempo. | time
+The hotel doesn't have Wi-Fi. | O hotel não tem Wi-Fi. | Wi-Fi
+
+@lesson Ela...? | Perguntar com does
+!g Pergunta: does…? | Com he, she e it, pergunte com **Does**: **Does she** work here? Respostas: **Yes, she does.** / **No, she doesn't.** O verbo fica sem -s. | A:Does S:he V:live T:here? | Where does she work?=Onde ela trabalha?; Does it hurt?=Dói?
+!opts Does, Do
+Does she work here? | Ela trabalha aqui? | Does
+Where does he live? | Onde ele mora? | Where
+Does it hurt? | Dói? | hurt
+What does your father do? | O que o seu pai faz? | father
+Does your sister speak English? | A sua irmã fala inglês? | sister
+How much does it cost? | Quanto custa? | How much
+What time does the store open? | A que horas a loja abre? | open
+Does he like soccer? | Ele gosta de futebol? | soccer
+
+@lesson Sempre, às vezes, nunca | Dizer com que frequência
+!g Frequência | **always** (sempre), **usually** (geralmente), **often** (com frequência), **sometimes** (às vezes), **never** (nunca). Eles vêm **antes do verbo**: I **always** drink coffee. Mas **depois de be**: She is **always** late. | S:I X:always V:drink C:coffee | He never cooks.=Ele nunca cozinha.; We sometimes go out.=Às vezes nós saímos.
+!opts always, usually, sometimes, never
+I always drink coffee in the morning. | Eu sempre tomo café de manhã. | always
+She usually takes the bus. | Ela geralmente pega o ônibus. | usually
+We often eat out. | Nós comemos fora com frequência. | often
+I sometimes play video games. | Às vezes eu jogo videogame. | sometimes
+He never cooks. | Ele nunca cozinha. | never
+They are always happy. | Eles estão sempre felizes. | happy
+How often do you exercise? | Com que frequência você faz exercício? | How often
+I hardly ever watch TV. | Eu quase nunca assisto TV. | hardly ever
+
+@lesson Hobbies | Falar do que você curte fazer
+!g Gostar de fazer: like + -ing | Para atividades que você curte, use **like / love / hate / enjoy** + verbo com **-ing**: I **like reading**. She **loves dancing**. | S:I V:love C:playing_games | He hates cooking.=Ele odeia cozinhar.; Do you like swimming?=Você gosta de nadar?
+I like reading. | Eu gosto de ler. | reading
+She loves dancing. | Ela ama dançar. | dancing
+He hates cooking. | Ele odeia cozinhar. | cooking
+Do you like swimming? | Você gosta de nadar? | swimming
+We love traveling. | Nós amamos viajar. | traveling | We love travelling.
+I enjoy playing the guitar. | Eu curto tocar violão. | playing
+My kids love watching cartoons. | Os meus filhos amam ver desenhos. | cartoons
+I don't like running. | Eu não gosto de correr. | running
+
+@lesson Quem é quem | Descrever a rotina de outra pessoa
+!g Descrevendo alguém | Junte tudo: **She is** a nurse. **She works** at night. **She doesn't** have much free time, but **she loves** music. | S:She V:works T:at_night | He's a teacher and he loves his job.=Ele é professor e ama o trabalho dele.; She has two kids.=Ela tem dois filhos.
+My sister is a nurse and she works at night. | A minha irmã é enfermeira e trabalha à noite. | works
+He gets up early every day. | Ele acorda cedo todo dia. | early
+She doesn't have much free time. | Ela não tem muito tempo livre. | free time
+My best friend lives in Lisbon. | O meu melhor amigo mora em Lisboa. | best friend
+He plays the drums in a band. | Ele toca bateria numa banda. | drums
+She speaks English and French. | Ela fala inglês e francês. | French
+My grandpa reads the news every morning. | O meu avô lê as notícias toda manhã. | news
+Everybody loves him. | Todo mundo ama ele. | Everybody
