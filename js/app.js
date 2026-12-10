@@ -289,7 +289,7 @@ function bindEvents() {
     diskSave(false); cloudSoon();
     const s = app.s;
     if (s.social.on && cloudUser()) import('./views/friends.js').then(m => m.publishSoon()).catch(() => {});
-    const k = `${s.settings.notify}|${s.settings.remind}|${s.streak.lastDay}`;
+    const k = `${s.settings.notify}|${s.settings.remind}|${s.streak.lastDay}|${cloudUser() ? cloudUser().uid : ''}`;
     if (s.settings.notify && k !== remindKey) { remindKey = k; import('./reminder.js').then(m => m.writeReminderMeta()).catch(() => {}); }
   });
 }

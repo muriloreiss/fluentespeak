@@ -1,0 +1,46 @@
+name: Lembrete diário
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: 'Mandar um aviso de teste para todos os aparelhos inscritos'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  id-token: write
+concurrency: lembrete
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/push
+      - id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/500117563919/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: lembrete-bot@fluente-2027.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund web-push@3
+        working-directory: tools/push
+      - run: node send.mjs ${{ inputs.teste && '--test' || '' }}
+        working-directory: tools/push
+        env:
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+      # O GitHub pausa tarefas agendadas de repositórios sem atividade há 60 dias; isto evita a pausa.
+      - name: Manter ativo
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45 * 86400 )) ]; then
+            git config user.name "lembrete-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "manter o lembrete ativo" && git push
+          fi

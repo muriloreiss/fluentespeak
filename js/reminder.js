@@ -3,6 +3,7 @@
 import { app } from './state.js';
 import { streakNow } from './core/gamify.js';
 import { dayNum } from './core/util.js';
+import { myUid, fsPatch, fsGet } from './cloud.js';
 
 const APP_URL = () => location.origin + location.pathname;
 const TITLE = 'Estudar inglês no Fluente Speak';
@@ -65,11 +66,12 @@ export async function enableNotify() {
     if (p !== 'granted') return { ok: false, why: p === 'denied' ? 'denied' : 'dismissed' };
     const shown = await showTestNotice(`Pronto! Vamos te avisar às ${app.s.settings.remind} nos dias em que você ainda não tiver estudado.`).catch(() => false);
     const reg = 'serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null;
-    let periodic = false;
     if (reg && 'periodicSync' in reg) {
-      try { await reg.periodicSync.register('lembrete', { minInterval: 3 * 3600 * 1000 }); periodic = true; } catch { /* o navegador decide */ }
+      try { await reg.periodicSync.register('lembrete', { minInterval: 3 * 3600 * 1000 }); } catch { /* o navegador decide */ }
     }
-    return { ok: true, shown, periodic };
+    app.s.settings.notify = true;
+    const push = await pushSubscribe(reg);
+    return { ok: true, shown, push };
   } catch { return { ok: false, why: 'error' }; }
 }
 export const NOTIFY_HELP = {
@@ -80,6 +82,54 @@ export const NOTIFY_HELP = {
   error: 'Não foi possível ligar os avisos agora. Tente de novo.'
 };
 
+// ---------- Aviso no horário com o app fechado (Web Push) ----------
+// O aparelho se inscreve e guarda a inscrição na conta (push/{uid}); um robô gratuito no GitHub
+// confere a cada 15 minutos quem chegou no horário sem ter estudado e manda o aviso.
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+const FNV = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
+let lastSync = '';
+async function currentSub(reg, create) {
+  reg = reg || ('serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null);
+  if (!reg || !reg.pushManager) return null;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub && create) {
+    const cfg = await fsGet('config/vapidpub');
+    if (!cfg || !cfg.key) throw new Error('sem chave');
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(cfg.key) });
+  }
+  return sub;
+}
+// 'ok' | 'nologin' | 'unsupported' | 'error'
+export async function pushSubscribe(reg) {
+  try {
+    if (!myUid()) return 'nologin';
+    const sub = await currentSub(reg, true);
+    if (!sub) return 'unsupported';
+    await syncPush(sub, true);
+    return 'ok';
+  } catch { return 'error'; }
+}
+// Ao voltar para o app, confere de novo (cobre falta de internet ou a chave ainda não criada).
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncPush(); });
+export async function syncPush(sub, force = false) {
+  try {
+    const uid = myUid(), s = app.s;
+    if (!uid || !s) return;
+    const on = !!s.settings.notify && typeof Notification !== 'undefined' && Notification.permission === 'granted';
+    // Quem ligou os avisos antes desta versão é inscrito sozinho na próxima vez que abrir o app.
+    sub = sub || await currentSub(null, on);
+    if (!sub) return;
+    const j = sub.toJSON(), key = 's_' + FNV(j.endpoint);
+    const [h, m] = s.settings.remind.split(':').map(Number);
+    const data = { h, m, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo', lastDay: s.streak.lastDay || 0, streak: streakNow(s.streak, dayNum()) };
+    if (on) data[key] = JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
+    const sig = JSON.stringify([uid, data, on]);
+    if (!force && sig === lastSync) return;
+    await fsPatch('push/' + uid, data, on ? [] : [key]);
+    lastSync = sig;
+  } catch { /* tenta de novo na próxima mudança */ }
+}
+
 // Resumo que o service worker lê (ele não acessa o progresso diretamente).
 export async function writeReminderMeta() {
   try {
@@ -89,4 +139,5 @@ export async function writeReminderMeta() {
     const c = await caches.open('fluente-meta');
     await c.put('meta', new Response(JSON.stringify({ on: !!s.settings.notify, h, m, lastDay: s.streak.lastDay, streak: streakNow(s.streak, dayNum()) }), { headers: { 'Content-Type': 'application/json' } }));
   } catch { /* sem cache: tudo bem */ }
+  syncPush();
 }

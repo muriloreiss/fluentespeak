@@ -105,6 +105,11 @@ export async function fsCreate(path, data) {
   try { await fsCall(`${DOCS()}/${path}?currentDocument.exists=false`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) }); return true; }
   catch (e) { if (e.status === 400 || e.status === 409 || e.status === 403) return false; throw e; }
 }
+// Altera só os campos citados; os de `remove` são apagados do documento.
+export async function fsPatch(path, data, remove = []) {
+  const mask = [...Object.keys(data), ...remove].map(k => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&');
+  await fsCall(`${DOCS()}/${path}?${mask}`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) });
+}
 export async function fsDelete(path) { await fsCall(`${DOCS()}/${path}`, { method: 'DELETE' }); }
 export async function fsGetMany(paths) {
   if (!paths.length) return {};

@@ -73,7 +73,7 @@ export function render(el) {
       <div class="kv" style="border:0;padding-bottom:0"><span>Horário do lembrete</span><input class="input" type="time" id="rtime" value="${esc(st.remind)}" style="width:auto;min-height:40px;font-size:16px"></div>
       <p class="small muted">Crie um alarme diário no calendário do seu celular ou computador: ele avisa no horário, todos os dias, mesmo com o app fechado.</p>
       <div class="row wrap"><button class="btn sm primary" type="button" data-act="ics">${icon('calendar', 'sm')} Adicionar ao calendário</button><button class="btn sm" type="button" data-act="gcal">${icon('calendar', 'sm')} Google Agenda</button></div>
-      <div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa se você ainda não estudou no dia. Funciona melhor com o app instalado.</div></span>${sw('notify', st.notify && notifySupport() === 'ok' && Notification.permission === 'granted')}</div>${st.notify ? '<button class="btn ghost sm" type="button" data-act="testnotify">Enviar aviso de teste</button>' : ''}
+      <div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa se você ainda não estudou no dia. Funciona melhor com o app instalado.</div></span>${sw('notify', st.notify && notifySupport() === 'ok' && Notification.permission === 'granted')}</div>${st.notify ? `<p class="tiny muted" style="margin:4px 0 8px">${cloudUser() ? `Ligado: o aviso chega às ${esc(st.remind)} mesmo com o app fechado, nos dias em que você ainda não estudou.` : 'Para o aviso chegar no horário com o app fechado, entre na sua conta (mais abaixo).'}</p><button class="btn ghost sm" type="button" data-act="testnotify">Enviar aviso de teste</button>` : ''}
     </section>
     <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
     <section class="card"><h3>Som e voz</h3>
@@ -209,7 +209,7 @@ export function render(el) {
           const res = await enableNotify();
           if (!res.ok) { t.checked = false; st.notify = false; commit(); return toast(NOTIFY_HELP[res.why] || NOTIFY_HELP.error, { ms: 9000 }); }
           st.notify = true; commit(); writeReminderMeta(); go('#/settings');
-          return toast(res.shown ? 'Avisos ligados! Você deve ter recebido um aviso de teste agora.' : 'Avisos ligados.', { ms: 5000 });
+          return toast(res.push === 'ok' ? `Avisos ligados! Você vai ser avisado às ${st.remind} mesmo com o app fechado.` : res.push === 'nologin' ? 'Avisos ligados. Para o aviso chegar no horário com o app fechado, entre na sua conta (Configurações > Conta).' : 'Avisos ligados neste aparelho (o aviso no horário depende do navegador).', { ms: 7000 });
         }
         st.notify = t.checked;
         writeReminderMeta();

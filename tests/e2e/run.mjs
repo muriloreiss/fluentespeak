@@ -608,7 +608,8 @@ async function whisperTest() {
     await mic.click();
     await page.waitForFunction(() => /aparelho/.test(document.querySelector('#rbody [data-k="status"]').textContent));
     await mic.click();
-    await page.waitForTimeout(3500);
+    // O áudio de teste repete a frase sem parar: grava tempo suficiente para pegar uma frase inteira.
+    await page.waitForTimeout(6500);
     await mic.click();
     await page.waitForFunction(() => /brazil/i.test(document.querySelector('#rbody').innerText) || !!document.querySelector('#rnext'), null, { timeout: 180000 });
     const txt = await page.locator('#rbody').innerText();

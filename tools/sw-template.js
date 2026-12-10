@@ -33,6 +33,21 @@ async function remind() {
   await c.put('meta', new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } }));
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'lembrete') e.waitUntil(remind()); });
+// Aviso enviado pelo robô no horário escolhido (funciona com o app fechado, inclusive no iPhone).
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.title || 'Fluente Speak', {
+      body: d.body || 'Hora de estudar inglês! A sessão do dia leva só alguns minutos.',
+      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lembrete', data: { url: d.url || './' }
+    });
+    try {
+      const c = await caches.open('fluente-meta'), r = await c.match('meta');
+      if (r) { const m = await r.json(); m.notified = dayNum(); await c.put('meta', new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } })); }
+    } catch { /* ok */ }
+  })());
+});
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => (ws[0] ? ws[0].focus() : self.clients.openWindow('./'))));

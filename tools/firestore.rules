@@ -10,6 +10,14 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == uid;
     }
+    // Inscrições de aviso diário: só o dono lê e grava (o robô de envio usa uma conta de serviço).
+    match /push/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Chave pública dos avisos (a privada, em config/vapid, só o robô acessa).
+    match /config/vapidpub {
+      allow get: if request.auth != null;
+    }
     // Código de amigo -> conta: consulta só pelo código (sem listar); cada código é criado uma vez pelo dono.
     match /codes/{code} {
       allow get: if request.auth != null;
