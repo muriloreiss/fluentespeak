@@ -14,7 +14,7 @@ import { applySettings, refreshTop, logout, cloudPush, sync, go } from '../app.j
 import { cloudEnabled, cloudUser, sendReset } from '../cloud.js';
 import { GOALS, INTERESTS } from './onboarding.js';
 import { avatar } from '../ui/panels.js';
-import { calendarFile, googleCalUrl, enableNotify, writeReminderMeta } from '../reminder.js';
+import { calendarFile, googleCalUrl, enableNotify, notifySupport, showTestNotice, NOTIFY_HELP, writeReminderMeta } from '../reminder.js';
 
 // Foto de perfil: recorte quadrado no centro, 320×320 px, JPEG (fica leve para salvar na conta).
 async function photoData(file) {
@@ -73,7 +73,7 @@ export function render(el) {
       <div class="kv" style="border:0;padding-bottom:0"><span>Horário do lembrete</span><input class="input" type="time" id="rtime" value="${esc(st.remind)}" style="width:auto;min-height:40px;font-size:16px"></div>
       <p class="small muted">Crie um alarme diário no calendário do seu celular ou computador: ele avisa no horário, todos os dias, mesmo com o app fechado.</p>
       <div class="row wrap"><button class="btn sm primary" type="button" data-act="ics">${icon('calendar', 'sm')} Adicionar ao calendário</button><button class="btn sm" type="button" data-act="gcal">${icon('calendar', 'sm')} Google Agenda</button></div>
-      ${typeof Notification !== 'undefined' && 'serviceWorker' in navigator ? `<div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa no horário se você ainda não estudou (Android e computador, com o app instalado).</div></span>${sw('notify', st.notify)}</div>` : ''}
+      <div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa se você ainda não estudou no dia. Funciona melhor com o app instalado.</div></span>${sw('notify', st.notify && notifySupport() === 'ok' && Notification.permission === 'granted')}</div>${st.notify ? '<button class="btn ghost sm" type="button" data-act="testnotify">Enviar aviso de teste</button>' : ''}
     </section>
     <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
     <section class="card"><h3>Som e voz</h3>
@@ -146,6 +146,12 @@ export function render(el) {
     if (act === 'rmphoto') { s.profile.photo = ''; s.profile.photoAt = Date.now(); save(true); refreshTop(); toast('Foto removida.'); return go('#/settings'); }
     if (act === 'ics') { calendarFile(st.remind); toast('Abra o arquivo baixado e toque em Adicionar para criar o lembrete.', { ms: 5000 }); return; }
     if (act === 'gcal') { window.open(googleCalUrl(st.remind), '_blank', 'noopener'); return; }
+    if (act === 'testnotify') {
+      const sup = notifySupport();
+      if (sup !== 'ok' || Notification.permission !== 'granted') return toast(NOTIFY_HELP[sup !== 'ok' ? sup : 'dismissed'], { ms: 9000 });
+      showTestNotice('Este é um aviso de teste do Fluente Speak.').then(ok => toast(ok ? 'Aviso enviado. Se não apareceu, confira se o modo Não perturbe está desligado.' : NOTIFY_HELP.error, { ms: 6000 }));
+      return;
+    }
     if (act === 'testvoice') {
       say('Good morning! How are you?', { rate: st.rate, accent: st.accent });
       if (isIOS()) toast('Não ouviu? Desligue o modo silencioso do iPhone (chave na lateral) e aumente o volume.', { ms: 6000 });
@@ -200,8 +206,10 @@ export function render(el) {
       if (k === 'mic') s.ui.micOffUntil = t.checked ? 0 : Date.now() + 3650 * 86400000;
       else if (k === 'notify') {
         if (t.checked) {
-          const ok = await enableNotify();
-          if (!ok) { t.checked = false; st.notify = false; return commit(); }
+          const res = await enableNotify();
+          if (!res.ok) { t.checked = false; st.notify = false; commit(); return toast(NOTIFY_HELP[res.why] || NOTIFY_HELP.error, { ms: 9000 }); }
+          st.notify = true; commit(); writeReminderMeta(); go('#/settings');
+          return toast(res.shown ? 'Avisos ligados! Você deve ter recebido um aviso de teste agora.' : 'Avisos ligados.', { ms: 5000 });
         }
         st.notify = t.checked;
         writeReminderMeta();

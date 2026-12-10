@@ -40,19 +40,46 @@ export function googleCalUrl(hhmm) {
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
 
-// Avisos do app: o service worker confere, de tempos em tempos, se a pessoa já estudou hoje.
-export async function enableNotify() {
-  try {
-    if (typeof Notification === 'undefined') return false;
-    const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
-    if (p !== 'granted') return false;
-    const reg = await navigator.serviceWorker.ready;
-    if ('periodicSync' in reg) {
-      try { await reg.periodicSync.register('lembrete', { minInterval: 6 * 3600 * 1000 }); } catch { /* o navegador decide quando */ }
-    }
-    return true;
-  } catch { return false; }
+// Avisos do app: pede a permissão, mostra um aviso de teste na hora e agenda a conferência diária.
+// Devolve { ok, why } para a tela explicar exatamente o que falta.
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const withTimeout = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(null), ms))]);
+export function notifySupport() {
+  if (isIOS() && !installed()) return 'ios-install';
+  if (typeof Notification === 'undefined') return 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  return 'ok';
 }
+export async function showTestNotice(body) {
+  const opts = { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'teste' };
+  const reg = 'serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null;
+  if (reg && reg.showNotification) { await reg.showNotification('Fluente Speak', opts); return true; }
+  try { new Notification('Fluente Speak', opts); return true; } catch { return false; }
+}
+export async function enableNotify() {
+  const sup = notifySupport();
+  if (sup !== 'ok') return { ok: false, why: sup };
+  try {
+    const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (p !== 'granted') return { ok: false, why: p === 'denied' ? 'denied' : 'dismissed' };
+    const shown = await showTestNotice(`Pronto! Vamos te avisar às ${app.s.settings.remind} nos dias em que você ainda não tiver estudado.`).catch(() => false);
+    const reg = 'serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null;
+    let periodic = false;
+    if (reg && 'periodicSync' in reg) {
+      try { await reg.periodicSync.register('lembrete', { minInterval: 3 * 3600 * 1000 }); periodic = true; } catch { /* o navegador decide */ }
+    }
+    return { ok: true, shown, periodic };
+  } catch { return { ok: false, why: 'error' }; }
+}
+export const NOTIFY_HELP = {
+  'ios-install': 'No iPhone, os avisos só funcionam com o app instalado: no Safari toque em Compartilhar > Adicionar à Tela de Início, abra pelo ícone e ligue de novo aqui.',
+  unsupported: 'Este navegador não permite avisos de apps. Use o lembrete pelo calendário, logo acima.',
+  denied: 'Os avisos estão bloqueados para este site. Libere em: cadeado ao lado do endereço > Notificações (computador/Android) ou Ajustes do iPhone > Notificações > Fluente Speak. Depois ligue de novo.',
+  dismissed: 'Você fechou o pedido sem permitir. Ligue de novo e toque em Permitir.',
+  error: 'Não foi possível ligar os avisos agora. Tente de novo.'
+};
+
 // Resumo que o service worker lê (ele não acessa o progresso diretamente).
 export async function writeReminderMeta() {
   try {

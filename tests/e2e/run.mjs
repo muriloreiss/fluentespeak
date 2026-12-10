@@ -486,6 +486,29 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     expect(/BEGIN:VCALENDAR[\s\S]*RRULE:FREQ=DAILY[\s\S]*BEGIN:VALARM/.test(await page.evaluate(async () => (await import('/js/reminder.js')).icsText('07:30'))), 'arquivo de calendário inválido');
     const [ics] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="ics"]')]);
     expect(/\.ics$/.test(ics.suggestedFilename()), 'lembrete não baixou');
+    await page.evaluate(() => {
+      window.__shown = [];
+      const rec = (t, o) => { window.__shown.push(o && o.body); return Promise.resolve(); };
+      if (window.ServiceWorkerRegistration) ServiceWorkerRegistration.prototype.showNotification = rec;
+      let perm = 'default';
+      const N = function (t, o) { rec(t, o); };
+      N.requestPermission = async () => (perm = 'granted');
+      Object.defineProperty(N, 'permission', { get: () => perm });
+      window.Notification = N;
+    });
+    await go(page, '#/settings');
+    if (await page.locator('[data-sw="notify"]').count()) {
+      const ios = await page.evaluate(() => /iPhone|iPad/.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches);
+      await page.locator('[data-sw="notify"]').click({ force: true });
+      if (ios) await page.waitForSelector('text=só funcionam com o app instalado', { timeout: 6000 });
+      else {
+        await page.waitForSelector('[data-act="testnotify"]', { timeout: 6000 });
+        expect((await page.evaluate(() => window.__shown.length)) >= 1, 'aviso de teste não apareceu ao ligar');
+        await page.click('[data-act="testnotify"]');
+        await page.waitForTimeout(600);
+        expect((await page.evaluate(() => window.__shown.length)) >= 2, 'botão de aviso de teste não funcionou');
+      }
+    }
     await go(page, '#/friends');
     await page.waitForSelector('text=Entre na sua conta');
     await go(page, '#/home');
