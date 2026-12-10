@@ -2,6 +2,9 @@ name: Lembrete diário
 on:
   schedule:
     - cron: '*/15 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lembrete.yml', 'tools/push/**']
   workflow_dispatch:
     inputs:
       teste:
