@@ -75,7 +75,7 @@ $url = "https://$owner.github.io/$repoName/"
 Say "`nPronto! Em 1 ou 2 minutos o app estará no ar em:" 'Green'
 Say "    $url`n" 'Green'
 Say 'No celular: abra esse endereço (Safari no iPhone, Chrome no Android) e instale na tela inicial.'
-Say 'Para levar o seu progresso: no computador, Ajustes > Baixar backup; no celular, Ajustes > Restaurar arquivo.'
+Say 'Para levar o seu progresso: entre com a mesma conta nos dois aparelhos (ou use Configurações > Backup).'
 Set-Clipboard -Value $url -ErrorAction SilentlyContinue
 Say '(O endereço já foi copiado para a área de transferência.)'
 Start-Process $url
