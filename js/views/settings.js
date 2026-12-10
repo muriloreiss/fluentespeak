@@ -146,7 +146,10 @@ export function render(el) {
     if (act === 'rmphoto') { s.profile.photo = ''; s.profile.photoAt = Date.now(); save(true); refreshTop(); toast('Foto removida.'); return go('#/settings'); }
     if (act === 'ics') { calendarFile(st.remind); toast('Abra o arquivo baixado e toque em Adicionar para criar o lembrete.', { ms: 5000 }); return; }
     if (act === 'gcal') { window.open(googleCalUrl(st.remind), '_blank', 'noopener'); return; }
-    if (act === 'testvoice') say('Hello! This is how I sound. Nice to meet you!', { rate: st.rate, accent: st.accent });
+    if (act === 'testvoice') {
+      say('Good morning! How are you?', { rate: st.rate, accent: st.accent });
+      if (isIOS()) toast('Não ouviu? Desligue o modo silencioso do iPhone (chave na lateral) e aumente o volume.', { ms: 6000 });
+    }
     if (act === 'testmic') {
       const box = el.querySelector('#mictest');
       box.innerHTML = '<div class="card tight" style="margin-top:10px"><p class="small center">Diga: <b>Hello, how are you?</b></p><div data-sp></div></div>';
@@ -207,7 +210,7 @@ export function render(el) {
       return commit();
     }
     if (t.id === 'rtime' && /^\d\d:\d\d$/.test(t.value)) { st.remind = t.value; commit(); writeReminderMeta(); toast('Horário salvo. Para valer no celular, adicione de novo ao calendário.', { ms: 4500 }); return; }
-    if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
+    if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Nice to meet you!', { accent: st.accent, rate: st.rate }); }
     if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
     if (t.dataset.act === 'photo') {
       const f = t.files && t.files[0];
