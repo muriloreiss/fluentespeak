@@ -42,7 +42,7 @@ export async function render(el) {
     parts.push(due ? `${nf(due)} ${due === 1 ? 'frase para revisar' : 'frases para revisar'}` : nCards ? 'Revisão em dia' : 'Suas primeiras frases');
     if (step) parts.push(`novidades de “${esc(step.lesson.title)}”`);
     heroSub = parts.join(' · ');
-    heroBtn = s.daily.session ? 'Praticar mais' : 'Começar'; heroAct = 'session';
+    heroBtn = s.daily.session ? 'Mais uma sessão' : 'Começar'; heroAct = 'session';
   }
   const resume = s.active ? `<div class="card row" style="margin-bottom:14px"><span class="mod-icon sm">${icon('pause')}</span><div class="grow"><b>Atividade em andamento</b><div class="small muted">${esc(s.active.title || 'Lição')}</div></div><button class="btn sm" type="button" data-act="discard">Descartar</button><button class="btn sm primary" type="button" data-act="resume">Continuar</button></div>` : '';
   const missions = s.missions.list.map(m => {
@@ -71,11 +71,11 @@ export async function render(el) {
         ${cloudAIPossible() ? `<a class="card click row ai-cta o4" href="#/ai/talk" style="margin-top:14px"><span class="mod-icon">${icon('chat')}</span><div class="grow"><b>Conversa com IA</b><div class="small muted">Fale inglês por voz sobre qualquer assunto e receba correções na hora.</div></div>${icon('right')}</a>` : ''}
         <div id="foryou" class="o5"></div>
         <div class="o6">
-          <div class="sec-title"><h2>Atalhos</h2><a class="link small" href="#/practice">Todos os treinos</a></div>
+          <div class="sec-title"><h2>Atalhos</h2><a class="link small" href="#/buscar">Todas as funções</a></div>
           ${(() => { const ch = challenges(s, d), n = ch.filter(c => c.done).length, open = ch.filter(c => c.done && !c.claimed).length; const ex = s.exams[s.exams.length - 1]; const examDue = ex ? d - ex.day >= 30 : nCards >= 40; return `<div class="grid2">
             <button class="tile" type="button" data-act="review"><span class="t-ic c1">${icon('refresh')}</span><b>Revisão</b><span>${due ? `${nf(due)} ${due === 1 ? 'frase esperando' : 'frases esperando'}` : 'Reforce as frases mais fracas'}</span></button>
             <a class="tile" href="#/games"><span class="t-ic c4">${icon('gamepad')}</span><b>Jogos</b><span>Partidas rápidas com o que você aprendeu</span></a>
-            <a class="tile" href="#/friends"><span class="t-ic c1">${icon('users')}</span><b>Desafios da semana</b><span>${open ? `${open} ${open === 1 ? 'recompensa' : 'recompensas'} para resgatar` : `${n} de 3 concluídos`}</span></a>
+            <a class="tile" href="#/progress/metas"><span class="t-ic c1">${icon('trophy')}</span><b>Metas da semana</b><span>${open ? `${open} ${open === 1 ? 'recompensa' : 'recompensas'} para resgatar` : `${n} de 3 cumpridas`}</span></a>
             <a class="tile" href="#/exam"><span class="t-ic c4">${icon('grad')}</span><b>Prova de nível</b><span>${!ex ? 'Descubra seu nível' : examDue ? 'Hora da prova do mês' : `Último resultado: ${esc(ex.level)}`}</span></a>
           </div>`; })()}
         </div>

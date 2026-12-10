@@ -164,8 +164,9 @@ export async function push(state, { keepalive = false, force = false } = {}) {
     const j = await call(docUrl() + pre, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body, keepalive: keepalive && body.length < 60000 });
     docTime = j.updateTime || null;
   } catch (e) {
-    // Outro aparelho salvou depois da última leitura: não sobrescreve.
-    if (pre && (e.status === 409 || e.status === 412 || /FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(e.fsStatus || '') || (e.status === 400 && /precondition/i.test(e.message)))) e.code = 'CONFLICT';
+    // Outro aparelho salvou depois da última leitura (ou o servidor recusou a condição): não sobrescreve.
+    // O app lê de novo, junta e reenvia; se ainda assim for recusado, envia sem condição (nunca trava).
+    if (pre && !e.offline && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 403) e.code = 'CONFLICT';
     throw e;
   }
 }

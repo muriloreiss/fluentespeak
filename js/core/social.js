@@ -1,4 +1,4 @@
-// Semana, XP da semana e desafios semanais (funções puras, testáveis).
+// Semana, XP da semana e metas da semana (funções puras, testáveis).
 import { STREAK_MIN_XP } from './gamify.js';
 
 // Dias são números (como em util.dayNum). A semana começa na segunda-feira.
@@ -11,7 +11,7 @@ export function weekXP(s, d) {
   return n;
 }
 
-// Três desafios por semana, ajustados à meta diária da pessoa.
+// Três metas por semana, ajustadas à meta diária da pessoa (com recompensa em XP).
 export function challenges(s, d) {
   const a = weekStart(d), tier = s.profile.goal >= 20 ? 2 : s.profile.goal >= 10 ? 1 : 0;
   let days = 0, perfect = 0;

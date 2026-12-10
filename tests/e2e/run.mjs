@@ -468,7 +468,36 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.hero');
     expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
   });
-  await step(`${label}: prova de nível, desafios e lembrete`, async () => {
+  await step(`${label}: todas as funções e busca`, async () => {
+    await page.click('#top a[href="#/buscar"]');
+    await page.waitForSelector('#q');
+    const n = await page.locator('#res .fn').count();
+    expect(n >= 30, `poucas funções na lista (${n})`);
+    await page.fill('#q', 'lembrete');
+    expect(await page.locator('#res .fn').count() === 1, 'a busca por "lembrete" deveria achar 1 função');
+    await page.click('#res .fn');
+    await page.waitForSelector('#set-lembrete.flash');
+    await go(page, '#/buscar');
+    await page.fill('#q', 'ranking');
+    await page.click('#res .fn');
+    await page.waitForSelector('h1:has-text("Ranking de amigos")');
+    await go(page, '#/buscar');
+    await page.fill('#q', 'xyzqw');
+    await page.waitForSelector('text=Nada encontrado');
+    // Cada item da lista abre uma tela que funciona
+    await go(page, '#/buscar');
+    const hrefs = await page.$$eval('#res a.fn', as => as.map(a => a.getAttribute('href')));
+    for (const h of hrefs) {
+      await go(page, h);
+      await page.waitForTimeout(150);
+      expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
+    }
+    await go(page, '#/buscar');
+    await noOverflow(page, 'todas as funções');
+    await go(page, '#/home');
+    await page.waitForSelector('.hero');
+  });
+  await step(`${label}: prova de nível, metas da semana e lembrete`, async () => {
     await go(page, '#/exam');
     await page.click('[data-go]');
     for (let i = 0; i < 40 && !(await page.locator('.lv-badge').count()); i++) {
@@ -788,7 +817,7 @@ async function cloudTest() {
     expect(aiCalls.length >= 3 && aiCalls.every(c => c.contents && c.contents.length), 'chamadas de IA incorretas');
     expect(!errsA.length, errsA.join(' || '));
   });
-  await step('conta: ranking de amigos por código e desafios', async () => {
+  await step('conta: ranking de amigos por código', async () => {
     await go(a, '#/friends');
     await a.click('[data-join]');
     await a.waitForSelector('.code-big');

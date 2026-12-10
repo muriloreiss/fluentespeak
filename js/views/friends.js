@@ -1,13 +1,12 @@
-// Amigos: ranking semanal de XP entre amigos (por código) e desafios da semana.
-import { app, save, today, addXP, achievements } from '../state.js';
+// Ranking de amigos: ranking semanal de XP entre amigos (adicionados por código).
+import { app, save, today, achievements } from '../state.js';
 import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
-import { toast, bar, confirmBox } from '../ui/dom.js';
+import { toast, confirmBox } from '../ui/dom.js';
 import { avatar } from '../ui/panels.js';
 import { streakNow, levelInfo } from '../core/gamify.js';
-import { weekId, weekXP, challenges, daysLeft, newCode, cleanCode } from '../core/social.js';
+import { weekId, weekXP, daysLeft, newCode, cleanCode } from '../core/social.js';
 import { cloudUser, myUid, fsGet, fsSet, fsCreate, fsDelete, fsGetMany } from '../cloud.js';
-import { sfx } from '../media/sfx.js';
 import { go } from '../app.js';
 
 const shareUrl = code => `${location.origin}${location.pathname}#/friends/add/${code}`;
@@ -61,18 +60,15 @@ export async function render(el, [sub, arg]) {
   const s = app.s, d = today();
   const user = cloudUser();
   if (!user) {
-    el.innerHTML = `<div class="page-head"><h1>Amigos</h1><p>Entre na sua conta para competir com amigos.</p></div>`;
+    el.innerHTML = `<a class="back" href="#/progress">${icon('left', 'sm')} Progresso</a><div class="page-head"><h1>Ranking de amigos</h1><p>Entre na sua conta para competir com amigos.</p></div>`;
     return;
   }
   if (sub === 'add' && arg) { s.ui.pendingFriend = cleanCode(arg); save(); }
-  const ch = challenges(s, d);
   const left = daysLeft(d);
   el.innerHTML = `<a class="back" href="#/progress">${icon('left', 'sm')} Progresso</a>
-    <div class="page-head"><h1>Amigos e desafios</h1><p>Ranking semanal de XP com seus amigos. A semana termina no domingo (${left === 1 ? 'último dia' : `faltam ${left} dias`}).</p></div>
-    <div class="sec-title"><h2>Desafios da semana</h2></div>
-    <div class="card tight" id="chal">${chHTML(ch)}</div>
-    <div class="sec-title"><h2>Ranking da semana</h2></div>
-    <div id="rank">${s.social.on ? '<div class="card"><p class="small muted">Carregando o ranking…</p></div>' : `<div class="card stack"><p>Participe do ranking para ver quem estuda mais na semana. Seus amigos verão seu <b>nome</b>, sua <b>foto</b>, seu <b>nível</b>, sua <b>sequência</b> e o <b>XP da semana</b>.</p><button class="btn primary" type="button" data-join>${icon('users', 'sm')} Participar do ranking</button></div>`}</div>
+    <div class="page-head"><h1>Ranking de amigos</h1><p>Quem ganha mais XP na semana entre você e seus amigos. A semana termina no domingo (${left === 1 ? 'último dia' : `faltam ${left} dias`}).</p></div>
+    <div class="sec-title"><h2>Ranking da semana</h2><a class="link small" href="#/progress/metas">Metas da semana</a></div>
+    <div id="rank">${s.social.on ? '<div class="card"><p class="small muted">Carregando o ranking…</p></div>' : `<div class="card stack"><p>Participe do ranking para ver quem estuda mais na semana. Seus amigos verão seu <b>nome</b>, sua <b>foto</b>, seu <b>nível de XP</b>, sua <b>sequência</b> e o <b>XP da semana</b>.</p><button class="btn primary" type="button" data-join>${icon('users', 'sm')} Participar do ranking</button></div>`}</div>
     <div id="me"></div>`;
   const draw = async () => {
     const box = el.querySelector('#rank'), me = el.querySelector('#me');
@@ -86,7 +82,7 @@ export async function render(el, [sub, arg]) {
       const wk = weekId(d);
       const rows = ids.map(id => ({ id, p: profs[`profiles/${id}`] })).filter(x => x.p).map(x => ({ ...x, xp: x.p.week === wk ? x.p.weekXP || 0 : 0 })).sort((a, b) => b.xp - a.xp);
       if (!el.isConnected) return;
-      box.innerHTML = `<div class="list rank">${rows.map((r, i) => `<div class="li ${r.id === myUid() ? 'mine' : ''}"><span class="rk">${i + 1}º</span>${avatar({ name: r.p.name, photo: r.p.photo })}<div class="grow"><b>${esc(r.p.name || 'Estudante')}${r.id === myUid() ? ' (você)' : ''}</b><div class="tiny muted">Nível ${r.p.level || 1} · ${icon('flame', 'sm')} ${r.p.streak || 0}</div></div><b class="gold-text">${nf(r.xp)} XP</b>${r.id !== myUid() ? `<button class="icon-btn" type="button" data-rm="${esc(r.id)}" aria-label="Remover amigo">${icon('x', 'sm')}</button>` : ''}</div>`).join('')}</div>
+      box.innerHTML = `<div class="list rank">${rows.map((r, i) => `<div class="li ${r.id === myUid() ? 'mine' : ''}"><span class="rk">${i + 1}º</span>${avatar({ name: r.p.name, photo: r.p.photo })}<div class="grow"><b>${esc(r.p.name || 'Estudante')}${r.id === myUid() ? ' (você)' : ''}</b><div class="tiny muted rk-sub"><span title="Nível de XP">${icon('star', 'sm')} ${r.p.level || 1}</span><span title="Dias seguidos">${icon('flame', 'sm')} ${r.p.streak || 0}</span></div></div><b class="gold-text">${nf(r.xp)} XP</b>${r.id !== myUid() ? `<button class="icon-btn" type="button" data-rm="${esc(r.id)}" aria-label="Remover amigo">${icon('x', 'sm')}</button>` : ''}</div>`).join('')}</div>
         ${rows.length < 2 ? '<p class="small muted" style="margin-top:8px">Adicione amigos pelo código para começar a competir.</p>' : ''}`;
       me.innerHTML = `<div class="sec-title"><h2>Adicionar amigos</h2></div>
         <div class="card stack"><div class="row between wrap"><div><div class="tiny muted">Seu código</div><div class="code-big">${esc(code)}</div></div><button class="btn primary" type="button" data-share>${icon('share', 'sm')} Convidar</button></div>
@@ -111,8 +107,6 @@ export async function render(el, [sub, arg]) {
   el.addEventListener('click', async e => {
     const t = e.target;
     if (t.closest('[data-join]')) { s.social.on = true; save(true); return go('#/friends'); }
-    const cl = t.closest('[data-claim]');
-    if (cl) { if (claimChallenge(cl.dataset.claim)) el.querySelector('#chal').innerHTML = chHTML(challenges(s, today())); return; }
     if (t.closest('[data-share]')) {
       const code = s.social.code, url = shareUrl(code), text = `Bora estudar inglês juntos no Fluente Speak? Me adiciona com o código ${code}`;
       try { if (navigator.share) { await navigator.share({ title: 'Fluente Speak', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
@@ -127,7 +121,7 @@ export async function render(el, [sub, arg]) {
       s.social.friends = s.social.friends.filter(x => x !== rm.dataset.rm); save(true); return draw();
     }
     if (t.closest('[data-leave]')) {
-      if (!(await confirmBox('Sair do ranking?', 'Seu perfil deixa de aparecer para os seus amigos. Os desafios continuam valendo.', 'Sair'))) return;
+      if (!(await confirmBox('Sair do ranking?', 'Seu perfil deixa de aparecer para os seus amigos. Suas metas e seu XP continuam valendo.', 'Sair'))) return;
       s.social.on = false; save(true);
       try { await fsDelete(`profiles/${myUid()}`); } catch { /* ok */ }
       return go('#/friends');
@@ -135,18 +129,4 @@ export async function render(el, [sub, arg]) {
   });
   el.addEventListener('keydown', async e => { if (e.key === 'Enter' && e.target.id === 'fcode') { await addFriend(e.target.value); e.target.value = ''; draw(); } });
   draw();
-}
-
-// Resgata a recompensa de um desafio concluído (uma vez por semana).
-export function claimChallenge(id) {
-  const s = app.s, d = today();
-  const c = challenges(s, d).find(x => x.id === id);
-  if (!c || !c.done || c.claimed) return false;
-  (s.social.claimed[weekId(d)] ||= []).push(c.id);
-  addXP(c.xp); sfx.done(); achievements(); save(true);
-  toast(`Desafio concluído! +${c.xp} XP`, { kind: 'ok' });
-  return true;
-}
-export function chHTML(ch) {
-  return ch.map(c => `<div class="row" style="padding:8px 0"><span class="sk-ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:${c.done ? 'var(--ok)' : 'var(--brand)'}">${icon(c.done ? 'check' : c.ic, 'sm')}</span><div class="grow"><div class="small" style="font-weight:650">${esc(c.t)}</div>${bar(c.p / c.n, c.done ? 'ok thin' : 'thin')}</div>${c.claimed ? `<span class="badge ok">+${c.xp} XP</span>` : c.done ? `<button class="btn sm primary" type="button" data-claim="${c.id}">Resgatar +${c.xp}</button>` : `<span class="tiny muted">${nf(c.p)}/${nf(c.n)}</span>`}</div>`).join('');
 }

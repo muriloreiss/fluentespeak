@@ -1,15 +1,14 @@
 // Progresso em abas: Resumo (números, habilidades, cronograma), Metas, Provas e Conquistas.
-import { app, today } from '../state.js';
+import { app, today, addXP, achievements, save } from '../state.js';
 import { C, knownStats, levelFractions, currentLevel } from '../content.js';
 import { SKILLS, LEVELS, LEVEL_NAMES, skillLevel, projection, pathHours, avgMinutes } from '../core/stats.js';
 import { levelInfo, ACH, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf, fmtDay, fmtDuration, sum } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
-import { bar } from '../ui/dom.js';
-import { challenges } from '../core/social.js';
-import { chHTML, claimChallenge } from './friends.js';
+import { bar, toast } from '../ui/dom.js';
+import { challenges, weekId } from '../core/social.js';
+import { sfx } from '../media/sfx.js';
 import { EXAM_EVERY } from './exam.js';
-import { cloudUser } from '../cloud.js';
 import { go } from '../app.js';
 
 export function render(el, [focus] = []) {
@@ -27,11 +26,11 @@ export function render(el, [focus] = []) {
   const unlocked = ACH.filter(a => s.achievements[a.id]).length;
   const TABS = [['resumo', 'Resumo'], ['metas', 'Metas'], ['provas', 'Provas'], ['conquistas', 'Conquistas']];
   const tab = TABS.some(([k]) => k === focus) ? focus : 'resumo';
-  const head = `<div class="page-head"><div class="row between" style="gap:12px"><h1>Progresso</h1><a class="btn sm" href="#/friends">${icon('users', 'sm')} Amigos</a></div><p>Nível ${lv.level} · ${nf(s.xp.total)} XP</p></div>
+  const head = `<div class="page-head"><div class="row between" style="gap:12px"><h1>Progresso</h1><a class="btn sm" href="#/friends">${icon('users', 'sm')} Ranking</a></div><p>Nível de XP ${lv.level} · ${nf(s.xp.total)} XP</p></div>
     <div class="seg ptabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   if (tab === 'resumo') body = `
-    <div class="card stack" style="margin-top:10px"><div class="row between"><b>Nível ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
+    <div class="card stack" style="margin-top:10px"><div class="row between"><b>Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
     <div class="stat-grid" style="margin-top:12px">
       <div class="stat-card"><small>Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
       <div class="stat-card"><small>Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
@@ -49,8 +48,8 @@ export function render(el, [focus] = []) {
         <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div></div>
     </div>`;
   if (tab === 'metas') body = `
-    <div class="sec-title"><h2>Desafios da semana</h2><a class="link small" href="#/friends">${cloudUser() ? 'Ranking' : 'Amigos'}</a></div><div class="card tight" id="chal">${chHTML(challenges(s, d))}</div>
-    <div class="sec-title" id="metas"><h2>Metas batidas</h2></div><div id="goals"></div>`;
+    <div class="sec-title"><div><h2>Metas da semana</h2><p class="tiny muted">Cumpra e resgate o XP extra. Renovam toda segunda-feira.</p></div></div><div class="card tight" id="chal">${chHTML(challenges(s, d))}</div>
+    <div class="sec-title" id="metas"><h2>Metas do dia: histórico</h2></div><div id="goals"></div>`;
   if (tab === 'provas') body = `<div class="sec-title"><h2>Provas de nível</h2><a class="link small" href="#/exam">Fazer prova</a></div><div id="exams"></div>`;
   if (tab === 'conquistas') body = `<div class="sec-title"><h2>Conquistas</h2><span class="small muted">${unlocked} de ${ACH.length} desbloqueadas</span></div>
     <div class="ach">${ACH.map(a => `<div class="ach-it ${s.achievements[a.id] ? '' : 'locked'}"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>`;
@@ -145,4 +144,18 @@ function drawExams(box, s, d) {
     ${ex.length > 1 ? `<svg class="ex-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do nível">${LV.map(L => `<line x1="${PL - 6}" x2="${W - P}" y1="${y(L)}" y2="${y(L)}" class="gl"/><text x="2" y="${y(L) + 4}">${L}</text>`).join('')}<polyline points="${pts}" class="ln"/>${ex.map((e, i) => `<circle cx="${x(i)}" cy="${y(e.level)}" r="4" class="pt"/>`).join('')}</svg>` : ''}
     <div class="list">${ex.slice().reverse().slice(0, 5).map(e => `<div class="li"><b style="width:34px">${esc(e.level)}</b><div class="grow small">${esc(fmtDay(e.day))}</div><span class="tiny muted">${e.pct}% de acertos</span></div>`).join('')}</div>
     ${due <= 0 ? `<a class="btn primary" href="#/exam">${icon('grad', 'sm')} Fazer a prova agora</a>` : ''}</div>`;
+}
+
+// Metas da semana: resgata a recompensa de uma meta cumprida (uma vez por semana).
+function claimChallenge(id) {
+  const s = app.s, d = today();
+  const c = challenges(s, d).find(x => x.id === id);
+  if (!c || !c.done || c.claimed) return false;
+  (s.social.claimed[weekId(d)] ||= []).push(c.id);
+  addXP(c.xp); sfx.done(); achievements(); save(true);
+  toast(`Meta da semana cumprida! +${c.xp} XP`, { kind: 'ok' });
+  return true;
+}
+function chHTML(ch) {
+  return ch.map(c => `<div class="row" style="padding:8px 0"><span class="sk-ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:${c.done ? 'var(--ok)' : 'var(--brand)'}">${icon(c.done ? 'check' : c.ic, 'sm')}</span><div class="grow"><div class="small" style="font-weight:650">${esc(c.t)}</div>${bar(c.p / c.n, c.done ? 'ok thin' : 'thin')}</div>${c.claimed ? `<span class="badge ok">+${c.xp} XP</span>` : c.done ? `<button class="btn sm primary" type="button" data-claim="${c.id}">Resgatar +${c.xp}</button>` : `<span class="tiny muted">${nf(c.p)}/${nf(c.n)}</span>`}</div>`).join('');
 }

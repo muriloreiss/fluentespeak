@@ -303,7 +303,7 @@ test('Progresso nunca some: conta vazia, apagar de propósito e cópias no apare
   st.save(dev); st.keepPreRestore(); assert.equal(st.preRestore().xp.total, 120); st.dropPreRestore(); assert.equal(st.preRestore(), null);
   st.archive('u3', dev); st.clear(); assert.ok(st.readArchive('u3'), 'sair não apaga a cópia da conta');
 });
-test('Amigos: semana, XP da semana, desafios e códigos', () => {
+test('Amigos: semana, XP da semana, metas da semana e códigos', () => {
   // 20796 = qua, 9/12/2026 -> semana começa na segunda 20794
   assert.equal(weekStart(20796), 20794);
   assert.equal(weekStart(20794), 20794);

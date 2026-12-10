@@ -35,13 +35,14 @@ const VIEWS = {
   settings: () => import('./views/settings.js'),
   friends: () => import('./views/friends.js'),
   exam: () => import('./views/exam.js'),
-  legal: () => import('./views/legal.js')
+  legal: () => import('./views/legal.js'),
+  buscar: () => import('./views/search.js')
 };
 const TABS = [
   { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
   { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
 ];
-const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress', legal: 'settings' };
+const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress', legal: 'settings', placement: 'settings', buscar: '' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -66,11 +67,12 @@ export function refreshTop() {
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
+    <a class="stat find" href="#/buscar" aria-label="Todas as funções (buscar)" title="Todas as funções">${icon('search')}<span>Buscar</span></a>
     <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
-    <button class="stat xp" type="button" data-act="level" aria-label="Nível ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
+    <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
 }
 function renderShell(key) {
-  const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
+  const tab = key in TAB_OF ? TAB_OF[key] : (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
   document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
   refreshTop();
 }
@@ -326,7 +328,7 @@ function registerSW() {
 
 // ---------- eventos de gamificação ----------
 function bindEvents() {
-  on('levelup', L => { sfx.level(); confetti(90); toast(`Você chegou ao nível ${L}!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
+  on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
   on('achievement', a => { sfx.unlock(); toast(`Conquista: ${a.t}`, { emoji: a.ic, kind: 'ok', ms: 4000 }); });
   on('mission', m => { const d = missionDef(m.id); toast(`Meta cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
   on('allmissions', () => toast('Todas as metas de hoje foram cumpridas. Você ganhou uma proteção de sequência.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));

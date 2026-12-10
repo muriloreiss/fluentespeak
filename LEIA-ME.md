@@ -95,7 +95,9 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
 - **Conversa com IA** (Início ou Praticar): converse em inglês por voz ou texto com a IA (Gemini, gratuita pelo Firebase), em 10 situações (restaurante, entrevista, médico, viagem...). Ela corrige seus erros na hora, traduz se você quiser e mostra um resumo para revisar no fim.
 - **Ler e ouvir (textos sob medida)**: a IA cria textos e áudios originais do A1 ao C2, sobre o assunto que você escolher, com vocabulário e perguntas.
 - **Corrigir texto**: cole um texto em inglês e receba a versão corrigida com explicações em português.
-- **Amigos e desafios** (Progresso → Amigos e desafios): ranking semanal de XP com amigos adicionados por código, mais 3 desafios por semana com recompensa de XP.
+- **Ranking de amigos** (Progresso → Ranking): ranking semanal de XP com amigos adicionados por código.
+- **Metas da semana** (Progresso → Metas): 3 metas por semana com recompensa de XP, além das metas do dia.
+- **Todas as funções** (lupa no topo de qualquer tela): lista completa do app com busca; cada item abre direto a tela ou a configuração.
 - **Prova de nível** (Progresso → Prova de nível): prova adaptativa de 10 minutos (gramática, vocabulário, leitura e escuta) com resultado de A1 a C2 e gráfico de evolução. Recomendada a cada 30 dias.
 - **Lembrete diário** (Configurações → Lembrete diário): cria um alarme diário no calendário do celular ou do PC; no Android e no computador também dá para ligar os avisos do app.
 - **Mais conteúdo B2–C2**: 16 pacotes novos de frases (B2 e C1, em todos os temas), leituras e escutas C1/C2.

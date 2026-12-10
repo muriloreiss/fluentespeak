@@ -580,3 +580,22 @@ a.tile, a.card.click { color: inherit; }
   .set-cols > .set-group-title { column-span: all; }
   .prog-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
 }
+
+/* ---------- todas as funções, busca e destaques (dez/2026) ---------- */
+.stat.find { color: var(--text); text-decoration: none; }
+.stat.find span { display: none; }
+@media (min-width: 520px) { .stat.find span { display: inline; } }
+.search-box { position: relative; margin: 4px 0 8px; }
+.search-box > .ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-box .input { padding-left: 42px; }
+.search-box .input::-webkit-search-cancel-button { cursor: pointer; }
+a.li { text-decoration: none; color: inherit; }
+.li.fn > .ic:last-child { color: var(--muted); flex: none; }
+.fn-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--card2); color: var(--brand); flex: none; }
+.fn-group + .fn-group { margin-top: 4px; }
+.rk-sub { display: flex; gap: 10px; align-items: center; }
+.rk-sub span { display: inline-flex; align-items: center; gap: 3px; }
+.flash { animation: flash 1.8s ease; }
+@keyframes flash { 0%, 45% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 70%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (min-width: 1100px) { #res .list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
+[id^="set-"] { scroll-margin-top: calc(env(safe-area-inset-top) + 72px); }

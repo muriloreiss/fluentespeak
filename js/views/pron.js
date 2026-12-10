@@ -25,13 +25,14 @@ export async function render(el, [mode, id]) {
 async function hub(el) {
   const units = await extra('pron'), s = app.s;
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Pronúncia</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>
+    <div class="page-head"><h1>Sons difíceis</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>
+    <div class="sec-title"><h2>Escolha um som</h2><span class="small muted">${Object.keys(s.done.pron).length}/${units.length} concluídos</span></div>
+    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>
+    <div class="sec-title"><h2>Outros treinos de pronúncia</h2></div>
     <div class="grid2">
       <a class="tile" href="#/pron/shadow" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('repeat')}</span><b>Repetição guiada</b><span>Ouça e repita imitando o áudio, com velocidade ajustável</span></a>
       <a class="tile" href="#/pron/diary" style="text-decoration:none;color:inherit"><span class="t-ic c3">${icon('calendar')}</span><b>Diário de fala</b><span>1 minuto por dia e veja sua evolução</span></a>
-    </div>
-    <div class="sec-title"><h2>Sons difíceis</h2><span class="small muted">${Object.keys(s.done.pron).length}/${units.length}</span></div>
-    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`;
+    </div>`;
 }
 
 async function unit(el, id) {

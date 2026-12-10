@@ -18,7 +18,7 @@ export function defaultState(now = Date.now()) {
     missions: { day: null, list: [] },
     // Histórico de metas: { [dia]: { list: [{id, n}], done: [ids], all } }
     goals: {},
-    // Amigos e desafios: código público, amigos seguidos, participação no ranking, desafios resgatados
+    // Ranking de amigos e metas da semana: código público, amigos seguidos, participação no ranking, metas resgatadas
     social: { code: '', friends: [], on: false, claimed: {} },
     // Provas de nível: [{ day, level, pct, parts }]
     exams: [],
@@ -164,7 +164,7 @@ export function mergeStates(localRaw, remoteRaw) {
   s.stats.lastSeen = Math.max(num(a.stats.lastSeen), num(b.stats.lastSeen)) || null;
   for (const [id, d] of Object.entries(older.achievements)) s.achievements[id] = earlier(s.achievements[id], d);
   for (const k of Object.keys(s.done)) for (const [id, v] of Object.entries(older.done[k] || {})) if (!(id in s.done[k])) s.done[k][id] = clone(v);
-  // Amigos, desafios e provas
+  // Amigos, metas da semana e provas
   if (!s.social.code && older.social.code) s.social.code = older.social.code;
   s.social.friends = [...new Set([...s.social.friends, ...older.social.friends])];
   for (const [w, v] of Object.entries(older.social.claimed)) s.social.claimed[w] = [...new Set([...(s.social.claimed[w] || []), ...v])];

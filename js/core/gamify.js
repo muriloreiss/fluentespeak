@@ -100,7 +100,7 @@ export const ACH = [
   { id: 'early', ic: '🐓', t: 'Estudo matinal', d: 'Estude antes das 7h', f: s => !!s.stats.early },
   { id: 'comeback', ic: '🔄', t: 'Retomada', d: 'Volte a estudar após 7 dias ou mais', f: s => !!s.stats.comeback },
   { id: 'friend1', ic: '🤝', t: 'Em boa companhia', d: 'Adicione um amigo no app', f: s => !!(s.social && s.social.friends.length) },
-  { id: 'weekall', ic: '🏅', t: 'Semana completa', d: 'Conclua os 3 desafios de uma semana', f: s => !!(s.social && Object.values(s.social.claimed || {}).some(v => v.length >= 3)) },
+  { id: 'weekall', ic: '🏅', t: 'Semana completa', d: 'Cumpra as 3 metas de uma semana', f: s => !!(s.social && Object.values(s.social.claimed || {}).some(v => v.length >= 3)) },
   { id: 'exam1', ic: '🎓', t: 'Primeira prova', d: 'Faça uma prova de nível', f: s => !!(s.exams && s.exams.length) },
   { id: 'lvA1', ic: '🥉', t: 'A1 concluído', d: 'Conclua todas as avaliações do A1', f: s => !!s.progress.levels.A1 },
   { id: 'lvA2', ic: '🥈', t: 'A2 concluído', d: 'Conclua todas as avaliações do A2', f: s => !!s.progress.levels.A2 },

@@ -69,12 +69,12 @@ export function openLevel(s, today) {
   ];
   return modal({
     title: '',
-    body: `<div class="lv-hero">${ring(L.pct, String(L.level), { size: 104, w: 9, cls: 'gold' })}<div><div class="lv-t">Nível ${L.level}</div><div class="small muted">${nf(L.need - L.cur)} XP para o nível ${L.level + 1}</div><div class="small muted">${nf(s.xp.total)} XP no total</div></div></div>
+    body: `<div class="lv-hero">${ring(L.pct, String(L.level), { size: 104, w: 9, cls: 'gold' })}<div><div class="lv-t">Nível de XP ${L.level}</div><div class="small muted">${nf(L.need - L.cur)} XP para o nível ${L.level + 1}</div><div class="small muted">${nf(s.xp.total)} XP no total</div></div></div>
       <div class="sec-title" style="margin-top:4px"><h3>Últimos 7 dias</h3><span class="small muted">${nf(week)} XP</span></div>
       <div class="xp-chart">${days.map(([d, x]) => `<div class="xp-col${d === today ? ' today' : ''}"><i style="height:${Math.max(4, Math.round(x / top * 100))}%" title="${x} XP"></i><span>${WEEK[weekday(d)]}</span></div>`).join('')}</div>
       <div class="sec-title"><h3>Como ganhar XP</h3></div>
       <div class="list xp-ways">${ways.map(([ic, t, n]) => `<div class="li"><span class="emo">${icon(ic, 'sm')}</span><div class="grow">${esc(t)}</div><b class="gold-text">+${n}</b></div>`).join('')}</div>
-      <p class="tiny muted">O XP mede o quanto você praticou. A cada nível novo fica um pouco mais difícil subir.</p>`,
+      <p class="tiny muted">O XP mede o quanto você praticou. A cada nível novo fica um pouco mais difícil subir. Ele é diferente do seu nível de inglês (A1 a C2), que aparece na Jornada e na Prova de nível.</p>`,
     actions: [{ label: 'Ver conquistas', value: 'ach' }, { label: 'Fechar', kind: 'primary', value: true }]
   });
 }
