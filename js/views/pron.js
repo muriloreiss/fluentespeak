@@ -127,7 +127,7 @@ async function shadow(el) {
     const x = list[k];
     el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
       <div class="page-head"><h1>Repetição guiada</h1><p>Ouça cada frase e repita logo em seguida, imitando o ritmo e a entonação do áudio. Comece em velocidade reduzida e aumente aos poucos.</p></div>
-      <div class="seg" data-src style="margin-bottom:14px">${[['mine', 'Minhas frases'], ['pron', 'Pronúncia'], ['talk', 'Conversas']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === src ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="seg" data-src style="margin-bottom:14px">${[['mine', 'Minhas frases'], ['pron', 'Pronúncia'], ['talk', 'Diálogos']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === src ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="card stack"><div class="tiny muted">Frase ${k + 1} de ${list.length}</div>
         <div class="big-en" style="font-size:23px">${sent(x.en)}</div><div class="ex-pt">${esc(x.pt)}</div>
         <div class="field"><label for="rt">Velocidade: <b id="rtv">${rate.toFixed(2)}×</b></label><input id="rt" type="range" min="0.6" max="1.3" step="0.05" value="${rate}"></div>

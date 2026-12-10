@@ -24,7 +24,7 @@ function list(el, dialogs) {
   const s = app.s, cur = currentLevel(s);
   const byLv = LEVELS.map(L => [L, dialogs.filter(d => d.level === L)]).filter(([, a]) => a.length);
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Conversas</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>
+    <div class="page-head"><h1>Diálogos guiados</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>
     ${byLv.map(([L, ds]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ds.map(d => {
       const done = s.done.talks[d.id];
       return `<a class="li click" href="#/talk/${d.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(d.icon, 'chat')}</span><div class="grow"><b>${esc(d.title)}</b><div class="sub">${esc(d.scene)}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;

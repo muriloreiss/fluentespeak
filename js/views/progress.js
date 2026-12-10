@@ -1,4 +1,4 @@
-// Progresso: habilidades, compreensão, cronograma até o C2, atividade e conquistas.
+// Progresso em abas: Resumo (números, habilidades, cronograma), Metas, Provas e Conquistas.
 import { app, today } from '../state.js';
 import { C, knownStats, levelFractions, currentLevel } from '../content.js';
 import { SKILLS, LEVELS, LEVEL_NAMES, skillLevel, projection, pathHours, avgMinutes } from '../core/stats.js';
@@ -10,6 +10,7 @@ import { challenges } from '../core/social.js';
 import { chHTML, claimChallenge } from './friends.js';
 import { EXAM_EVERY } from './exam.js';
 import { cloudUser } from '../cloud.js';
+import { go } from '../app.js';
 
 export function render(el, [focus] = []) {
   const s = app.s, d = today();
@@ -24,8 +25,13 @@ export function render(el, [focus] = []) {
   const heat = [];
   for (let k = 111; k >= 0; k--) { const m = (s.stats.secs[d - k] || 0) / 60; heat.push(`<i class="${m <= 0 ? '' : m < 5 ? 'l1' : m < 10 ? 'l2' : m < 20 ? 'l3' : 'l4'}" title="${fmtDay(d - k, { day: 'numeric', month: 'short' })}: ${Math.round(m)} min"></i>`); }
   const unlocked = ACH.filter(a => s.achievements[a.id]).length;
-  el.innerHTML = `<div class="page-head"><h1>Progresso</h1><p>Nível ${lv.level} · ${nf(s.xp.total)} XP</p></div>
-    <div class="card stack"><div class="row between"><b>Nível ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
+  const TABS = [['resumo', 'Resumo'], ['metas', 'Metas'], ['provas', 'Provas'], ['conquistas', 'Conquistas']];
+  const tab = TABS.some(([k]) => k === focus) ? focus : 'resumo';
+  const head = `<div class="page-head row between" style="align-items:flex-end"><div><h1>Progresso</h1><p>Nível ${lv.level} · ${nf(s.xp.total)} XP</p></div><a class="btn sm" href="#/friends">${icon('users', 'sm')} Amigos</a></div>
+    <div class="seg ptabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (tab === 'resumo') body = `
+    <div class="card stack" style="margin-top:10px"><div class="row between"><b>Nível ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
     <div class="stat-grid" style="margin-top:12px">
       <div class="stat-card"><small>Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
       <div class="stat-card"><small>Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
@@ -36,18 +42,23 @@ export function render(el, [focus] = []) {
       <div class="stat-card"><small>Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
       <div class="stat-card"><small>Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div></div>
     </div>
-    <div class="grid2" style="margin-top:12px"><a class="tile" href="#/friends" style="text-decoration:none;color:inherit"><span class="t-ic c1">${icon('users')}</span><b>Amigos e desafios</b><span>Ranking da semana</span></a><a class="tile" href="#/exam" style="text-decoration:none;color:inherit"><span class="t-ic c4">${icon('grad')}</span><b>Prova de nível</b><span>${s.exams.length ? `Última: ${esc(s.exams[s.exams.length - 1].level)}` : 'Descubra seu nível'}</span></a></div>
-    <div class="sec-title"><h2>Desafios da semana</h2>${cloudUser() ? '<a class="link small" href="#/friends">Ranking</a>' : ''}</div><div class="card tight" id="chal">${chHTML(challenges(s, d))}</div>
-    <div class="sec-title" id="provas"><h2>Provas de nível</h2><a class="link small" href="#/exam">Fazer prova</a></div><div id="exams"></div>
-    <div class="sec-title" id="metas"><h2>Metas batidas</h2></div><div id="goals"></div>
-    <div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
-    <div class="sec-title"><h2>Vocabulário e compreensão</h2></div><div class="card" id="voc"><p class="small muted">Calculando…</p></div>
-    <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div>
-    <div class="sec-title"><h2>Atividade</h2><span class="tiny muted">últimas 16 semanas</span></div><div class="card"><div class="heat">${heat.join('')}</div></div>
-    <div class="sec-title" id="conquistas"><h2>Conquistas</h2><span class="small muted">${unlocked}/${ACH.length}</span></div>
+    <div class="prog-cols">
+      <div><div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
+        <div class="sec-title"><h2>Atividade</h2><span class="tiny muted">últimas 16 semanas</span></div><div class="card"><div class="heat">${heat.join('')}</div></div></div>
+      <div><div class="sec-title"><h2>Vocabulário e compreensão</h2></div><div class="card" id="voc"><p class="small muted">Calculando…</p></div>
+        <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div></div>
+    </div>`;
+  if (tab === 'metas') body = `
+    <div class="sec-title"><h2>Desafios da semana</h2><a class="link small" href="#/friends">${cloudUser() ? 'Ranking' : 'Amigos'}</a></div><div class="card tight" id="chal">${chHTML(challenges(s, d))}</div>
+    <div class="sec-title" id="metas"><h2>Metas batidas</h2></div><div id="goals"></div>`;
+  if (tab === 'provas') body = `<div class="sec-title"><h2>Provas de nível</h2><a class="link small" href="#/exam">Fazer prova</a></div><div id="exams"></div>`;
+  if (tab === 'conquistas') body = `<div class="sec-title"><h2>Conquistas</h2><span class="small muted">${unlocked} de ${ACH.length} desbloqueadas</span></div>
     <div class="ach">${ACH.map(a => `<div class="ach-it ${s.achievements[a.id] ? '' : 'locked'}"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>`;
+  el.innerHTML = head + body;
+  el.querySelector('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) go(`#/progress/${b.dataset.tab}`); });
 
   const planBox = el.querySelector('#plan');
+  if (planBox) {
   const studiedH = totalSec / 3600, pathH = pathHours(levelFractions(s));
   const realAvg = avgMinutes(s.stats.secs, d, s.profile.goal);
   const drawPlan = mins => {
@@ -61,10 +72,10 @@ export function render(el, [focus] = []) {
     planBox.querySelector('#sim').addEventListener('change', e => drawPlan(+e.target.value));
   };
   drawPlan(realAvg);
+  }
   drawGoals(el.querySelector('#goals'), s, d, 10);
   drawExams(el.querySelector('#exams'), s, d);
-  el.querySelector('#chal').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b && claimChallenge(b.dataset.claim)) el.querySelector('#chal').innerHTML = chHTML(challenges(s, today())); });
-  if (focus === 'metas' || focus === 'conquistas' || focus === 'provas') setTimeout(() => { const x = el.querySelector('#' + focus); if (x) x.scrollIntoView({ block: 'start' }); }, 60);
+  if (el.querySelector('#chal')) el.querySelector('#chal').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b && claimChallenge(b.dataset.claim)) el.querySelector('#chal').innerHTML = chHTML(challenges(s, today())); });
   knownStats(s).then(k => {
     const box = el.querySelector('#voc');
     if (!box) return;

@@ -480,8 +480,10 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     expect(s.exams.length === 1 && /^[ABC][12]$/.test(s.exams[0].level), 'prova não registrada');
     await go(page, '#/progress/provas');
     await page.waitForSelector('#exams .lv-badge');
-    await page.waitForSelector('#chal .row');
     await noOverflow(page, 'progresso com provas');
+    await page.click('[data-tab="metas"]');
+    await page.waitForSelector('#chal .row');
+    await noOverflow(page, 'progresso com metas');
     await go(page, '#/settings');
     expect(/BEGIN:VCALENDAR[\s\S]*RRULE:FREQ=DAILY[\s\S]*BEGIN:VALARM/.test(await page.evaluate(async () => (await import('/js/reminder.js')).icsText('07:30'))), 'arquivo de calendário inválido');
     const [ics] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="ics"]')]);

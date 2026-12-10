@@ -36,17 +36,17 @@ const SCENES = [
 ];
 const WORDS = { A1: 90, A2: 130, B1: 180, B2: 240, C1: 300, C2: 350 };
 
-export async function render(el) {
-  if (cloudAIPossible()) return cloud(el);
+export async function render(el, [m] = []) {
+  if (cloudAIPossible()) return cloud(el, m);
   const st = await aiCheck(true);
   if (!st.ok || !st.model) return offline(el, st);
   return chatOllama(el, st.model);
 }
 
 // ===================== IA na nuvem (Gemini) =====================
-function cloud(el) {
+function cloud(el, start) {
   const s = app.s, t0 = Date.now();
-  let mode = 'talk';
+  let mode = ['talk', 'text', 'fix'].includes(start) ? start : 'talk';
   let lv = currentLevel(s);
   let scene = SCENES[0], msgs = [], fixes = [], busy = false, ctrl = null, handle = null, turns = 0, counted = false;
   const prefs = s.ui.aiPrefs || (s.ui.aiPrefs = { speak: true, hands: false, pt: false });
@@ -300,7 +300,7 @@ const normalizeCmp = x => String(x || '').toLowerCase().replace(/[^a-z0-9' ]+/g,
 // ===================== Ollama no PC (sem conta) =====================
 function offline(el, st) {
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Parceiro IA</h1><p>Converse à vontade em inglês com uma inteligência artificial que roda no seu próprio computador, gratuitamente e sem internet.</p></div>
+    <div class="page-head"><h1>IA no computador</h1><p>Converse à vontade em inglês com uma inteligência artificial que roda no seu próprio computador, gratuitamente e sem internet.</p></div>
     <div class="card stack">
       <div class="notice">${st.ok ? 'O Ollama está ligado, mas ainda não tem nenhum modelo baixado.' : 'O Ollama não está rodando neste computador.'}</div>
       <p><b>Como ativar (uma vez só):</b></p>
@@ -328,7 +328,7 @@ If the learner's last message has a grammar or vocabulary mistake, add one final
   };
   const draw = () => {
     el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-      <div class="page-head"><h1>Parceiro IA</h1><p>Modelo local: ${esc(model)} · nível ${lv}.</p></div>
+      <div class="page-head"><h1>IA no computador</h1><p>Modelo local: ${esc(model)} · nível ${lv}.</p></div>
       <div class="chips">${SCENES.map(t => `<button type="button" class="chip ${t === topic ? 'on' : ''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
       <div id="log" class="chat-log">${msgs.length ? msgs.map(m => bubble(m.role, m.content)).join('') : '<div class="empty">Escolha um tema e cumprimente a IA. Exemplo: <i>Hi! How are you today?</i></div>'}</div>
       <div class="row" style="gap:8px;margin-top:10px"><input class="input grow" id="msg" lang="en" placeholder="Escreva em inglês…"><button class="btn primary" type="button" data-send aria-label="Enviar">${icon('right', 'sm')}</button></div>`;
