@@ -7,7 +7,7 @@ export const APP_ID = 'fluente2027';
 export function defaultState(now = Date.now()) {
   return {
     v: VERSION, created: now, updated: now,
-    profile: { name: '', goal: 10, interests: [], onboarded: false, placed: null, placedAt: null },
+    profile: { name: '', photo: '', photoAt: 0, goal: 10, interests: [], onboarded: false, placed: null, placedAt: null },
     settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true },
     progress: { lessons: {}, bosses: {}, levels: {} },
     cards: {},
@@ -15,6 +15,8 @@ export function defaultState(now = Date.now()) {
     streak: { count: 0, best: 0, lastDay: null, freezes: 0 },
     daily: { day: null, xp: 0, session: 0, speak: 0, combo: 0, reviews: 0, games: 0, listen: 0, new: 0, extra: 0, claimed: [], all: false },
     missions: { day: null, list: [] },
+    // Histórico de metas: { [dia]: { list: [{id, n}], done: [ids], all } }
+    goals: {},
     stats: {
       lessons: 0, perfect: 0, bosses: 0, speakOk: 0, speakSum: 0, speakN: 0, pron95: 0, talks: 0, reads: 0, writes: 0, games: 0,
       diary: 0, yt: 0, shadow: 0, reviews: 0, answers: 0, correct: 0, bestCombo: 0, secs: {}, skills: {}, gameBest: {},
@@ -70,7 +72,81 @@ export function sanitize(raw) {
   s.yt = s.yt.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.lines));
   s.writings = s.writings.filter(w => w && typeof w === 'object').slice(-60);
   s.errors = s.errors.slice(-20);
+  if (typeof s.profile.photo !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/.test(s.profile.photo) || s.profile.photo.length > 400000) s.profile.photo = '';
+  const goals = {};
+  for (const [d, g] of Object.entries(s.goals || {}).sort((a, b) => +a[0] - +b[0]).slice(-400)) {
+    if (!/^\d+$/.test(d) || !g || typeof g !== 'object' || !Array.isArray(g.list)) continue;
+    goals[d] = { list: g.list.filter(m => m && typeof m.id === 'string' && Number.isFinite(m.n)).slice(0, 5).map(m => ({ id: m.id, n: m.n, p: Number.isFinite(m.p) ? Math.max(0, Math.min(m.n, m.p)) : 0 })), done: Array.isArray(g.done) ? g.done.filter(x => typeof x === 'string') : [], all: !!g.all };
+  }
+  s.goals = goals;
   return s;
+}
+
+// ---------- juntar o progresso de dois aparelhos ----------
+// Cada aparelho salva o próprio estado na conta. Em vez de a cópia mais recente apagar o que foi
+// feito no outro aparelho, as duas são combinadas: nada do que a pessoa estudou se perde.
+const num = x => (Number.isFinite(x) ? x : 0);
+function maxMap(a = {}, b = {}) {
+  const o = { ...a };
+  for (const [k, v] of Object.entries(b)) o[k] = Math.max(num(o[k]), num(v));
+  return o;
+}
+const pickCard = (x, y) => (!x ? y : !y ? x : y[5] > x[5] || (y[5] === x[5] && y[3] > x[3]) ? y : x);
+const earlier = (x, y) => (x && y ? (typeof x === 'number' && typeof y === 'number' ? Math.min(x, y) : x) : x || y);
+export function mergeStates(localRaw, remoteRaw) {
+  const a = sanitize(localRaw), b = sanitize(remoteRaw);
+  const newer = b.updated > a.updated ? b : a, older = newer === a ? b : a;
+  const s = clone(newer);
+  s.created = Math.min(num(a.created) || Date.now(), num(b.created) || Date.now());
+  s.updated = Math.max(a.updated, b.updated);
+  s.profile.onboarded = a.profile.onboarded || b.profile.onboarded;
+  if (!s.profile.placed && older.profile.placed) { s.profile.placed = older.profile.placed; s.profile.placedAt = older.profile.placedAt; }
+  if (!s.profile.name && older.profile.name) s.profile.name = older.profile.name;
+  // Foto: vale a última troca (ou remoção), em qualquer aparelho.
+  if (num(older.profile.photoAt) > num(s.profile.photoAt)) { s.profile.photo = older.profile.photo; s.profile.photoAt = older.profile.photoAt; }
+  // Lições, avaliações e níveis concluídos
+  for (const id of Object.keys(older.progress.lessons)) {
+    const x = s.progress.lessons[id], y = older.progress.lessons[id];
+    s.progress.lessons[id] = !x ? clone(y) : { ...x, n: Math.max(num(x.n), num(y.n)), done: earlier(x.done, y.done) || 0 };
+  }
+  for (const k of ['bosses', 'levels']) for (const [id, v] of Object.entries(older.progress[k])) if (!s.progress[k][id]) s.progress[k][id] = clone(v);
+  // Frases estudadas: fica a versão revisada por último
+  for (const [id, c] of Object.entries(older.cards)) s.cards[id] = pickCard(s.cards[id], c);
+  // XP, sequência e metas
+  s.xp.days = maxMap(a.xp.days, b.xp.days);
+  s.xp.total = Math.max(a.xp.total, b.xp.total, Object.values(s.xp.days).reduce((x, y) => x + num(y), 0));
+  const sa = a.streak, sb = b.streak;
+  const st = (num(sb.lastDay) > num(sa.lastDay) || (sb.lastDay === sa.lastDay && sb.count > sa.count)) ? sb : sa;
+  s.streak = { ...clone(st), best: Math.max(num(sa.best), num(sb.best), num(st.count)) };
+  if (a.daily.day === b.daily.day) {
+    for (const k of Object.keys(s.daily)) if (typeof s.daily[k] === 'number' && k !== 'day') s.daily[k] = Math.max(num(a.daily[k]), num(b.daily[k]));
+    s.daily.claimed = [...new Set([...a.daily.claimed, ...b.daily.claimed])];
+    s.daily.all = a.daily.all || b.daily.all;
+  } else s.daily = clone(num(a.daily.day) > num(b.daily.day) ? a.daily : b.daily);
+  s.missions = clone(num(a.missions.day) > num(b.missions.day) ? a.missions : num(b.missions.day) > num(a.missions.day) ? b.missions : newer.missions);
+  for (const [d, g] of Object.entries(older.goals)) {
+    const x = s.goals[d];
+    if (!x) { s.goals[d] = clone(g); continue; }
+    const list = (x.list.length ? x.list : g.list).map(m => { const o = g.list.find(y => y.id === m.id) || {}; return { ...m, p: Math.max(num(m.p), num(o.p)) }; });
+    s.goals[d] = { list, done: [...new Set([...x.done, ...g.done])], all: x.all || g.all };
+  }
+  // Estatísticas
+  for (const [k, v] of Object.entries(older.stats)) {
+    if (typeof v === 'number') s.stats[k] = Math.max(num(s.stats[k]), v);
+    else if (typeof v === 'boolean') s.stats[k] = s.stats[k] || v;
+  }
+  s.stats.secs = maxMap(a.stats.secs, b.stats.secs);
+  s.stats.gameBest = maxMap(a.stats.gameBest, b.stats.gameBest);
+  for (const [k, v] of Object.entries(older.stats.skills || {})) { const x = s.stats.skills[k]; if (!x || num(v.n) > num(x.n)) s.stats.skills[k] = clone(v); }
+  s.stats.lastSeen = Math.max(num(a.stats.lastSeen), num(b.stats.lastSeen)) || null;
+  for (const [id, d] of Object.entries(older.achievements)) s.achievements[id] = earlier(s.achievements[id], d);
+  for (const k of Object.keys(s.done)) for (const [id, v] of Object.entries(older.done[k] || {})) if (!(id in s.done[k])) s.done[k][id] = clone(v);
+  // Vídeos e textos escritos
+  const ids = new Set(s.yt.map(p => p.id));
+  for (const p of older.yt) if (!ids.has(p.id)) s.yt.push(clone(p));
+  const seen = new Set(s.writings.map(w => JSON.stringify(w)));
+  for (const w of older.writings) if (!seen.has(JSON.stringify(w))) s.writings.push(clone(w));
+  return sanitize(s);
 }
 
 export function createStore(storage, key = APP_ID) {

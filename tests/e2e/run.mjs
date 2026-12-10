@@ -183,12 +183,33 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   });
   await step(`${label}: alternar tema e lembrar a escolha`, async () => {
     const before = await page.evaluate(() => document.documentElement.dataset.theme);
-    await page.click('#top [data-act="theme"]');
+    const other = before === 'dark' ? 'light' : 'dark';
+    await go(page, '#/settings');
+    await page.click(`[data-seg="theme"] [data-v="${other}"]`);
     const after = await page.evaluate(() => document.documentElement.dataset.theme);
-    expect(before !== after, 'tema não mudou');
-    await page.reload(); await page.waitForSelector('.hero');
+    expect(after === other, 'tema não mudou');
+    await page.reload(); await page.waitForSelector('[data-seg="theme"]');
     expect(await page.evaluate(() => document.documentElement.dataset.theme) === after, 'tema não ficou salvo');
-    await page.click('#top [data-act="theme"]');
+    await page.click('[data-seg="theme"] [data-v="system"]');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme) === before, 'tema automático não voltou');
+    // Fogo e estrela do topo abrem os painéis de sequência e de nível
+    await page.click('#top [data-act="streak"]');
+    await page.waitForSelector('.modal .sk-hero');
+    await page.click('.modal [data-mi="0"]');
+    await page.waitForSelector('.modal-wrap', { state: 'detached' });
+    await page.click('#top [data-act="level"]');
+    await page.waitForSelector('.modal .lv-hero');
+    await page.click('.modal [data-mi="1"]');
+    await page.waitForSelector('.modal-wrap', { state: 'detached' });
+    // Foto de perfil
+    await page.setInputFiles('input[data-act="photo"]', { name: 'foto.png', mimeType: 'image/png', buffer: fs.readFileSync(path.join(ROOT, 'icons', 'icon-192.png')) });
+    await page.waitForFunction(() => /^data:image\/jpeg/.test(window.__fluente.app.s.profile.photo));
+    await go(page, '#/home');
+    await page.waitForSelector('.greet .avatar img');
+    await go(page, '#/progress/metas');
+    await page.waitForSelector('#goals .goal-day');
+    await go(page, '#/home');
+    await page.waitForSelector('.hero');
   });
   await step(`${label}: sessão do dia completa`, async () => {
     await page.click('.hero [data-act="session"]');

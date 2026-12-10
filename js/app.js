@@ -8,8 +8,9 @@ import { icon } from './ui/icons.js';
 import { esc } from './core/util.js';
 import { streakNow, levelInfo, missionDef } from './core/gamify.js';
 import { lookup, lookupPhrase, words } from './core/text.js';
-import { sanitize } from './core/store.js';
+import { sanitize, mergeStates } from './core/store.js';
 import { voice } from './media/voice.js';
+import { openStreak, openLevel } from './ui/panels.js';
 import { cloudEnabled, cloudUser, pull, push, signOut } from './cloud.js';
 
 const VIEWS = {
@@ -34,8 +35,8 @@ const VIEWS = {
   settings: () => import('./views/settings.js')
 };
 const TABS = [
-  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Trilha', ic: 'map' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
-  { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Ajustes', ic: 'sliders' }
+  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
+  { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
 ];
 const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -53,28 +54,21 @@ export function applyTheme() {
   try { localStorage.setItem('fluente2027.theme', pref); } catch { /* ok */ }
 }
 export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); voice.setEngine(app.s.settings.stt); applyTheme(); }
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  app.s.settings.theme = cur === 'dark' ? 'light' : 'dark';
-  applyTheme(); save(); refreshTop();
-}
 
 // ---------- layout ----------
+// Topo: marca à esquerda; à direita, a sequência de dias (fogo) e o nível (estrela), que abrem
+// painéis com os detalhes. O tema claro/escuro fica nas Configurações.
 export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
-    <span class="stat fire ${st ? '' : 'off'}" title="Sequência: ${st} dia(s) seguidos de estudo">${icon('flame')}${st}</span>
-    <span class="stat xp" title="Nível ${lv.level} · ${s.xp.total} XP">${icon('star')}${lv.level}</span>
-    <button class="icon-btn" type="button" data-act="theme" aria-label="${dark ? 'Usar tema claro' : 'Usar tema escuro'}" title="${dark ? 'Tema claro' : 'Tema escuro'}">${icon(dark ? 'sun' : 'moon')}</button>`;
+    <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
+    <button class="stat xp" type="button" data-act="level" aria-label="Nível ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
 }
 function renderShell(key) {
   const tab = TAB_OF[key] || (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
   document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
-  document.getElementById('side').innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>` +
-    TABS.map(t => `<a class="nav-item ${t.k === tab ? 'on' : ''}" href="#/${t.k}">${icon(t.ic)}${t.label}</a>`).join('');
   refreshTop();
 }
 
@@ -204,18 +198,28 @@ export async function cloudPush(opts = {}) {
 }
 function cloudSoon() { if (!cloudUser()) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 20000); }
 function expired() { setSync('fail'); app.authMsg = 'Sua sessão expirou. Entre de novo.'; route(); }
-// Busca a versão da conta e fica com a mais recente.
+// Busca a versão da conta e junta com a deste aparelho (nada do que foi feito em um aparelho se
+// perde quando o outro salva depois).
+let lastPull = 0;
+const sameState = (x, y) => JSON.stringify({ ...x, updated: 0 }) === JSON.stringify({ ...y, updated: 0 });
 export async function cloudPull() {
   if (!cloudUser()) return;
+  lastPull = Date.now();
   try {
     const remote = await pull();
     if (!remote) return void (await cloudPush());
-    const r = sanitize(remote);
-    if (r.updated > app.s.updated + 5000) {
-      replaceState(r); applySettings();
-      if (window.__fluenteBooted) { userItems(app.s); route(); toast('Progresso atualizado da sua conta.', { emoji: '☁️' }); }
+    const local = sanitize(app.s), r = sanitize(remote);
+    const merged = mergeStates(local, r);
+    if (!sameState(merged, local)) {
+      replaceState({ ...merged, active: app.s.active || merged.active });
+      applySettings();
+      if (window.__fluenteBooted) {
+        userItems(app.s); refreshTop();
+        if (!document.body.classList.contains('full')) route();
+        toast('Progresso sincronizado com a sua conta.', { emoji: '☁️' });
+      }
     }
-    else if (app.s.updated > r.updated + 5000) await cloudPush();
+    if (!sameState(app.s, r)) await cloudPush();
     else setSync('ok');
   } catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); }
 }
@@ -277,7 +281,7 @@ function bindEvents() {
     if (r.used) toast(`Sua proteção manteve a sequência: ${r.count} dias.`, { emoji: '🛡️' });
     else if (r.count > 1) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
   });
-  on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Ajustes.', { kind: 'bad', ms: 6000 }));
+  on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Configurações.', { kind: 'bad', ms: 6000 }));
   on('saved', () => { diskSave(false); cloudSoon(); });
 }
 
@@ -305,7 +309,8 @@ async function boot() {
     if (sb) { e.preventDefault(); playSay(sb); return; }
     const w = t.closest('.sent .w');
     if (w && !w.closest('[data-notap]')) { showGloss(w); return; }
-    if (t.closest('[data-act="theme"]')) toggleTheme();
+    if (t.closest('#top [data-act="streak"]')) { sfx.tap(); openStreak(app.s, today()); return; }
+    if (t.closest('#top [data-act="level"]')) { sfx.tap(); openLevel(app.s, today()).then(v => { if (v === 'ach') go('#/progress/conquistas'); }); }
   });
   document.addEventListener('pointerdown', () => {
     unlockAudio();
@@ -315,7 +320,11 @@ async function boot() {
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (app.s.settings.theme === 'system') { applyTheme(); refreshTop(); } });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { save(true); diskSave(true); if (!app.frozen) cloudPush({ keepalive: true }); }
-    else { const before = app.today; today(); if (app.today !== before) route(); }
+    else {
+      const before = app.today; today(); if (app.today !== before) route();
+      // Voltou ao app: traz o que foi feito em outro aparelho nesse meio-tempo.
+      if (cloudUser() && !app.frozen && Date.now() - lastPull > 60000) cloudPull();
+    }
   });
   window.addEventListener('pagehide', () => { save(true); diskSave(true); });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); app.installPrompt = e; });

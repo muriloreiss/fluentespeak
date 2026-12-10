@@ -114,7 +114,7 @@ async function speed(el) {
   }
   const uniq = new Map(pool.map(i => [normalize(i.pt), i]));
   pool = [...uniq.values()];
-  if (pool.length < 3) { el.innerHTML = '<div class="empty">Aprenda algumas frases na trilha para liberar este treino.</div>'; return; }
+  if (pool.length < 3) { el.innerHTML = '<div class="empty">Aprenda algumas frases na jornada para liberar este treino.</div>'; return; }
   const rounds = sample(pool, Math.min(10, pool.length));
   let i = 0, score = 0, accent = s.settings.accent;
   const rateFor = k => 1.15 + Math.min(0.45, k * 0.05);

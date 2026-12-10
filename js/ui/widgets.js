@@ -62,7 +62,7 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     mic.classList.remove('on');
     if (finished) return;
     if (r.ok) return evaluate(r.alts);
-    if (r.error === 'wrong-lang') return status(voice.recognition ? 'Seu aparelho entendeu a fala em português. Em Ajustes > Microfone, escolha o reconhecimento "No aparelho" e tente de novo.' : 'Seu aparelho entendeu a fala em português. A partir de agora o app usa o próprio reconhecimento em inglês: toque no microfone e fale de novo.');
+    if (r.error === 'wrong-lang') return status(voice.recognition ? 'Seu aparelho entendeu a fala em português. Em Configurações > Microfone, escolha o reconhecimento "No aparelho" e tente de novo.' : 'Seu aparelho entendeu a fala em português. A partir de agora o app usa o próprio reconhecimento em inglês: toque no microfone e fale de novo.');
     if (r.error === 'no-speech' || r.error === 'aborted') return status('Nenhuma fala foi detectada. Confira se o microfone está liberado para o app, toque no microfone e fale de novo, mais perto do aparelho.');
     if (r.error === 'denied') return blocked();
     if (r.error === 'switch') return status(voice.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone novamente para usar o reconhecimento do próprio aparelho.' : 'O reconhecimento de voz não respondeu (verifique a internet). Toque no microfone para usar o modo de gravação.');

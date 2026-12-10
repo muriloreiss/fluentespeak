@@ -108,7 +108,7 @@ export async function startDrill(type, title) {
   if ((type === 'speak' || type === 'speak_pt') && !speakOK()) {
     const msg = voice.denied ? 'O microfone está bloqueado. Libere nas permissões do navegador e recarregue a página.'
       : !voice.available() ? 'Este navegador não dá acesso ao microfone. Use o Chrome, o Edge ou o Safari atualizados.'
-        : 'Os exercícios de fala estão desativados. Ative em Ajustes > Microfone.';
+        : 'Os exercícios de fala estão desativados. Ative em Configurações > Microfone.';
     return toast(msg, { kind: 'bad', ms: 5500 });
   }
   try { await ensureItems(Object.keys(s.cards)); await prepare(); } catch { return fail(); }

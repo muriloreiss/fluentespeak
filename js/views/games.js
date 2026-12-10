@@ -135,7 +135,7 @@ async function pairs({ el, g, t0, timers }) {
     seen.add(k1); seen.add(k2); ps.push({ en: findFocus(i.en, i.f).start === 0 && !/^I\b/.test(en) ? en[0].toLowerCase() + en.slice(1) : en, pt });
     if (ps.length === 6) break;
   }
-  if (ps.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na trilha para liberar este jogo.</div>`; return; }
+  if (ps.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na jornada para liberar este jogo.</div>`; return; }
   const L = shuffle(ps.map((_, i) => i)), Rr = shuffle(ps.map((_, i) => i));
   let sel = null, matched = 0, mistakes = 0, sec = 0;
   el.innerHTML = `${head(g, '<span class="timer" id="tm">0s</span>')}<div class="match">
@@ -158,7 +158,7 @@ async function pairs({ el, g, t0, timers }) {
 async function gap({ el, g, t0 }) {
   const all = (await pool()).filter(i => i.gap);
   const rounds = sample(all, Math.min(10, all.length));
-  if (rounds.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na trilha para liberar este jogo.</div>`; return; }
+  if (rounds.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na jornada para liberar este jogo.</div>`; return; }
   let k = 0, score = 0;
   const draw = () => {
     if (k >= rounds.length) return end(el, g, score, `de ${rounds.length} certas`, t0);
@@ -240,7 +240,7 @@ async function spell({ el, g, t0 }) {
   const bag = new Set();
   for (const i of its) words(i.en).forEach(w => { if (w.length >= 4 && !/\d|'/.test(w) && !/^\p{Lu}/u.test(w.slice(1)) && lookup(dict, w)) bag.add(w.toLowerCase()); });
   const rounds = sample([...bag], 8);
-  if (rounds.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na trilha para liberar este jogo.</div>`; return; }
+  if (rounds.length < 3) { el.innerHTML = `${head(g)}<div class="empty">Aprenda mais algumas frases na jornada para liberar este jogo.</div>`; return; }
   let k = 0, score = 0;
   const draw = () => {
     if (k >= rounds.length) return end(el, g, score, `de ${rounds.length} palavras certas`, t0);

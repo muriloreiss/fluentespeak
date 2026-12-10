@@ -1,4 +1,4 @@
-// Ajustes: perfil, tema, som e voz, microfone, backup e restauração, instalação e dados.
+// Configurações: perfil, tema, som e voz, microfone, backup e restauração, instalação e dados.
 import { app, save, today, replaceState } from '../state.js';
 import { C, userItems } from '../content.js';
 import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
@@ -10,9 +10,26 @@ import { mountSpeak } from '../ui/widgets.js';
 import { availableAccents, say, hasTTS } from '../media/tts.js';
 import { voice } from '../media/voice.js';
 import { localSupported, localReady, loadWhisper } from '../media/whisper.js';
-import { applySettings, refreshTop, logout, cloudPush, sync } from '../app.js';
+import { applySettings, refreshTop, logout, cloudPush, sync, go } from '../app.js';
 import { cloudEnabled, cloudUser, sendReset } from '../cloud.js';
 import { GOALS, INTERESTS } from './onboarding.js';
+import { avatar } from '../ui/panels.js';
+
+// Foto de perfil: recorte quadrado no centro, 320×320 px, JPEG (fica leve para salvar na conta).
+async function photoData(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('img')); i.src = url; });
+    const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h);
+    if (!side) throw new Error('img');
+    const c = document.createElement('canvas');
+    c.width = c.height = 320;
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 320, 320);
+    return c.toDataURL('image/jpeg', 0.86);
+  } finally { URL.revokeObjectURL(url); }
+}
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -31,7 +48,7 @@ export function render(el) {
   const user = cloudUser();
   const syncTxt = () => sync.state === 'fail' ? 'Não consegui salvar na nuvem agora (sem internet?). Tento de novo sozinho.'
     : sync.last ? `Progresso salvo na nuvem às ${new Date(sync.last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : 'O progresso é salvo na sua conta automaticamente.';
-  el.innerHTML = `<div class="page-head"><h1>Ajustes</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
+  el.innerHTML = `<div class="page-head"><h1>Configurações</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
   <div class="stack lg">
     ${user ? `<section class="card stack"><h3>Conta</h3>
       <div class="kv"><span>E-mail</span><b class="small" style="word-break:break-all">${esc(user.email)}</b></div>
@@ -42,7 +59,11 @@ export function render(el) {
         <button class="btn sm danger" type="button" data-act="logout">Sair da conta</button>
       </div>
     </section>` : ''}
-    <section class="card stack"><h3>Perfil</h3>
+    <section class="card stack" id="perfil"><h3>Perfil</h3>
+      <div class="photo-row"><span id="avp">${avatar(s.profile, 'xl')}</span><div class="stack" style="gap:8px;align-items:flex-start">
+        <label class="btn sm primary" style="position:relative">${icon('upload', 'sm')} ${s.profile.photo ? 'Trocar foto' : 'Escolher foto'}<input type="file" accept="image/*" data-act="photo" aria-label="Escolher foto de perfil" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+        ${s.profile.photo ? '<button class="btn sm ghost" type="button" data-act="rmphoto">Remover foto</button>' : ''}
+        <span class="tiny muted">Da galeria, da câmera ou de uma pasta do computador.</span></div></div>
       <div class="field"><label for="nm">Nome</label><input class="input" id="nm" maxlength="30" value="${esc(s.profile.name)}" placeholder="Seu nome ou apelido"></div>
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
       <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${t}</button>`).join('')}</div></div>
@@ -78,7 +99,7 @@ export function render(el) {
     <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
     <section class="card"><h3>Nivelamento</h3><p class="small muted" style="margin-bottom:10px">Nível do teste: ${s.profile.placed || 'iniciante (A1)'}.</p><a class="btn sm" href="#/placement">Refazer o teste</a></section>
     <section class="card"><h3>Dados</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
-    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente Speak · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
+    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente Speak · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na jornada` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
   </div>`;
 
   const commit = () => { save(); applySettings(); refreshTop(); };
@@ -115,6 +136,7 @@ export function render(el) {
       a.disabled = true;
       await logout();
     }
+    if (act === 'rmphoto') { s.profile.photo = ''; s.profile.photoAt = Date.now(); save(true); refreshTop(); toast('Foto removida.'); return go('#/settings'); }
     if (act === 'testvoice') say('Hello! This is how I sound. Nice to meet you!', { rate: st.rate, accent: st.accent });
     if (act === 'testmic') {
       const box = el.querySelector('#mictest');
@@ -169,6 +191,19 @@ export function render(el) {
     }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
     if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
+    if (t.dataset.act === 'photo') {
+      const f = t.files && t.files[0];
+      if (!f) return;
+      try {
+        s.profile.photo = await photoData(f);
+        s.profile.photoAt = Date.now();
+        save(true); refreshTop();
+        toast('Foto de perfil atualizada.', { kind: 'ok' });
+        go('#/settings');
+      } catch { toast('Não foi possível abrir esta imagem. Escolha uma foto em JPG ou PNG.', { kind: 'bad', ms: 5000 }); }
+      t.value = '';
+      return;
+    }
     if (t.dataset.act === 'import') {
       const f = t.files && t.files[0];
       if (!f) return;

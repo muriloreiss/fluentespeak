@@ -19,7 +19,7 @@ App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **
 ## 2. Primeiros passos
 
 1. Na primeira abertura, escolha a meta diária, os seus interesses e se quer começar do zero ou fazer o **teste de nivelamento**.
-2. Todo dia, toque em **Sessão do dia** na tela Início. Ela mistura **revisão** (mais da metade) com **frases novas** da trilha.
+2. Todo dia, toque em **Sessão do dia** na tela Início. Ela mistura **revisão** (mais da metade) com **frases novas** da jornada.
 3. Complete as **3 missões do dia** para ganhar um escudo que protege a sua ofensiva (dias seguidos).
 4. No fim de cada módulo há um **chefão**: 15 desafios, 3 vidas. Vencer libera o próximo módulo.
 
@@ -27,7 +27,7 @@ App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **
 
 | Onde | O que faz |
 |---|---|
-| **Trilha** | Níveis A1 → C2, módulos com lições de 5 a 10 minutos e chefões |
+| **Jornada** | Níveis A1 → C2, módulos com lições de 5 a 10 minutos e uma avaliação no fim de cada módulo |
 | **Sessão do dia** | Revisão inteligente (FSRS) + conteúdo novo, no tamanho da sua meta |
 | **Conversas** | Situações reais por voz (restaurante, aeroporto, entrevista, gírias…), com caminhos diferentes |
 | **Pronúncia** | Sons difíceis para brasileiros (TH, R, H, vogais, finais…), com nota palavra por palavra |
@@ -41,7 +41,9 @@ App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **
 | **Música e vídeos** | Cole o link de um vídeo do YouTube. Para músicas, o app busca a letra sozinho (base aberta LRCLIB) e já sincroniza cada linha com o vídeo; para séries, cole a legenda e sincronize à mão. Passos: contexto → sincronizar → ouvir lendo → com tradução → cantar junto (o botão **Ouvir o trecho no vídeo** toca exatamente a linha) |
 | **Mãos livres** | Português → pausa → inglês → repetir, para treinar andando ou no ônibus |
 | **Progresso** | Habilidades, quanto de uma conversa você já entende, cronograma até o C2, conquistas |
-| **Ajustes** | Tema claro/escuro, voz, microfone, **backup e restauração** |
+| **Configurações** | Perfil com **foto** (da galeria, câmera ou pasta do computador), tema claro/escuro, voz, microfone, **backup e restauração** |
+| **Topo** | O **fogo** mostra a sequência de dias (calendário, recorde, proteções) e a **estrela** mostra o nível e o XP (como ganhar XP). |
+| **Metas** | 3 metas por dia no Início; o **histórico de metas batidas** fica em Progresso → Metas batidas. |
 
 Tema: o botão de sol/lua no topo alterna entre claro e escuro. Na primeira vez, o app segue o tema do aparelho.
 
@@ -67,7 +69,8 @@ Sempre que o app for atualizado nesta pasta, rode **Publicar no celular.bat** de
 O app pede **e-mail e senha** (crie a conta na primeira vez). O progresso fica salvo na conta e aparece em qualquer aparelho em que você entrar.
 
 - **Esqueci minha senha**: na tela de login, toque em "Esqueci minha senha" e digite o e-mail. Chega um e-mail com um link para criar uma senha nova (olhe também o spam).
-- **Ajustes → Conta**: "Salvar agora", "Trocar senha" (envia o mesmo e-mail) e "Sair da conta" (apaga o progresso só deste aparelho; ele continua na conta).
+- **Vários aparelhos**: o progresso de cada aparelho é **juntado** na conta (nada se perde quando você estuda no PC e no celular).
+- **Configurações → Conta**: "Salvar agora", "Trocar senha" (envia o mesmo e-mail) e "Sair da conta" (apaga o progresso só deste aparelho; ele continua na conta).
 - Depois de entrar, o app funciona sem internet e sincroniza quando a internet voltar.
 - As contas ficam no Firebase (Google, plano grátis), projeto **fluente-2027**, em https://console.firebase.google.com — lá você vê a lista de usuários em *Authentication*. As regras de segurança estão em `tools/firestore.rules` (cada pessoa só lê o próprio progresso).
 - Para voltar a usar sem login, deixe vazios os campos de `js/config.js` e publique de novo.
@@ -76,7 +79,7 @@ O backup em arquivo (abaixo) continua funcionando como cópia extra.
 
 ## 5b. Backup e levar o progresso entre computador e celular
 
-Em **Ajustes → Backup e transferência**:
+Em **Configurações → Backup e transferência**:
 
 - **Baixar backup**: salva um arquivo `.json` com todo o seu progresso.
 - **Compartilhar** (no celular): envia o backup por WhatsApp, e-mail, Drive…
@@ -89,10 +92,10 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
 
 ## 6. Voz e microfone
 
-- **Voz**: o app usa vozes naturais gravadas (quando disponíveis) e, como reserva, a voz do próprio aparelho. Em **Ajustes → Som e voz** você escolhe a velocidade e o sotaque (americano, britânico e outros, conforme o aparelho).
+- **Voz**: o app usa vozes naturais gravadas (quando disponíveis) e, como reserva, a voz do próprio aparelho. Em **Configurações → Som e voz** você escolhe a velocidade e o sotaque (americano, britânico e outros, conforme o aparelho).
 - **Reconhecimento de fala**, em três camadas:
   1. **Do navegador** (Chrome, Edge, Safari): rápido, precisa de internet.
-  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha, não existe ou transcreve a fala em português em vez de inglês (o app percebe isso e troca na hora). Na primeira vez, baixa uns 40 MB; depois funciona sem internet. Para deixar pronto antes: **Ajustes → Microfone → Baixar**.
+  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha, não existe ou transcreve a fala em português em vez de inglês (o app percebe isso e troca na hora). Na primeira vez, baixa uns 40 MB; depois funciona sem internet. Para deixar pronto antes: **Configurações → Microfone → Baixar**.
   3. **Gravar e se autoavaliar**: se nada disso estiver disponível, você grava, ouve a si mesmo e o modelo, e diz como foi.
 - **Microfone bloqueado?** Toque no cadeado ao lado do endereço (computador) ou em **Ajustes do aparelho → Safari/Chrome → Microfone** e permita. Sem microfone, os exercícios de fala viram exercícios de escuta: nada trava.
 
@@ -111,8 +114,8 @@ Em **Praticar → Parceiro IA** você conversa à vontade em inglês (escrevendo
 |---|---|
 | O atalho não abre nada | Abra `Abrir Fluente 2027.bat`. Se aparecer aviso de porta ocupada, reinicie o computador. |
 | Apareceu “Nova versão disponível” | Toque em **Atualizar**. Seu progresso continua. |
-| Meu progresso sumiu no PC | Feche e abra pelo atalho: o app recupera de `dados\progresso.json`. Ou restaure o último backup em Ajustes. |
-| No iPhone o progresso sumiu | Use o app **instalado na tela inicial** (o Safari apaga dados de sites que não foram abertos por 7 dias). Restaure o backup em Ajustes. |
+| Meu progresso sumiu no PC | Feche e abra pelo atalho: o app recupera de `dados\progresso.json`. Ou restaure o último backup em Configurações. |
+| No iPhone o progresso sumiu | Use o app **instalado na tela inicial** (o Safari apaga dados de sites que não foram abertos por 7 dias). Restaure o backup em Configurações. |
 | A voz está robótica | Instale vozes melhores no aparelho (Windows: Configurações → Hora e idioma → Fala; iPhone: Ajustes → Acessibilidade → Conteúdo Falado → Vozes) ou use o Chrome. |
 | O vídeo do YouTube não toca | Alguns vídeos não permitem ser tocados fora do YouTube. Abra o vídeo no YouTube e acompanhe a letra pelo app. |
 
@@ -120,7 +123,7 @@ Em **Praticar → Parceiro IA** você conversa à vontade em inglês (escrevendo
 
 Todo o conteúdo está em arquivos de texto simples, fáceis de editar:
 
-- `content/course/*.txt` — a trilha (um arquivo por módulo): `inglês | português | foco | alternativas`
+- `content/course/*.txt` — a jornada (um arquivo por módulo): `inglês | português | foco | alternativas`
 - `content/extra/*.txt` — conversas, leituras, escuta, escrita, pronúncia, pacotes, caça ao erro, diário, nivelamento
 - `content/dict*.txt` — dicionário da tradução ao toque
 

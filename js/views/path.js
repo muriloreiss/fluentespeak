@@ -1,4 +1,4 @@
-// Trilha: níveis, módulos, lições e chefões.
+// Jornada: níveis, módulos, lições e chefões.
 import { app } from '../state.js';
 import { C, lessonStatus, bossStatus, lessonLearned, moduleSkipped, bossWon, nextStep } from '../content.js';
 import { LEVEL_NAMES } from '../core/stats.js';
@@ -20,7 +20,7 @@ export function render(el) {
     const st = bossStatus(s, m);
     return `<div class="node boss ${st}"${'boss-' + m.id === cur ? ' id="cur"' : ''}><button class="node-btn" type="button" data-boss="${m.id}" aria-label="Avaliação do módulo">${st === 'locked' ? icon('lock', 'lg') : st === 'done' ? icon('check', 'lg') : icon('award', 'lg')}</button><div class="node-label">Avaliação<br>do módulo</div></div>`;
   };
-  let html = `<div class="page-head"><h1>Trilha</h1><p>Do zero ao C2, um módulo de cada vez. Cada módulo termina com uma avaliação.</p></div>`;
+  let html = `<div class="page-head"><h1>Jornada</h1><p>Do básico ao C2, um módulo de cada vez. Cada módulo termina com uma avaliação.</p></div>`;
   for (const L of C.levels) {
     const done = L.modules.filter(m => bossWon(s, m)).length;
     html += `<div class="level-head"><div class="level-badge">${L.id}</div><div class="grow"><h2>${LEVEL_NAMES[L.id]}</h2><div class="small muted">${done} de ${L.modules.length} ${L.modules.length === 1 ? 'módulo concluído' : 'módulos concluídos'}</div></div></div>`;

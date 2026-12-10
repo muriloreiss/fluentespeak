@@ -8,6 +8,7 @@ import { esc, nf } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startPack } from './run.js';
+import { avatar } from '../ui/panels.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -50,19 +51,19 @@ export async function render(el) {
   let nextCard = '';
   if (step && step.type === 'lesson') {
     const l = step.lesson, m = step.mod, learned = lessonLearned(s, l);
-    nextCard = `<div class="sec-title"><h2>Continuar a trilha</h2><a class="link small" href="#/path">Ver trilha</a></div>
+    nextCard = `<div class="sec-title"><h2>Continuar a jornada</h2><a class="link small" href="#/path">Ver jornada</a></div>
       <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${glyph(m.icon, 'book')}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
   }
   el.innerHTML = `
     ${notices.join('')}
     ${resume}
-    <div class="row between" style="margin:6px 2px 14px"><div><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
+    <div class="greet"><a href="#/settings" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
     <div class="card hero stack">
       <div class="row"><div class="grow"><h2 style="font-size:24px">${heroTitle}</h2><p class="muted" style="margin-top:4px">${heroSub}</p></div>${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 70, w: 7 })}</div>
       <div class="small muted">${Math.floor(secs / 60)} de ${s.profile.goal} min hoje</div>
       <div class="row"><button class="btn white lg grow" type="button" data-act="${heroAct}">${heroBtn} ${icon('arrow', 'sm')}</button>${heroBtn2}</div>
     </div>
-    <div class="sec-title"><h2>Metas do dia</h2><span class="chip" title="Proteções mantêm sua sequência em um dia sem estudo">${icon('shield', 'sm')} ${s.streak.freezes}</span></div>
+    <div class="sec-title"><h2>Metas do dia</h2><div class="row" style="gap:10px"><span class="chip" title="Proteções mantêm sua sequência em um dia sem estudo">${icon('shield', 'sm')} ${s.streak.freezes}</span><a class="link small" href="#/progress/metas">Histórico</a></div></div>
     <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Cumpra as 3 metas para ganhar uma proteção de sequência.</p></div>
     ${nextCard}
     <div id="foryou"></div>

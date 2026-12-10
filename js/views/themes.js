@@ -22,7 +22,7 @@ export async function render(el) {
   const order = [...s.profile.interests, ...INTERESTS.map(i => i[0]).filter(k => !s.profile.interests.includes(k))];
   const groups = order.map(k => [k, packs.filter(p => themeOf(p) === k)]).filter(([, a]) => a.length);
   el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Vocabulário por tema</h1><p>Frases reais do assunto de que você gosta. Os seus interesses aparecem primeiro (dá para mudar em Ajustes).</p></div>
+    <div class="page-head"><h1>Vocabulário por tema</h1><p>Frases reais do assunto de que você gosta. Os seus interesses aparecem primeiro (dá para mudar em Configurações).</p></div>
     ${groups.map(([k, ps]) => {
       const meta = INTERESTS.find(i => i[0] === k);
       return `<div class="sec-title"><h2>${meta ? esc(meta[2]) : esc(k)}</h2>${s.profile.interests.includes(k) ? '<span class="chip new">seu interesse</span>' : ''}</div>

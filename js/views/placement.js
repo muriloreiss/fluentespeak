@@ -58,13 +58,13 @@ export async function render(el) {
     const msg = !passed
       ? 'Você começará pelo início, para construir uma base sólida. O avanço será rápido.'
       : passed === 'C2'
-        ? 'Impressionante! Você domina o inglês em nível avançado. Toda a trilha está liberada para você praticar o que quiser.'
+        ? 'Impressionante! Você domina o inglês em nível avançado. Toda a jornada está liberada para você praticar o que quiser.'
         : `Liberamos todo o conteúdo até o ${passed} para você revisar quando quiser. Seu próximo objetivo é o ${next}.`;
     el.innerHTML = `<div class="onb"><div class="grow center stack" style="align-items:center">
       <div class="result-hero"><div class="e">${icon(passed ? 'trophy' : 'leaf')}</div></div>
       <p class="muted">Seu nível estimado</p><div class="level-badge" style="font-size:24px;min-width:72px;height:72px;border-radius:20px">${passed || 'A0'}</div>
       <h1>${passed ? LEVEL_NAMES[passed] : 'Iniciante'}</h1><p class="muted" style="font-size:17px">${msg}</p>
-      ${step && step.optional ? '<p class="small muted">Na Trilha, os módulos liberados ficam disponíveis para você revisar e praticar.</p>' : ''}</div>
+      ${step && step.optional ? '<p class="small muted">Na Jornada, os módulos liberados ficam disponíveis para você revisar e praticar.</p>' : ''}</div>
       <button class="btn primary lg block" type="button" data-home>Ir para o início</button></div>`;
   };
   el.addEventListener('click', e => {

@@ -6,7 +6,7 @@ import { normalize, checkAnswer, lemmas, lookup, lookupPhrase, findFocus, words,
 import { scoreSpeech, matchScore, bestOption, phoneKey } from '../../js/core/scoring.js';
 import { levelInfo, xpForLevel, creditDay, streakNow, dailyMissions, missionProgress, checkAchievements, ACH } from '../../js/core/gamify.js';
 import { lessonQueue, planSession, dueList, pickType, reviewSpec, canDo } from '../../js/core/session.js';
-import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fromCode } from '../../js/core/store.js';
+import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fromCode, mergeStates } from '../../js/core/store.js';
 import { coverage, cumCoverage, projection, skillLevel, pathHours, avgMinutes } from '../../js/core/stats.js';
 import { checkWriting, usedPhrases, wordCount } from '../../js/core/writecheck.js';
 import { dayNum, rng, shuffle, hash, esc, md } from '../../js/core/util.js';
@@ -239,4 +239,45 @@ test('Fala: detecção de transcrição em português e junção de trechos', ()
   assert.equal(joinParts(['pretty when', 'pretty when I cry']), 'pretty when I cry');
   assert.equal(joinParts(['I need two', 'tickets please']), 'I need two tickets please');
   assert.equal(joinParts(['all the pretty stars', 'stars']), 'all the pretty stars');
+});
+test('Progresso de dois aparelhos é juntado sem perder nada', () => {
+  const A = defaultState(1000), B = defaultState(1000);
+  A.updated = 1000; B.updated = 2000;
+  A.profile.onboarded = true; B.profile.name = 'Murilo'; B.settings.theme = 'light';
+  A.cards = { a: [10, 1, 5, 1, 0, 8] };
+  B.cards = { a: [12, 2, 5, 2, 0, 9], b: [11, 1, 5, 1, 0, 9] };
+  A.xp = { total: 50, days: { 8: 50 } }; B.xp = { total: 30, days: { 9: 30 } };
+  A.daily = { ...A.daily, day: 9, xp: 20, speak: 3, claimed: ['speak'] };
+  B.daily = { ...B.daily, day: 9, reviews: 10, claimed: ['reviews'] };
+  A.missions = { day: 9, list: [{ id: 'speak', n: 3 }, { id: 'reviews', n: 10 }, { id: 'games', n: 1 }] }; B.missions = A.missions;
+  A.goals = { 8: { list: [{ id: 'xp', n: 40, p: 40 }], done: ['xp'], all: false }, 9: { list: [{ id: 'speak', n: 3, p: 3 }], done: ['speak'], all: false } };
+  B.goals = { 9: { list: [{ id: 'speak', n: 3, p: 1 }], done: ['reviews'], all: false } };
+  A.streak = { count: 4, best: 4, lastDay: 9, freezes: 1 }; B.streak = { count: 3, best: 6, lastDay: 8, freezes: 0 };
+  A.achievements = { first: 8 }; B.achievements = { first: 9, lesson1: 9 };
+  A.progress.lessons = { l1: { n: 8, done: 8 } }; B.progress.lessons = { l1: { n: 5, done: 0 }, l2: { n: 3, done: 0 } };
+  A.yt = [{ id: 'v1', lines: [] }]; B.yt = [{ id: 'v2', lines: [] }];
+  A.profile.photo = 'data:image/jpeg;base64,AAAA'; A.profile.photoAt = 500;
+  const m = mergeStates(A, B);
+  assert.equal(m.updated, 2000);
+  assert.deepEqual(m.cards.a, [12, 2, 5, 2, 0, 9], 'fica a revisão mais recente');
+  assert.ok(m.cards.b);
+  assert.deepEqual(m.xp.days, { 8: 50, 9: 30 });
+  assert.equal(m.xp.total, 80);
+  assert.equal(m.daily.speak, 3); assert.equal(m.daily.reviews, 10);
+  assert.deepEqual(m.daily.claimed.sort(), ['reviews', 'speak']);
+  assert.deepEqual(m.goals[9].done.sort(), ['reviews', 'speak']);
+  assert.equal(m.goals[9].list[0].p, 3);
+  assert.ok(m.goals[8]);
+  assert.equal(m.streak.count, 4); assert.equal(m.streak.best, 6);
+  assert.equal(m.achievements.first, 8); assert.equal(m.achievements.lesson1, 9);
+  assert.equal(m.progress.lessons.l1.done, 8); assert.equal(m.progress.lessons.l1.n, 8); assert.ok(m.progress.lessons.l2);
+  assert.deepEqual(m.yt.map(p => p.id).sort(), ['v1', 'v2']);
+  assert.equal(m.settings.theme, 'light', 'preferências: vale a mais recente');
+  assert.equal(m.profile.name, 'Murilo'); assert.equal(m.profile.onboarded, true);
+  assert.equal(m.profile.photo, 'data:image/jpeg;base64,AAAA', 'foto escolhida no outro aparelho não se perde');
+  // Juntar de novo não muda nada (estável)
+  const again = mergeStates(m, B);
+  assert.deepEqual({ ...again, updated: 0 }, { ...m, updated: 0 });
+  // Foto inválida é descartada
+  assert.equal(sanitize({ ...A, profile: { ...A.profile, photo: 'javascript:alert(1)' } }).profile.photo, '');
 });

@@ -51,8 +51,20 @@ export function today() {
 }
 function rollDay() {
   const s = app.s, d = app.today;
-  if (s.daily.day !== d) s.daily = { ...defaultState().daily, day: d };
+  if (s.daily.day !== d) { logGoals(); s.daily = { ...defaultState().daily, day: d }; }
   if (s.missions.day !== d || !s.missions.list.length) s.missions = { day: d, list: G.dailyMissions(d, s.profile.goal) };
+  logGoals();
+}
+// Guarda no histórico as metas do dia (com o progresso de cada uma).
+export function logGoals() {
+  const s = app.s, d = s.missions.day;
+  if (d == null || !s.missions.list.length) return;
+  const same = s.daily.day === d;
+  s.goals[d] = {
+    list: s.missions.list.map(m => ({ id: m.id, n: m.n, p: same ? G.missionProgress(m, s.daily) : 0 })),
+    done: same ? s.daily.claimed.slice() : [],
+    all: same && !!s.daily.all
+  };
 }
 
 // Marca atividade (conquistas de horário e de retorno).
@@ -97,6 +109,7 @@ function checkMissions() {
     if (s.streak.freezes < G.MAX_FREEZES) s.streak.freezes++;
     emit('allmissions');
   }
+  logGoals();
   if (reward) addXP(reward);
 }
 
