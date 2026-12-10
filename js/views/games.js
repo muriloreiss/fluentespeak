@@ -1,4 +1,5 @@
 // Jogos: tradução rápida, montar frases, pares, completar, identificar o erro, sons parecidos e ortografia.
+import { backTo } from './practice.js';
 import { app, save, addXP, answer, addTime, bump, achievements, activity } from '../state.js';
 import { C, extra, ensureItems, loadModule, loadDict, nextStep, glossFocus, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
@@ -55,7 +56,7 @@ const head = (g, extraHtml = '') => `<a class="back" href="#/games">${icon('left
 export async function render(el, [id]) {
   const g = GAMES.find(x => x.id === id);
   if (!g) {
-    el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a><div class="page-head"><h1>Jogos</h1><p>Partidas rápidas que treinam o que você já aprendeu.</p></div>
+    el.innerHTML = `${backTo('vocabulario')}<div class="page-head"><h1>Jogos</h1><p>Partidas rápidas que treinam o que você já aprendeu.</p></div>
       <div class="list">${GAMES.map(x => `<a class="li click" href="#/games/${x.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(x.ic, 'gamepad')}</span><div class="grow"><b>${x.t}</b><div class="sub">${x.d}${best(x.id) ? ` · recorde ${best(x.id)}` : ''}</div></div>${icon('right')}</a>`).join('')}</div>`;
     return;
   }

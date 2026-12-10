@@ -1,4 +1,5 @@
 // Pronúncia: sons difíceis para brasileiros, shadowing e diário de fala.
+import { backTo } from './practice.js';
 import { app, save, today, addXP, answer, addTime, bump, achievements, activity, speakScore } from '../state.js';
 import { C, extra, ensureItems, loadModule, nextStep, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
@@ -24,15 +25,10 @@ export async function render(el, [mode, id]) {
 
 async function hub(el) {
   const units = await extra('pron'), s = app.s;
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
+  el.innerHTML = `${backTo('pronuncia')}
     <div class="page-head"><h1>Sons difíceis</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>
     <div class="sec-title"><h2>Escolha um som</h2><span class="small muted">${Object.keys(s.done.pron).length}/${units.length} concluídos</span></div>
-    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>
-    <div class="sec-title"><h2>Outros treinos de pronúncia</h2></div>
-    <div class="grid2">
-      <a class="tile" href="#/pron/shadow" style="text-decoration:none;color:inherit"><span class="t-ic c8">${icon('repeat')}</span><b>Repetição guiada</b><span>Ouça e repita imitando o áudio, com velocidade ajustável</span></a>
-      <a class="tile" href="#/pron/diary" style="text-decoration:none;color:inherit"><span class="t-ic c3">${icon('calendar')}</span><b>Diário de fala</b><span>1 minuto por dia e veja sua evolução</span></a>
-    </div>`;
+    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`;
 }
 
 async function unit(el, id) {
@@ -45,7 +41,7 @@ async function unit(el, id) {
   sample(u.say, Math.min(5, u.say.length)).forEach(w => steps.push({ k: 'say', en: w }));
   u.sentences.forEach(x => steps.push({ k: 'say', en: x.en, pt: x.pt }));
   let k = -1, scores = [], earScore = 0, sp = null;
-  el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
+  el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Sons difíceis</a>
     <div class="row" style="gap:12px;margin-bottom:12px"><span class="mod-icon">${glyph(u.icon, 'wave')}</span><div><h1 style="font-size:24px">${esc(u.title)}</h1><p class="muted small">${esc(u.desc)}</p></div></div>
     <div class="card stack"><div class="row" style="align-items:flex-start;gap:10px"><span style="color:var(--gold)">${icon('bulb')}</span><p>${esc(u.tip)}</p></div>
     <div class="chips">${u.say.map(w => `<button class="chip" type="button" data-say="${esc(w)}">${icon('vol', 'sm')} ${esc(w)}</button>`).join('')}</div></div>
@@ -126,7 +122,7 @@ async function shadow(el) {
   const draw = () => {
     if (sp) sp.cancel();
     const x = list[k];
-    el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
+    el.innerHTML = `${backTo('pronuncia')}
       <div class="page-head"><h1>Repetição guiada</h1><p>Ouça cada frase e repita logo em seguida, imitando o ritmo e a entonação do áudio. Comece em velocidade reduzida e aumente aos poucos.</p></div>
       <div class="seg" data-src style="margin-bottom:14px">${[['mine', 'Minhas frases'], ['pron', 'Pronúncia'], ['talk', 'Diálogos']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === src ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="card stack"><div class="tiny muted">Frase ${k + 1} de ${list.length}</div>
@@ -206,7 +202,7 @@ async function diary(el) {
     let entries = [];
     try { entries = (await idbAll('diary')).sort((a, b) => a.ts - b.ts); } catch { entries = []; }
     const chart = entries.length >= 2 ? chartSVG(entries.map(x => x.wpm || 0).some(v => v > 0) ? entries.map(x => x.wpm || 0) : entries.map(x => x.secs), entries.some(x => x.wpm) ? 'palavras por minuto' : 'segundos falando') : '';
-    el.innerHTML = `<a class="back" href="#/pron">${icon('left', 'sm')} Pronúncia</a>
+    el.innerHTML = `${backTo('pronuncia')}
       <div class="page-head"><h1>Diário de fala</h1><p>Fale até 1 minuto por dia. Daqui a alguns meses, ouça como você falava no começo.</p></div>
       <div class="card stack"><div class="row between"><span class="chip">${esc(p.level)}</span><button class="link small" type="button" data-other>Outra proposta</button></div>
         <h3>${esc(p.prompt)}</h3><div class="chips">${p.help.map(h => `<span class="chip">${esc(h)}</span>`).join('')}</div>

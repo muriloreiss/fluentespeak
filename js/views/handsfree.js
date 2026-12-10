@@ -1,4 +1,5 @@
 // Mãos livres: português → pausa para você tentar → inglês → repetir. Para treinar sem olhar a tela.
+import { backTo } from './practice.js';
 import { app, save, addXP, addTime, answer, activity, achievements } from '../state.js';
 import { C, ensureItems, loadModule, nextStep } from '../content.js';
 import { esc, sample } from '../core/util.js';
@@ -13,7 +14,7 @@ export function render(el) {
   let running = false, paused = false, lock = null, t0 = 0, done = 0;
   const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(cfg[k]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const setup = () => {
-    el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
+    el.innerHTML = `${backTo('escuta')}
       <div class="page-head"><h1>Mãos livres</h1><p>O app fala em português, dá um tempo para você dizer em inglês e depois fala a resposta para você repetir. Ótimo para caminhada, ônibus ou academia.</p></div>
       <div class="card stack">
         <div class="field"><label>Frases</label>${seg('src', [['rev', 'Minhas revisões'], ['new', 'Lição atual']])}</div>
@@ -121,7 +122,7 @@ export function render(el) {
     a.addEventListener('ended', () => {
       addTime(a.duration || 0); addXP(list.length * 2); activity(); achievements(); save(true);
       list.forEach(it => answer({ ok: true, type: 'listen_pick', level: it.lv, skills: ['listen', 'speak'] }));
-      el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${list.length} frases praticadas · +${list.length * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
+      el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${list.length} frases praticadas · +${list.length * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice/escuta">Voltar</a></div></div>`;
       URL.revokeObjectURL(url);
     });
     if ('mediaSession' in navigator) {
@@ -146,7 +147,7 @@ export function render(el) {
     addTime((Date.now() - t0) / 1000);
     if (done) { addXP(done * 2); activity(); achievements(); }
     save(true);
-    el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${done} frases praticadas · +${done * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice">Voltar</a></div></div>`;
+    el.innerHTML = `<div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('headphones')}</div><h2>Treino concluído</h2><p class="muted">${done} frases praticadas · +${done * 2} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/practice/escuta">Voltar</a></div></div>`;
     done = 0;
   }
   el.addEventListener('click', e => {

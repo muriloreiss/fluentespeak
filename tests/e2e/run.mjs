@@ -271,13 +271,13 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.hero');
   });
   await step(`${label}: revisão livre e treinos`, async () => {
-    await go(page, '#/practice');
+    await go(page, '#/practice/vocabulario');
     await noOverflow(page, 'praticar');
     await page.click('[data-act="review"]');
     await page.waitForSelector('.run');
     await playRun(page);
     await page.click('[data-home]');
-    await go(page, '#/practice');
+    await go(page, '#/practice/pronuncia');
     const canMic = await page.evaluate(() => ('webkitSpeechRecognition' in window) || !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined'));
     await page.click('[data-act="speak"]');
     if (!canMic) { await page.waitForSelector('.toast.bad'); return; }
@@ -291,7 +291,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
       // (o reconhecimento no aparelho tem teste próprio com voz real; aqui o microfone falso só toca um bipe)
       await page.evaluate(() => { window.__fakeSR = { mode: 'network' }; window.__fluente.app.s.settings.stt = 'web'; });
       await page.evaluate(async () => (await import('/js/media/voice.js')).voice.setEngine('web'));
-      await go(page, '#/practice');
+      await go(page, '#/practice/pronuncia');
       await page.click('[data-act="speak"]');
       await page.waitForSelector('.run');
       await playRun(page, { speak: 'flow' });
@@ -414,7 +414,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.locator('[data-stop], [data-again]').first().click();
   });
   await step(`${label}: parceiro IA`, async () => {
-    await go(page, '#/practice');
+    await go(page, '#/practice/conversa');
     await page.waitForSelector('a[href="#/ai"]');
     await go(page, '#/ai');
     // Sem conta: usa o Ollama do PC (se estiver instalado) ou mostra como instalar.
@@ -468,32 +468,31 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.hero');
     expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
   });
-  await step(`${label}: todas as funções e busca`, async () => {
-    await page.click('#top a[href="#/buscar"]');
-    await page.waitForSelector('#q');
-    const n = await page.locator('#res .fn').count();
-    expect(n >= 30, `poucas funções na lista (${n})`);
-    await page.fill('#q', 'lembrete');
-    expect(await page.locator('#res .fn').count() === 1, 'a busca por "lembrete" deveria achar 1 função');
-    await page.click('#res .fn');
-    await page.waitForSelector('#set-lembrete.flash');
-    await go(page, '#/buscar');
-    await page.fill('#q', 'ranking');
-    await page.click('#res .fn');
-    await page.waitForSelector('h1:has-text("Ranking de amigos")');
-    await go(page, '#/buscar');
-    await page.fill('#q', 'xyzqw');
-    await page.waitForSelector('text=Nada encontrado');
-    // Cada item da lista abre uma tela que funciona
-    await go(page, '#/buscar');
-    const hrefs = await page.$$eval('#res a.fn', as => as.map(a => a.getAttribute('href')));
-    for (const h of hrefs) {
-      await go(page, h);
-      await page.waitForTimeout(150);
-      expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
+  await step(`${label}: áreas de Praticar, cada uma com o seu assunto`, async () => {
+    await go(page, '#/home');
+    await page.waitForSelector('.hero');
+    expect(!(await page.locator('#view .tile, #view a[href="#/buscar"]').count()), 'o Início ainda mistura atalhos de outras áreas');
+    expect(!(await page.locator('#top a[href="#/buscar"]').count()), 'a lupa de busca ainda está no topo');
+    await page.click('#tabs a[href="#/practice"]');
+    await page.waitForSelector('.area-card');
+    const areas = await page.$$eval('.area-card', as => as.map(a => a.getAttribute('href')));
+    expect(areas.length === 6, 'deveriam ser 6 áreas: ' + areas.join(' '));
+    await noOverflow(page, 'praticar');
+    for (const ar of areas) {
+      await go(page, ar);
+      await page.waitForSelector('.area-list .fn');
+      expect(await page.locator('.area-tabs .chip.on').count() === 1, 'área sem destaque: ' + ar);
+      await noOverflow(page, 'área ' + ar);
+      const hrefs = await page.$$eval('.area-list a.fn', as => as.map(a => a.getAttribute('href')));
+      for (const h of hrefs) {
+        await go(page, h);
+        await page.waitForTimeout(150);
+        expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
+        // O "voltar" leva de volta para a área certa
+        const back = await page.locator('#view a.back').first().getAttribute('href').catch(() => null);
+        if (back && back.startsWith('#/practice')) expect(back === ar, `voltar de ${h} vai para ${back}, não ${ar}`);
+      }
     }
-    await go(page, '#/buscar');
-    await noOverflow(page, 'todas as funções');
     await go(page, '#/home');
     await page.waitForSelector('.hero');
   });
@@ -602,7 +601,7 @@ async function micDenied() {
     await onboard(page);
     await page.waitForSelector('.hero');
     await page.evaluate(() => { const s = window.__fluente.app.s; s.cards['a1m01l1.' + 'x'] = [0, 1, 5, 1, 0, 0]; });
-    await go(page, '#/practice');
+    await go(page, '#/practice/pronuncia');
     await page.click('[data-act="speak"]');
     await page.waitForSelector('.run');
     for (let k = 0; k < 6; k++) {
@@ -632,7 +631,7 @@ async function whisperTest() {
   await step('reconhecimento no aparelho (Whisper) entende a fala', async () => {
     await onboard(page);
     await page.waitForSelector('.hero');
-    await go(page, '#/practice');
+    await go(page, '#/practice/pronuncia');
     await page.click('[data-act="speak"]');
     await page.waitForSelector('.run');
     const mic = page.locator('#rbody [data-k="mic"]');
@@ -746,12 +745,18 @@ async function cloudTest() {
       return pub[k] ? json(200, { name: k, fields: pub[k] }) : json(404, { error: { status: 'NOT_FOUND' } });
     }
     // IA (Gemini pelo Firebase AI Logic)
+    if (u.hostname.startsWith('content-firebaseappcheck') && u.pathname.endsWith('/apps/app1:exchangeRecaptchaV3Token')) {
+      if (body.recaptchaV3Token !== 'rc-token') return json(400, { error: { status: 'INVALID_ARGUMENT' } });
+      return json(200, { token: 'ac-1', ttl: '3600s' });
+    }
     if (u.hostname.startsWith('firebasevertexai') && u.pathname.endsWith(':generateContent')) {
+      if (req.headers()['x-firebase-appcheck'] !== 'ac-1') return json(401, { error: { code: 401, status: 'UNAUTHENTICATED', message: 'Firebase App Check token is invalid.' } });
       aiCalls.push(body);
+      if (aiFail.n > 0) { aiFail.n--; return json(503, { error: { status: 'UNAVAILABLE' } }); }
       const props = (body.generationConfig && body.generationConfig.responseSchema && body.generationConfig.responseSchema.properties) || {};
       const last = ((body.contents || []).slice(-1)[0] || { parts: [{ text: '' }] }).parts[0].text;
       let out;
-      if (props.reply) out = /I has/.test(last) ? { reply: 'Nice! What is your dog called?', reply_pt: 'Legal! Como se chama seu cachorro?', has_mistake: true, wrong: last, right: 'I have a dog.', why_pt: 'Com "I" usamos "have".' } : { reply: 'Hi! How was your day?', reply_pt: 'Oi! Como foi seu dia?', has_mistake: false, wrong: '', right: '', why_pt: '' };
+      if (props.reply) out = /I has/.test(last) ? { reply: 'Nice! What is your dog called?', reply_pt: 'Legal! Como se chama seu cachorro?', has_mistake: true, wrong: last, right: 'I have a dog.', why_pt: 'Com "I" usamos "have".', hint: 'My dog is called Max.', hint_pt: 'Meu cachorro se chama Max.' } : { reply: 'Hi! How was your day?', reply_pt: 'Oi! Como foi seu dia?', has_mistake: false, wrong: '', right: '', why_pt: '', hint: 'It was great, thanks!', hint_pt: 'Foi ótimo, obrigado!' };
       else if (props.paragraphs) out = { title: 'A Day at the Beach', title_pt: 'Um dia na praia', paragraphs: ['We went to the beach on Sunday.', 'The water was warm and blue.'], questions: [{ q: 'When did they go?', options: ['On Sunday', 'On Monday', 'On Friday', 'Never'], answer: 0 }, { q: 'How was the water?', options: ['Warm', 'Cold', 'Dirty', 'Green'], answer: 0 }], vocab: [{ en: 'beach', pt: 'praia' }] };
       else out = { corrected: 'I have a dog.', notes_pt: ['Use "have" com "I".'] };
       return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(out) }] }, finishReason: 'STOP' }] });
@@ -759,10 +764,12 @@ async function cloudTest() {
     if (/documents\/(push|config)\//.test(u.pathname)) return req.method() === 'GET' ? json(404, { error: { status: 'NOT_FOUND' } }) : json(200, {});
     return json(404, {});
   };
-  const pub = {}, aiCalls = [], deleted = [];
+  const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 };
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
-    await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p' };" }));
+    await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p', appId: 'app1' }; export const APP_CHECK = { provider: 'v3', siteKey: 'sk' };" }));
+    // reCAPTCHA falso: devolve sempre o mesmo token (o App Check de verdade troca esse token no Firebase).
+    await ctx.route(/google\.com\/recaptcha\/api\.js/, r => r.fulfill({ contentType: 'text/javascript', body: "window.grecaptcha = { ready: cb => cb(), execute: async (k, o) => k === 'sk' && o.action ? 'rc-token' : 'bad' };" }));
     await ctx.route(/googleapis\.com/, fake);
     const page = await ctx.newPage();
     page.setDefaultTimeout(10000);
@@ -801,14 +808,46 @@ async function cloudTest() {
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: conversa com IA, correção e texto sob medida', async () => {
-    await go(a, '#/ai');
+    await go(a, '#/practice/conversa');
+    await a.click('a[href="#/ai/talk"]');
+    await a.setViewportSize({ width: 390, height: 844 });
+    await a.waitForSelector('[data-sc="travel"]');
+    await a.screenshot({ path: path.join(OUT, 'ai-setup.png'), fullPage: true });
+    await a.click('[data-sc="travel"]');
     await a.click('[data-start]');
     await a.waitForSelector('.chat-b.ai:not(.typing)');
+    expect(/Viagem/.test(await a.locator('.chat-head').textContent()), 'cabeçalho da conversa sem o tema');
+    await a.click('[data-hint]');
+    await a.waitForSelector('.chat-hint');
     await a.fill('#msg', 'I has a dog');
     await a.click('[data-send]');
     await a.waitForSelector('.chat-fix');
     expect(/I have a dog/.test(await a.locator('.chat-fix').textContent()), 'correção não apareceu');
-    await a.click('[data-m="text"]');
+    await a.click('[data-hint]');
+    await a.waitForTimeout(300);
+    await a.screenshot({ path: path.join(OUT, 'ai-chat.png') });
+    await a.setViewportSize({ width: 1280, height: 800 });
+    // Sair da tela e voltar não perde a conversa
+    await go(a, '#/home');
+    await go(a, '#/ai/talk');
+    await a.waitForSelector('.chat-fix');
+    expect(await a.locator('.chat-b.me').count() === 1, 'conversa não foi mantida ao voltar');
+    // Erro da IA aparece na conversa com "Tentar de novo"
+    aiFail.n = 1;
+    await a.fill('#msg', 'It is called Rex');
+    await a.click('[data-send]');
+    await a.waitForSelector('.chat-err [data-retry]');
+    await a.click('[data-retry]');
+    await a.waitForFunction(() => document.querySelectorAll('.chat-b.ai:not(.typing)').length === 3);
+    // o 503 foi provocado de propósito pelo teste
+    for (let i = errsA.length - 1; i >= 0; i--) if (/status of 503/.test(errsA[i])) errsA.splice(i, 1);
+    await a.click('[data-end]');
+    await a.waitForSelector('text=Conversa concluída');
+    await go(a, '#/ai/fix');
+    await a.fill('#fx', 'I has a dog');
+    await a.click('[data-fix]');
+    await a.waitForSelector('#fxout .card');
+    await go(a, '#/ai/text');
     await a.click('[data-gen]');
     await a.waitForSelector('#atx p');
     for (const q of await a.locator('[data-q]').all()) await q.locator('.opt[data-o="0"]').click();

@@ -1,6 +1,45 @@
 // IA na nuvem (Gemini) pelo Firebase AI Logic: grátis no plano Spark, funciona em qualquer
 // aparelho e não expõe nenhuma chave secreta (usa a chave pública do app do Firebase).
-import { FIREBASE } from '../config.js';
+import * as CFG from '../config.js';
+const FIREBASE = CFG.FIREBASE;
+const APP_CHECK = CFG.APP_CHECK || {};
+
+// ---------- App Check ----------
+// Com o App Check ligado na Firebase AI Logic, cada pedido precisa de um token que prova que veio
+// deste app. O token vem do reCAPTCHA (invisível) trocado no Firebase e vale cerca de 1 hora.
+let acToken = null, acExp = 0, acLoading = null;
+const acOn = () => !!(APP_CHECK && APP_CHECK.siteKey && FIREBASE.appId);
+function loadRecaptcha() {
+  if (acLoading) return acLoading;
+  const ent = APP_CHECK.provider === 'enterprise';
+  acLoading = new Promise((ok, bad) => {
+    const g = () => ent ? window.grecaptcha && window.grecaptcha.enterprise : window.grecaptcha;
+    if (g() && g().execute) return g().ready(() => ok(g()));
+    const sc = document.createElement('script');
+    sc.src = `https://www.google.com/recaptcha/${ent ? 'enterprise.js' : 'api.js'}?render=${encodeURIComponent(APP_CHECK.siteKey)}`;
+    sc.async = true;
+    sc.onload = () => { const x = g(); if (x && x.ready) x.ready(() => ok(x)); else bad(new Error('recaptcha')); };
+    sc.onerror = () => { acLoading = null; bad(new Error('recaptcha')); };
+    document.head.appendChild(sc);
+  });
+  return acLoading;
+}
+async function appCheckToken(force = false) {
+  if (!acOn()) return null;
+  if (!force && acToken && Date.now() < acExp) return acToken;
+  const ent = APP_CHECK.provider === 'enterprise';
+  let rc;
+  try { rc = await (await loadRecaptcha()).execute(APP_CHECK.siteKey, { action: 'fire_app_check' }); } catch { throw new AIError('offline'); }
+  const r = await fetch(`https://content-firebaseappcheck.googleapis.com/v1/projects/${FIREBASE.projectId}/apps/${FIREBASE.appId}:${ent ? 'exchangeRecaptchaEnterpriseToken' : 'exchangeRecaptchaV3Token'}?key=${FIREBASE.apiKey}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ent ? { recaptchaEnterpriseToken: rc } : { recaptchaV3Token: rc })
+  }).catch(() => { throw new AIError('offline'); });
+  if (!r.ok) throw new AIError('blocked', r.status, await r.text().catch(() => ''));
+  const j = await r.json();
+  acToken = j.token;
+  acExp = Date.now() + Math.max(60, (parseInt(j.ttl, 10) || 3600) - 300) * 1000;
+  return acToken;
+}
 
 // Os apelidos "-latest" acompanham sempre a versão mais nova disponível no plano gratuito.
 // Ordem: o mais rápido primeiro; se a cota de um acabar ou ele sair do ar, tenta o próximo.
@@ -8,13 +47,14 @@ const MODELS = ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-fla
 const THINK = { 'gemini-flash-latest': { thinkingLevel: 'low' } };
 let model = null;
 
+export const appCheckOn = () => !!(APP_CHECK.siteKey && FIREBASE.appId);
 export const cloudAIPossible = () => !!(FIREBASE.apiKey && FIREBASE.projectId);
 
 export class AIError extends Error {
   constructor(kind, status = 0, detail = '') {
     const MSG = {
       disabled: 'A IA ainda não foi ativada neste app.',
-      blocked: 'O acesso à IA foi bloqueado pela proteção do Firebase (App Check).',
+      blocked: 'A IA está temporariamente indisponível (verificação de segurança do app). Tente de novo mais tarde.',
       quota: 'Muita gente usando a IA agora. Espere um minuto e tente de novo.',
       offline: 'Sem internet. Conecte-se para conversar com a IA.',
       safety: 'A IA não respondeu a esta mensagem. Tente dizer de outro jeito.',
@@ -39,8 +79,9 @@ export async function gemini({ system = '', messages, schema = null, temperature
   if (!cloudAIPossible()) throw new AIError('disabled');
   const contents = messages.filter(m => m && m.content).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content).slice(0, 6000) }] }));
   const order = model ? [model, ...MODELS.filter(x => x !== model)] : MODELS;
-  let last = null;
-  for (const m of order) {
+  let last = null, ac = await appCheckToken(), retried = false;
+  for (let i = 0; i < order.length; i++) {
+    const m = order[i];
     const generationConfig = { temperature, maxOutputTokens: maxTokens };
     if (THINK[m]) generationConfig.thinkingConfig = THINK[m];
     if (schema) { generationConfig.responseMimeType = 'application/json'; generationConfig.responseSchema = schema; }
@@ -50,7 +91,7 @@ export async function gemini({ system = '', messages, schema = null, temperature
     try {
       r = await fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${FIREBASE.projectId}/models/${m}:generateContent`, {
         method: 'POST', signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': FIREBASE.apiKey },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': FIREBASE.apiKey, ...(ac ? { 'X-Firebase-AppCheck': ac } : {}) },
         body: JSON.stringify(body)
       });
     } catch (e) {
@@ -68,6 +109,8 @@ export async function gemini({ system = '', messages, schema = null, temperature
     }
     const detail = await r.text().catch(() => '');
     const kind = classify(r.status, detail);
+    // Token vencido ou recusado: pega um novo e tenta de novo uma vez.
+    if (kind === 'blocked' && acOn() && !retried) { retried = true; ac = await appCheckToken(true); i--; continue; }
     last = new AIError(kind === 'model' ? 'server' : kind, r.status, detail);
     if (kind === 'model' || kind === 'quota') continue;
     throw last;
@@ -85,9 +128,11 @@ export const S = {
       has_mistake: { type: 'BOOLEAN' },
       wrong: { type: 'STRING', description: 'The learner sentence with the mistake (empty if none).' },
       right: { type: 'STRING', description: 'The corrected sentence (empty if none).' },
-      why_pt: { type: 'STRING', description: 'Very short explanation in Portuguese (empty if none).' }
+      why_pt: { type: 'STRING', description: 'Very short explanation in Portuguese (empty if none).' },
+      hint: { type: 'STRING', description: 'A short example answer the learner could give to your question (English, at their level).' },
+      hint_pt: { type: 'STRING', description: 'Portuguese (Brazil) translation of hint.' }
     },
-    required: ['reply', 'reply_pt', 'has_mistake', 'wrong', 'right', 'why_pt']
+    required: ['reply', 'reply_pt', 'has_mistake', 'wrong', 'right', 'why_pt', 'hint', 'hint_pt']
   },
   fix: {
     type: 'OBJECT',

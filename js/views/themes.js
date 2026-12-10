@@ -1,4 +1,5 @@
 // Vocabulário por tema: pacotes de frases ligados aos interesses de cada pessoa.
+import { backTo } from './practice.js';
 import { app } from '../state.js';
 import { extra, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
@@ -21,7 +22,7 @@ export async function render(el) {
   const s = app.s, packs = await extra('packs');
   const order = [...s.profile.interests, ...INTERESTS.map(i => i[0]).filter(k => !s.profile.interests.includes(k))];
   const groups = order.map(k => [k, packs.filter(p => themeOf(p) === k)]).filter(([, a]) => a.length);
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
+  el.innerHTML = `${backTo('vocabulario')}
     <div class="page-head"><h1>Vocabulário por tema</h1><p>Frases reais do assunto de que você gosta. Os seus interesses aparecem primeiro (dá para mudar em Configurações).</p></div>
     ${groups.map(([k, ps]) => {
       const meta = INTERESTS.find(i => i[0] === k);

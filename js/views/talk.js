@@ -1,4 +1,5 @@
 // Conversas simuladas por voz, com caminhos diferentes conforme a resposta.
+import { backTo } from './practice.js';
 import { app, save, today, addXP, answer, addTime, bump, grade, achievements, activity } from '../state.js';
 import { extra, currentLevel } from '../content.js';
 import { bestOption } from '../core/scoring.js';
@@ -23,7 +24,7 @@ export async function render(el, [id]) {
 function list(el, dialogs) {
   const s = app.s, cur = currentLevel(s);
   const byLv = LEVELS.map(L => [L, dialogs.filter(d => d.level === L)]).filter(([, a]) => a.length);
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
+  el.innerHTML = `${backTo('conversa')}
     <div class="page-head"><h1>Diálogos guiados</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>
     ${byLv.map(([L, ds]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ds.map(d => {
       const done = s.done.talks[d.id];
@@ -36,7 +37,7 @@ function chat(el, d) {
   let key = d.start, fails = 0, busy = false, handle = null, t0 = Date.now(), turns = 0, said = [];
   let showPt = LEVELS.indexOf(d.level) <= 1;
   const canSpeak = voice.understands && (s.ui.micOffUntil || 0) < Date.now();
-  el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Conversas</a>
+  el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Diálogos guiados</a>
     <div class="row between" style="margin-bottom:10px"><h1 style="font-size:22px">${esc(d.title)}</h1><button class="chip ${showPt ? 'on' : ''}" type="button" data-pt>PT</button></div>
     <div class="scene">${esc(d.scene)}</div>
     <div class="chat" id="chat" style="margin-top:14px"></div>

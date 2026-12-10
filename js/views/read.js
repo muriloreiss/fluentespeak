@@ -1,4 +1,5 @@
 // Leitura: textos por nível, tradução ao tocar na palavra, áudio e perguntas.
+import { backTo } from './practice.js';
 import { app, save, today, addXP, answer, addTime, bump, grade, achievements, activity } from '../state.js';
 import { extra, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
@@ -19,8 +20,8 @@ export async function render(el, [id]) {
 
 function list(el, texts) {
   const s = app.s, cur = currentLevel(s);
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Leitura</h1><p>Toque em qualquer palavra para ver a tradução. Seu nível: ${cur}.</p></div>
+  el.innerHTML = `${backTo('leitura')}
+    <div class="page-head"><h1>Textos para ler</h1><p>Toque em qualquer palavra para ver a tradução. Seu nível: ${cur}.</p></div>
     ${LEVELS.map(L => [L, texts.filter(t => t.level === L)]).filter(([, a]) => a.length).map(([L, ts]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ts.map(t => {
       const done = s.done.reads[t.id];
       const n = t.paras.reduce((a, p) => a + p.length, 0);
@@ -33,7 +34,7 @@ function reader(el, r) {
   let showPt = false, playing = false, rate = s.settings.rate || 1;
   const touched = new Set();
   const all = r.paras.flat();
-  el.innerHTML = `<a class="back" href="#/read">${icon('left', 'sm')} Leitura</a>
+  el.innerHTML = `<a class="back" href="#/read">${icon('left', 'sm')} Textos para ler</a>
     <div class="row between wrap" style="gap:8px;margin-bottom:14px"><div><span class="chip">${r.level}</span><h1 style="margin-top:8px">${esc(r.title)}</h1></div></div>
     <div class="row wrap" style="margin-bottom:16px;gap:8px">
       <button class="btn sm primary" type="button" data-play>${icon('play', 'sm')} Ouvir o texto</button>

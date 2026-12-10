@@ -1,5 +1,6 @@
 // Aprender com o que eu gosto: vídeo do YouTube + letra/transcrição (colada pela pessoa ou buscada
 // automaticamente), com cada linha sincronizada ao momento em que ela é cantada ou falada.
+import { backTo } from './practice.js';
 import { app, save, today, addXP, addTime, answer, grade, bump, achievements, activity, speakScore } from '../state.js';
 import { loadDict, loadFreq, userItems } from '../content.js';
 import { esc, uid } from '../core/util.js';
@@ -72,7 +73,7 @@ export async function render(el, [id, step]) {
 
 function list(el) {
   const ps = app.s.yt.slice().reverse();
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
+  el.innerHTML = `${backTo('escuta')}
     <div class="page-head"><h1>Música e vídeos</h1><p>Cole o link de uma música, série ou vídeo do YouTube. Para músicas, o app busca a letra e sincroniza cada linha com o vídeo automaticamente.</p></div>
     <a class="btn primary lg block" href="#/yt/new">${icon('plus', 'sm')} Novo vídeo</a>
     ${ps.length ? `<div class="sec-title"><h2>Seus vídeos</h2></div><div class="list">${ps.map(p => `<a class="li click" href="#/yt/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon(p.done ? 'check' : 'play')}</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${p.lines.length} linhas · ${p.lines.some(l => l.t != null) ? 'sincronizado' : 'sem sincronizar'}${p.lines.some(l => l.pt) ? ' · com tradução' : ''}</div></div>${icon('right')}</a>`).join('')}</div>` : '<div class="card" style="margin-top:16px"><p class="muted">Dica: para músicas, basta colar o link. Para séries e outros vídeos, cole também a legenda em inglês. Se tiver a tradução, cole também: o app alinha linha por linha.</p></div>'}`;

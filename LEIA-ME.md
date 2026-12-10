@@ -97,7 +97,8 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
 - **Corrigir texto**: cole um texto em inglês e receba a versão corrigida com explicações em português.
 - **Ranking de amigos** (Progresso → Ranking): ranking semanal de XP com amigos adicionados por código.
 - **Metas da semana** (Progresso → Metas): 3 metas por semana com recompensa de XP, além das metas do dia.
-- **Todas as funções** (lupa no topo de qualquer tela): lista completa do app com busca; cada item abre direto a tela ou a configuração.
+- **Praticar por área**: seis áreas, cada uma só com os treinos da sua habilidade (Conversação, Pronúncia, Escuta, Leitura, Escrita e Vocabulário). O Início mostra só o estudo do dia.
+- **Conversa com IA**: escolha a situação ou um assunto seu, fale ou escreva; a IA corrige com "Mais natural", mostra tradução e sugestão de resposta, e a conversa continua se você sair da tela.
 - **Prova de nível** (Progresso → Prova de nível): prova adaptativa de 10 minutos (gramática, vocabulário, leitura e escuta) com resultado de A1 a C2 e gráfico de evolução. Recomendada a cada 30 dias.
 - **Lembrete diário** (Configurações → Lembrete diário): cria um alarme diário no calendário do celular ou do PC; no Android e no computador também dá para ligar os avisos do app.
 - **Mais conteúdo B2–C2**: 16 pacotes novos de frases (B2 e C1, em todos os temas), leituras e escutas C1/C2.

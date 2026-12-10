@@ -1,4 +1,5 @@
 // Escuta: ditado, compreensão com vozes diferentes, treino de velocidade e sotaques.
+import { backTo } from './practice.js';
 import { app, save, today, addXP, answer, addTime, bump, achievements, activity } from '../state.js';
 import { C, extra, ensureItems, loadModule, nextStep, currentLevel } from '../content.js';
 import { LEVELS } from '../core/stats.js';
@@ -26,8 +27,8 @@ const accentChips = cur => {
 
 async function hub(el) {
   const s = app.s, all = await extra('listening'), cur = currentLevel(s);
-  el.innerHTML = `<a class="back" href="#/practice">${icon('left', 'sm')} Praticar</a>
-    <div class="page-head"><h1>Escuta</h1><p>Do inglês lento ao nativo rápido, com sotaques diferentes.</p></div>
+  el.innerHTML = `${backTo('escuta')}
+    <div class="page-head"><h1>Treinos de escuta</h1><p>Do inglês lento ao nativo rápido, com sotaques diferentes.</p></div>
     <div class="grid2 md3">
       <button class="tile" type="button" data-act="dict"><span class="t-ic c5">${icon('pen')}</span><b>Ditado</b><span>Ouça e escreva o que entendeu</span></button>
       <button class="tile" type="button" data-act="speed"><span class="t-ic c8">${icon('zap')}</span><b>Velocidade</b><span>Entenda o inglês rápido</span></button>
@@ -51,7 +52,7 @@ function passage(el, p) {
   const s = app.s, t0 = Date.now();
   let accent = s.settings.accent, playing = false, showText = false, qi = 0, score = 0;
   const speakers = [...new Set(p.lines.map(l => l.s))];
-  el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Escuta</a>
+  el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Treinos de escuta</a>
     <span class="chip">${p.level}</span><h1 style="margin:8px 0 4px">${esc(p.title)}</h1><p class="muted">${esc(p.ctx)}</p>
     <div class="card stack" style="margin-top:14px">
       <p class="small muted">Ouça primeiro sem ler. Depois responda. Se precisar, ouça devagar ou veja o texto.</p>
@@ -121,12 +122,12 @@ async function speed(el) {
   const draw = () => {
     if (i >= rounds.length) {
       addXP(10 + score * 3); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
-      el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Escuta</a><div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('zap')}</div><h2>${score} de ${rounds.length}</h2><p class="muted">Velocidade final: ${rateFor(rounds.length - 1).toFixed(2)}× · +${10 + score * 3} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/listen">Voltar</a></div></div>`;
+      el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Treinos de escuta</a><div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('zap')}</div><h2>${score} de ${rounds.length}</h2><p class="muted">Velocidade final: ${rateFor(rounds.length - 1).toFixed(2)}× · +${10 + score * 3} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/listen">Voltar</a></div></div>`;
       return;
     }
     const it = rounds[i];
     const opts = shuffle([it, ...sample(pool.filter(x => x !== it), 2)]);
-    el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Escuta</a>
+    el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Treinos de escuta</a>
       <div class="game-top">${bar(i / rounds.length)}<span class="chip">${rateFor(i).toFixed(2)}×</span></div>
       <div class="ex-q">O que foi dito, na velocidade nativa?</div>
       <div class="listen-hero"><button class="say-btn" type="button" data-hear aria-label="Ouvir de novo">${icon('vol')}</button></div>
