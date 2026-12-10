@@ -41,7 +41,7 @@ const TABS = [
   { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
   { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
 ];
-const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress', legal: 'settings', placement: 'settings' };
+const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: '', exam: 'progress', legal: 'settings', placement: 'settings' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -65,7 +65,9 @@ export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
+  const onFr = /^#\/friends/.test(location.hash), nFr = (s.social && s.social.friends || []).length;
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
+    <a class="stat friends${onFr ? ' on' : ''}" href="#/friends"${onFr ? ' aria-current="page"' : ''} aria-label="Amigos${nFr ? `: ${nFr} ${nFr === 1 ? 'amigo' : 'amigos'}` : ''}. Ver ranking da semana" title="Amigos">${icon('users')}<span class="lbl">Amigos</span>${nFr ? `<span class="n">${nFr}</span>` : ''}</a>
     <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
 }

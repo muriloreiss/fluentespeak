@@ -7,7 +7,7 @@ import { avatar } from '../ui/panels.js';
 import { streakNow, levelInfo } from '../core/gamify.js';
 import { weekId, weekXP, daysLeft, newCode, cleanCode } from '../core/social.js';
 import { cloudUser, myUid, fsGet, fsSet, fsCreate, fsDelete, fsGetMany } from '../cloud.js';
-import { go } from '../app.js';
+import { go, refreshTop } from '../app.js';
 
 const shareUrl = code => `${location.origin}${location.pathname}#/friends/add/${code}`;
 
@@ -60,13 +60,14 @@ export async function render(el, [sub, arg]) {
   const s = app.s, d = today();
   const user = cloudUser();
   if (!user) {
-    el.innerHTML = `<a class="back" href="#/progress">${icon('left', 'sm')} Progresso</a><div class="page-head"><h1>Ranking de amigos</h1><p>Entre na sua conta para competir com amigos.</p></div>`;
+    el.innerHTML = `<div class="page-head"><h1>Amigos</h1><p>Adicione amigos e veja quem estuda mais na semana.</p></div>
+      <div class="empty stack" style="align-items:center"><div class="big-ic">${icon('users')}</div><p class="muted">Os amigos e o ranking precisam de uma conta conectada. Entre na sua conta para usar.</p></div>`;
     return;
   }
   if (sub === 'add' && arg) { s.ui.pendingFriend = cleanCode(arg); save(); }
   const left = daysLeft(d);
-  el.innerHTML = `<a class="back" href="#/progress">${icon('left', 'sm')} Progresso</a>
-    <div class="page-head"><h1>Ranking de amigos</h1><p>Quem ganha mais XP na semana entre você e seus amigos. A semana termina no domingo (${left === 1 ? 'último dia' : `faltam ${left} dias`}).</p></div>
+  el.innerHTML = `
+    <div class="page-head"><h1>Amigos</h1><p>Quem ganha mais XP na semana entre você e seus amigos. A semana termina no domingo (${left === 1 ? 'último dia' : `faltam ${left} dias`}).</p></div>
     <div class="sec-title"><h2>Ranking da semana</h2><a class="link small" href="#/progress/metas">Metas da semana</a></div>
     <div id="rank">${s.social.on ? '<div class="card"><p class="small muted">Carregando o ranking…</p></div>' : `<div class="card stack"><p>Participe do ranking para ver quem estuda mais na semana. Seus amigos verão seu <b>nome</b>, sua <b>foto</b>, seu <b>nível de XP</b>, sua <b>sequência</b> e o <b>XP da semana</b>.</p><button class="btn primary" type="button" data-join>${icon('users', 'sm')} Participar do ranking</button></div>`}</div>
     <div id="me"></div>`;
@@ -101,7 +102,7 @@ export async function render(el, [sub, arg]) {
     if (!owner || !owner.uid) return toast('Não encontrei ninguém com esse código.', { kind: 'bad' });
     if (s.social.friends.includes(owner.uid)) return silent ? null : toast('Vocês já são amigos no app.');
     s.social.friends.push(owner.uid);
-    save(true); achievements();
+    save(true); achievements(); refreshTop();
     toast('Amigo adicionado!', { kind: 'ok' });
   }
   el.addEventListener('click', async e => {
@@ -118,7 +119,7 @@ export async function render(el, [sub, arg]) {
     const rm = t.closest('[data-rm]');
     if (rm) {
       if (!(await confirmBox('Remover amigo?', 'Essa pessoa sai do seu ranking. Você pode adicionar de novo pelo código.', 'Remover'))) return;
-      s.social.friends = s.social.friends.filter(x => x !== rm.dataset.rm); save(true); return draw();
+      s.social.friends = s.social.friends.filter(x => x !== rm.dataset.rm); save(true); refreshTop(); return draw();
     }
     if (t.closest('[data-leave]')) {
       if (!(await confirmBox('Sair do ranking?', 'Seu perfil deixa de aparecer para os seus amigos. Suas metas e seu XP continuam valendo.', 'Sair'))) return;

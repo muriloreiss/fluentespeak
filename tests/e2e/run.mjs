@@ -857,7 +857,9 @@ async function cloudTest() {
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: ranking de amigos por código', async () => {
-    await go(a, '#/friends');
+    await go(a, '#/home');
+    await a.click('#top .stat.friends');
+    await a.waitForFunction(() => location.hash === '#/friends' && document.querySelector('#top .stat.friends.on'));
     await a.click('[data-join]');
     await a.waitForSelector('.code-big');
     const code = (await a.locator('.code-big').textContent()).trim();
@@ -871,6 +873,7 @@ async function cloudTest() {
     await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 2);
     expect(/Bia/.test(await a.locator('.rank .li').first().textContent()), 'amiga com mais XP deveria liderar');
     expect((await state(a)).social.friends.includes('u9'), 'amigo não salvo');
+    expect(/1/.test(await a.locator('#top .stat.friends .n').textContent()), 'contador de amigos no topo não atualizou');
     expect(!errsA.length, errsA.join(' || '));
   });
   const b = await open(), errsB = watch(b, 'conta-B');
