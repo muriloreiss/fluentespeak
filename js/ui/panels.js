@@ -4,7 +4,9 @@ import { icon } from './icons.js';
 import { modal, ring, bar } from './dom.js';
 import { streakNow, levelInfo, STREAK_MIN_XP, MAX_FREEZES, XP } from '../core/gamify.js';
 
-const WEEK = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+const WEEK = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dateOf = d => new Date(d * 86400000);
 const MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
 const weekday = d => new Date(d * 86400000).getUTCDay();
 
@@ -22,7 +24,8 @@ function calendar(s, today) {
   for (let d = start; d <= today + (6 - weekday(today)); d++) {
     const xp = s.xp.days[d] || 0;
     const cls = d > today ? 'future' : xp >= STREAK_MIN_XP ? 'lit' : xp > 0 ? 'some' : '';
-    cells.push(`<span class="cal-d ${cls}${d === today ? ' today' : ''}" title="${xp ? xp + ' XP' : 'sem estudo'}">${d === today ? icon('flame', 'sm') : ''}</span>`);
+    const dt = dateOf(d), label = `${WEEK[dt.getUTCDay()]}, ${dt.getUTCDate()} de ${MONTHS[dt.getUTCMonth()]}`;
+    cells.push(`<span class="cal-d ${cls}${d === today ? ' today' : ''}" title="${label}: ${xp ? xp + ' XP' : 'sem estudo'}"><b>${dt.getUTCDate()}</b>${d === today ? '<small>hoje</small>' : ''}</span>`);
   }
   return `<div class="cal"><div class="cal-h">${WEEK.map(w => `<span>${w}</span>`).join('')}</div><div class="cal-g">${cells.join('')}</div></div>`;
 }

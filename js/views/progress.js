@@ -86,7 +86,7 @@ function drawGoals(box, s, d, limit) {
   const cal = [];
   for (let x = start; x <= d + (6 - new Date(d * 86400000).getUTCDay()); x++) {
     const n = log[x] ? Math.min(3, log[x].done.length) : 0;
-    cal.push(`<span class="${x > d ? 'future' : n ? 'g' + n : ''}${x === d ? ' today' : ''}" title="${dayLabel(x, d)}: ${n} de 3"></span>`);
+    cal.push(`<span class="${x > d ? 'future' : n ? 'g' + n : ''}${x === d ? ' today' : ''}" title="${dayLabel(x, d)}: ${n} de 3">${new Date(x * 86400000).getUTCDate()}</span>`);
   }
   const list = days.slice(0, limit).map(x => {
     const g = log[x];
@@ -102,7 +102,7 @@ function drawGoals(box, s, d, limit) {
       <div class="stat-card"><small>Dias com todas</small><div class="big-num">${allDays}</div></div>
       <div class="stat-card"><small>Dias seguidos com todas</small><div class="big-num">${run}</div></div>
     </div>
-    <div class="card" style="margin-top:12px"><div class="cal"><div class="cal-h">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(w => `<span>${w}</span>`).join('')}</div><div class="goal-cal">${cal.join('')}</div></div><p class="tiny muted center" style="margin-top:8px">Quanto mais verde, mais metas cumpridas no dia.</p></div>
+    <div class="card" style="margin-top:12px"><div class="cal"><div class="cal-h">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(w => `<span>${w}</span>`).join('')}</div><div class="goal-cal">${cal.join('')}</div></div><p class="tiny muted center" style="margin-top:8px">Quanto mais verde, mais metas cumpridas no dia.</p></div>
     <div class="goal-days" style="margin-top:12px">${list || '<div class="card"><p class="small muted">Suas metas de cada dia vão aparecer aqui.</p></div>'}</div>
     ${days.length > limit ? '<button class="btn block" type="button" data-more style="margin-top:10px">Ver mais dias</button>' : ''}`;
   const more = box.querySelector('[data-more]');
