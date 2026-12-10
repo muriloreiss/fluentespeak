@@ -2,8 +2,10 @@
 // aparelho e não expõe nenhuma chave secreta (usa a chave pública do app do Firebase).
 import { FIREBASE } from '../config.js';
 
-// Do mais capaz para o mais econômico; se a cota de um acabar, tenta o próximo.
-const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+// Os apelidos "-latest" acompanham sempre a versão mais nova disponível no plano gratuito.
+// Ordem: o mais rápido primeiro; se a cota de um acabar ou ele sair do ar, tenta o próximo.
+const MODELS = ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+const THINK = { 'gemini-flash-latest': { thinkingLevel: 'low' } };
 let model = null;
 
 export const cloudAIPossible = () => !!(FIREBASE.apiKey && FIREBASE.projectId);
@@ -28,7 +30,7 @@ function classify(status, text) {
   if (status === 429) return 'quota';
   if (status === 401 || /app.?check/i.test(text)) return 'blocked';
   if (status === 403 && /(has not been used|disabled|not enabled|SERVICE_DISABLED|API_KEY_SERVICE_BLOCKED|PERMISSION_DENIED)/i.test(text)) return 'disabled';
-  if (status === 404 || (status === 400 && /model/i.test(text))) return 'model';
+  if (status === 404 || status === 400) return 'model';
   return 'server';
 }
 
@@ -40,7 +42,7 @@ export async function gemini({ system = '', messages, schema = null, temperature
   let last = null;
   for (const m of order) {
     const generationConfig = { temperature, maxOutputTokens: maxTokens };
-    if (m.startsWith('gemini-2.5')) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    if (THINK[m]) generationConfig.thinkingConfig = THINK[m];
     if (schema) { generationConfig.responseMimeType = 'application/json'; generationConfig.responseSchema = schema; }
     const body = { contents, generationConfig };
     if (system) body.systemInstruction = { parts: [{ text: system }] };
@@ -85,7 +87,7 @@ export const S = {
       right: { type: 'STRING', description: 'The corrected sentence (empty if none).' },
       why_pt: { type: 'STRING', description: 'Very short explanation in Portuguese (empty if none).' }
     },
-    required: ['reply', 'reply_pt', 'has_mistake']
+    required: ['reply', 'reply_pt', 'has_mistake', 'wrong', 'right', 'why_pt']
   },
   fix: {
     type: 'OBJECT',
