@@ -1,4 +1,4 @@
-// Fotografa as telas do app (celular e computador) para revisão visual.
+﻿// Fotografa as telas do app (celular e computador) para revisão visual.
 // Uso: node tests/e2e/shots.mjs <pasta-com-node_modules-do-playwright> [mobile|desktop|both] [rota ...]
 import http from 'node:http';
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ const ROUTES = ONLY.length ? ONLY : ['home', 'path', 'practice', 'progress', 'se
 
 const browser = await chromium.launch();
 for (const kind of MODE === 'both' ? ['mobile', 'desktop'] : [MODE]) {
-  const ctx = await browser.newContext(kind === 'mobile' ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'dark' } : { viewport: { width: 1366, height: 820 }, colorScheme: 'dark' });
+  const ctx = await browser.newContext(kind === 'mobile' ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: process.env.SHOT_DPR ? +process.env.SHOT_DPR : 1, colorScheme: process.env.SHOT_SCHEME || 'dark' } : { viewport: { width: 1366, height: 820 }, colorScheme: process.env.SHOT_SCHEME || 'dark' });
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
@@ -42,10 +42,11 @@ for (const kind of MODE === 'both' ? ['mobile', 'desktop'] : [MODE]) {
   for (const r of ROUTES) {
     await page.evaluate(h => { location.hash = h; }, '#/' + r);
     await page.waitForTimeout(900);
-    await page.screenshot({ path: path.join(OUT, `${kind}-${r.replace(/\//g, '_')}.png`), fullPage: kind === 'mobile' });
+    await page.screenshot({ path: path.join(OUT, `${kind}-${r.replace(/\//g, '_')}.png`), fullPage: kind === 'mobile' && !process.env.SHOT_DPR });
   }
   console.log(kind, 'ok', errs.length ? 'ERROS: ' + errs.join(' | ') : '');
   await ctx.close();
 }
 await browser.close();
 server.close();
+

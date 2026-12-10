@@ -3,7 +3,7 @@ import { app, save, today, replaceState } from '../state.js';
 import { C, userItems } from '../content.js';
 import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
 import { dailyMissions } from '../core/gamify.js';
-import { esc, fmtDay } from '../core/util.js';
+import { esc, fmtDay, nf as nfmt } from '../core/util.js';
 import { icon, glyph, noEmoji, emoName } from '../ui/icons.js';
 import { toast, modal, confirmBox, downloadText } from '../ui/dom.js';
 import { mountSpeak } from '../ui/widgets.js';
@@ -11,7 +11,8 @@ import { availableAccents, say, hasTTS } from '../media/tts.js';
 import { voice } from '../media/voice.js';
 import { localSupported, localReady, loadWhisper } from '../media/whisper.js';
 import { applySettings, refreshTop, logout, cloudPush, sync, go } from '../app.js';
-import { cloudEnabled, cloudUser, sendReset } from '../cloud.js';
+import { cloudEnabled, cloudUser, sendReset, deleteAccount } from '../cloud.js';
+const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '2026.12';
 import { GOALS, INTERESTS } from './onboarding.js';
 import { avatar } from '../ui/panels.js';
 import { calendarFile, googleCalUrl, enableNotify, notifySupport, showTestNotice, NOTIFY_HELP, writeReminderMeta } from '../reminder.js';
@@ -49,38 +50,45 @@ export function render(el) {
   const user = cloudUser();
   const syncTxt = () => sync.state === 'fail' ? 'Não consegui salvar na nuvem agora (sem internet?). Tento de novo sozinho.'
     : sync.last ? `Progresso salvo na nuvem às ${new Date(sync.last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : 'O progresso é salvo na sua conta automaticamente.';
+  const G = title => `<h2 class="set-group-title">${title}</h2>`;
   el.innerHTML = `<div class="page-head"><h1>Configurações</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
-  <div class="stack lg">
-    ${user ? `<section class="card stack"><h3>Conta</h3>
-      <div class="kv"><span>E-mail</span><b class="small" style="word-break:break-all">${esc(user.email)}</b></div>
-      <p class="small muted" id="syncst">${syncTxt()}</p>
-      <div class="row wrap">
-        <button class="btn sm primary" type="button" data-act="syncnow">${icon('refresh', 'sm')} Salvar agora</button>
-        <button class="btn sm" type="button" data-act="newpass">${icon('key', 'sm')} Trocar senha</button>
-        <button class="btn sm danger" type="button" data-act="logout">Sair da conta</button>
-      </div>
-    </section>` : ''}
+  <div class="set-cols">
+    ${G('Você')}
     <section class="card stack" id="perfil"><h3>Perfil</h3>
       <div class="photo-row"><span id="avp">${avatar(s.profile, 'xl')}</span><div class="stack" style="gap:8px;align-items:flex-start">
         <label class="btn sm primary" style="position:relative">${icon('upload', 'sm')} ${s.profile.photo ? 'Trocar foto' : 'Escolher foto'}<input type="file" accept="image/*" data-act="photo" aria-label="Escolher foto de perfil" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
         ${s.profile.photo ? '<button class="btn sm ghost" type="button" data-act="rmphoto">Remover foto</button>' : ''}
         <span class="tiny muted">Da galeria, da câmera ou de uma pasta do computador.</span></div></div>
       <div class="field"><label for="nm">Nome</label><input class="input" id="nm" maxlength="30" value="${esc(s.profile.name)}" placeholder="Seu nome ou apelido"></div>
+    </section>
+    ${user ? `<section class="card stack"><h3>Conta</h3>
+      <div class="kv"><span>E-mail</span><b class="small" style="word-break:break-all">${esc(user.email)}</b></div>
+      <p class="small muted" id="syncst">${syncTxt()}</p>
+      <div class="row wrap">
+        <button class="btn sm primary" type="button" data-act="syncnow">${icon('refresh', 'sm')} Salvar agora</button>
+        <button class="btn sm" type="button" data-act="newpass">${icon('key', 'sm')} Trocar senha</button>
+        <button class="btn sm" type="button" data-act="logout">Sair da conta</button>
+      </div>
+      <button class="btn sm ghost danger-text" type="button" data-act="delaccount" style="align-self:flex-start">${icon('trash', 'sm')} Excluir minha conta</button>
+    </section>` : cloudEnabled() ? `<section class="card stack"><h3>Conta</h3><p class="small muted">Entre ou crie uma conta grátis para salvar o progresso na nuvem, usar em vários aparelhos, conversar com a IA, competir com amigos e receber o lembrete no horário.</p><a class="btn sm primary" href="#/login" style="align-self:flex-start">${icon('user', 'sm')} Entrar ou criar conta</a></section>` : ''}
+    ${G('Estudo')}
+    <section class="card stack"><h3>Meta e interesses</h3>
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
-      <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${t}</button>`).join('')}</div></div>
+      <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, tt]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${tt}</button>`).join('')}</div></div>
+      <div class="kv" style="border:0;padding-bottom:0"><span>Nível do teste<div class="tiny muted">${esc(s.profile.placed || 'iniciante (A1)')}</div></span><a class="btn sm" href="#/placement">Refazer o teste</a></div>
     </section>
     <section class="card stack" id="lembrete"><h3>Lembrete diário</h3>
       <div class="kv" style="border:0;padding-bottom:0"><span>Horário do lembrete</span><input class="input" type="time" id="rtime" value="${esc(st.remind)}" style="width:auto;min-height:40px;font-size:16px"></div>
-      <p class="small muted">Crie um alarme diário no calendário do seu celular ou computador: ele avisa no horário, todos os dias, mesmo com o app fechado.</p>
-      <div class="row wrap"><button class="btn sm primary" type="button" data-act="ics">${icon('calendar', 'sm')} Adicionar ao calendário</button><button class="btn sm" type="button" data-act="gcal">${icon('calendar', 'sm')} Google Agenda</button></div>
-      <div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa se você ainda não estudou no dia. Funciona melhor com o app instalado.</div></span>${sw('notify', st.notify && notifySupport() === 'ok' && Notification.permission === 'granted')}</div>${st.notify ? `<p class="tiny muted" style="margin:4px 0 8px">${cloudUser() ? `Ligado: o aviso chega às ${esc(st.remind)} mesmo com o app fechado, nos dias em que você ainda não estudou.` : 'Para o aviso chegar no horário com o app fechado, entre na sua conta (mais abaixo).'}</p><button class="btn ghost sm" type="button" data-act="testnotify">Enviar aviso de teste</button>` : ''}
+      <div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa se você ainda não estudou no dia. Funciona melhor com o app instalado.</div></span>${sw('notify', st.notify && notifySupport() === 'ok' && Notification.permission === 'granted')}</div>${st.notify ? `<p class="tiny muted" style="margin:0 0 4px">${cloudUser() ? `Ligado: o aviso chega às ${esc(st.remind)} mesmo com o app fechado, nos dias em que você ainda não estudou.` : 'Para o aviso chegar no horário com o app fechado, entre na sua conta.'}</p><button class="btn ghost sm" type="button" data-act="testnotify" style="align-self:flex-start">Enviar aviso de teste</button>` : ''}
+      <p class="small muted">Outra opção: um alarme diário no calendário do celular ou do computador.</p>
+      <div class="row wrap"><button class="btn sm" type="button" data-act="ics">${icon('calendar', 'sm')} Adicionar ao calendário</button><button class="btn sm" type="button" data-act="gcal">${icon('calendar', 'sm')} Google Agenda</button></div>
     </section>
-    <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
+    ${G('Som, voz e aparência')}
     <section class="card"><h3>Som e voz</h3>
       <div class="kv"><span>Efeitos sonoros</span>${sw('sound', st.sound)}</div>
       <div class="kv"><span>Tocar o áudio automaticamente</span>${sw('autoplay', st.autoplay)}</div>
       <div class="kv"><span>Velocidade da voz</span>${seg('rate', st.rate, [[0.8, 'Lenta'], [1, 'Normal'], [1.2, 'Rápida']])}</div>
-      <div class="kv"><span>Sotaque preferido</span>${accents.length ? `<select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="accent">${accents.map(a => `<option value="${a.id}"${a.id === st.accent ? ' selected' : ''}>${a.label}</option>`).join('')}</select>` : '<span class="small muted">Padrão do aparelho</span>'}</div>
+      <div class="kv"><span>Sotaque preferido</span>${accents.length ? `<select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="accent">${accents.map(x => `<option value="${x.id}"${x.id === st.accent ? ' selected' : ''}>${x.label}</option>`).join('')}</select>` : '<span class="small muted">Padrão do aparelho</span>'}</div>
       <div class="kv"><span class="small muted">${hasTTS() ? 'Ouça como fica:' : 'Este navegador não tem voz sintetizada.'}</span>${hasTTS() ? `<button class="btn sm" type="button" data-act="testvoice">${icon('vol', 'sm')} Testar voz</button>` : ''}</div>
     </section>
     <section class="card"><h3>Microfone</h3>
@@ -90,8 +98,10 @@ export function render(el) {
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
     </section>
+    <section class="card"><h3>Aparência</h3><div class="kv" style="border:0"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
+    ${G('Dados')}
     <section class="card stack"><h3>Backup e transferência</h3>
-      <p class="small muted">Último backup: ${s.ui.lastBackup != null ? fmtDay(s.ui.lastBackup) : 'nunca'}. Para passar o progresso do computador para o celular (ou o contrário), baixe ou compartilhe o arquivo de backup e abra em “Restaurar” no outro aparelho.</p>
+      <p class="small muted">Último backup: ${s.ui.lastBackup != null ? fmtDay(s.ui.lastBackup) : 'nunca'}. Para passar o progresso para outro aparelho sem conta, baixe ou compartilhe o arquivo de backup e abra em “Restaurar” no outro aparelho.</p>
       <div class="row wrap">
         <button class="btn sm primary" type="button" data-act="export">${icon('download', 'sm')} Baixar backup</button>
         ${navigator.canShare ? `<button class="btn sm" type="button" data-act="share">${icon('share', 'sm')} Compartilhar</button>` : ''}
@@ -103,10 +113,12 @@ export function render(el) {
         ${pre ? `<button class="btn sm ghost" type="button" data-act="undo">${icon('refresh', 'sm')} Desfazer última restauração</button>` : ''}
       </div>
     </section>
+    <section class="card"><h3>Apagar progresso</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
+    ${G('Sobre o app')}
     <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
-    <section class="card"><h3>Nivelamento</h3><p class="small muted" style="margin-bottom:10px">Nível do teste: ${s.profile.placed || 'iniciante (A1)'}.</p><a class="btn sm" href="#/placement">Refazer o teste</a></section>
-    <section class="card"><h3>Dados</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
-    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente Speak · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na jornada` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
+    <section class="card stack"><h3>Sobre</h3><p class="small muted">Fluente Speak ${C.course ? `· ${C.course.stats.lessons} lições e ${nfmt(C.course.stats.items)} frases na jornada` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. O progresso fica no aparelho e, se você entrar, na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p>
+      <div class="row wrap"><a class="btn sm ghost" href="#/legal/privacidade">${icon('shield', 'sm')} Privacidade</a><a class="btn sm ghost" href="#/legal/termos">${icon('book', 'sm')} Termos de uso</a></div>
+      <p class="tiny muted">Versão ${esc(APP_VERSION)}</p></section>
   </div>`;
 
   const commit = () => { save(); applySettings(); refreshTop(); };
@@ -142,6 +154,17 @@ export function render(el) {
       if (!(await confirmBox('Sair da conta?', 'Seu progresso fica salvo na conta. Para continuar, é só entrar de novo com seu e-mail e senha.', 'Sair'))) return;
       a.disabled = true;
       await logout();
+    }
+    if (act === 'delaccount' && user) {
+      let pw = '';
+      const ok = await modal({ title: 'Excluir sua conta?', body: `<p class="small">Isso apaga para sempre sua conta (${esc(user.email)}), o progresso salvo na nuvem, seu perfil no ranking e os avisos. Não dá para desfazer. O progresso continua só neste aparelho até você apagá-lo.</p><div class="field" style="margin-top:12px"><label for="delpw">Digite sua senha para confirmar</label><input class="input" id="delpw" type="password" autocomplete="current-password"></div>`,
+        actions: [{ label: 'Cancelar', value: false }, { label: 'Excluir conta', kind: 'bad', value: true }], onMount: w => { const i = w.querySelector('#delpw'); i.addEventListener('input', e => { pw = e.target.value; }); setTimeout(() => i.focus(), 80); } });
+      if (!ok) return;
+      if (!pw) return toast('Digite sua senha para excluir a conta.', { kind: 'bad' });
+      a.disabled = true;
+      try { await deleteAccount(pw); s.social.on = false; save(); toast('Sua conta foi excluída.', { kind: 'ok', ms: 5000 }); refreshTop(); return go('#/settings'); }
+      catch (err) { a.disabled = false; toast(err.message, { kind: 'bad', ms: 6000 }); }
+      return;
     }
     if (act === 'rmphoto') { s.profile.photo = ''; s.profile.photoAt = Date.now(); save(true); refreshTop(); toast('Foto removida.'); return go('#/settings'); }
     if (act === 'ics') { calendarFile(st.remind); toast('Abra o arquivo baixado e toque em Adicionar para criar o lembrete.', { ms: 5000 }); return; }

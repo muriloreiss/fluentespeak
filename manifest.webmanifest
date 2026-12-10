@@ -1,7 +1,7 @@
 {
   "name": "Fluente Speak",
   "short_name": "Fluente Speak",
-  "description": "Aprenda inglês do básico à fluência, com lições curtas, prática de fala e revisão inteligente.",
+  "description": "Aprenda inglês do básico à fluência com lições curtas, conversa por voz com IA, pronúncia, revisão inteligente e desafios com amigos.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -9,10 +9,102 @@
   "orientation": "any",
   "background_color": "#0b0d12",
   "theme_color": "#0b0d12",
-  "categories": ["education"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Sessão do dia",
+      "short_name": "Sessão",
+      "url": "./#/home",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Conversa com IA",
+      "short_name": "IA",
+      "url": "./#/ai/talk",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Praticar",
+      "short_name": "Praticar",
+      "url": "./#/practice",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "loja/inicio.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Sessão do dia e metas"
+    },
+    {
+      "src": "loja/praticar.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Treinos por habilidade"
+    },
+    {
+      "src": "loja/progresso.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Seu progresso"
+    },
+    {
+      "src": "loja/computador.png",
+      "sizes": "1366x820",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Fluente Speak no computador"
+    }
   ]
 }

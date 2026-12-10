@@ -545,7 +545,8 @@ label.chip { cursor: pointer; }
 .rank .avatar { width: 36px; height: 36px; font-size: 15px; box-shadow: none; }
 .rank .tiny .ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--fire); }
 /* ---------- organização (dez/2026) ---------- */
-a.tile, a.card.click { text-decoration: none; color: inherit; }
+a.tile, a.card.click, a.btn { text-decoration: none; }
+a.tile, a.card.click { color: inherit; }
 .tile .tile-badge { display: inline-block; min-width: 20px; padding: 1px 7px; margin-left: 4px; border-radius: 99px; background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 2px; text-align: center; }
 .pr-group .sec-title { align-items: flex-end; }
 .pr-group .sec-title p { margin-top: 2px; }
@@ -560,6 +561,8 @@ a.tile, a.card.click { text-decoration: none; color: inherit; }
 .legal h2 { font-size: 17px; margin: 20px 0 6px; }
 .legal p, .legal li { color: var(--text2); font-size: 15px; }
 .legal ul { padding-left: 20px; }
+.set-cols { display: flex; flex-direction: column; gap: 14px; }
+.danger-text { color: var(--bad); }
 /* Início: no celular uma coluna na ordem o1..o7; no computador duas colunas. */
 .home-cols { display: flex; flex-direction: column; }
 .home-cols > .col { display: contents; }
@@ -572,7 +575,7 @@ a.tile, a.card.click { text-decoration: none; color: inherit; }
   .home-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
   .home-cols > .col { display: block; }
   .home-cols > .col > .o2 > .sec-title:first-child { margin-top: 0; }
-  .set-cols { columns: 2; column-gap: 18px; }
+  .set-cols { display: block; columns: 2; column-gap: 18px; }
   .set-cols > * { break-inside: avoid; margin-bottom: 18px; display: block; }
   .set-cols > .set-group-title { column-span: all; }
   .prog-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }

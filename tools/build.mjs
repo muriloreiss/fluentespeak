@@ -360,7 +360,7 @@ function walk(dir) {
   }
   return out;
 }
-const assets = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')]
+const assets = ['index.html', 'manifest.webmanifest', 'privacidade.html', 'termos.html', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')]
   .filter(a => fs.existsSync(P(a)) && !a.endsWith('.map'));
 const version = hash(assets.map(a => a + ':' + hash(fs.readFileSync(P(a)).toString('latin1'))).join('|'));
 const tpl = fs.readFileSync(P('tools', 'sw-template.js'), 'utf8');

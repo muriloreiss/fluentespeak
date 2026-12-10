@@ -65,6 +65,16 @@ export async function sendReset(email) {
   await post('sendOobCode', { requestType: 'PASSWORD_RESET', email: email.trim() });
 }
 export function signOut() { keep(null); }
+// Exclui a conta de vez: confirma a senha, apaga os dados na nuvem e depois o cadastro.
+export async function deleteAccount(password) {
+  const u = cloudUser();
+  if (!u) throw new CloudError('TOKEN_EXPIRED');
+  const j = await post('signInWithPassword', { email: u.email, password, returnSecureToken: true });
+  start(j);
+  for (const p of [`profiles/${u.uid}`, `push/${u.uid}`, `users/${u.uid}`]) { try { await fsDelete(p); } catch { /* já não existe */ } }
+  await post('delete', { idToken: j.idToken });
+  keep(null);
+}
 
 async function idToken() {
   if (!session) throw new CloudError('TOKEN_EXPIRED');

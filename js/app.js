@@ -34,13 +34,14 @@ const VIEWS = {
   progress: () => import('./views/progress.js'),
   settings: () => import('./views/settings.js'),
   friends: () => import('./views/friends.js'),
-  exam: () => import('./views/exam.js')
+  exam: () => import('./views/exam.js'),
+  legal: () => import('./views/legal.js')
 };
 const TABS = [
   { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
   { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
 ];
-const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress' };
+const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress', legal: 'settings' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };

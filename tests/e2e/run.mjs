@@ -675,6 +675,11 @@ async function cloudTest() {
       if (us.pw !== body.password) return json(400, { error: { message: 'INVALID_PASSWORD' } });
       return ok(us);
     }
+    if (u.pathname.endsWith('accounts:delete')) {
+      const us = Object.values(users).find(x => 'tok-' + x.uid === body.idToken);
+      if (!us) return json(400, { error: { message: 'INVALID_ID_TOKEN' } });
+      delete users[us.email]; deleted.push(us.uid); return json(200, {});
+    }
     if (u.pathname.endsWith('accounts:sendOobCode')) {
       if (!users[body.email]) return json(400, { error: { message: 'EMAIL_NOT_FOUND' } });
       resets.push(body); return json(200, { email: body.email });
@@ -683,6 +688,7 @@ async function cloudTest() {
     if (m) {
       if (req.headers().authorization !== 'Bearer tok-' + m[1]) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       if (req.method() === 'PATCH') { docs[m[1]] = body.fields; return json(200, { fields: body.fields }); }
+      if (req.method() === 'DELETE') { delete docs[m[1]]; return json(200, {}); }
       return docs[m[1]] ? json(200, { fields: docs[m[1]] }) : json(404, { error: { status: 'NOT_FOUND' } });
     }
     // Perfis públicos e códigos de amigo
@@ -713,9 +719,10 @@ async function cloudTest() {
       else out = { corrected: 'I have a dog.', notes_pt: ['Use "have" com "I".'] };
       return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(out) }] }, finishReason: 'STOP' }] });
     }
+    if (/documents\/(push|config)\//.test(u.pathname)) return req.method() === 'GET' ? json(404, { error: { status: 'NOT_FOUND' } }) : json(200, {});
     return json(404, {});
   };
-  const pub = {}, aiCalls = [];
+  const pub = {}, aiCalls = [], deleted = [];
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
     await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p' };" }));
@@ -824,6 +831,22 @@ async function cloudTest() {
     const left = await b.evaluate(() => localStorage.getItem('fluente2027.state'));
     expect(!left, 'progresso ficou no aparelho depois de sair');
     expect(!errsB.length, errsB.join(' || '));
+  });
+  await step('conta: privacidade, termos e excluir a conta', async () => {
+    await go(a, '#/settings');
+    await a.click('a[href="#/legal/privacidade"]');
+    await a.waitForSelector('.legal h1');
+    expect(/Excluir a conta/.test(await a.locator('.legal').textContent()), 'política sem instrução de exclusão');
+    await go(a, '#/legal/termos');
+    await a.waitForSelector('text=Termos de uso');
+    await go(a, '#/settings');
+    await a.click('[data-act="delaccount"]');
+    await a.fill('#delpw', 'segredo1');
+    await a.locator('.modal-wrap button', { hasText: 'Excluir conta' }).click();
+    await a.waitForFunction(() => !localStorage.getItem('fluente2027.auth'));
+    expect(deleted.includes('u1') && !users['ana@teste.com'], 'cadastro não foi excluído');
+    expect(!docs.u1 && !pub['profiles/u1'], 'dados na nuvem não foram apagados');
+    expect(!errsA.length, errsA.join(' || '));
   });
   await browser.close();
 }

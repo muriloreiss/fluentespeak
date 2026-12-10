@@ -27,7 +27,7 @@ export function render(el, [focus] = []) {
   const unlocked = ACH.filter(a => s.achievements[a.id]).length;
   const TABS = [['resumo', 'Resumo'], ['metas', 'Metas'], ['provas', 'Provas'], ['conquistas', 'Conquistas']];
   const tab = TABS.some(([k]) => k === focus) ? focus : 'resumo';
-  const head = `<div class="page-head row between" style="align-items:flex-end"><div><h1>Progresso</h1><p>Nível ${lv.level} · ${nf(s.xp.total)} XP</p></div><a class="btn sm" href="#/friends">${icon('users', 'sm')} Amigos</a></div>
+  const head = `<div class="page-head"><div class="row between" style="gap:12px"><h1>Progresso</h1><a class="btn sm" href="#/friends">${icon('users', 'sm')} Amigos</a></div><p>Nível ${lv.level} · ${nf(s.xp.total)} XP</p></div>
     <div class="seg ptabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   if (tab === 'resumo') body = `
