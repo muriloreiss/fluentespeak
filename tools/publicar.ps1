@@ -1,11 +1,11 @@
-﻿# Publica o Fluente 2027 de graça no GitHub Pages (endereço HTTPS para usar no celular).
+﻿# Publica o Fluente Speak de graça no GitHub Pages (endereço HTTPS para usar no celular).
 # Na primeira vez, abre o navegador para você entrar na sua conta do GitHub. Depois, só atualiza.
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 trap { Write-Host "Erro: $_" -ForegroundColor Red; Read-Host 'Enter para sair'; exit 1 }
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $tools = Join-Path $env:LOCALAPPDATA 'Fluente2027-tools'
-$repoName = 'fluente-2027'
+$repoName = 'fluentespeak'
 New-Item -ItemType Directory -Force $tools | Out-Null
 Set-Location $root
 
@@ -15,7 +15,7 @@ function Get-Release($repo, $pattern) {
   return ($rel.assets | Where-Object { $_.name -match $pattern } | Select-Object -First 1).browser_download_url
 }
 
-Say "`n=== Fluente 2027: publicar para usar no celular ===`n" 'Green'
+Say "`n=== Fluente Speak: publicar para usar no celular ===`n" 'Green'
 
 # 1) Git
 $git = (Get-Command git -ErrorAction SilentlyContinue).Source
@@ -56,11 +56,11 @@ Say "Conta: $owner"
 # 4) Repositório e envio dos arquivos
 if (-not (Test-Path (Join-Path $root '.git'))) { & $git init -q -b main; & $git config user.name 'Fluente 2027'; & $git config user.email 'fluente2027@localhost' }
 & $git add -A
-& $git commit -q -m 'Atualizacao do Fluente 2027' 2>$null | Out-Null
+& $git commit -q -m 'Atualizacao do Fluente Speak' 2>$null | Out-Null
 & $gh repo view "$owner/$repoName" 2>$null | Out-Null
 if ($LASTEXITCODE -ne 0) {
   Say 'Criando o repositório público (só o app e o conteúdo; o seu progresso NÃO vai junto)...'
-  & $gh repo create $repoName --public --description 'Fluente 2027 - app gratuito para aprender inglês' | Out-Null
+  & $gh repo create $repoName --public --description 'Fluente Speak - app gratuito para aprender inglês' | Out-Null
 }
 $remote = "https://github.com/$owner/$repoName.git"
 & $git remote remove github 2>$null | Out-Null

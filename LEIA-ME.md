@@ -1,6 +1,6 @@
 # Fluente Speak — LEIA-ME
 
-> O app se chama **Fluente Speak** (antes: Fluente 2027). A pasta e os arquivos .bat mantêm o nome antigo; o endereço do site também continua o mesmo.
+> O app se chama **Fluente Speak** (antes: Fluente 2027). A pasta e os arquivos .bat mantêm o nome antigo. O site fica em https://muriloreiss.github.io/fluentespeak/ (o endereço antigo, /fluente-2027/, redireciona para o novo).
 
 App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **para sempre**, **sem login**, **sem assinatura**, **sem internet** (depois da primeira abertura) e **sem precisar do Claude**. Seu progresso fica guardado no próprio aparelho.
 
@@ -52,7 +52,7 @@ O microfone do celular só funciona em sites com **HTTPS**. Por isso o app preci
 1. Crie uma conta grátis em **https://github.com/signup** (se ainda não tiver).
 2. Nesta pasta, clique duas vezes em **Publicar no celular.bat**.
 3. Na janela que abrir, siga as instruções: copie o código de 8 letras, aperte Enter e cole no navegador para autorizar.
-4. No fim aparece o endereço do seu app, algo como `https://SEU-USUARIO.github.io/fluente-2027/` (ele também é copiado automaticamente).
+4. No fim aparece o endereço do seu app, algo como `https://SEU-USUARIO.github.io/fluentespeak/` (ele também é copiado automaticamente).
 5. Abra esse endereço no celular:
    - **iPhone**: abra no **Safari** → botão **Compartilhar** → **Adicionar à Tela de Início**.
    - **Android**: abra no **Chrome** → menu **⋮** → **Instalar app** (ou **Adicionar à tela inicial**).
