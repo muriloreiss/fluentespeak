@@ -6,7 +6,7 @@ import { normalize, checkAnswer, lemmas, lookup, lookupPhrase, findFocus, words,
 import { scoreSpeech, matchScore, bestOption, phoneKey } from '../../js/core/scoring.js';
 import { levelInfo, xpForLevel, creditDay, streakNow, dailyMissions, missionProgress, checkAchievements, ACH } from '../../js/core/gamify.js';
 import { lessonQueue, planSession, dueList, pickType, reviewSpec, canDo } from '../../js/core/session.js';
-import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fromCode, mergeStates } from '../../js/core/store.js';
+import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fromCode, mergeStates, isBlank, studyAmount } from '../../js/core/store.js';
 import { coverage, cumCoverage, projection, skillLevel, pathHours, avgMinutes } from '../../js/core/stats.js';
 import { checkWriting, usedPhrases, wordCount } from '../../js/core/writecheck.js';
 import { dayNum, rng, shuffle, hash, esc, md } from '../../js/core/util.js';
@@ -281,6 +281,27 @@ test('Progresso de dois aparelhos é juntado sem perder nada', () => {
   assert.deepEqual({ ...again, updated: 0 }, { ...m, updated: 0 });
   // Foto inválida é descartada
   assert.equal(sanitize({ ...A, profile: { ...A.profile, photo: 'javascript:alert(1)' } }).profile.photo, '');
+});
+test('Progresso nunca some: conta vazia, apagar de propósito e cópias no aparelho', () => {
+  // Aparelho com estudo + conta criada vazia em outro lugar (o caso que apagava tudo ao entrar)
+  const dev = defaultState(1000); dev.updated = 1000; dev.profile.onboarded = true;
+  dev.xp = { total: 120, days: { 5: 120 } }; dev.progress.lessons = { a1m01l1: { n: 8, done: 5 } };
+  const acct = defaultState(5000); acct.updated = 9000; acct.profile.onboarded = true; acct.profile.name = 'Murilo';
+  const m = mergeStates(dev, acct);
+  assert.equal(m.xp.total, 120); assert.ok(m.progress.lessons.a1m01l1); assert.equal(m.profile.name, 'Murilo');
+  assert.ok(studyAmount(m) >= studyAmount(dev));
+  assert.ok(isBlank(defaultState())); assert.ok(!isBlank(dev));
+  // Apagar de propósito (epoch maior) vence a cópia antiga, nos dois sentidos
+  const wiped = defaultState(9500); wiped.epoch = 1;
+  assert.equal(mergeStates(dev, wiped).xp.total, 0); assert.equal(mergeStates(wiped, dev).epoch, 1);
+  assert.equal(sanitize({ ...dev, epoch: -3.5 }).epoch, 0);
+  // Dono, cópia da conta que saiu e cópia guardada antes de juntar
+  const mem = new Map(), st = createStore({ getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) });
+  assert.equal(st.owner(), ''); st.setOwner('u1'); assert.equal(st.owner(), 'u1'); st.setOwner(''); assert.equal(st.owner(), '');
+  st.archive('u1', dev); assert.equal(st.readArchive('u1').xp.total, 120); assert.equal(st.readArchive('u2'), null);
+  st.dropArchive('u1'); assert.equal(st.readArchive('u1'), null);
+  st.save(dev); st.keepPreRestore(); assert.equal(st.preRestore().xp.total, 120); st.dropPreRestore(); assert.equal(st.preRestore(), null);
+  st.archive('u3', dev); st.clear(); assert.ok(st.readArchive('u3'), 'sair não apaga a cópia da conta');
 });
 test('Amigos: semana, XP da semana, desafios e códigos', () => {
   // 20796 = qua, 9/12/2026 -> semana começa na segunda 20794

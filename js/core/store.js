@@ -6,7 +6,8 @@ export const APP_ID = 'fluente2027';
 
 export function defaultState(now = Date.now()) {
   return {
-    v: VERSION, created: now, updated: now,
+    // epoch: sobe só quando a pessoa apaga o progresso de propósito (assim a nuvem não traz de volta o que foi apagado).
+    v: VERSION, created: now, updated: now, epoch: 0,
     profile: { name: '', photo: '', photoAt: 0, goal: 10, interests: [], onboarded: false, placed: null, placedAt: null },
     settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true, remind: '19:00', notify: false },
     progress: { lessons: {}, bosses: {}, levels: {} },
@@ -55,6 +56,7 @@ export function sanitize(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('estado inválido');
   const s = merge(defaultState(raw.created || Date.now()), raw);
   s.v = VERSION;
+  s.epoch = Math.max(0, Math.floor(s.epoch));
   const cards = {};
   for (const [id, c] of Object.entries(s.cards)) if (typeof id === 'string' && isValidCard(c)) cards[id] = c;
   s.cards = cards;
@@ -102,8 +104,20 @@ function maxMap(a = {}, b = {}) {
 }
 const pickCard = (x, y) => (!x ? y : !y ? x : y[5] > x[5] || (y[5] === x[5] && y[3] > x[3]) ? y : x);
 const earlier = (x, y) => (x && y ? (typeof x === 'number' && typeof y === 'number' ? Math.min(x, y) : x) : x || y);
+// Estado sem nada estudado (aparelho novo ou recém-apagado).
+export function isBlank(raw) {
+  const s = sanitize(raw);
+  return !s.profile.onboarded && !s.xp.total && !Object.keys(s.cards).length && !Object.keys(s.progress.lessons).length;
+}
+// Quanto um estado tem de estudo (para saber se juntar trouxe algo novo).
+export function studyAmount(raw) {
+  const s = sanitize(raw);
+  return s.xp.total + Object.keys(s.cards).length + Object.keys(s.progress.lessons).length + Object.keys(s.achievements).length + s.stats.answers + s.exams.length;
+}
 export function mergeStates(localRaw, remoteRaw) {
   const a = sanitize(localRaw), b = sanitize(remoteRaw);
+  // Depois de "Apagar todo o progresso", vale só a cópia apagada (a mais nova em epoch).
+  if (num(a.epoch) !== num(b.epoch)) return clone(num(a.epoch) > num(b.epoch) ? a : b);
   const newer = b.updated > a.updated ? b : a, older = newer === a ? b : a;
   const s = clone(newer);
   s.created = Math.min(num(a.created) || Date.now(), num(b.created) || Date.now());
@@ -166,7 +180,8 @@ export function mergeStates(localRaw, remoteRaw) {
 }
 
 export function createStore(storage, key = APP_ID) {
-  const K = key + '.state', B = key + '.bak', P = key + '.prerestore';
+  const K = key + '.state', B = key + '.bak', P = key + '.prerestore', O = key + '.owner';
+  const A = uid => key + '.acct.' + uid;
   const tryParse = k => { try { const t = storage.getItem(k); return t ? sanitize(JSON.parse(t)) : null; } catch { return null; } };
   return {
     load() {
@@ -185,6 +200,14 @@ export function createStore(storage, key = APP_ID) {
     snapshot() { const t = storage.getItem(K); if (t) storage.setItem(B, t); },
     keepPreRestore() { const t = storage.getItem(K); if (t) storage.setItem(P, t); },
     preRestore() { return tryParse(P); },
+    dropPreRestore() { storage.removeItem(P); },
+    // De qual conta é o progresso guardado neste aparelho ('' = de ninguém ainda).
+    owner() { try { return storage.getItem(O) || ''; } catch { return ''; } },
+    setOwner(uid) { if (uid) storage.setItem(O, uid); else storage.removeItem(O); },
+    // Cópia do progresso de uma conta que saiu deste aparelho (volta quando ela entrar de novo).
+    archive(uid, state) { if (uid) storage.setItem(A(uid), JSON.stringify(state)); },
+    readArchive(uid) { return uid ? tryParse(A(uid)) : null; },
+    dropArchive(uid) { if (uid) storage.removeItem(A(uid)); },
     clear() { [K, B, P].forEach(k => storage.removeItem(k)); }
   };
 }

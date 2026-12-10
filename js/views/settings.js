@@ -1,5 +1,5 @@
 // Configurações: perfil, tema, som e voz, microfone, backup e restauração, instalação e dados.
-import { app, save, today, replaceState } from '../state.js';
+import { app, save, today, replaceState, adoptState } from '../state.js';
 import { C, userItems } from '../content.js';
 import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
 import { dailyMissions } from '../core/gamify.js';
@@ -43,7 +43,6 @@ export function render(el) {
   const sw = (name, on) => `<label class="switch"><input type="checkbox" data-sw="${name}"${on ? ' checked' : ''}><span></span></label>`;
   const micOn = (s.ui.micOffUntil || 0) < Date.now();
   const micStatus = voice.denied ? 'Bloqueado pelo navegador' : voice.recognition ? 'Reconhecimento de voz disponível' : voice.canRecord ? 'Modo gravação (sem reconhecimento neste navegador)' : 'Nenhum microfone disponível';
-  const pre = app.store.preRestore();
   const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho.</p>'
     : isIOS() ? '<p class="small">No iPhone/iPad: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.</p>'
       : `<p class="small">No Android ou no computador, use o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>${app.installPrompt ? '<button class="btn sm primary" type="button" data-act="install">Instalar agora</button>' : ''}`;
@@ -110,10 +109,9 @@ export function render(el) {
       <div class="row wrap">
         <button class="btn sm ghost" type="button" data-act="copycode">${icon('copy', 'sm')} Copiar como código</button>
         <button class="btn sm ghost" type="button" data-act="pastecode">${icon('key', 'sm')} Colar código</button>
-        ${pre ? `<button class="btn sm ghost" type="button" data-act="undo">${icon('refresh', 'sm')} Desfazer última restauração</button>` : ''}
       </div>
     </section>
-    <section class="card"><h3>Apagar progresso</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
+    <section class="card"><h3>Apagar progresso</h3><p class="small muted" style="margin-bottom:10px">${user ? 'Apaga todo o progresso, neste aparelho e na sua conta (em todos os aparelhos).' : 'Apaga todo o progresso deste aparelho.'} Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
     ${G('Sobre o app')}
     <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
     <section class="card stack"><h3>Sobre</h3><p class="small muted">Fluente Speak ${C.course ? `· ${C.course.stats.lessons} lições e ${nfmt(C.course.stats.items)} frases na jornada` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. O progresso fica no aparelho e, se você entrar, na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p>
@@ -151,9 +149,9 @@ export function render(el) {
       catch (err) { toast(err.message, { kind: 'bad' }); }
     }
     if (act === 'logout') {
-      if (!(await confirmBox('Sair da conta?', 'Seu progresso fica salvo na conta. Para continuar, é só entrar de novo com seu e-mail e senha.', 'Sair'))) return;
+      if (!(await confirmBox('Sair da conta?', 'Seu progresso fica salvo na conta e neste aparelho. Para continuar, é só entrar de novo com seu e-mail e senha.', 'Sair'))) return;
       a.disabled = true;
-      await logout();
+      if (!(await logout())) a.disabled = false;
     }
     if (act === 'delaccount' && user) {
       let pw = '';
@@ -162,7 +160,7 @@ export function render(el) {
       if (!ok) return;
       if (!pw) return toast('Digite sua senha para excluir a conta.', { kind: 'bad' });
       a.disabled = true;
-      try { await deleteAccount(pw); s.social.on = false; save(); toast('Sua conta foi excluída.', { kind: 'ok', ms: 5000 }); refreshTop(); return go('#/settings'); }
+      try { await deleteAccount(pw); s.social.on = false; app.store.setOwner(''); app.store.dropArchive(user.uid); save(); toast('Sua conta foi excluída.', { kind: 'ok', ms: 5000 }); refreshTop(); return go('#/settings'); }
       catch (err) { a.disabled = false; toast(err.message, { kind: 'bad', ms: 6000 }); }
       return;
     }
@@ -213,13 +211,16 @@ export function render(el) {
       const code = await modal({ title: 'Colar código de backup', body: '<p class="small">Cole aqui o código copiado do outro aparelho.</p><textarea class="input" id="codein" style="min-height:140px;font-size:13px" placeholder="FL1:..."></textarea>', actions: [{ label: 'Cancelar', value: false }, { label: 'Restaurar', kind: 'primary', value: w => w.querySelector('#codein').value }] });
       if (code) restore(await fromCode(code));
     }
-    if (act === 'undo') {
-      const p = app.store.preRestore();
-      if (p && await confirmBox('Desfazer restauração?', 'Volta ao progresso que você tinha antes da última restauração.', 'Desfazer')) { replaceState(p); userItems(app.s); toast('Restauração desfeita.', { emoji: '↩️' }); location.hash = '#/home'; }
-    }
     if (act === 'reset') {
       const ok = await modal({ title: 'Apagar todo o progresso?', body: '<p>Isso não pode ser desfeito. Para confirmar, digite <b>APAGAR</b>:</p><input class="input" id="rz" autocomplete="off">', actions: [{ label: 'Cancelar', value: false }, { label: 'Apagar tudo', kind: 'bad', value: w => (w.querySelector('#rz').value.trim().toUpperCase() === 'APAGAR' ? true : (w.querySelector('#rz').style.borderColor = 'var(--bad)', undefined)) }] });
-      if (ok) { app.store.clear(); replaceState(defaultState()); userItems(app.s); applySettings(); toast('Progresso apagado.', { emoji: '🗑️' }); location.hash = '#/onboarding'; }
+      if (ok) {
+        // epoch novo: a conta e os outros aparelhos passam a valer a versão apagada (nada volta sozinho).
+        const fresh = defaultState(); fresh.epoch = (s.epoch || 0) + 1;
+        app.store.clear(); if (user) app.store.dropArchive(user.uid);
+        replaceState(fresh); userItems(app.s); applySettings();
+        if (user) await cloudPush();
+        toast('Progresso apagado.', { emoji: '🗑️' }); location.hash = '#/onboarding';
+      }
     }
   });
   el.addEventListener('change', async e => {
@@ -266,9 +267,8 @@ export function render(el) {
   async function restore(r) {
     if (!r.ok) return toast(r.error, { kind: 'bad', ms: 5000 });
     const when = r.exported ? new Date(r.exported).toLocaleString('pt-BR') : 'data desconhecida';
-    if (!(await confirmBox('Restaurar backup?', `O progresso atual será substituído pelo backup de ${when}. Você pode desfazer depois.`, 'Restaurar'))) return;
-    app.store.keepPreRestore();
-    replaceState(r.state);
+    if (!(await confirmBox('Restaurar backup?', `O progresso do backup de ${when} será juntado ao seu progresso atual. Nada do que você já fez se perde.`, 'Restaurar'))) return;
+    adoptState(r.state);
     userItems(app.s);
     applySettings();
     toast('Progresso restaurado!', { emoji: '✅', kind: 'ok' });

@@ -9,8 +9,12 @@ const TOKEN = 'https://securetoken.googleapis.com/v1/token';
 export const cloudEnabled = () => !!(FIREBASE.apiKey && FIREBASE.projectId);
 
 let session = null;
+// Versão (updateTime) do progresso na nuvem que este aparelho já juntou. Cada envio só grava se a nuvem
+// ainda estiver nessa versão; se outro aparelho salvou antes, o app junta as duas cópias e envia de novo.
+let docTime = null;
 try { session = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { session = null; }
 function keep(s) {
+  if (!s || !session || s.uid !== session.uid) docTime = null;
   session = s;
   try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch { /* ok */ }
 }
@@ -44,7 +48,7 @@ async function call(url, opts) {
   try { r = await fetch(url, opts); } catch { throw new CloudError('NETWORK', true); }
   let j = null;
   try { j = await r.json(); } catch { /* sem corpo */ }
-  if (!r.ok) { const e = new CloudError(j && j.error && (j.error.message || j.error.status)); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new CloudError(j && j.error && (j.error.message || j.error.status)); e.status = r.status; e.fsStatus = j && j.error && j.error.status; throw e; }
   return j || {};
 }
 const post = (path, body) => call(`${AUTH}${path}?key=${FIREBASE.apiKey}`, {
@@ -56,7 +60,9 @@ function start(j) {
 }
 
 export async function signUp(email, password) {
-  return start(await post('signUp', { email: email.trim(), password, returnSecureToken: true }));
+  const u = start(await post('signUp', { email: email.trim(), password, returnSecureToken: true }));
+  docTime = 'none'; // conta nova: ainda não há progresso na nuvem
+  return u;
 }
 export async function signIn(email, password) {
   return start(await post('signInWithPassword', { email: email.trim(), password, returnSecureToken: true }));
@@ -108,6 +114,8 @@ async function fsCall(url, opts = {}) {
   return j;
 }
 export const myUid = () => (session ? session.uid : null);
+// true quando este aparelho já leu a versão atual do progresso na nuvem.
+export const knowsCloud = () => docTime !== null;
 export async function fsGet(path) { const j = await fsCall(`${DOCS()}/${path}`); return j ? dec(j.fields) : null; }
 export async function fsSet(path, data) { await fsCall(`${DOCS()}/${path}`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) }); }
 // Cria só se ainda não existir (false = já existe).
@@ -136,19 +144,28 @@ export async function pull() {
   let r;
   try { r = await fetch(docUrl(), { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' }); }
   catch { throw new CloudError('NETWORK', true); }
-  if (r.status === 404) return null;
+  if (r.status === 404) { docTime = 'none'; return null; }
   if (!r.ok) throw new CloudError('SERVER');
   const j = await r.json();
+  docTime = j.updateTime || null;
   const txt = j.fields && j.fields.data && j.fields.data.stringValue;
   return txt ? JSON.parse(txt) : null;
 }
 // Envia o progresso para a conta.
-export async function push(state, { keepalive = false } = {}) {
+export async function push(state, { keepalive = false, force = false } = {}) {
   const tok = await idToken();
   const body = JSON.stringify({ fields: {
     data: { stringValue: JSON.stringify(state) },
     updated: { integerValue: String(state.updated || Date.now()) },
     email: { stringValue: session.email || '' }
   } });
-  await call(docUrl(), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body, keepalive: keepalive && body.length < 60000 });
+  const pre = force || !docTime ? '' : docTime === 'none' ? '?currentDocument.exists=false' : '?currentDocument.updateTime=' + encodeURIComponent(docTime);
+  try {
+    const j = await call(docUrl() + pre, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body, keepalive: keepalive && body.length < 60000 });
+    docTime = j.updateTime || null;
+  } catch (e) {
+    // Outro aparelho salvou depois da última leitura: não sobrescreve.
+    if (pre && (e.status === 409 || e.status === 412 || /FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(e.fsStatus || '') || (e.status === 400 && /precondition/i.test(e.message)))) e.code = 'CONFLICT';
+    throw e;
+  }
 }

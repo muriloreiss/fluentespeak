@@ -1,5 +1,5 @@
 // Boas-vindas e configuração inicial.
-import { app, save, today, replaceState } from '../state.js';
+import { app, save, today, adoptState } from '../state.js';
 import { dailyMissions } from '../core/gamify.js';
 import { readBackup } from '../core/store.js';
 import { userItems } from '../content.js';
@@ -52,7 +52,7 @@ export function render(el) {
       if (!f) return;
       const r = readBackup(await f.text());
       if (!r.ok) { toast(r.error, { kind: 'bad', ms: 5000 }); rf.value = ''; return; }
-      replaceState(r.state);
+      adoptState(r.state);
       userItems(app.s);
       toast('Progresso restaurado!', { emoji: '✅', kind: 'ok' });
       location.hash = '#/home';

@@ -1,5 +1,5 @@
 // Estado vivo do app: carregar, salvar, XP, ofensiva, missões, conquistas e estatísticas.
-import { createStore, defaultState, sanitize } from './core/store.js';
+import { createStore, defaultState, sanitize, mergeStates, isBlank } from './core/store.js';
 import { dayNum } from './core/util.js';
 import * as G from './core/gamify.js';
 import { addSkill } from './core/stats.js';
@@ -32,6 +32,12 @@ export function replaceState(next) {
   rollDay();
   save(true);
 }
+// Traz um backup para o aparelho juntando com o que já existe: nada do que foi estudado se perde.
+export function adoptState(next) {
+  const b = sanitize(next);
+  b.epoch = app.s.epoch;
+  replaceState(isBlank(app.s) ? b : { ...mergeStates(app.s, b), active: app.s.active });
+}
 
 let timer = null;
 export function save(now = false) {
@@ -52,7 +58,8 @@ export function today() {
 function rollDay() {
   const s = app.s, d = app.today;
   if (s.daily.day !== d) { logGoals(); s.daily = { ...defaultState().daily, day: d }; }
-  if (s.missions.day !== d || !s.missions.list.length) s.missions = { day: d, list: G.dailyMissions(d, s.profile.goal) };
+  // Metas que não existem mais (mudaram numa atualização) são trocadas na hora; o que já foi feito hoje continua contando.
+  if (s.missions.day !== d || !s.missions.list.length || s.missions.list.some(m => !G.missionDef(m.id))) s.missions = { day: d, list: G.dailyMissions(d, s.profile.goal) };
   logGoals();
 }
 // Guarda no histórico as metas do dia (com o progresso de cada uma).

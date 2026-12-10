@@ -656,8 +656,8 @@ async function placementTest() {
 // Conta na nuvem com um Firebase simulado (cadastro, senha errada, esqueci a senha, sincronizar, sair).
 async function cloudTest() {
   const browser = await chromium.launch();
-  const users = {}, docs = {}, resets = [];
-  let n = 0;
+  const users = {}, docs = {}, times = {}, resets = [];
+  let n = 0, tick = 0, failPush = false;
   const fake = async route => {
     const req = route.request(), u = new URL(req.url());
     const json = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }, body: JSON.stringify(body) });
@@ -687,9 +687,17 @@ async function cloudTest() {
     const m = u.pathname.match(/documents\/users\/(\w+)$/);
     if (m) {
       if (req.headers().authorization !== 'Bearer tok-' + m[1]) return json(403, { error: { status: 'PERMISSION_DENIED' } });
-      if (req.method() === 'PATCH') { docs[m[1]] = body.fields; return json(200, { fields: body.fields }); }
-      if (req.method() === 'DELETE') { delete docs[m[1]]; return json(200, {}); }
-      return docs[m[1]] ? json(200, { fields: docs[m[1]] }) : json(404, { error: { status: 'NOT_FOUND' } });
+      if (req.method() === 'PATCH') {
+        if (failPush) return json(503, { error: { code: 503, status: 'UNAVAILABLE', message: 'offline' } });
+        // Pré-condições como no Firestore: só grava se a nuvem ainda estiver na versão que o aparelho leu.
+        const ut = u.searchParams.get('currentDocument.updateTime'), ex = u.searchParams.get('currentDocument.exists');
+        if (ex === 'false' && docs[m[1]]) return json(409, { error: { code: 409, status: 'ALREADY_EXISTS', message: 'Document already exists' } });
+        if (ut && ut !== times[m[1]]) return json(400, { error: { code: 400, status: 'FAILED_PRECONDITION', message: 'the stored version does not match the required base version' } });
+        docs[m[1]] = body.fields; times[m[1]] = '2026-12-10T10:00:00.' + String(++tick).padStart(6, '0') + 'Z';
+        return json(200, { fields: body.fields, updateTime: times[m[1]] });
+      }
+      if (req.method() === 'DELETE') { delete docs[m[1]]; delete times[m[1]]; return json(200, {}); }
+      return docs[m[1]] ? json(200, { fields: docs[m[1]], updateTime: times[m[1]] }) : json(404, { error: { status: 'NOT_FOUND' } });
     }
     // Perfis públicos e códigos de amigo
     const auth = req.headers().authorization || '';
@@ -831,6 +839,85 @@ async function cloudTest() {
     const left = await b.evaluate(() => localStorage.getItem('fluente2027.state'));
     expect(!left, 'progresso ficou no aparelho depois de sair');
     expect(!errsB.length, errsB.join(' || '));
+  });
+  const c = await open(), errsC = watch(c, 'conta-C');
+  const cloudOf = uid => JSON.parse(docs[uid].data.stringValue);
+  await step('conta: entrar num aparelho que já tinha estudo junta tudo (nada some)', async () => {
+    await c.goto(BASE); await c.waitForSelector('#em');
+    // Progresso feito antes de entrar na conta (como no app antigo, sem login)
+    await c.evaluate(() => { window.__fluente.app.frozen = true; const s = JSON.parse(JSON.stringify(window.__fluente.app.s)); const d = s.daily.day; s.profile.onboarded = true; s.profile.name = 'Ana'; s.xp = { total: 500, days: { [d - 1]: 500 } }; s.progress.lessons = { a1m01l1: { n: 8, done: d - 1 } }; s.updated = 1; localStorage.setItem('fluente2027.state', JSON.stringify(s)); });
+    await c.reload(); await c.waitForSelector('#em');
+    await c.fill('#em', 'ana@teste.com'); await c.fill('#pw', 'segredo1'); await c.click('form [type=submit]');
+    await c.waitForSelector('.hero');
+    const s = await state(c);
+    expect(s.progress.lessons.a1m01l1 && s.xp.total >= 777, `progresso do aparelho sumiu ao entrar (XP ${s.xp.total})`);
+    expect(cloudOf('u1').progress.lessons.a1m01l1, 'progresso do aparelho não foi para a conta');
+    expect(await c.evaluate(() => localStorage.getItem('fluente2027.owner')) === 'u1', 'dono do progresso não foi marcado');
+    expect(!errsC.length, errsC.join(' || '));
+  });
+  await step('conta: progresso que a versão antiga deixou guardado volta sozinho', async () => {
+    await c.evaluate(() => { const s = JSON.parse(JSON.stringify(window.__fluente.app.s)); const d = s.daily.day; s.progress.lessons = { a1m01l2: { n: 6, done: d - 2 } }; s.xp = { total: 50, days: { [d - 2]: 50 } }; s.updated = 2; localStorage.setItem('fluente2027.prerestore', JSON.stringify(s)); localStorage.removeItem('fluente2027.owner'); });
+    await c.reload(); await c.waitForSelector('.hero');
+    await c.waitForSelector('text=Recuperamos o progresso');
+    const s = await state(c);
+    expect(s.progress.lessons.a1m01l2 && s.progress.lessons.a1m01l1, 'progresso guardado não voltou');
+    expect(!(await c.evaluate(() => localStorage.getItem('fluente2027.prerestore'))), 'cópia guardada deveria ser juntada uma vez só');
+    expect(cloudOf('u1').progress.lessons.a1m01l2, 'progresso recuperado não foi para a conta');
+    expect(!errsC.length, errsC.join(' || '));
+  });
+  await step('conta: aparelho desatualizado não sobrescreve a nuvem', async () => {
+    // Outro aparelho grava uma lição na nuvem; este, sem saber, tenta salvar a cópia dele.
+    const other = cloudOf('u1'); other.progress.lessons.b1m01l1 = { n: 3, done: 0 }; other.updated = Date.now() + 1000;
+    docs.u1 = { ...docs.u1, data: { stringValue: JSON.stringify(other) } }; times.u1 = '2026-12-10T11:00:00.000001Z';
+    await c.evaluate(() => { window.__fluente.app.s.progress.lessons.a1m03l1 = { n: 2, done: 0 }; });
+    await go(c, '#/settings'); await c.click('[data-act="syncnow"]');
+    for (let i = 0; i < 50 && !cloudOf('u1').progress.lessons.a1m03l1; i++) await c.waitForTimeout(100);
+    const cl = cloudOf('u1');
+    expect(cl.progress.lessons.b1m01l1 && cl.progress.lessons.a1m03l1, 'um aparelho apagou o que o outro salvou na nuvem');
+    expect((await state(c)).progress.lessons.b1m01l1, 'a lição do outro aparelho não chegou aqui');
+    errsC.length = 0; // o 400 da versão desatualizada é esperado
+  });
+  await step('conta: sair sem internet e entrar de novo não perde nada', async () => {
+    await c.evaluate(() => { window.__fluente.app.s.progress.lessons.a1m02l1 = { n: 4, done: 0 }; });
+    failPush = true;
+    await c.click('[data-act="logout"]');
+    await c.locator('.modal-wrap button', { hasText: 'Sair' }).click();
+    await c.waitForSelector('#em');
+    failPush = false;
+    expect(await c.evaluate(() => !!localStorage.getItem('fluente2027.acct.u1') && !localStorage.getItem('fluente2027.state')), 'cópia da conta não ficou guardada ao sair');
+    expect(!cloudOf('u1').progress.lessons.a1m02l1, 'teste inválido: a nuvem já tinha a lição');
+    await c.fill('#em', 'ana@teste.com'); await c.fill('#pw', 'segredo1'); await c.click('form [type=submit]');
+    await c.waitForSelector('.hero');
+    expect((await state(c)).progress.lessons.a1m02l1, 'lição feita antes de sair sumiu');
+    expect(cloudOf('u1').progress.lessons.a1m02l1, 'lição não chegou na conta depois de entrar');
+    expect(!(await c.evaluate(() => localStorage.getItem('fluente2027.acct.u1'))), 'cópia deveria ser apagada depois de juntar');
+    errsC.length = 0; // o 503 simulado é esperado
+  });
+  const e1 = await open(), e2 = await open();
+  await step('conta: apagar todo o progresso vale na conta e nos outros aparelhos', async () => {
+    await e1.goto(BASE); await e1.waitForSelector('#em');
+    await e1.click('[data-mode="up"]'); await e1.fill('#em', 'caio@teste.com'); await e1.fill('#pw', 'segredo2'); await e1.click('form [type=submit]');
+    await e1.waitForSelector('.onb [data-next]');
+    await e1.click('[data-next]'); await e1.fill('#nm', 'Caio'); await e1.click('[data-next]');
+    await e1.click('[data-goal="10"]'); await e1.click('[data-next]'); await e1.click('[data-next]'); await e1.click('[data-lv="zero"]');
+    await e1.waitForSelector('.hero');
+    await e1.evaluate(() => { window.__fluente.app.s.xp.total = 300; });
+    await go(e1, '#/settings'); await e1.click('[data-act="syncnow"]');
+    await e1.waitForFunction(() => /salvo na nuvem/.test(document.getElementById('syncst').textContent));
+    const uid = users['caio@teste.com'].uid;
+    await e2.goto(BASE); await e2.waitForSelector('#em');
+    await e2.fill('#em', 'caio@teste.com'); await e2.fill('#pw', 'segredo2'); await e2.click('form [type=submit]');
+    await e2.waitForSelector('.hero');
+    expect((await state(e2)).xp.total === 300, 'o segundo aparelho não recebeu o progresso');
+    await e1.click('[data-act="reset"]'); await e1.fill('#rz', 'APAGAR');
+    await e1.locator('.modal-wrap button', { hasText: 'Apagar tudo' }).click();
+    await e1.waitForSelector('.onb');
+    const cl = cloudOf(uid);
+    expect(cl.epoch === 1 && cl.xp.total === 0, 'a conta não foi apagada');
+    await e2.reload(); await e2.waitForSelector('.onb');
+    const s2 = await state(e2);
+    expect(s2.xp.total === 0 && s2.epoch === 1, 'o outro aparelho trouxe de volta o progresso apagado');
+    expect(cloudOf(uid).xp.total === 0, 'o progresso apagado voltou para a conta');
   });
   await step('conta: privacidade, termos e excluir a conta', async () => {
     await go(a, '#/settings');

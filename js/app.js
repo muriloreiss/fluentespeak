@@ -8,10 +8,10 @@ import { icon } from './ui/icons.js';
 import { esc } from './core/util.js';
 import { streakNow, levelInfo, missionDef } from './core/gamify.js';
 import { lookup, lookupPhrase, words } from './core/text.js';
-import { sanitize, mergeStates } from './core/store.js';
+import { sanitize, mergeStates, isBlank, studyAmount } from './core/store.js';
 import { voice } from './media/voice.js';
 import { openStreak, openLevel } from './ui/panels.js';
-import { cloudEnabled, cloudUser, pull, push, signOut } from './cloud.js';
+import { cloudEnabled, cloudUser, pull, push, signOut, knowsCloud } from './cloud.js';
 
 const VIEWS = {
   login: () => import('./views/login.js'),
@@ -169,10 +169,12 @@ async function diskLoad() {
     if (!txt || txt.length < 20) return;
     const disk = sanitize(JSON.parse(txt));
     const local = app.s;
-    const localEmpty = !local.profile.onboarded && !Object.keys(local.cards).length;
+    const localEmpty = isBlank(local);
     if ((localEmpty && disk.profile.onboarded) || disk.updated > local.updated + 5000) {
-      replaceState(disk);
-      setTimeout(() => toast('Progresso recuperado do arquivo salvo neste computador.', { emoji: '💾' }), 600);
+      const before = studyAmount(local);
+      // Junta as duas cópias (nunca troca uma pela outra).
+      replaceState(localEmpty ? disk : { ...mergeStates(local, disk), active: local.active || disk.active });
+      if (studyAmount(app.s) > before) setTimeout(() => toast('Progresso recuperado do arquivo salvo neste computador.', { emoji: '💾' }), 600);
     }
   } catch { /* sem servidor: tudo bem */ }
 }
@@ -196,8 +198,19 @@ function setSync(st) { sync.state = st; if (st === 'ok') sync.last = Date.now();
 export async function cloudPush(opts = {}) {
   if (!cloudUser()) return false;
   clearTimeout(cloudTimer);
+  // Sem ter lido a nuvem ainda, nunca grava às cegas: primeiro lê e junta.
+  if (!knowsCloud()) { if (opts.keepalive) return false; if (!opts.retried) return cloudPull({ retried: true }); }
   try { await push(app.s, opts); setSync('ok'); return true; }
-  catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); return false; }
+  catch (err) {
+    let e = err;
+    // Outro aparelho salvou antes: junta as duas cópias e envia de novo (ao fechar o app, deixa para a próxima abertura).
+    if (e.code === 'CONFLICT' && !opts.keepalive) {
+      if (!opts.retried) return cloudPull({ retried: true });
+      try { await push(app.s, { force: true }); setSync('ok'); return true; } catch (e2) { e = e2; }
+    }
+    if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail');
+    return false;
+  }
 }
 function cloudSoon() { if (!cloudUser()) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 20000); }
 function expired() { setSync('fail'); app.authMsg = 'Sua sessão expirou. Entre de novo.'; route(); }
@@ -205,12 +218,13 @@ function expired() { setSync('fail'); app.authMsg = 'Sua sessão expirou. Entre 
 // perde quando o outro salva depois).
 let lastPull = 0;
 const sameState = (x, y) => JSON.stringify({ ...x, updated: 0 }) === JSON.stringify({ ...y, updated: 0 });
-export async function cloudPull() {
-  if (!cloudUser()) return;
+export async function cloudPull(opts = {}) {
+  if (!cloudUser()) return false;
   lastPull = Date.now();
+  const again = opts.retried ? { retried: true } : {};
   try {
     const remote = await pull();
-    if (!remote) return void (await cloudPush());
+    if (!remote) return cloudPush(again);
     const local = sanitize(app.s), r = sanitize(remote);
     const merged = mergeStates(local, r);
     if (!sameState(merged, local)) {
@@ -222,35 +236,72 @@ export async function cloudPull() {
         toast('Progresso sincronizado com a sua conta.', { emoji: '☁️' });
       }
     }
-    if (!sameState(app.s, r)) await cloudPush();
-    else setSync('ok');
-  } catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); }
+    if (!sameState(app.s, r)) return cloudPush(again);
+    setSync('ok');
+    return true;
+  } catch (e) { if (e.code === 'TOKEN_EXPIRED') expired(); else setSync('fail'); return false; }
 }
-// Depois de entrar: a conta manda; numa conta nova, o progresso deste aparelho vai para ela.
+// Depois de entrar: junta o progresso da conta com o deste aparelho e com a cópia guardada quando
+// a pessoa saiu. Nada é substituído. Só o progresso de OUTRA conta fica guardado à parte, para ela.
 export async function afterLogin(isNew) {
+  const u = cloudUser();
   let remote = null;
   if (!isNew) { try { remote = await pull(); } catch { remote = null; } }
-  if (remote) {
-    app.store.keepPreRestore();
-    replaceState(sanitize(remote));
-    userItems(app.s);
-    applySettings();
-  } else {
-    save(true);
-    await cloudPush();
+  const owner = app.store.owner(), local = sanitize(app.s);
+  const mine = !owner || owner === u.uid;
+  if (!mine) {
+    const p = app.store.preRestore();
+    try { if (!isBlank(local) || p) app.store.archive(owner, p ? mergeStates(local, p) : local); } catch { /* sem espaço: segue */ }
+    app.store.dropPreRestore();
   }
+  let next = mine && !isBlank(local) ? local : null;
+  const kept = app.store.readArchive(u.uid);
+  if (kept) next = next ? mergeStates(next, kept) : kept;
+  if (remote) { const r = sanitize(remote); next = next ? mergeStates(next, r) : r; }
+  if (remote && mine) app.store.keepPreRestore();
+  app.store.setOwner(u.uid);
+  replaceState({ ...(next || local), active: mine ? app.s.active : null });
+  if (!app.saveFailed) app.store.dropArchive(u.uid);
+  userItems(app.s);
+  applySettings();
+  await cloudPush();
   toast(isNew ? 'Conta criada! Seu progresso fica salvo nela.' : 'Bem-vindo de volta!', { emoji: '👋', kind: 'ok' });
   go(app.s.profile.onboarded ? '#/home' : '#/onboarding');
 }
+// Sair: envia o progresso para a conta e guarda uma cópia neste aparelho (volta ao entrar de novo,
+// mesmo que a internet tenha falhado na hora de sair).
 export async function logout() {
   save(true);
-  await cloudPush();
+  const sent = await cloudPush();
+  const u = cloudUser();
+  let kept = false;
+  if (u) { try { app.store.archive(u.uid, app.s); kept = true; } catch { kept = false; } }
+  if (!sent && !kept) { toast('Sem internet e sem espaço no aparelho: não dá para sair agora sem perder progresso. Tente de novo com internet.', { kind: 'bad', ms: 7000 }); return false; }
   signOut();
+  app.store.setOwner('');
   app.frozen = true;
   app.store.clear();
   try { localStorage.removeItem('fluente2027.theme'); } catch { /* ok */ }
   location.hash = '#/login';
   location.reload();
+  return true;
+}
+// Recupera, uma vez, o progresso que uma versão antiga deixou guardado à parte ao entrar na conta
+// (ou antes de restaurar um backup) e o junta ao atual. Também marca de qual conta é o progresso.
+function recoverSaved() {
+  const u = cloudUser(), owner = app.store.owner();
+  if (u && !owner) app.store.setOwner(u.uid);
+  const p = app.store.preRestore();
+  if (!p) return;
+  if (owner && u && owner !== u.uid) return;
+  const before = studyAmount(app.s);
+  const merged = mergeStates(app.s, p);
+  if (studyAmount(merged) > before) {
+    replaceState({ ...merged, active: app.s.active || merged.active });
+    if (app.saveFailed) return;
+    setTimeout(() => toast('Recuperamos o progresso que estava guardado neste aparelho.', { emoji: '💾', kind: 'ok', ms: 6000 }), 700);
+  }
+  app.store.dropPreRestore();
 }
 
 // ---------- serviço offline ----------
@@ -264,7 +315,7 @@ function registerSW() {
       if (!nw) return;
       nw.addEventListener('statechange', () => {
         if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          toast('Nova versão do app disponível.', { action: 'Atualizar', ms: 15000, emoji: '✨', onAction: () => { save(true); nw.postMessage('skip'); } });
+          toast('Nova versão do app disponível. Seu progresso continua salvo.', { action: 'Atualizar', ms: 15000, emoji: '✨', onAction: () => { save(true); nw.postMessage('skip'); } });
         }
       });
     });
@@ -300,6 +351,7 @@ async function boot() {
   applySettings();
   initTTS();
   await diskLoad();
+  try { recoverSaved(); } catch (e) { report(e); }
   const pulling = cloudUser() ? cloudPull() : null;
   try { await initContent(); }
   catch (e) {
