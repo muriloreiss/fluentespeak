@@ -151,7 +151,7 @@ Text: """${t}"""`;
       if (!r.ok && r.error === 'switch') { h = voice.listen({ maxMs: 25000, expectWords: 40, onStatus: x => { st.textContent = x; } }); r = await h.promise; }
       st.textContent = '';
       if (r.ok && r.alts && r.alts[0]) { const i = body().querySelector('#msg'); if (i) { i.value = r.alts[0].text; i.focus(); } }
-      else toast(r.error === 'denied' ? 'O microfone está bloqueado. Libere nas configurações do navegador.' : 'Não foi possível entender. Tente novamente ou digite a mensagem.', { emoji: '🎤' });
+      else toast(r.error === 'wrong-lang' ? 'Seu aparelho entendeu em português. Toque no microfone e fale de novo.' : r.error === 'denied' ? 'O microfone está bloqueado. Libere nas configurações do navegador.' : 'Não foi possível entender. Tente novamente ou digite a mensagem.', { emoji: '🎤' });
     }
   });
   el.addEventListener('keydown', e => {

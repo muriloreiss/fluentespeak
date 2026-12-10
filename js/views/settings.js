@@ -168,7 +168,7 @@ export function render(el) {
       return commit();
     }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
-    if (t.dataset.sel === 'stt') { st.stt = t.value; commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
+    if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
     if (t.dataset.act === 'import') {
       const f = t.files && t.files[0];
       if (!f) return;

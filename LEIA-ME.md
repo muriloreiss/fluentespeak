@@ -38,7 +38,7 @@ App gratuito para aprender inglês do zero à fluência (A1 → C2). Funciona **
 | **Escrita** | Propostas com corretor offline de erros típicos de brasileiros e resposta modelo |
 | **Minijogos** | Relâmpago, montar frases, pares, completar, caça ao erro, ouvido afiado, soletrando |
 | **Vocabulário por tema** | Música, séries, games, esportes, viagem, trabalho, tecnologia, comida |
-| **Com o que eu gosto** | Cole o link de um vídeo do YouTube e a letra/transcrição: contexto → sincronizar → ouvir lendo → com tradução → cantar junto |
+| **Música e vídeos** | Cole o link de um vídeo do YouTube. Para músicas, o app busca a letra sozinho (base aberta LRCLIB) e já sincroniza cada linha com o vídeo; para séries, cole a legenda e sincronize à mão. Passos: contexto → sincronizar → ouvir lendo → com tradução → cantar junto (o botão **Ouvir o trecho no vídeo** toca exatamente a linha) |
 | **Mãos livres** | Português → pausa → inglês → repetir, para treinar andando ou no ônibus |
 | **Progresso** | Habilidades, quanto de uma conversa você já entende, cronograma até o C2, conquistas |
 | **Ajustes** | Tema claro/escuro, voz, microfone, **backup e restauração** |
@@ -92,7 +92,7 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
 - **Voz**: o app usa vozes naturais gravadas (quando disponíveis) e, como reserva, a voz do próprio aparelho. Em **Ajustes → Som e voz** você escolhe a velocidade e o sotaque (americano, britânico e outros, conforme o aparelho).
 - **Reconhecimento de fala**, em três camadas:
   1. **Do navegador** (Chrome, Edge, Safari): rápido, precisa de internet.
-  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha ou não existe (por exemplo, no iPhone com o app instalado). Na primeira vez, baixa uns 40 MB; depois funciona sem internet. Para deixar pronto antes: **Ajustes → Microfone → Baixar**.
+  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha, não existe ou transcreve a fala em português em vez de inglês (o app percebe isso e troca na hora). Na primeira vez, baixa uns 40 MB; depois funciona sem internet. Para deixar pronto antes: **Ajustes → Microfone → Baixar**.
   3. **Gravar e se autoavaliar**: se nada disso estiver disponível, você grava, ouve a si mesmo e o modelo, e diz como foi.
 - **Microfone bloqueado?** Toque no cadeado ao lado do endereço (computador) ou em **Ajustes do aparelho → Safari/Chrome → Microfone** e permita. Sem microfone, os exercícios de fala viram exercícios de escuta: nada trava.
 

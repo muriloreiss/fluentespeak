@@ -55,10 +55,26 @@ export async function decodeTo(blob, rate = 16000) {
   return out.getChannelData(0);
 }
 
+// Ajusta o volume (fala baixa vira fala clara) e corta o silêncio do começo e do fim,
+// que é onde o reconhecimento costuma inventar palavras.
+export function tidy(pcm) {
+  let peak = 0;
+  for (let i = 0; i < pcm.length; i++) { const a = Math.abs(pcm[i]); if (a > peak) peak = a; }
+  if (peak < 0.003) return pcm;
+  const thr = Math.max(0.01, peak * 0.06), pad = 4000;
+  let a = 0, b = pcm.length - 1;
+  while (a < pcm.length && Math.abs(pcm[a]) < thr) a++;
+  while (b > a && Math.abs(pcm[b]) < thr) b--;
+  const out = pcm.slice(Math.max(0, a - pad), Math.min(pcm.length, b + pad));
+  const g = Math.min(10, 0.9 / peak);
+  if (g > 1.05) for (let i = 0; i < out.length; i++) out[i] *= g;
+  return out;
+}
+
 // Transcreve uma gravação. Retorna '' se não houver fala.
 export async function transcribe(blob, onProgress) {
   const asr = await loadWhisper(onProgress);
-  const pcm = await toPCM16k(blob);
+  const pcm = tidy(await toPCM16k(blob));
   if (pcm.length < 4000) return '';
   const opts = pcm.length > 16000 * 28 ? { chunk_length_s: 30, stride_length_s: 5 } : {};
   const out = await asr(pcm, opts);

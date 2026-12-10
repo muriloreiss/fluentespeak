@@ -112,13 +112,13 @@ function chat(el, d) {
       if (busy) { if (handle) handle.stop(); return; }
       busy = true; mic.classList.add('on');
       const st = ctl.querySelector('[data-st]'), lv = ctl.querySelector('[data-live]');
-      if (st) st.textContent = 'Ouvindo… toque de novo para terminar';
-      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, maxMs: 14000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
+      if (st) st.textContent = 'Abrindo o microfone…';
+      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, onReady: () => { if (st && busy) st.textContent = 'Ouvindo… pode falar. Toque de novo quando terminar.'; }, maxMs: 15000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
       const r = await handle.promise;
       handle = null; busy = false; mic.classList.remove('on');
       if (lv) lv.textContent = '';
       if (r.ok) return tryMatch(r.alts, true);
-      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Nenhuma fala foi detectada. Tente novamente.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
+      if (st) st.textContent = r.error === 'wrong-lang' ? 'Seu aparelho entendeu em português. Toque no microfone e fale de novo: agora o app usa o reconhecimento em inglês dele.' : r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Nenhuma fala foi detectada. Tente novamente.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
     }
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-txt]') && e.target.value.trim()) tryMatch([{ text: e.target.value }], false); });

@@ -47,6 +47,16 @@ const FAKE_SR = `(() => {
   }
   window.SpeechRecognition = FakeSR; window.webkitSpeechRecognition = FakeSR;
 })();`;
+const FAKE_NET = `(() => {
+  const real = window.fetch.bind(window);
+  const json = o => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  window.fetch = (u, o) => {
+    const url = String(u && u.url || u);
+    if (/lrclib\\.net\\/api\\/search/.test(url)) return Promise.resolve(json([{ id: 1, trackName: 'Test Song', artistName: 'Tester', duration: 212, instrumental: false, syncedLyrics: '[00:10.00] Hello, my friend\\n[00:15.50] I love this song\\n[00:21.00] See you tomorrow' }]));
+    if (/youtube\\.com\\/oembed/.test(url)) return Promise.resolve(json({ title: 'Tester - Test Song (Official Video)', author_name: 'TesterVEVO' }));
+    return real(u, o);
+  };
+})();`;
 const results = [];
 let fails = 0;
 let diagPage = null;
@@ -149,6 +159,9 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     : { viewport: { width: 1366, height: 820 }, colorScheme: theme, acceptDownloads: true };
   const ctx = await browser.newContext(ctxOpts);
   await ctx.addInitScript(FAKE_SR);
+  // Base de letras e título do vídeo simulados dentro da página (o teste não depende da internet;
+  // a interceptação de rede do Playwright não alcança essas chamadas no WebKit do Windows).
+  await ctx.addInitScript(FAKE_NET);
   if (browserType === chromium) await ctx.grantPermissions(['microphone', 'clipboard-read', 'clipboard-write'], { origin: BASE.slice(0, -1) });
   const page = await ctx.newPage();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -351,8 +364,11 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('#save');
     await page.waitForSelector('.steps');
     await page.waitForSelector('#body .card');
+    // A letra colada é sincronizada sozinha com a base de letras.
+    await page.waitForFunction(() => { const p = window.__fluente.app.s.yt[0]; return p && p.lines[0].t === 10 && p.lines[2].t === 21 && p.sync === 'auto'; }, null, { timeout: 8000 });
     await page.locator('.steps a').nth(1).click();
-    await page.waitForSelector('[data-mark]');
+    await page.waitForSelector('[data-auto]');
+    await page.click('details summary');
     for (let k = 0; k < 3; k++) await page.click('[data-mark]');
     await page.locator('.steps a').nth(3).click();
     await page.waitForSelector('.lpt');
@@ -362,6 +378,13 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     const s = await state(page);
     expect(s.yt.length === 1 && s.yt[0].lines.length === 3 && s.yt[0].lines[1].t != null, 'projeto do YouTube incorreto');
     expect(Object.keys(s.cards).some(k => k.startsWith('yt:')), 'linhas não foram para a revisão');
+    // Sem colar a letra: o app busca a letra sincronizada sozinho.
+    await go(page, '#/yt/new');
+    await page.fill('#u', 'https://youtu.be/dQw4w9WgXcQ');
+    await page.click('#save');
+    await page.waitForFunction(() => window.__fluente.app.s.yt.length === 2, null, { timeout: 8000 });
+    const p2 = (await state(page)).yt[1];
+    expect(p2.lines.length === 3 && p2.lines[2].t === 21 && p2.sync === 'auto' && /Test Song/.test(p2.title), 'letra automática incorreta: ' + JSON.stringify(p2).slice(0, 200));
   });
   await step(`${label}: mãos livres`, async () => {
     await go(page, '#/free');

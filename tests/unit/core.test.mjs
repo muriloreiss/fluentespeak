@@ -10,6 +10,8 @@ import { defaultState, sanitize, createStore, makeBackup, readBackup, toCode, fr
 import { coverage, cumCoverage, projection, skillLevel, pathHours, avgMinutes } from '../../js/core/stats.js';
 import { checkWriting, usedPhrases, wordCount } from '../../js/core/writecheck.js';
 import { dayNum, rng, shuffle, hash, esc, md } from '../../js/core/util.js';
+import { parseLRC, alignTimes, cleanTitle, cleanAuthor } from '../../js/core/lyrics.js';
+import { looksPortuguese, joinParts } from '../../js/media/voice.js';
 
 test('FSRS: item novo, revisões e lapsos', () => {
   const c0 = schedule(null, 3, 100);
@@ -218,4 +220,23 @@ test('Utilitários', () => {
   assert.equal(a.length, 5); assert.deepEqual([...a].sort(), [1, 2, 3, 4, 5]);
   const d = dayNum(Date.UTC(2026, 0, 2, 12));
   assert.ok(Number.isInteger(d));
+});
+
+test('Letra sincronizada: LRC, alinhamento e título do vídeo', () => {
+  const lrc = parseLRC('[00:10.00] Hello, my friend\n[00:15.50][01:15.50] I love this song\n[00:20.00]\n[00:21.00] See you tomorrow');
+  assert.deepEqual(lrc.map(x => x.t), [10, 15.5, 21, 75.5]);
+  const al = alignTimes(['Hello my friend', 'A line only I pasted', 'I love this song', 'See you tomorrow', 'I love this song'], lrc);
+  assert.deepEqual(al.t, [10, 12.8, 15.5, 21, 75.5]);
+  assert.equal(al.ratio, 0.8);
+  assert.equal(alignTimes(['Nothing in common here', 'At all'], lrc).ratio, 0);
+  assert.equal(cleanTitle('Lana Del Rey - Pretty When You Cry (Official Video) | HD'), 'Lana Del Rey - Pretty When You Cry');
+  assert.equal(cleanAuthor('LanaDelReyVEVO'), 'LanaDelRey');
+});
+
+test('Fala: detecção de transcrição em português e junção de trechos', () => {
+  for (const s of ['Prédio é uma cri', 'Olá', 'eu não sei', 'você está bem']) assert.ok(looksPortuguese(s), s);
+  for (const s of ['pretty when I cry', 'I would like a café latte', 'Nice to meet you', 'I need two tickets please']) assert.ok(!looksPortuguese(s), s);
+  assert.equal(joinParts(['pretty when', 'pretty when I cry']), 'pretty when I cry');
+  assert.equal(joinParts(['I need two', 'tickets please']), 'I need two tickets please');
+  assert.equal(joinParts(['all the pretty stars', 'stars']), 'all the pretty stars');
 });
