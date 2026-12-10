@@ -78,7 +78,7 @@ export function render(el) {
     <section class="card"><h3>Instalar o app</h3>${installHelp}</section>
     <section class="card"><h3>Nivelamento</h3><p class="small muted" style="margin-bottom:10px">Nível do teste: ${s.profile.placed || 'iniciante (A1)'}.</p><a class="btn sm" href="#/placement">Refazer o teste</a></section>
     <section class="card"><h3>Dados</h3><p class="small muted" style="margin-bottom:10px">Apaga todo o progresso deste aparelho. Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
-    <section class="card"><h3>Sobre</h3><p class="small muted">FluenteSpeak · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
+    <section class="card"><h3>Sobre</h3><p class="small muted">Fluente Speak · ${C.course ? `${C.course.stats.lessons} lições, ${C.course.stats.items} frases na trilha` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. Seu progresso fica salvo no aparelho e na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p></section>
   </div>`;
 
   const commit = () => { save(); applySettings(); refreshTop(); };
@@ -137,7 +137,7 @@ export function render(el) {
     if (act === 'share') {
       try {
         const file = new File([makeBackup(s)], `fluente2027-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Backup FluenteSpeak' }); s.ui.lastBackup = today(); save(); }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Backup Fluente Speak' }); s.ui.lastBackup = today(); save(); }
         else toast('Este aparelho não compartilha arquivos. Use “Baixar backup”.', { kind: 'bad' });
       } catch (err) { if (!err || err.name !== 'AbortError') toast('Não foi possível compartilhar. Use “Baixar backup”.', { kind: 'bad' }); }
     }

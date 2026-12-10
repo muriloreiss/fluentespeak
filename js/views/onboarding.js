@@ -18,7 +18,7 @@ export function render(el) {
   const dots = () => `<div class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;
   const bodies = [
     () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;border-radius:24px"><img src="icons/icon.svg" alt=""></div>
-      <h1>FluenteSpeak</h1><p class="muted" style="font-size:17px">Inglês do básico à fluência. Lições curtas, prática de fala desde o primeiro dia e revisão inteligente para fixar o que você aprendeu.</p></div>
+      <h1>Fluente Speak</h1><p class="muted" style="font-size:17px">Inglês do básico à fluência. Lições curtas, prática de fala desde o primeiro dia e revisão inteligente para fixar o que você aprendeu.</p></div>
       <div class="list">
         <div class="li"><span class="emo">${icon('puzzle')}</span><div><b>Gramática em blocos</b><div class="sub">Você aprende a estrutura montando frases palavra por palavra.</div></div></div>
         <div class="li"><span class="emo">${icon('mic')}</span><div><b>Fale desde o 1º dia</b><div class="sub">Nota de pronúncia palavra por palavra.</div></div></div>

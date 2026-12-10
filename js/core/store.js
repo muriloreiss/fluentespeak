@@ -105,7 +105,7 @@ export function readBackup(text) {
   try { obj = JSON.parse(String(text).replace(/^﻿/, '')); }
   catch { return { ok: false, error: 'O arquivo não é um backup válido (está corrompido ou incompleto).' }; }
   if (!obj || obj.app !== APP_ID || !obj.state || typeof obj.state !== 'object') {
-    return { ok: false, error: 'Este arquivo não é um backup do FluenteSpeak.' };
+    return { ok: false, error: 'Este arquivo não é um backup do Fluente Speak.' };
   }
   try { return { ok: true, state: sanitize(obj.state), exported: obj.exported || null }; }
   catch { return { ok: false, error: 'O backup está danificado e não pôde ser lido.' }; }
@@ -132,5 +132,5 @@ export async function fromCode(code) {
     }
     if (c.startsWith('FL0:')) return readBackup(new TextDecoder().decode(unb64(c.slice(4))));
   } catch { return { ok: false, error: 'Código incompleto ou corrompido. Copie o código inteiro de novo.' }; }
-  return { ok: false, error: 'Este código não é um código de transferência válido do FluenteSpeak.' };
+  return { ok: false, error: 'Este código não é um código de transferência válido do Fluente Speak.' };
 }
