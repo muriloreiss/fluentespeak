@@ -14,6 +14,29 @@ self.addEventListener('activate', e => {
   })());
 });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+
+// Lembrete diário: se a pessoa ainda não estudou hoje e já passou do horário, mostra um aviso.
+const dayNum = (ts = Date.now()) => { const d = new Date(ts - 4 * 3600000); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+async function remind() {
+  const c = await caches.open('fluente-meta');
+  const r = await c.match('meta');
+  if (!r) return;
+  const m = await r.json();
+  const now = new Date(), today = dayNum();
+  if (!m.on || m.lastDay === today || m.notified === today) return;
+  if (now.getHours() * 60 + now.getMinutes() < m.h * 60 + m.m) return;
+  await self.registration.showNotification('Fluente Speak', {
+    body: m.streak > 1 ? `Sua sequência de ${m.streak} dias termina hoje. Faça a sessão do dia!` : 'Hora de estudar inglês! A sessão do dia leva só alguns minutos.',
+    icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lembrete', renotify: false
+  });
+  m.notified = today;
+  await c.put('meta', new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } }));
+}
+self.addEventListener('periodicsync', e => { if (e.tag === 'lembrete') e.waitUntil(remind()); });
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => (ws[0] ? ws[0].focus() : self.clients.openWindow('./'))));
+});
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;

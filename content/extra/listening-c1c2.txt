@@ -1,0 +1,21 @@
+@listen l-c1-11 | C1 | A proposta de emprego | Dois amigos conversam sobre uma oferta de trabalho no exterior.
+A: So, have you made up your mind about the offer in Lisbon? | E aí, já se decidiu sobre a proposta em Lisboa?
+B: Not yet. On paper it's a great opportunity, but I'm torn. | Ainda não. No papel é uma ótima oportunidade, mas estou dividido.
+A: What's holding you back? | O que está te segurando?
+B: Mainly my parents. They're getting older, and I'd hate to be that far away. | Principalmente meus pais. Eles estão envelhecendo, e eu odiaria ficar tão longe.
+A: That's understandable. Could you negotiate working remotely part of the time? | É compreensível. Você conseguiria negociar trabalhar remoto parte do tempo?
+B: Actually, that's not a bad idea. I'll bring it up when they call me back. | Na verdade, não é má ideia. Vou tocar nesse assunto quando me ligarem de volta.
+? Why is the man hesitant? | Por que o homem está hesitante? | *He doesn't want to be far from his parents. | The salary is too low. | He doesn't like Lisbon.
+? What does the woman suggest? | O que a mulher sugere? | *Asking to work remotely some of the time. | Turning the offer down. | Moving with his parents.
+? What will the man do next? | O que o homem vai fazer em seguida? | *Mention the idea when the company calls him. | Accept the job immediately. | Look for another job.
+
+@listen l-c2-11 | C2 | Debate sobre inteligência artificial | Uma apresentadora entrevista um pesquisador.
+A: Many people fear that artificial intelligence will make their jobs redundant. Is that fear justified? | Muita gente teme que a inteligência artificial torne seus empregos desnecessários. Esse medo se justifica?
+B: To some extent, yes. Certain routine tasks will almost certainly be automated. | Até certo ponto, sim. Algumas tarefas rotineiras quase certamente serão automatizadas.
+B: But history suggests that technology tends to reshape work rather than simply eliminate it. | Mas a história sugere que a tecnologia tende a remodelar o trabalho, e não simplesmente eliminá-lo.
+A: Isn't that a rather convenient argument for those who stand to profit? | Esse não é um argumento bem conveniente para quem vai lucrar com isso?
+B: It's a fair point. The transition won't be painless, and governments can't afford to be complacent. | É uma questão justa. A transição não vai ser indolor, e os governos não podem se dar ao luxo de ficar acomodados.
+B: Retraining workers has to be a priority, not an afterthought. | Requalificar os trabalhadores tem que ser prioridade, não algo deixado para depois.
+? What is the researcher's main view on AI and jobs? | Qual é a principal visão do pesquisador sobre IA e empregos? | *It will change jobs more than simply destroy them. | It will destroy almost all jobs. | It will have no effect on work.
+? How does the presenter challenge him? | Como a apresentadora o questiona? | *She suggests his argument benefits those who will profit. | She says he is not an expert. | She claims AI is already banned.
+? What does the researcher say governments must do? | O que o pesquisador diz que os governos devem fazer? | *Make retraining workers a priority. | Stop the development of AI. | Reduce taxes for tech companies.

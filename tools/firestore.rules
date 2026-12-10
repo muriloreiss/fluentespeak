@@ -5,5 +5,15 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // Perfil público do ranking entre amigos: quem está logado lê; só o dono grava ou apaga.
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Código de amigo -> conta: consulta só pelo código (sem listar); cada código é criado uma vez pelo dono.
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
   }
 }

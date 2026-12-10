@@ -1,0 +1,160 @@
+# @pack tema-nível | nível | título | ícone      (frases B2 e C1 por interesse)
+@pack music-b2 | B2 | Música | 🎵
+That chorus really grows on you. | Esse refrão vai conquistando a gente aos poucos. | grows on you
+Their new album didn't live up to the hype. | O novo álbum deles não fez jus ao hype. | live up to
+She's been on tour for most of the year. | Ela passou a maior parte do ano em turnê. | on tour
+The lyrics are open to interpretation. | A letra está aberta a interpretações. | open to interpretation
+I can't get that melody out of my head. | Não consigo tirar essa melodia da cabeça. | get that melody out of my head
+They sold out the stadium in minutes. | Eles esgotaram o estádio em minutos. | sold out
+His voice cracked on the high note. | A voz dele falhou na nota aguda. | cracked
+It's a cover, but it's even better than the original. | É um cover, mas é ainda melhor que a original. | cover
+
+@pack music-c1 | C1 | Música | 🎸
+The band rose to fame almost overnight. | A banda ficou famosa quase da noite para o dia. | rose to fame
+Critics panned the album, but fans loved it. | A crítica detonou o álbum, mas os fãs amaram. | panned
+Her songwriting has matured a great deal. | As composições dela amadureceram muito. | songwriting
+The song strikes a chord with anyone who's been heartbroken. | A música toca qualquer um que já teve o coração partido. | strikes a chord
+They're trying to break into the American market. | Eles estão tentando entrar no mercado americano. | break into
+The bridge is where the song really takes off. | É na ponte que a música realmente decola. | takes off
+It's a timeless classic that never gets old. | É um clássico atemporal que nunca envelhece. | never gets old
+The comeback single was a resounding success. | O single de retorno foi um sucesso estrondoso. | resounding success
+
+@pack series-b2 | B2 | Séries e filmes | 🎬
+I binge-watched the whole season in one weekend. | Maratonei a temporada inteira em um fim de semana. | binge-watched
+The plot twist caught me completely off guard. | A reviravolta me pegou totalmente de surpresa. | caught me completely off guard
+Don't spoil the ending for me! | Não me dá spoiler do final! | spoil
+The first episode was slow, but it picks up later. | O primeiro episódio foi lento, mas depois engrena. | picks up
+She was cast as the main villain. | Ela foi escalada como a vilã principal. | was cast as
+The show got cancelled after just two seasons. | A série foi cancelada depois de só duas temporadas. | got cancelled
+That scene had me on the edge of my seat. | Aquela cena me deixou na ponta da cadeira. | on the edge of my seat
+The sequel didn't hold a candle to the original. | A continuação nem se compara com o original. | hold a candle to
+
+@pack series-c1 | C1 | Séries e filmes | 🍿
+The character arc felt rushed in the final season. | O arco do personagem pareceu apressado na última temporada. | character arc
+It's a slow burn, but the payoff is worth it. | É uma história que esquenta devagar, mas o desfecho compensa. | slow burn
+The film was snubbed at the Oscars. | O filme foi esnobado no Oscar. | snubbed
+The cinematography is absolutely breathtaking. | A fotografia é absolutamente de tirar o fôlego. | breathtaking
+The dialogue feels forced at times. | Os diálogos soam forçados às vezes. | forced
+He steals every scene he's in. | Ele rouba a cena sempre que aparece. | steals every scene
+The ending is deliberately ambiguous. | O final é propositalmente ambíguo. | ambiguous
+It's become something of a cult classic. | Virou meio que um clássico cult. | cult classic
+
+@pack games-b2 | B2 | Games | 🎮
+I've been stuck on this level for ages. | Estou travado nesta fase há séculos. | stuck on this level
+We need to work as a team to beat the boss. | Precisamos jogar em equipe para vencer o chefe. | work as a team
+The game is free, but it's full of microtransactions. | O jogo é de graça, mas está cheio de microtransações. | microtransactions
+My connection keeps dropping in the middle of matches. | Minha conexão fica caindo no meio das partidas. | keeps dropping
+They nerfed my favourite character in the last update. | Eles enfraqueceram meu personagem favorito na última atualização. | nerfed
+The graphics are stunning, but the story is weak. | Os gráficos são incríveis, mas a história é fraca. | stunning
+I finally unlocked the secret ending. | Finalmente desbloqueei o final secreto. | unlocked
+Let's queue up for another ranked match. | Vamos entrar na fila para mais uma partida ranqueada. | queue up
+
+@pack games-c1 | C1 | Games | 🕹️
+The developers have been very responsive to player feedback. | Os desenvolvedores têm sido muito atentos ao feedback dos jogadores. | responsive
+The open world is vast, yet it never feels empty. | O mundo aberto é enorme, mas nunca parece vazio. | vast
+The launch was plagued by bugs and server issues. | O lançamento foi marcado por bugs e problemas nos servidores. | plagued by
+Speedrunners have found a way to skip half the game. | Os speedrunners descobriram um jeito de pular metade do jogo. | skip
+The learning curve is steep, but it's rewarding. | A curva de aprendizado é íngreme, mas recompensa. | learning curve
+Esports has gone from a niche hobby to a huge industry. | Os esports passaram de hobby de nicho a uma indústria enorme. | niche
+The remake stays faithful to the original. | O remake se mantém fiel ao original. | faithful to
+Pay-to-win mechanics ruin competitive balance. | Mecânicas de pagar para ganhar acabam com o equilíbrio competitivo. | pay-to-win
+
+@pack sports-b2 | B2 | Esportes | ⚽
+They were knocked out in the quarter-finals. | Eles foram eliminados nas quartas de final. | knocked out
+The match ended in a goalless draw. | A partida terminou num empate sem gols. | goalless draw
+He scored a stunning goal from outside the box. | Ele marcou um golaço de fora da área. | outside the box
+The referee sent him off for a second yellow card. | O juiz o expulsou pelo segundo cartão amarelo. | sent him off
+She's been training hard for the marathon. | Ela vem treinando pesado para a maratona. | training hard
+Our team came from behind to win in the last minute. | Nosso time virou o jogo no último minuto. | came from behind
+He's been out injured for most of the season. | Ele passou a maior parte da temporada lesionado. | out injured
+The fans booed the team off the pitch. | A torcida vaiou o time na saída do campo. | booed
+
+@pack sports-c1 | C1 | Esportes | 🏆
+The underdogs pulled off a stunning upset. | Os azarões conseguiram uma zebra impressionante. | pulled off
+He's widely tipped to win the championship. | Ele é apontado por muitos como favorito ao título. | tipped to win
+The coach was sacked after a string of defeats. | O técnico foi demitido depois de uma sequência de derrotas. | sacked
+It was a gruelling match that went to extra time. | Foi uma partida desgastante que foi para a prorrogação. | gruelling
+She clinched the title with two races to spare. | Ela garantiu o título com duas corridas de antecedência. | clinched
+The transfer fee broke the club's record. | O valor da transferência bateu o recorde do clube. | transfer fee
+They parked the bus and held on for a draw. | Eles se fecharam na defesa e seguraram o empate. | parked the bus
+At thirty-eight, he's still at the top of his game. | Aos trinta e oito anos, ele continua no auge. | at the top of his game
+
+@pack travel-b2 | B2 | Viagem | ✈️
+We got upgraded to business class! | Fomos promovidos para a classe executiva! | got upgraded
+I'd rather travel light and buy things there. | Prefiro viajar com pouca bagagem e comprar as coisas lá. | travel light
+Our flight was overbooked, so we were offered compensation. | Nosso voo estava com overbooking, então ofereceram compensação. | overbooked
+It's off the beaten track, but totally worth the trip. | É fora do roteiro turístico, mas vale muito a viagem. | off the beaten track
+We set off at dawn to avoid the traffic. | Saímos de madrugada para evitar o trânsito. | set off
+I'm still getting over the jet lag. | Ainda estou me recuperando do jet lag. | getting over
+The hotel was nothing like the photos online. | O hotel não tinha nada a ver com as fotos da internet. | nothing like
+We ended up missing our connecting flight. | Acabamos perdendo o voo de conexão. | ended up
+
+@pack travel-c1 | C1 | Viagem | 🧳
+The city is teeming with tourists in the summer. | A cidade fica lotada de turistas no verão. | teeming with
+We stumbled upon a tiny restaurant run by locals. | Encontramos por acaso um restaurantezinho tocado por moradores. | stumbled upon
+The views more than made up for the long hike. | A vista compensou, e muito, a longa trilha. | made up for
+I like to immerse myself in the local culture. | Gosto de mergulhar na cultura local. | immerse myself
+The itinerary was far too packed to enjoy anything. | O roteiro estava apertado demais para aproveitar qualquer coisa. | packed
+Overtourism is taking a toll on the old town. | O excesso de turismo está cobrando seu preço do centro histórico. | taking a toll
+We were stranded at the airport for twelve hours. | Ficamos presos no aeroporto por doze horas. | stranded
+It's a hidden gem that guidebooks tend to overlook. | É uma joia escondida que os guias costumam ignorar. | hidden gem
+
+@pack work-b2 | B2 | Trabalho e carreira | 💼
+Could we push the meeting back to Thursday? | Podemos adiar a reunião para quinta? | push the meeting back
+I'll get back to you by the end of the day. | Te dou um retorno até o fim do dia. | get back to you
+We're running behind schedule on this project. | Estamos atrasados no cronograma deste projeto. | behind schedule
+She was promoted to team leader last month. | Ela foi promovida a líder de equipe no mês passado. | was promoted
+Let's touch base next week. | Vamos conversar de novo na semana que vem. | touch base
+I'm swamped with work at the moment. | Estou atolado de trabalho no momento. | swamped
+He handed in his notice yesterday. | Ele pediu demissão ontem. | handed in his notice
+We need to cut costs without hurting quality. | Precisamos cortar custos sem prejudicar a qualidade. | cut costs
+
+@pack work-c1 | C1 | Trabalho e carreira | 📈
+Let's not reinvent the wheel; we already have a template. | Não vamos reinventar a roda; já temos um modelo. | reinvent the wheel
+The project went over budget by twenty percent. | O projeto estourou o orçamento em vinte por cento. | over budget
+She's very good at thinking on her feet. | Ela é muito boa em pensar rápido sob pressão. | thinking on her feet
+We need buy-in from senior management first. | Primeiro precisamos do apoio da alta direção. | buy-in
+I'd like to flag a potential issue with the timeline. | Gostaria de apontar um possível problema no cronograma. | flag
+The merger is expected to streamline operations. | Espera-se que a fusão torne as operações mais enxutas. | streamline
+He was let go during the restructuring. | Ele foi dispensado durante a reestruturação. | let go
+Let's take this offline and discuss it after the call. | Vamos tratar disso à parte, depois da chamada. | take this offline
+
+@pack tech-b2 | B2 | Tecnologia | 💻
+My phone keeps freezing since the last update. | Meu celular fica travando desde a última atualização. | keeps freezing
+Have you tried turning it off and on again? | Você já tentou desligar e ligar de novo? | turning it off and on again
+I need to back up my files before formatting. | Preciso fazer backup dos arquivos antes de formatar. | back up
+The app collects way too much personal data. | O app coleta dados pessoais demais. | collects
+The website crashed because of the traffic. | O site caiu por causa do tráfego. | crashed
+Two-factor authentication makes your account safer. | A autenticação em dois fatores deixa sua conta mais segura. | two-factor authentication
+The battery drains really fast when I use GPS. | A bateria descarrega muito rápido quando uso o GPS. | drains
+I'm running out of storage on my laptop. | Está acabando o espaço de armazenamento do meu notebook. | running out of storage
+
+@pack tech-c1 | C1 | Tecnologia | 📱
+Artificial intelligence is reshaping entire industries. | A inteligência artificial está remodelando indústrias inteiras. | reshaping
+The startup is trying to disrupt the banking sector. | A startup está tentando revolucionar o setor bancário. | disrupt
+Data breaches have become alarmingly common. | Vazamentos de dados ficaram assustadoramente comuns. | data breaches
+The new feature is still in beta, so expect some glitches. | O recurso novo ainda está em beta, então espere alguns bugs. | glitches
+Many apps are designed to be deliberately addictive. | Muitos apps são feitos para viciar de propósito. | addictive
+The company scaled up rapidly after the funding round. | A empresa cresceu rapidamente depois da rodada de investimento. | scaled up
+Open-source software powers much of the internet. | Software de código aberto sustenta boa parte da internet. | open-source
+Legacy systems are holding the company back. | Sistemas antigos estão atrasando a empresa. | holding the company back
+
+@pack food-b2 | B2 | Comida | 🍕
+This dish is way too spicy for me. | Este prato é apimentado demais para mim. | way too spicy
+Could we get the bill, please? | Pode trazer a conta, por favor? | get the bill
+I'm trying to cut down on sugar. | Estou tentando diminuir o açúcar. | cut down on
+The steak was overcooked and a bit dry. | O bife passou do ponto e estava meio seco. | overcooked
+We ordered way too much food. | Pedimos comida demais. | ordered way too much
+Is this suitable for vegetarians? | Isso é adequado para vegetarianos? | suitable for
+I'm a bit peckish; let's grab a snack. | Estou com uma fominha; vamos comer alguma coisa. | peckish
+The recipe calls for two cups of flour. | A receita pede duas xícaras de farinha. | calls for
+
+@pack food-c1 | C1 | Comida | 🍲
+The flavours are perfectly balanced. | Os sabores estão perfeitamente equilibrados. | perfectly balanced
+It's an acquired taste, but I've grown to love it. | É um gosto que se adquire, mas passei a amar. | acquired taste
+The restaurant is known for its farm-to-table approach. | O restaurante é conhecido por usar ingredientes direto do produtor. | farm-to-table
+This sauce would go well with grilled fish. | Este molho combinaria bem com peixe grelhado. | go well with
+I'm stuffed; I couldn't eat another bite. | Estou empanturrado; não consigo comer mais nada. | stuffed
+The menu caters to all kinds of dietary needs. | O cardápio atende a todo tipo de restrição alimentar. | caters to
+Street food here is cheap, cheerful and delicious. | A comida de rua aqui é barata, simples e deliciosa. | cheap, cheerful
+She whipped up a three-course meal in under an hour. | Ela preparou um jantar de três pratos em menos de uma hora. | whipped up

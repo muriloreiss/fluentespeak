@@ -8,7 +8,7 @@ export function defaultState(now = Date.now()) {
   return {
     v: VERSION, created: now, updated: now,
     profile: { name: '', photo: '', photoAt: 0, goal: 10, interests: [], onboarded: false, placed: null, placedAt: null },
-    settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true },
+    settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true, remind: '19:00', notify: false },
     progress: { lessons: {}, bosses: {}, levels: {} },
     cards: {},
     xp: { total: 0, days: {} },
@@ -17,6 +17,10 @@ export function defaultState(now = Date.now()) {
     missions: { day: null, list: [] },
     // Histórico de metas: { [dia]: { list: [{id, n}], done: [ids], all } }
     goals: {},
+    // Amigos e desafios: código público, amigos seguidos, participação no ranking, desafios resgatados
+    social: { code: '', friends: [], on: false, claimed: {} },
+    // Provas de nível: [{ day, level, pct, parts }]
+    exams: [],
     stats: {
       lessons: 0, perfect: 0, bosses: 0, speakOk: 0, speakSum: 0, speakN: 0, pron95: 0, talks: 0, reads: 0, writes: 0, games: 0,
       diary: 0, yt: 0, shadow: 0, reviews: 0, answers: 0, correct: 0, bestCombo: 0, secs: {}, skills: {}, gameBest: {},
@@ -68,6 +72,7 @@ export function sanitize(raw) {
   s.streak.freezes = Math.max(0, Math.min(2, Math.floor(s.streak.freezes || 0)));
   if (s.active && (typeof s.active !== 'object' || !Array.isArray(s.active.q) || !Number.isFinite(s.active.i))) s.active = null;
   if (!['system', 'dark', 'light'].includes(s.settings.theme)) s.settings.theme = 'system';
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.settings.remind)) s.settings.remind = '19:00';
   if (![5, 10, 15, 20, 30, 45, 60].includes(s.profile.goal)) s.profile.goal = 10;
   s.yt = s.yt.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.lines));
   s.writings = s.writings.filter(w => w && typeof w === 'object').slice(-60);
@@ -79,6 +84,10 @@ export function sanitize(raw) {
     goals[d] = { list: g.list.filter(m => m && typeof m.id === 'string' && Number.isFinite(m.n)).slice(0, 5).map(m => ({ id: m.id, n: m.n, p: Number.isFinite(m.p) ? Math.max(0, Math.min(m.n, m.p)) : 0 })), done: Array.isArray(g.done) ? g.done.filter(x => typeof x === 'string') : [], all: !!g.all };
   }
   s.goals = goals;
+  s.social.code = /^[A-Z2-9]{6}$/.test(s.social.code) ? s.social.code : '';
+  s.social.friends = [...new Set(s.social.friends.filter(x => typeof x === 'string' && /^[\w-]{1,128}$/.test(x)))].slice(0, 60);
+  for (const [w, v] of Object.entries(s.social.claimed)) if (!Array.isArray(v)) delete s.social.claimed[w];
+  s.exams = s.exams.filter(x => x && Number.isFinite(x.day) && typeof x.level === 'string').slice(-40);
   return s;
 }
 
@@ -141,6 +150,13 @@ export function mergeStates(localRaw, remoteRaw) {
   s.stats.lastSeen = Math.max(num(a.stats.lastSeen), num(b.stats.lastSeen)) || null;
   for (const [id, d] of Object.entries(older.achievements)) s.achievements[id] = earlier(s.achievements[id], d);
   for (const k of Object.keys(s.done)) for (const [id, v] of Object.entries(older.done[k] || {})) if (!(id in s.done[k])) s.done[k][id] = clone(v);
+  // Amigos, desafios e provas
+  if (!s.social.code && older.social.code) s.social.code = older.social.code;
+  s.social.friends = [...new Set([...s.social.friends, ...older.social.friends])];
+  for (const [w, v] of Object.entries(older.social.claimed)) s.social.claimed[w] = [...new Set([...(s.social.claimed[w] || []), ...v])];
+  const ex = new Set(s.exams.map(x => x.day + ':' + x.at));
+  for (const x of older.exams) if (!ex.has(x.day + ':' + x.at)) s.exams.push(clone(x));
+  s.exams.sort((x, y) => x.day - y.day || (x.at || 0) - (y.at || 0));
   // Vídeos e textos escritos
   const ids = new Set(s.yt.map(p => p.id));
   for (const p of older.yt) if (!ids.has(p.id)) s.yt.push(clone(p));

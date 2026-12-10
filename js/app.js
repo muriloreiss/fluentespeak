@@ -32,13 +32,15 @@ const VIEWS = {
   pron: () => import('./views/pron.js'),
   themes: () => import('./views/themes.js'),
   progress: () => import('./views/progress.js'),
-  settings: () => import('./views/settings.js')
+  settings: () => import('./views/settings.js'),
+  friends: () => import('./views/friends.js'),
+  exam: () => import('./views/exam.js')
 };
 const TABS = [
   { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
   { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
 ];
-const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings' };
+const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: 'progress', exam: 'progress' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -282,7 +284,14 @@ function bindEvents() {
     else if (r.count > 1) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
   });
   on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Configurações.', { kind: 'bad', ms: 6000 }));
-  on('saved', () => { diskSave(false); cloudSoon(); });
+  let remindKey = '';
+  on('saved', () => {
+    diskSave(false); cloudSoon();
+    const s = app.s;
+    if (s.social.on && cloudUser()) import('./views/friends.js').then(m => m.publishSoon()).catch(() => {});
+    const k = `${s.settings.notify}|${s.settings.remind}|${s.streak.lastDay}`;
+    if (s.settings.notify && k !== remindKey) { remindKey = k; import('./reminder.js').then(m => m.writeReminderMeta()).catch(() => {}); }
+  });
 }
 
 async function boot() {

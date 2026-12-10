@@ -6,6 +6,10 @@ import { levelInfo, ACH, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf, fmtDay, fmtDuration, sum } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { bar } from '../ui/dom.js';
+import { challenges } from '../core/social.js';
+import { chHTML, claimChallenge } from './friends.js';
+import { EXAM_EVERY } from './exam.js';
+import { cloudUser } from '../cloud.js';
 
 export function render(el, [focus] = []) {
   const s = app.s, d = today();
@@ -32,6 +36,9 @@ export function render(el, [focus] = []) {
       <div class="stat-card"><small>Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
       <div class="stat-card"><small>Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div></div>
     </div>
+    <div class="grid2" style="margin-top:12px"><a class="tile" href="#/friends" style="text-decoration:none;color:inherit"><span class="t-ic c1">${icon('users')}</span><b>Amigos e desafios</b><span>Ranking da semana</span></a><a class="tile" href="#/exam" style="text-decoration:none;color:inherit"><span class="t-ic c4">${icon('grad')}</span><b>Prova de nível</b><span>${s.exams.length ? `Última: ${esc(s.exams[s.exams.length - 1].level)}` : 'Descubra seu nível'}</span></a></div>
+    <div class="sec-title"><h2>Desafios da semana</h2>${cloudUser() ? '<a class="link small" href="#/friends">Ranking</a>' : ''}</div><div class="card tight" id="chal">${chHTML(challenges(s, d))}</div>
+    <div class="sec-title" id="provas"><h2>Provas de nível</h2><a class="link small" href="#/exam">Fazer prova</a></div><div id="exams"></div>
     <div class="sec-title" id="metas"><h2>Metas batidas</h2></div><div id="goals"></div>
     <div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
     <div class="sec-title"><h2>Vocabulário e compreensão</h2></div><div class="card" id="voc"><p class="small muted">Calculando…</p></div>
@@ -55,7 +62,9 @@ export function render(el, [focus] = []) {
   };
   drawPlan(realAvg);
   drawGoals(el.querySelector('#goals'), s, d, 10);
-  if (focus === 'metas' || focus === 'conquistas') setTimeout(() => { const x = el.querySelector('#' + focus); if (x) x.scrollIntoView({ block: 'start' }); }, 60);
+  drawExams(el.querySelector('#exams'), s, d);
+  el.querySelector('#chal').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b && claimChallenge(b.dataset.claim)) el.querySelector('#chal').innerHTML = chHTML(challenges(s, today())); });
+  if (focus === 'metas' || focus === 'conquistas' || focus === 'provas') setTimeout(() => { const x = el.querySelector('#' + focus); if (x) x.scrollIntoView({ block: 'start' }); }, 60);
   knownStats(s).then(k => {
     const box = el.querySelector('#voc');
     if (!box) return;
@@ -107,4 +116,22 @@ function drawGoals(box, s, d, limit) {
     ${days.length > limit ? '<button class="btn block" type="button" data-more style="margin-top:10px">Ver mais dias</button>' : ''}`;
   const more = box.querySelector('[data-more]');
   if (more) more.addEventListener('click', () => drawGoals(box, s, d, limit + 20));
+}
+
+// Provas de nível: último resultado, evolução e próxima prova.
+const LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+function drawExams(box, s, d) {
+  if (!box) return;
+  const ex = s.exams.slice(-12);
+  if (!ex.length) { box.innerHTML = `<div class="card stack"><p class="small muted">Faça a prova de nível para descobrir seu nível atual (A1 a C2) e acompanhar a evolução todo mês.</p><a class="btn primary" href="#/exam">${icon('grad', 'sm')} Fazer a primeira prova</a></div>`; return; }
+  const last = ex[ex.length - 1], due = last.day + EXAM_EVERY - d;
+  const W = 300, H = 120, P = 16, PL = 36;
+  const x = i => ex.length === 1 ? (W + PL) / 2 : PL + i * (W - PL - P) / (ex.length - 1);
+  const y = L => H - P - LV.indexOf(L) * (H - 2 * P) / 5;
+  const pts = ex.map((e, i) => `${x(i).toFixed(1)},${y(e.level).toFixed(1)}`).join(' ');
+  box.innerHTML = `<div class="card stack">
+    <div class="row between"><div><div class="tiny muted">Última prova · ${esc(fmtDay(last.day))}</div><div class="lv-badge sm">${esc(last.level)}</div></div><div class="small muted" style="text-align:right">${due > 0 ? `Próxima em ${due} ${due === 1 ? 'dia' : 'dias'}` : '<b>Hora da próxima prova!</b>'}</div></div>
+    ${ex.length > 1 ? `<svg class="ex-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do nível">${LV.map(L => `<line x1="${PL - 6}" x2="${W - P}" y1="${y(L)}" y2="${y(L)}" class="gl"/><text x="2" y="${y(L) + 4}">${L}</text>`).join('')}<polyline points="${pts}" class="ln"/>${ex.map((e, i) => `<circle cx="${x(i)}" cy="${y(e.level)}" r="4" class="pt"/>`).join('')}</svg>` : ''}
+    <div class="list">${ex.slice().reverse().slice(0, 5).map(e => `<div class="li"><b style="width:34px">${esc(e.level)}</b><div class="grow small">${esc(fmtDay(e.day))}</div><span class="tiny muted">${e.pct}% de acertos</span></div>`).join('')}</div>
+    ${due <= 0 ? `<a class="btn primary" href="#/exam">${icon('grad', 'sm')} Fazer a prova agora</a>` : ''}</div>`;
 }

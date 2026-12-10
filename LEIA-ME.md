@@ -90,12 +90,24 @@ Para passar do PC para o celular: **Baixar backup** no PC → mande o arquivo pa
 
 > Gravações do Diário de fala ficam só no aparelho onde foram feitas.
 
+## 5c. Recursos novos (dezembro de 2026)
+
+- **Conversa com IA** (Início ou Praticar): converse em inglês por voz ou texto com a IA (Gemini, gratuita pelo Firebase), em 10 situações (restaurante, entrevista, médico, viagem...). Ela corrige seus erros na hora, traduz se você quiser e mostra um resumo para revisar no fim.
+- **Ler e ouvir (textos sob medida)**: a IA cria textos e áudios originais do A1 ao C2, sobre o assunto que você escolher, com vocabulário e perguntas.
+- **Corrigir texto**: cole um texto em inglês e receba a versão corrigida com explicações em português.
+- **Amigos e desafios** (Progresso → Amigos e desafios): ranking semanal de XP com amigos adicionados por código, mais 3 desafios por semana com recompensa de XP.
+- **Prova de nível** (Progresso → Prova de nível): prova adaptativa de 10 minutos (gramática, vocabulário, leitura e escuta) com resultado de A1 a C2 e gráfico de evolução. Recomendada a cada 30 dias.
+- **Lembrete diário** (Configurações → Lembrete diário): cria um alarme diário no calendário do celular ou do PC; no Android e no computador também dá para ligar os avisos do app.
+- **Mais conteúdo B2–C2**: 16 pacotes novos de frases (B2 e C1, em todos os temas), leituras e escutas C1/C2.
+
+> A IA precisa ser ativada uma vez no Firebase: console.firebase.google.com → projeto → **AI Logic** → Gemini Developer API → **Ativar API**.
+
 ## 6. Voz e microfone
 
 - **Voz**: o app usa vozes naturais gravadas (quando disponíveis) e, como reserva, a voz do próprio aparelho. Em **Configurações → Som e voz** você escolhe a velocidade e o sotaque (americano, britânico e outros, conforme o aparelho).
 - **Reconhecimento de fala**, em três camadas:
   1. **Do navegador** (Chrome, Edge, Safari): rápido, precisa de internet.
-  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha, não existe ou transcreve a fala em português em vez de inglês (o app percebe isso e troca na hora). Na primeira vez, baixa uns 40 MB; depois funciona sem internet. Para deixar pronto antes: **Configurações → Microfone → Baixar**.
+  2. **No aparelho (offline)**: o app tem um reconhecedor próprio (Whisper). Ele entra sozinho quando o do navegador falha, não existe ou transcreve a fala em português em vez de inglês (o app percebe isso e troca na hora). Na primeira vez, baixa uns 75 MB (modelo Whisper base, mais preciso com sotaque brasileiro); depois funciona sem internet. Para deixar pronto antes: **Configurações → Microfone → Baixar**.
   3. **Gravar e se autoavaliar**: se nada disso estiver disponível, você grava, ouve a si mesmo e o modelo, e diz como foi.
 - **Microfone bloqueado?** Toque no cadeado ao lado do endereço (computador) ou em **Ajustes do aparelho → Safari/Chrome → Microfone** e permita. Sem microfone, os exercícios de fala viram exercícios de escuta: nada trava.
 

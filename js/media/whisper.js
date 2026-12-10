@@ -1,4 +1,4 @@
-// Reconhecimento de fala no próprio aparelho (Whisper tiny.en em WebAssembly).
+// Reconhecimento de fala no próprio aparelho (Whisper base.en em WebAssembly, com o tiny.en de reserva).
 // Funciona offline depois do primeiro uso e em qualquer navegador moderno, inclusive no iPhone.
 const BASE = new URL('../../vendor/', import.meta.url).href;
 let pipeP = null;
@@ -9,6 +9,8 @@ export function localSupported() {
 }
 export const localReady = () => ready;
 
+// Modelo "base" (mais preciso com sotaque brasileiro); se o aparelho não der conta, usa o "tiny".
+const MODELS = ['whisper-base.en', 'whisper-tiny.en'];
 export function loadWhisper(onProgress) {
   if (!pipeP) {
     pipeP = (async () => {
@@ -19,19 +21,25 @@ export function loadWhisper(onProgress) {
       T.env.useBrowserCache = false;
       T.env.backends.onnx.wasm.wasmPaths = BASE + 'transformers/';
       T.env.backends.onnx.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-      const files = {};
-      const asr = await T.pipeline('automatic-speech-recognition', 'whisper-tiny.en', {
-        dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
-        device: 'wasm',
-        progress_callback: p => {
-          if (!onProgress || !p || !p.file) return;
-          if (p.total) files[p.file] = [p.loaded || 0, p.total];
-          const tot = Object.values(files).reduce((a, [, t]) => a + t, 0), got = Object.values(files).reduce((a, [l]) => a + l, 0);
-          if (tot) onProgress(got / tot);
-        }
-      });
-      ready = true;
-      return asr;
+      let last = null;
+      for (const name of MODELS) {
+        const files = {};
+        try {
+          const asr = await T.pipeline('automatic-speech-recognition', name, {
+            dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
+            device: 'wasm',
+            progress_callback: p => {
+              if (!onProgress || !p || !p.file) return;
+              if (p.total) files[p.file] = [p.loaded || 0, p.total];
+              const tot = Object.values(files).reduce((a, [, t]) => a + t, 0), got = Object.values(files).reduce((a, [l]) => a + l, 0);
+              if (tot) onProgress(got / tot);
+            }
+          });
+          ready = true;
+          return asr;
+        } catch (e) { last = e; console.warn('Modelo de voz indisponível:', name, e); }
+      }
+      throw last || new Error('whisper');
     })().catch(e => { pipeP = null; throw e; });
   }
   return pipeP;

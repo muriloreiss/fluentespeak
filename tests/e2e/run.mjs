@@ -417,10 +417,10 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await go(page, '#/practice');
     await page.waitForSelector('a[href="#/ai"]');
     await go(page, '#/ai');
-    await page.waitForSelector('[data-retry], [data-m]', { timeout: 15000 });
+    // Sem conta: usa o Ollama do PC (se estiver instalado) ou mostra como instalar.
+    await page.waitForSelector('[data-retry], #msg', { timeout: 15000 });
     if (await page.locator('[data-retry]').count()) await page.click('[data-retry]');
-    else { await page.click('[data-m="fix"]'); await page.waitForSelector('#fx'); await page.click('[data-m="chat"]'); await page.waitForSelector('#msg'); }
-    await page.waitForSelector('[data-retry], [data-m]');
+    await page.waitForSelector('[data-retry], #msg');
   });
   await step(`${label}: pronúncia, shadowing e diário`, async () => {
     await go(page, '#/pron/u/th0');
@@ -467,6 +467,29 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('.modal [data-mi="1"]');
     await page.waitForSelector('.hero');
     expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
+  });
+  await step(`${label}: prova de nível, desafios e lembrete`, async () => {
+    await go(page, '#/exam');
+    await page.click('[data-go]');
+    for (let i = 0; i < 40 && !(await page.locator('.lv-badge').count()); i++) {
+      await page.locator('.opts .opt').first().click();
+      await page.waitForTimeout(320);
+    }
+    await page.waitForSelector('.lv-badge');
+    const s = await state(page);
+    expect(s.exams.length === 1 && /^[ABC][12]$/.test(s.exams[0].level), 'prova não registrada');
+    await go(page, '#/progress/provas');
+    await page.waitForSelector('#exams .lv-badge');
+    await page.waitForSelector('#chal .row');
+    await noOverflow(page, 'progresso com provas');
+    await go(page, '#/settings');
+    expect(/BEGIN:VCALENDAR[\s\S]*RRULE:FREQ=DAILY[\s\S]*BEGIN:VALARM/.test(await page.evaluate(async () => (await import('/js/reminder.js')).icsText('07:30'))), 'arquivo de calendário inválido');
+    const [ics] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="ics"]')]);
+    expect(/\.ics$/.test(ics.suggestedFilename()), 'lembrete não baixou');
+    await go(page, '#/friends');
+    await page.waitForSelector('text=Entre na sua conta');
+    await go(page, '#/home');
+    await page.waitForSelector('.hero');
   });
   await step(`${label}: sem internet (offline)`, async () => {
     if (browserType !== chromium) return;
@@ -636,8 +659,37 @@ async function cloudTest() {
       if (req.method() === 'PATCH') { docs[m[1]] = body.fields; return json(200, { fields: body.fields }); }
       return docs[m[1]] ? json(200, { fields: docs[m[1]] }) : json(404, { error: { status: 'NOT_FOUND' } });
     }
+    // Perfis públicos e códigos de amigo
+    const auth = req.headers().authorization || '';
+    if (u.pathname.endsWith('documents:batchGet')) {
+      return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1]; return pub[k] ? { found: { name, fields: pub[k] } } : { missing: name }; }));
+    }
+    const pm = u.pathname.match(/documents\/((profiles|codes)\/[\w-]+)$/);
+    if (pm) {
+      if (!auth.startsWith('Bearer tok-')) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      const k = pm[1];
+      if (req.method() === 'PATCH') {
+        if (u.searchParams.get('currentDocument.exists') === 'false' && pub[k]) return json(409, { error: { status: 'ALREADY_EXISTS' } });
+        if (k.startsWith('profiles/') && k !== 'profiles/' + auth.slice(11)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+        pub[k] = body.fields; return json(200, { fields: body.fields });
+      }
+      if (req.method() === 'DELETE') { delete pub[k]; return json(200, {}); }
+      return pub[k] ? json(200, { name: k, fields: pub[k] }) : json(404, { error: { status: 'NOT_FOUND' } });
+    }
+    // IA (Gemini pelo Firebase AI Logic)
+    if (u.hostname.startsWith('firebasevertexai') && u.pathname.endsWith(':generateContent')) {
+      aiCalls.push(body);
+      const props = (body.generationConfig && body.generationConfig.responseSchema && body.generationConfig.responseSchema.properties) || {};
+      const last = ((body.contents || []).slice(-1)[0] || { parts: [{ text: '' }] }).parts[0].text;
+      let out;
+      if (props.reply) out = /I has/.test(last) ? { reply: 'Nice! What is your dog called?', reply_pt: 'Legal! Como se chama seu cachorro?', has_mistake: true, wrong: last, right: 'I have a dog.', why_pt: 'Com "I" usamos "have".' } : { reply: 'Hi! How was your day?', reply_pt: 'Oi! Como foi seu dia?', has_mistake: false, wrong: '', right: '', why_pt: '' };
+      else if (props.paragraphs) out = { title: 'A Day at the Beach', title_pt: 'Um dia na praia', paragraphs: ['We went to the beach on Sunday.', 'The water was warm and blue.'], questions: [{ q: 'When did they go?', options: ['On Sunday', 'On Monday', 'On Friday', 'Never'], answer: 0 }, { q: 'How was the water?', options: ['Warm', 'Cold', 'Dirty', 'Green'], answer: 0 }], vocab: [{ en: 'beach', pt: 'praia' }] };
+      else out = { corrected: 'I have a dog.', notes_pt: ['Use "have" com "I".'] };
+      return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(out) }] }, finishReason: 'STOP' }] });
+    }
     return json(404, {});
   };
+  const pub = {}, aiCalls = [];
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
     await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p' };" }));
@@ -676,6 +728,40 @@ async function cloudTest() {
     await a.click('[data-act="syncnow"]');
     await a.waitForFunction(() => /salvo na nuvem/.test(document.getElementById('syncst').textContent));
     expect(JSON.parse(docs.u1.data.stringValue).xp.total === 777, 'XP não chegou na nuvem');
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  await step('conta: conversa com IA, correção e texto sob medida', async () => {
+    await go(a, '#/ai');
+    await a.click('[data-start]');
+    await a.waitForSelector('.chat-b.ai:not(.typing)');
+    await a.fill('#msg', 'I has a dog');
+    await a.click('[data-send]');
+    await a.waitForSelector('.chat-fix');
+    expect(/I have a dog/.test(await a.locator('.chat-fix').textContent()), 'correção não apareceu');
+    await a.click('[data-m="text"]');
+    await a.click('[data-gen]');
+    await a.waitForSelector('#atx p');
+    for (const q of await a.locator('[data-q]').all()) await q.locator('.opt[data-o="0"]').click();
+    const s = await state(a);
+    expect(s.stats.reads >= 1, 'leitura sob medida não contou');
+    expect(aiCalls.length >= 3 && aiCalls.every(c => c.contents && c.contents.length), 'chamadas de IA incorretas');
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  await step('conta: ranking de amigos por código e desafios', async () => {
+    await go(a, '#/friends');
+    await a.click('[data-join]');
+    await a.waitForSelector('.code-big');
+    const code = (await a.locator('.code-big').textContent()).trim();
+    expect(/^[A-Z2-9]{6}$/.test(code) && pub['codes/' + code], 'código de amigo não criado');
+    const mine = pub['profiles/u1'];
+    expect(mine && mine.name.stringValue === 'Ana', 'perfil público não publicado');
+    pub['codes/BIA222'] = { uid: { stringValue: 'u9' } };
+    pub['profiles/u9'] = { name: { stringValue: 'Bia' }, photo: { stringValue: '' }, level: { integerValue: '3' }, streak: { integerValue: '5' }, week: mine.week, weekXP: { integerValue: '99999' } };
+    await a.fill('#fcode', 'bia222');
+    await a.click('[data-add]');
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 2);
+    expect(/Bia/.test(await a.locator('.rank .li').first().textContent()), 'amiga com mais XP deveria liderar');
+    expect((await state(a)).social.friends.includes('u9'), 'amigo não salvo');
     expect(!errsA.length, errsA.join(' || '));
   });
   const b = await open(), errsB = watch(b, 'conta-B');

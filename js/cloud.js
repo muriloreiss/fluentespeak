@@ -82,6 +82,38 @@ async function idToken() {
   }
 }
 const docUrl = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/users/${session.uid}`;
+const DOCS = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents`;
+
+// ---------- documentos públicos (amigos e ranking) ----------
+const enc = v => (typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v ?? '') });
+const dec = f => { const o = {}; for (const [k, v] of Object.entries(f || {})) o[k] = 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue : v.stringValue ?? null; return o; };
+async function fsCall(url, opts = {}) {
+  const tok = await idToken();
+  let r;
+  try { r = await fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, ...(opts.headers || {}) } }); }
+  catch { throw new CloudError('NETWORK', true); }
+  if (r.status === 404) return null;
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new CloudError(r.status === 403 ? 'FORBIDDEN' : 'SERVER'); e.status = r.status; throw e; }
+  return j;
+}
+export const myUid = () => (session ? session.uid : null);
+export async function fsGet(path) { const j = await fsCall(`${DOCS()}/${path}`); return j ? dec(j.fields) : null; }
+export async function fsSet(path, data) { await fsCall(`${DOCS()}/${path}`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) }); }
+// Cria só se ainda não existir (false = já existe).
+export async function fsCreate(path, data) {
+  try { await fsCall(`${DOCS()}/${path}?currentDocument.exists=false`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) }); return true; }
+  catch (e) { if (e.status === 400 || e.status === 409 || e.status === 403) return false; throw e; }
+}
+export async function fsDelete(path) { await fsCall(`${DOCS()}/${path}`, { method: 'DELETE' }); }
+export async function fsGetMany(paths) {
+  if (!paths.length) return {};
+  const base = `projects/${FIREBASE.projectId}/databases/(default)/documents/`;
+  const j = await fsCall(`${DOCS()}:batchGet`, { method: 'POST', body: JSON.stringify({ documents: paths.map(p => base + p) }) });
+  const out = {};
+  for (const x of Array.isArray(j) ? j : []) if (x.found) out[x.found.name.slice(base.length)] = dec(x.found.fields);
+  return out;
+}
 
 // Baixa o progresso da conta (null se a conta ainda não tem nada salvo).
 export async function pull() {

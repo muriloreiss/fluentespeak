@@ -11,6 +11,7 @@ import { coverage, cumCoverage, projection, skillLevel, pathHours, avgMinutes } 
 import { checkWriting, usedPhrases, wordCount } from '../../js/core/writecheck.js';
 import { dayNum, rng, shuffle, hash, esc, md } from '../../js/core/util.js';
 import { parseLRC, alignTimes, cleanTitle, cleanAuthor } from '../../js/core/lyrics.js';
+import { weekStart, weekId, weekXP, challenges, newCode, cleanCode } from '../../js/core/social.js';
 import { looksPortuguese, joinParts } from '../../js/media/voice.js';
 
 test('FSRS: item novo, revisões e lapsos', () => {
@@ -280,4 +281,28 @@ test('Progresso de dois aparelhos é juntado sem perder nada', () => {
   assert.deepEqual({ ...again, updated: 0 }, { ...m, updated: 0 });
   // Foto inválida é descartada
   assert.equal(sanitize({ ...A, profile: { ...A.profile, photo: 'javascript:alert(1)' } }).profile.photo, '');
+});
+test('Amigos: semana, XP da semana, desafios e códigos', () => {
+  // 20796 = qua, 9/12/2026 -> semana começa na segunda 20794
+  assert.equal(weekStart(20796), 20794);
+  assert.equal(weekStart(20794), 20794);
+  assert.equal(weekStart(20800), 20794);
+  assert.equal(weekStart(20801), 20801);
+  assert.equal(weekId(20796), 'w20794');
+  const s = defaultState();
+  s.profile.goal = 10;
+  s.xp.days = { 20793: 500, 20794: 30, 20795: 25, 20796: 10 };
+  assert.equal(weekXP(s, 20796), 65);
+  s.goals = { 20794: { list: [], done: [], all: true }, 20795: { list: [], done: [], all: true }, 20796: { list: [], done: [], all: true } };
+  const ch = challenges(s, 20796);
+  assert.deepEqual(ch.map(c => [c.id, c.p, c.n, c.done]), [['days', 2, 5, false], ['xp', 65, 450, false], ['perfect', 3, 3, true]]);
+  s.social.claimed = { w20794: ['perfect'] };
+  assert.equal(challenges(s, 20796)[2].claimed, true);
+  const c = newCode(() => 0.5);
+  assert.match(c, /^[A-Z2-9]{6}$/);
+  assert.equal(cleanCode(' bia-222 '), 'BIA222');
+  const m = mergeStates({ ...s, updated: 1, social: { code: 'ABCDE2', friends: ['u1'], on: true, claimed: { w1: ['xp'] } } }, { ...defaultState(), updated: 2, social: { code: '', friends: ['u2'], on: false, claimed: { w1: ['days'] } } });
+  assert.equal(m.social.code, 'ABCDE2');
+  assert.deepEqual(m.social.friends.sort(), ['u1', 'u2']);
+  assert.deepEqual(m.social.claimed.w1.sort(), ['days', 'xp']);
 });

@@ -9,6 +9,8 @@ import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startPack } from './run.js';
 import { avatar } from '../ui/panels.js';
+import { cloudAIPossible } from '../media/cloudai.js';
+import { challenges } from '../core/social.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -66,7 +68,9 @@ export async function render(el) {
     <div class="sec-title"><h2>Metas do dia</h2><div class="row" style="gap:10px"><span class="chip" title="Proteções mantêm sua sequência em um dia sem estudo">${icon('shield', 'sm')} ${s.streak.freezes}</span><a class="link small" href="#/progress/metas">Histórico</a></div></div>
     <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Cumpra as 3 metas para ganhar uma proteção de sequência.</p></div>
     ${nextCard}
+    ${(() => { const ch = challenges(s, d), n = ch.filter(c => c.done).length, open = ch.filter(c => c.done && !c.claimed).length; const ex = s.exams[s.exams.length - 1]; const examDue = ex ? d - ex.day >= 30 : nCards >= 40; return `<div class="grid2" style="margin-top:14px"><a class="tile" href="#/progress" style="text-decoration:none;color:inherit"><span class="t-ic c1">${icon('trophy')}</span><b>Desafios da semana</b><span>${open ? `${open} ${open === 1 ? 'recompensa' : 'recompensas'} para resgatar` : `${n} de 3 concluídos`}</span></a><a class="tile" href="#/exam" style="text-decoration:none;color:inherit"><span class="t-ic c4">${icon('grad')}</span><b>Prova de nível</b><span>${!ex ? 'Descubra seu nível' : examDue ? 'Hora da prova do mês' : `Último resultado: ${esc(ex.level)}`}</span></a></div>`; })()}
     <div id="foryou"></div>
+    ${cloudAIPossible() ? `<a class="card click row ai-cta" href="#/ai" style="text-decoration:none;color:inherit;margin-top:14px"><span class="mod-icon">${icon('chat')}</span><div class="grow"><b>Conversa com IA</b><div class="small muted">Fale inglês por voz sobre qualquer assunto e receba correções na hora.</div></div>${icon('right')}</a>` : ''}
     <div class="sec-title"><h2>Praticar</h2><a class="link small" href="#/practice">Ver tudo</a></div>
     <div class="grid2 md3">
       <a class="tile" href="#/talk" style="text-decoration:none;color:inherit"><span class="t-ic c2">${icon('chat')}</span><b>Conversar</b><span>Situações reais por voz</span></a>

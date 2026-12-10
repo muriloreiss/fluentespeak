@@ -510,3 +510,37 @@ textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
 .cal-d.some { color: var(--text2); }
 .cal-d.future { color: color-mix(in srgb, var(--muted) 60%, transparent); }
 .cal-d.today:not(.lit) { color: var(--text); }
+/* ---------- conversa com IA ---------- */
+.chat-log { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.chat-b { max-width: 88%; padding: 11px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); line-height: 1.45; }
+.chat-b.ai { align-self: flex-start; border-bottom-left-radius: 6px; }
+.chat-b.me { align-self: flex-end; border-bottom-right-radius: 6px; background: color-mix(in srgb, var(--brand) 16%, var(--card)); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.chat-pt { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+.chat-fix { display: flex; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--warnbg); color: var(--text); font-size: 13.5px; }
+.chat-fix > .ic { color: var(--warn); margin-top: 1px; }
+.chat-b.typing { display: flex; gap: 5px; padding: 14px 16px; }
+.chat-b.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+.chat-b.typing span:nth-child(2) { animation-delay: .2s; }
+.chat-b.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.chat-bar { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.chat-bar .mic { width: 64px; height: 64px; flex: none; }
+.chat-bar .live { color: var(--text2); min-height: 0; }
+.ai-text p { margin: 0 0 12px; font-size: 17px; line-height: 1.6; }
+.ai-cta .mod-icon { background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff; }
+label.chip { cursor: pointer; }
+/* ---------- prova de nível e amigos ---------- */
+.lv-badge { display: inline-grid; place-items: center; min-width: 84px; padding: 6px 16px; margin-top: 10px; border-radius: 18px; font-size: 40px; font-weight: 900; letter-spacing: -.02em; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow: var(--shadow); }
+.lv-badge.sm { min-width: 0; padding: 2px 12px; margin-top: 4px; font-size: 22px; border-radius: 12px; box-shadow: none; }
+.ex-chart { width: 100%; height: auto; max-height: 150px; }
+.ex-chart .gl { stroke: var(--line); stroke-width: 1; }
+.ex-chart text { fill: var(--muted); font-size: 10px; font-weight: 700; }
+.ex-chart .ln { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ex-chart .pt { fill: var(--bg); stroke: var(--brand); stroke-width: 2.5; }
+.code-big { font-size: 28px; font-weight: 900; letter-spacing: .16em; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.rank .li { gap: 10px; }
+.rank .li.mine { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); background: color-mix(in srgb, var(--brand) 10%, var(--card)); }
+.rank .rk { width: 26px; font-weight: 850; color: var(--muted); text-align: center; }
+.rank .li:first-child .rk { color: var(--gold); }
+.rank .avatar { width: 36px; height: 36px; font-size: 15px; box-shadow: none; }
+.rank .tiny .ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--fire); }

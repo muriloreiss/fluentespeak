@@ -4,6 +4,7 @@ import { dueList } from '../core/session.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { startReview, startDrill } from './run.js';
 import { aiPossible } from '../media/ai.js';
+import { cloudAIPossible } from '../media/cloudai.js';
 
 const T = (href, c, ic, t, d, act = '') => `<${act ? 'button type="button"' : 'a'} class="tile" ${act ? `data-act="${act}"` : `href="${href}"`} style="text-decoration:none;color:inherit"><span class="t-ic ${c}">${icon(ic)}</span><b>${t}</b><span>${d}</span></${act ? 'button' : 'a'}>`;
 
@@ -25,7 +26,7 @@ export function render(el) {
       ${T('#/pron/diary', 'c3', 'calendar', 'Diário de fala', 'Grave 1 minuto de fala e acompanhe sua evolução')}
       ${T('#/talk', 'c1', 'chat', 'Conversas', 'Situações reais por voz')}
       ${T('#/free', 'c7', 'headphones', 'Mãos livres', 'Ouça e repita sem olhar a tela')}
-      ${aiPossible() ? T('#/ai', 'c3', 'sparkles', 'Parceiro IA', 'Conversação livre (opcional, no computador)') : ''}
+      ${cloudAIPossible() ? T('#/ai', 'c3', 'sparkles', 'Conversa com IA', 'Fale livremente e receba correções') : aiPossible() ? T('#/ai', 'c3', 'sparkles', 'Parceiro IA', 'Conversação livre (opcional, no computador)') : ''}
     </div>
     <div class="sec-title"><h2>Escuta, leitura e escrita</h2></div>
     <div class="grid2 md3">
@@ -33,6 +34,7 @@ export function render(el) {
       ${T('#/read', 'c3', 'book', 'Leitura', 'Textos com tradução ao toque')}
       ${T('#/write', 'c4', 'pen', 'Escrita', 'Escreva e compare com o modelo')}
       ${T('#/yt', 'c8', 'youtube', 'Música e vídeos', 'Estude com músicas e vídeos')}
+      ${cloudAIPossible() ? T('#/ai', 'c6', 'book', 'Textos sob medida', 'A IA cria textos e áudios do seu nível') : ''}
     </div>`;
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');

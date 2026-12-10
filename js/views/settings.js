@@ -14,6 +14,7 @@ import { applySettings, refreshTop, logout, cloudPush, sync, go } from '../app.j
 import { cloudEnabled, cloudUser, sendReset } from '../cloud.js';
 import { GOALS, INTERESTS } from './onboarding.js';
 import { avatar } from '../ui/panels.js';
+import { calendarFile, googleCalUrl, enableNotify, writeReminderMeta } from '../reminder.js';
 
 // Foto de perfil: recorte quadrado no centro, 320×320 px, JPEG (fica leve para salvar na conta).
 async function photoData(file) {
@@ -68,6 +69,12 @@ export function render(el) {
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
       <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, t]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${t}</button>`).join('')}</div></div>
     </section>
+    <section class="card stack" id="lembrete"><h3>Lembrete diário</h3>
+      <div class="kv" style="border:0;padding-bottom:0"><span>Horário do lembrete</span><input class="input" type="time" id="rtime" value="${esc(st.remind)}" style="width:auto;min-height:40px;font-size:16px"></div>
+      <p class="small muted">Crie um alarme diário no calendário do seu celular ou computador: ele avisa no horário, todos os dias, mesmo com o app fechado.</p>
+      <div class="row wrap"><button class="btn sm primary" type="button" data-act="ics">${icon('calendar', 'sm')} Adicionar ao calendário</button><button class="btn sm" type="button" data-act="gcal">${icon('calendar', 'sm')} Google Agenda</button></div>
+      ${typeof Notification !== 'undefined' && 'serviceWorker' in navigator ? `<div class="kv" style="border:0"><span>Avisos do app<div class="tiny muted">Avisa no horário se você ainda não estudou (Android e computador, com o app instalado).</div></span>${sw('notify', st.notify)}</div>` : ''}
+    </section>
     <section class="card"><h3>Aparência</h3><div class="kv"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
     <section class="card"><h3>Som e voz</h3>
       <div class="kv"><span>Efeitos sonoros</span>${sw('sound', st.sound)}</div>
@@ -79,7 +86,7 @@ export function render(el) {
     <section class="card"><h3>Microfone</h3>
       <div class="kv"><span>Exercícios de fala</span>${sw('mic', micOn)}</div>
       <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="stt"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
-      ${localSupported() ? `<div class="kv"><span class="small muted" id="lmst">${localReady() ? 'Reconhecimento offline pronto neste aparelho.' : 'Reconhecimento offline: baixa ~40 MB uma vez e depois funciona sem internet.'}</span>${localReady() ? '' : `<button class="btn sm" type="button" data-act="getlocal">${icon('download', 'sm')} Baixar</button>`}</div>` : ''}
+      ${localSupported() ? `<div class="kv"><span class="small muted" id="lmst">${localReady() ? 'Reconhecimento offline pronto neste aparelho.' : 'Reconhecimento offline: baixa ~75 MB uma vez e depois funciona sem internet.'}</span>${localReady() ? '' : `<button class="btn sm" type="button" data-act="getlocal">${icon('download', 'sm')} Baixar</button>`}</div>` : ''}
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
     </section>
@@ -137,6 +144,8 @@ export function render(el) {
       await logout();
     }
     if (act === 'rmphoto') { s.profile.photo = ''; s.profile.photoAt = Date.now(); save(true); refreshTop(); toast('Foto removida.'); return go('#/settings'); }
+    if (act === 'ics') { calendarFile(st.remind); toast('Abra o arquivo baixado e toque em Adicionar para criar o lembrete.', { ms: 5000 }); return; }
+    if (act === 'gcal') { window.open(googleCalUrl(st.remind), '_blank', 'noopener'); return; }
     if (act === 'testvoice') say('Hello! This is how I sound. Nice to meet you!', { rate: st.rate, accent: st.accent });
     if (act === 'testmic') {
       const box = el.querySelector('#mictest');
@@ -186,9 +195,18 @@ export function render(el) {
     if (t.dataset.sw) {
       const k = t.dataset.sw;
       if (k === 'mic') s.ui.micOffUntil = t.checked ? 0 : Date.now() + 3650 * 86400000;
+      else if (k === 'notify') {
+        if (t.checked) {
+          const ok = await enableNotify();
+          if (!ok) { t.checked = false; st.notify = false; return commit(); }
+        }
+        st.notify = t.checked;
+        writeReminderMeta();
+      }
       else st[k] = t.checked;
       return commit();
     }
+    if (t.id === 'rtime' && /^\d\d:\d\d$/.test(t.value)) { st.remind = t.value; commit(); writeReminderMeta(); toast('Horário salvo. Para valer no celular, adicione de novo ao calendário.', { ms: 4500 }); return; }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Hello! This is my accent.', { accent: st.accent, rate: st.rate }); }
     if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
     if (t.dataset.act === 'photo') {
