@@ -138,6 +138,33 @@ export async function fsGetMany(paths) {
   return out;
 }
 
+// Lista uma coleção inteira (página a página). Só o administrador tem permissão para listar.
+export async function fsList(col, mask = []) {
+  const out = [];
+  let token = '';
+  for (let i = 0; i < 50; i++) {
+    const q = ['pageSize=300', ...mask.map(f => 'mask.fieldPaths=' + encodeURIComponent(f)), token ? 'pageToken=' + encodeURIComponent(token) : ''].filter(Boolean).join('&');
+    const j = await fsCall(`${DOCS()}/${col}?${q}`);
+    for (const d of (j && j.documents) || []) out.push({ id: d.name.split('/').pop(), fields: d.fields || {}, createTime: d.createTime, updateTime: d.updateTime });
+    token = j && j.nextPageToken;
+    if (!token) break;
+  }
+  return out;
+}
+// Esta conta é de administrador? (existe admins/<uid>; cada pessoa só consegue ler o próprio).
+let adminCache = { uid: null, v: null };
+export async function isAdmin() {
+  const uid = myUid();
+  if (!uid) return false;
+  if (adminCache.uid === uid && adminCache.v !== null) return adminCache.v;
+  let v = false;
+  // batchGet: documento que não existe volta como "missing" (sem erro 404 no console).
+  try { v = !!(await fsGetMany([`admins/${uid}`]))[`admins/${uid}`]; }
+  catch (e) { if (e.offline) return false; v = false; }
+  adminCache = { uid, v };
+  return v;
+}
+
 // Baixa o progresso da conta (null se a conta ainda não tem nada salvo).
 export async function pull() {
   const tok = await idToken();

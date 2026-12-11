@@ -11,7 +11,7 @@ import { availableAccents, say, hasTTS } from '../media/tts.js';
 import { voice } from '../media/voice.js';
 import { localSupported, localReady, loadWhisper } from '../media/whisper.js';
 import { applySettings, refreshTop, logout, cloudPush, sync, go } from '../app.js';
-import { cloudEnabled, cloudUser, sendReset, deleteAccount } from '../cloud.js';
+import { cloudEnabled, cloudUser, sendReset, deleteAccount, isAdmin } from '../cloud.js';
 const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '2026.12';
 import { GOALS, INTERESTS } from './onboarding.js';
 import { avatar } from '../ui/panels.js';
@@ -69,6 +69,7 @@ export function render(el, [sec] = []) {
         <button class="btn sm" type="button" data-act="logout">Sair da conta</button>
       </div>
       <button class="btn sm ghost danger-text" type="button" data-act="delaccount" style="align-self:flex-start">${icon('trash', 'sm')} Excluir minha conta</button>
+      <div id="adm-link" hidden></div>
     </section>` : cloudEnabled() ? `<section class="card stack" id="set-conta"><h3>Conta</h3><p class="small muted">Entre ou crie uma conta grátis para salvar o progresso na nuvem, usar em vários aparelhos, conversar com a IA, competir com amigos e receber o lembrete no horário.</p><a class="btn sm primary" href="#/login" style="align-self:flex-start">${icon('user', 'sm')} Entrar ou criar conta</a></section>` : ''}
     ${G('Estudo')}
     <section class="card stack" id="set-meta"><h3>Meta diária e interesses</h3>
@@ -122,6 +123,13 @@ export function render(el, [sec] = []) {
   // Veio da busca (#/settings/lembrete etc.): rola até a seção e destaca.
   const target = sec && el.querySelector('#set-' + String(sec).replace(/[^a-z]/g, ''));
   if (target) setTimeout(() => { target.scrollIntoView({ block: 'start', behavior: 'smooth' }); target.classList.add('flash'); }, 60);
+  // Atalho do painel do administrador: só aparece para a conta de administrador.
+  if (user) isAdmin().then(ok => {
+    const b = el.querySelector('#adm-link');
+    if (!ok || !b || !el.isConnected) return;
+    b.hidden = false;
+    b.innerHTML = `<a class="li click" href="#/admin" style="text-decoration:none;color:inherit"><span class="fn-ic">${icon('shield', 'sm')}</span><div class="grow"><b>Painel do administrador</b><div class="tiny muted">Alunos, uso do app e aviso para todos</div></div>${icon('right', 'sm')}</a>`;
+  }).catch(() => {});
   const commit = () => { save(); applySettings(); refreshTop(); };
   el.querySelector('#nm').addEventListener('change', e => { s.profile.name = e.target.value.trim().slice(0, 30); save(); toast('Nome salvo.', { emoji: '✅' }); });
   el.addEventListener('click', async e => {

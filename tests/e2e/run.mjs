@@ -712,6 +712,20 @@ async function cloudTest() {
       if (!users[body.email]) return json(400, { error: { message: 'EMAIL_NOT_FOUND' } });
       resets.push(body); return json(200, { email: body.email });
     }
+    // Painel do administrador: listar alunos (só admin), saber se é admin, aviso para todos.
+    const who = (req.headers().authorization || '').replace('Bearer tok-', '');
+    if (/documents\/users$/.test(u.pathname)) {
+      if (!admins.has(who)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      return json(200, { documents: Object.keys(docs).map(id => ({ name: 'projects/p/databases/(default)/documents/users/' + id, fields: docs[id], createTime: '2026-12-01T10:00:00Z', updateTime: times[id] })) });
+    }
+    const am = u.pathname.match(/documents\/admins\/(\w+)$/);
+    if (am) return am[1] === who && admins.has(who) ? json(200, { name: 'admins/' + who, fields: { on: { booleanValue: true } } }) : json(am[1] === who ? 404 : 403, { error: { status: 'NOT_FOUND' } });
+    if (/documents\/config\/notice$/.test(u.pathname)) {
+      if (req.method() === 'GET') return notice.v ? json(200, { fields: notice.v }) : json(404, { error: { status: 'NOT_FOUND' } });
+      if (!admins.has(who)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      if (req.method() === 'DELETE') { notice.v = null; return json(200, {}); }
+      notice.v = body.fields; return json(200, { fields: body.fields });
+    }
     const m = u.pathname.match(/documents\/users\/(\w+)$/);
     if (m) {
       if (req.headers().authorization !== 'Bearer tok-' + m[1]) return json(403, { error: { status: 'PERMISSION_DENIED' } });
@@ -730,7 +744,8 @@ async function cloudTest() {
     // Perfis públicos e códigos de amigo
     const auth = req.headers().authorization || '';
     if (u.pathname.endsWith('documents:batchGet')) {
-      return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1]; return pub[k] ? { found: { name, fields: pub[k] } } : { missing: name }; }));
+      const me = auth.replace('Bearer tok-', ''), get = k => k === 'config/notice' ? notice.v : k.startsWith('admins/') ? (k === 'admins/' + me && admins.has(me) ? { on: { booleanValue: true } } : null) : pub[k];
+      return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1], v = get(k); return v ? { found: { name, fields: v } } : { missing: name }; }));
     }
     const pm = u.pathname.match(/documents\/((profiles|codes)\/[\w-]+)$/);
     if (pm) {
@@ -764,7 +779,7 @@ async function cloudTest() {
     if (/documents\/(push|config)\//.test(u.pathname)) return req.method() === 'GET' ? json(404, { error: { status: 'NOT_FOUND' } }) : json(200, {});
     return json(404, {});
   };
-  const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 };
+  const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 }, admins = new Set(), notice = { v: null };
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
     await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p', appId: 'app1' }; export const APP_CHECK = { provider: 'v3', siteKey: 'sk' };" }));
@@ -876,6 +891,54 @@ async function cloudTest() {
     expect(/1/.test(await a.locator('#top .stat.friends .n').textContent()), 'contador de amigos no topo não atualizou');
     expect(!errsA.length, errsA.join(' || '));
   });
+  await step('conta: painel do administrador só abre para o admin', async () => {
+    await go(a, '#/admin');
+    await a.waitForSelector('text=Acesso restrito');
+    await go(a, '#/settings');
+    await a.waitForTimeout(500);
+    expect(!(await a.locator('#adm-link a').count()), 'atalho do painel apareceu para quem não é admin');
+    admins.add('u1');
+    await a.reload();
+    await go(a, '#/settings');
+    await a.click('#adm-link a');
+    await a.waitForSelector('.stat-card');
+    expect(/Contas\s*1/.test(await a.locator('.stat-card').first().textContent()), 'total de contas errado');
+    expect(await a.locator('.adm-col').count() === 14, 'gráfico dos 14 dias não apareceu');
+    await a.setViewportSize({ width: 1280, height: 1000 });
+    await a.screenshot({ path: path.join(OUT, 'admin-geral.png') });
+    await a.click('[data-tab="alunos"]');
+    await a.waitForSelector('.adm-user');
+    expect(/Ana/.test(await a.locator('.adm-user').first().textContent()), 'aluna não aparece na lista');
+    await a.locator('.adm-user').first().click();
+    await a.waitForSelector('.modal-wrap >> text=Lições concluídas');
+    await a.locator('.modal-wrap button', { hasText: 'Fechar' }).click();
+    await a.waitForSelector('.modal-wrap', { state: 'detached' });
+    await a.fill('#adm-q', 'zzzz');
+    await a.waitForSelector('text=Ninguém encontrado');
+    await a.fill('#adm-q', 'ana');
+    await a.waitForSelector('.adm-user');
+    const [dl] = await Promise.all([a.waitForEvent('download'), a.click('[data-csv]')]);
+    expect(/^alunos-fluente-speak-.*\.csv$/.test(dl.suggestedFilename()), 'planilha com nome errado');
+    await a.click('[data-tab="aviso"]');
+    await a.waitForSelector('#adm-msg');
+    await a.fill('#adm-msg', 'Novidade: painel novo!');
+    await a.click('[data-pub]');
+    await a.locator('.modal-wrap button', { hasText: 'Publicar' }).click();
+    await a.waitForSelector('[data-unpub]');
+    expect(notice.v && notice.v.text.stringValue === 'Novidade: painel novo!', 'aviso não foi gravado na nuvem');
+    await go(a, '#/home');
+    await a.waitForSelector('.notice.news >> text=Novidade: painel novo!');
+    await a.click('.notice.news [data-dismiss]');
+    await a.waitForTimeout(400);
+    expect(Object.keys((await state(a)).ui.dismissed).some(k => k.startsWith('aviso-')), 'fechar o aviso não ficou salvo');
+    await go(a, '#/admin/aviso');
+    await a.click('[data-unpub]');
+    await a.locator('.modal-wrap button', { hasText: 'Tirar do ar' }).click();
+    await a.waitForSelector('text=Nenhum aviso no ar');
+    expect(!notice.v, 'aviso não saiu do ar');
+    await a.setViewportSize({ width: 1280, height: 800 });
+    expect(!errsA.length, errsA.join(' || '));
+  });
   const b = await open(), errsB = watch(b, 'conta-B');
   await step('conta: senha errada, cadastro repetido e esqueci a senha sem cadastro', async () => {
     await b.goto(BASE);
@@ -902,7 +965,8 @@ async function cloudTest() {
     await b.fill('#em', 'ana@teste.com'); await b.fill('#pw', 'segredo1'); await b.click('form [type=submit]');
     await b.waitForSelector('.hero');
     const s = await state(b);
-    expect(s.xp.total === 777 && s.profile.name === 'Ana', 'progresso da conta não veio');
+    // >= 777: o aparelho A ainda ganhou XP (IA, amigos) e salvou de novo ao recarregar no passo do painel.
+    expect(s.xp.total >= 777 && s.xp.total === JSON.parse(docs.u1.data.stringValue).xp.total && s.profile.name === 'Ana', `progresso da conta não veio (XP ${s.xp.total})`);
     await go(b, '#/settings');
     await b.click('[data-act="logout"]');
     await b.locator('.modal-wrap button', { hasText: 'Sair' }).click();

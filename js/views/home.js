@@ -9,6 +9,7 @@ import { icon, glyph } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun } from './run.js';
 import { avatar } from '../ui/panels.js';
+import { getNotice } from '../news.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -74,6 +75,12 @@ export async function render(el) {
         </div>
       </div>
     </div>`;
+
+  // Aviso do administrador para todos (some quando a pessoa fecha).
+  getNotice().then(n => {
+    if (!n || !el.isConnected || s.ui.dismissed['aviso-' + n.id] || el.querySelector('.notice.news')) return;
+    el.insertAdjacentHTML('afterbegin', `<div class="notice info news" role="status">${icon('info', 'sm')}<div class="grow"><b>Aviso</b><div style="white-space:pre-line">${esc(n.text)}</div></div><button class="icon-btn" type="button" data-dismiss="aviso-${esc(n.id)}" aria-label="Fechar aviso">${icon('x', 'sm')}</button></div>`);
+  }).catch(() => {});
 
   el.addEventListener('click', async e => {
     const t = e.target;
