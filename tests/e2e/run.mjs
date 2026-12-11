@@ -499,6 +499,8 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   await step(`${label}: prova de nível, metas da semana e lembrete`, async () => {
     await go(page, '#/exam');
     await page.click('[data-go]');
+    const firstLv = (await page.locator('.run-top .chip').textContent()).trim();
+    expect(firstLv === 'A1' || firstLv === 'A2', `primeira prova começou no ${firstLv} (devia começar no A1/A2)`);
     for (let i = 0; i < 40 && !(await page.locator('.lv-badge').count()); i++) {
       await page.locator('.opts .opt').first().click();
       await page.waitForTimeout(320);

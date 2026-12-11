@@ -21,7 +21,10 @@ export async function render(el) {
   try { pl = await extra('placement'); } catch { pl = {}; }
   for (const L of LEVELS) bank[L] = [...(pl[L] || []), ...(EXAM[L] || [])];
   const last = s.exams[s.exams.length - 1] || null;
-  const startLevel = last ? last.level : currentLevel(s);
+  // Começa por baixo: na primeira prova, no máximo A2 (sobe 5 perguntas por nível se a pessoa for bem);
+  // nas seguintes, no resultado da última prova. Nunca acima do ponto em que a pessoa está na Jornada.
+  const cap = last ? last.level : 'A2', cur = currentLevel(s);
+  const startLevel = LEVELS.indexOf(cur) >= 0 && LEVELS.indexOf(cur) < LEVELS.indexOf(cap) ? cur : cap;
   let li = Math.max(0, LEVELS.indexOf(startLevel)), qs = [], qi = 0, okHere = 0, right = 0, total = 0, t0 = 0;
   const tested = new Set(), passed = new Set(), parts = {};
   const load = () => { qs = sample(bank[LEVELS[li]], PER); qi = 0; okHere = 0; };
@@ -29,7 +32,7 @@ export async function render(el) {
   const intro = () => {
     el.innerHTML = `<div class="onb"><div class="grow center stack" style="align-items:center">
       <div class="big-ic">${icon('grad')}</div><h1>Prova de nível</h1>
-      <p class="muted" style="font-size:17px">Cerca de 10 minutos de gramática, vocabulário, leitura e escuta. As perguntas se ajustam ao seu desempenho e o resultado mostra seu nível de A1 a C2.</p>
+      <p class="muted" style="font-size:17px">Cerca de 10 minutos de gramática, vocabulário, leitura e escuta. Começa pelo básico e só fica mais difícil quando você acerta quase tudo; o resultado mostra seu nível de A1 a C2.</p>
       ${last ? `<div class="card" style="width:100%"><div class="row between"><span class="small muted">Última prova · ${esc(fmtDay(last.day))}</span><b>${esc(last.level)}</b></div></div>` : ''}
       <p class="small muted">Se não souber, toque em <b>Não sei</b>: chutar só atrapalha o resultado. Use fones para as questões de escuta.</p></div>
       <button class="btn primary lg block" type="button" data-go>Começar a prova</button>
@@ -62,7 +65,7 @@ export async function render(el) {
     if (okHere >= Math.ceil(qs.length * 0.8)) {
       passed.add(li);
       if (li < LEVELS.length - 1 && !tested.has(li + 1)) { li++; load(); return question(); }
-    } else if (okHere <= Math.floor(qs.length * 0.4) && li > 0 && !tested.has(li - 1) && !passed.has(li - 1)) { li--; load(); return question(); }
+    } else if (li > 0 && !tested.has(li - 1) && !passed.has(li - 1)) { li--; load(); return question(); }
     finish();
   };
   const finish = () => {
