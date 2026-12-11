@@ -28,6 +28,8 @@ export function grammarCard(g) {
 export function scoredWords(words) {
   return `<div class="scored">${words.map(w => `<span class="${wordClass(w.s)}">${esc(w.w)}</span>`).join(' ')}</div>`;
 }
+// Botão do microfone acompanha o volume da voz enquanto grava.
+export const lvl = mic => l => { if (!mic) return; mic.classList.add('lvl'); mic.style.setProperty('--lvl', (Math.round(l * 100) / 100).toString()); };
 export const scorePill = score => `<span class="score-pill ${score >= 85 ? 'good' : score >= 60 ? 'ok' : 'bad'}">${score}%</span>`;
 
 // Fluxo completo de fala: ouvir a pessoa, dar nota palavra por palavra e lidar com falhas.
@@ -56,17 +58,16 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     status('Abrindo o microfone…');
     live(''); res('');
     const nw = Math.max(...targets.map(x => words(x).length));
-    handle = voice.listen({ onInterim: t => live(t), onReady: () => { if (busy && !finished) status('Ouvindo… pode falar. Toque de novo quando terminar.'); }, maxMs: Math.min(25000, Math.max(10000, 5000 + nw * 800)), expectWords: nw, onStatus: t => status(t) });
+    handle = voice.listen({ onInterim: t => live(t), onLevel: lvl(mic), onReady: () => { if (busy && !finished) status('Ouvindo… pode falar. Toque de novo quando terminar.'); }, maxMs: Math.min(25000, Math.max(10000, 5000 + nw * 800)), expectWords: nw, onStatus: t => status(t) });
     const r = await handle.promise;
     handle = null; busy = false;
-    mic.classList.remove('on');
+    mic.classList.remove('on', 'lvl');
     if (finished) return;
     if (r.ok) return evaluate(r.alts);
-    if (r.error === 'wrong-lang') return status(voice.recognition ? 'Seu aparelho entendeu a fala em português. Em Configurações > Microfone, escolha o reconhecimento "No aparelho" e tente de novo.' : 'Seu aparelho entendeu a fala em português. A partir de agora o app usa o próprio reconhecimento em inglês: toque no microfone e fale de novo.');
-    if (r.error === 'no-speech' || r.error === 'aborted') return status('Nenhuma fala foi detectada. Confira se o microfone está liberado para o app, toque no microfone e fale de novo, mais perto do aparelho.');
+    if (r.error === 'wrong-lang' && r.engine !== 'ai') return status(voice.recognition ? 'Seu aparelho entendeu a fala em português. Em Configurações > Microfone, escolha o reconhecimento "No aparelho" e tente de novo.' : 'Seu aparelho entendeu a fala em português. A partir de agora o app usa o próprio reconhecimento em inglês: toque no microfone e fale de novo.');
     if (r.error === 'denied') return blocked();
-    if (r.error === 'switch') return status(voice.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone novamente para usar o reconhecimento do próprio aparelho.' : 'O reconhecimento de voz não respondeu (verifique a internet). Toque no microfone para usar o modo de gravação.');
     if (r.error === 'selfcheck' && r.rec) return selfCheck(r.rec);
+    if (['wrong-lang', 'no-speech', 'aborted', 'switch', 'retry'].includes(r.error)) return status(voice.explain(r));
     return noMic();
   }
   function evaluate(alts) {
@@ -74,10 +75,11 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     let best = null;
     for (const t of targets) { const s = scoreSpeech(t, alts); if (!best || s.score > best.score) best = s; }
     live('');
-    res(`${scoredWords(best.words)}${scorePill(best.score)}`);
+    // Mostra exatamente o que foi entendido, palavra por palavra, junto com a nota de cada palavra da frase.
+    res(`${scoredWords(best.words)}${scorePill(best.score)}${best.heard ? `<p class="heard small" lang="en"><span class="muted">Você disse:</span> “${esc(best.heard)}”</p>` : ''}`);
     if (best.score >= passAt) { status(best.score >= 90 ? 'Excelente pronúncia!' : 'Muito bem!'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }
     if (tries >= maxTries) { status('Esta frase voltará nas próximas revisões.'); return finish({ ok: false, score: best.score, words: best.words, heard: best.heard }); }
-    status(`Quase lá. Ouça novamente e repita. Foi entendido: "${best.heard}"`);
+    status('Quase lá. Ouça o modelo e repita.');
     say(targets[0], { rate: 0.85 });
   }
   function selfCheck(rec) {

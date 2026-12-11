@@ -1,6 +1,7 @@
-// Microfone: reconhecimento de voz do navegador, reconhecimento no aparelho (Whisper),
-// gravação e alternativas quando algo falha.
+// Microfone: transcrição fiel pela IA (principal), reconhecimento de voz do navegador,
+// reconhecimento no aparelho (Whisper), gravação e alternativas quando algo falha.
 import { localSupported, localReady, transcribe } from './whisper.js';
+import { cloudAIPossible, transcribeSpeech } from './cloudai.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const N = typeof navigator !== 'undefined' ? navigator : {};
@@ -244,9 +245,105 @@ export function record({ maxMs = 9000, onLevel = null, autoStop = false, minMs =
   return { promise, stop: () => doStop() };
 }
 
+// ---------- gravação em WAV para a transcrição pela IA ----------
+// WAV 16 kHz mono funciona em qualquer navegador (Chrome, Safari, Firefox) e a IA aceita direto.
+export function encodeWav(chunks, rate, outRate = 16000, peak = 1) {
+  let n = 0;
+  for (const c of chunks) n += c.length;
+  const all = new Float32Array(n);
+  let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  const ratio = Math.max(1, rate / outRate), len = Math.floor(all.length / ratio);
+  // Fala baixa demais atrapalha o reconhecimento: aumenta o volume (até 8×) sem distorcer.
+  const gain = peak > 0 ? Math.min(8, Math.max(1, 0.9 / peak)) : 1;
+  const buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+  const str = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, outRate, true);
+  v.setUint32(28, outRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, len * 2, true);
+  for (let i = 0; i < len; i++) {
+    const a = Math.floor(i * ratio), b = Math.min(all.length, Math.max(a + 1, Math.floor((i + 1) * ratio)));
+    let s = 0;
+    for (let k = a; k < b; k++) s += all[k];
+    const x = Math.max(-1, Math.min(1, (s / (b - a)) * gain));
+    v.setInt16(44 + i * 2, Math.round(x * 0x7fff), true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+async function blobB64(blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+const canCapture = () => !!(N.mediaDevices && N.mediaDevices.getUserMedia && (W.AudioContext || W.webkitAudioContext));
+// Grava a fala e para sozinho quando a pessoa termina (o ruído do ambiente é medido no começo).
+// Resultado: { ok, blob (WAV), url, ms } | { ok:false, error: 'no-speech' | 'denied' | 'nomic' }
+export function captureWav({ maxMs = 9000, onLevel = null, autoStop = true, minMs = 900, endSilenceMs = 1500, onReady = null } = {}) {
+  let stopAsked = false, doStop = () => { stopAsked = true; };
+  // Criado agora, ainda dentro do toque no microfone (antes de qualquer espera).
+  let actx = null;
+  try { const A = W.AudioContext || W.webkitAudioContext; if (A) { actx = new A(); if (actx.state === 'suspended' && actx.resume) actx.resume().catch(() => {}); } } catch { actx = null; }
+  const promise = (async () => {
+    if (!canCapture()) { if (actx) actx.close().catch(() => {}); return { ok: false, error: 'nomic' }; }
+    let stream, src, proc;
+    // O áudio precisa nascer no toque da pessoa (iPhone e Android só liberam o som nesse momento).
+    const ac = actx;
+    if (!ac) return { ok: false, error: 'nomic' };
+    try { stream = await N.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); }
+    catch (e) { const d = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); if (d) denied = true; ac.close().catch(() => {}); return { ok: false, error: d ? 'denied' : 'nomic' }; }
+    try {
+      if (ac.state === 'suspended') await ac.resume().catch(() => {});
+      src = ac.createMediaStreamSource(stream);
+      proc = ac.createScriptProcessor(4096, 1, 1);
+    } catch { stream.getTracks().forEach(t => t.stop()); ac.close().catch(() => {}); return { ok: false, error: 'nomic' }; }
+    const chunks = [], t0 = Date.now();
+    let spoke = false, quietSince = 0, floor = 0.02, nFloor = 0, peak = 0, talkMs = 0, release;
+    const stopped = new Promise(res => { release = res; });
+    proc.onaudioprocess = e => {
+      const d = e.inputBuffer.getChannelData(0);
+      chunks.push(new Float32Array(d));
+      let s = 0;
+      for (let i = 0; i < d.length; i++) { const x = d[i]; s += x * x; const a = x < 0 ? -x : x; if (a > peak) peak = a; }
+      const l = Math.min(1, Math.sqrt(s / d.length) * 3), now = Date.now();
+      if (onLevel) onLevel(l);
+      if (now - t0 < 300) { floor = Math.min(0.06, (floor * nFloor + l) / (nFloor + 1)); nFloor++; return; }
+      const talk = Math.max(0.05, floor * 3), calm = Math.max(0.03, floor * 1.7);
+      if (l > talk) { if (!spoke) spoke = true; talkMs += (d.length / ac.sampleRate) * 1000; quietSince = 0; }
+      else if (autoStop && spoke && l < calm) {
+        if (!quietSince) quietSince = now;
+        else if (now - quietSince > endSilenceMs && now - t0 > minMs) doStop();
+      }
+    };
+    src.connect(proc);
+    proc.connect(ac.destination);
+    doStop = () => release();
+    if (onReady) onReady();
+    if (stopAsked) doStop();
+    const timer = setTimeout(doStop, maxMs);
+    await stopped;
+    clearTimeout(timer);
+    proc.onaudioprocess = null;
+    try { src.disconnect(); proc.disconnect(); } catch { /* ok */ }
+    stream.getTracks().forEach(t => t.stop());
+    const rate = ac.sampleRate;
+    ac.close().catch(() => {});
+    if (onLevel) onLevel(0);
+    // Sem fala de verdade (só silêncio ou ruído): não manda para a IA, que poderia "inventar" palavras.
+    if (!spoke || talkMs < 120) return { ok: false, error: 'no-speech' };
+    const blob = encodeWav(chunks, rate, 16000, peak);
+    return { ok: true, blob, url: URL.createObjectURL(blob), ms: Date.now() - t0 };
+  })();
+  return { promise, stop: () => doStop() };
+}
+
 let engine = 'auto';
 let localOK = true;
+// A IA ficou fora (sem internet, cota, erro): por alguns minutos usa o reconhecimento do navegador.
+let aiDownUntil = 0, aiCaptureOK = true;
 export const voice = {
+  // Transcrição pela IA: a mais fiel (escreve exatamente o que a pessoa disse, só em inglês).
+  get ai() { return engine === 'auto' && aiCaptureOK && !denied && cloudAIPossible() && Date.now() > aiDownUntil && N.onLine !== false && canCapture(); },
   // Usa o reconhecimento do navegador? (não usa se ele insiste em transcrever em português)
   get recognition() { return webOK && engine !== 'local' && !(engine === 'auto' && webSaysPt && this.local); },
   get canRecord() { return typeof navigator !== 'undefined' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined'; },
@@ -254,16 +351,53 @@ export const voice = {
   get denied() { return denied; },
   get wrongLang() { return webSaysPt; },
   // Algum jeito de reconhecer a fala (navegador ou no aparelho)?
-  get understands() { return !denied && (this.recognition || this.local); },
+  get understands() { return !denied && (this.ai || this.recognition || this.local); },
   setEngine(e) { engine = ['auto', 'web', 'local'].includes(e) ? e : 'auto'; },
   get engine() { return engine; },
   // A pessoa trocou o reconhecimento nos Ajustes: esquece o aviso de português.
   resetLang() { webSaysPt = false; try { localStorage.removeItem(PT_KEY); } catch { /* ok */ } },
-  available() { return !denied && (this.recognition || this.canRecord); },
-  _test: { apple(v) { forceApple = v; appleRec = null; }, pt(v) { webSaysPt = !!v; } },
-  // Ouve a pessoa. Resultado: {ok, alts} | {ok:false, error, rec?, heard?}
+  available() { return !denied && (this.ai || this.recognition || this.canRecord); },
+  _test: { apple(v) { forceApple = v; appleRec = null; }, pt(v) { webSaysPt = !!v; }, aiDown(ms) { aiDownUntil = ms ? Date.now() + ms : 0; } },
+  // Mensagem para a pessoa quando não deu para entender a fala.
+  explain(r) {
+    const e = r && r.error;
+    if (e === 'wrong-lang') return r.engine === 'ai' ? 'Não reconheci inglês nessa fala. Fale em inglês, perto do microfone, e tente de novo.' : 'Seu aparelho entendeu a fala em português. Toque no microfone e fale de novo em inglês.';
+    if (e === 'no-speech' || e === 'aborted') return 'Não ouvi nenhuma fala. Toque no microfone e fale de novo, mais perto do aparelho.';
+    if (e === 'denied') return 'O microfone está bloqueado. Libere o microfone nas permissões do navegador (cadeado ao lado do endereço).';
+    if (e === 'retry') return 'Não consegui analisar sua fala agora. Toque no microfone e fale de novo.';
+    if (e === 'switch') return this.local ? 'O reconhecimento do navegador não respondeu. Toque no microfone novamente para usar o reconhecimento do próprio aparelho.' : 'O reconhecimento de voz não respondeu (verifique a internet). Toque no microfone e tente de novo.';
+    return 'Não foi possível usar o microfone agora.';
+  },
+  // Ouve a pessoa. Resultado: {ok, alts, engine?} | {ok:false, error, rec?, heard?, engine?}
   listen(opts = {}) {
     if (denied) return { promise: Promise.resolve({ ok: false, error: 'denied' }), stop() {} };
+    if (this.ai) {
+      const nw = opts.expectWords || 0;
+      const h = captureWav({ maxMs: opts.maxMs || 15000, onLevel: opts.onLevel, onReady: opts.onReady, autoStop: opts.autoStop !== false, minMs: Math.max(900, nw * 300), endSilenceMs: nw > 12 ? 2000 : 1500 });
+      const promise = h.promise.then(async r => {
+        if (!r.ok) {
+          // Sem acesso ao microfone por este caminho: tenta o reconhecimento do navegador na próxima vez.
+          if (r.error === 'nomic') { aiCaptureOK = false; return { ok: false, error: 'retry' }; }
+          return r;
+        }
+        if (opts.onStatus) opts.onStatus('Entendendo a sua fala…');
+        const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const t = ctl ? setTimeout(() => ctl.abort(), 15000) : 0;
+        try {
+          const res = await transcribeSpeech(await blobB64(r.blob), { signal: ctl ? ctl.signal : undefined });
+          if (!res.english) return { ok: false, error: res.pt ? 'wrong-lang' : 'no-speech', engine: 'ai', rec: r };
+          return { ok: true, alts: [{ text: res.text, conf: 0.95 }], rec: r, engine: 'ai' };
+        } catch (e) {
+          aiDownUntil = Date.now() + (e && e.kind === 'quota' ? 60000 : 180000);
+          // Reconhecimento no aparelho já baixado: usa a mesma gravação.
+          if (this.local && localReady()) {
+            try { const text = await transcribe(r.blob); if (text) return { ok: true, alts: [{ text, conf: 0.85 }], rec: r, engine: 'local' }; } catch { /* segue */ }
+          }
+          return { ok: false, error: 'retry', rec: r };
+        } finally { clearTimeout(t); }
+      });
+      return { promise, stop: h.stop };
+    }
     if (this.recognition) {
       const h = recognize(opts);
       const promise = h.promise.then(r => {

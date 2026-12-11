@@ -651,6 +651,74 @@ async function whisperTest() {
   await browser.close();
 }
 
+// Voz pela IA: o microfone falso toca uma fala real; o app grava em WAV, manda para a IA e mostra
+// exatamente o que ela transcreveu. Fala em português é recusada com aviso.
+async function aiSpeechTest() {
+  const wav = path.join(DEV, 'test-speech.wav');
+  if (!fs.existsSync(wav)) { results.push('skip voz-ia: áudio de teste ausente'); return; }
+  const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`] });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  await ctx.grantPermissions(['microphone'], { origin: BASE.slice(0, -1) });
+  // O reconhecimento do navegador não pode ser usado quando a IA está disponível.
+  await ctx.addInitScript(FAKE_SR + ';window.__fakeSR={mode:"network"};');
+  await ctx.addInitScript(() => { localStorage.setItem('fluente2027.auth', JSON.stringify({ uid: 'u1', email: 'voz@teste.com', idToken: 'tok-u1', refreshToken: 'r', exp: Date.now() + 3600e3 })); });
+  await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p', appId: 'app1' }; export const APP_CHECK = { provider: 'v3', siteKey: 'sk' };" }));
+  await ctx.route(/google\.com\/recaptcha\/api\.js/, r => r.fulfill({ contentType: 'text/javascript', body: "window.grecaptcha = { ready: cb => cb(), execute: async () => 'rc-token' };" }));
+  const calls = [], reply = { v: null };
+  await ctx.route(/googleapis\.com/, async route => {
+    const req = route.request(), u = new URL(req.url());
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }, body: JSON.stringify(body) });
+    if (req.method() === 'OPTIONS') return json(200, {});
+    if (u.pathname.endsWith(':exchangeRecaptchaV3Token')) return json(200, { token: 'ac-1', ttl: '3600s' });
+    if (u.pathname.endsWith(':generateContent')) {
+      const body = JSON.parse(req.postData() || '{}');
+      const part = ((body.contents || []).slice(-1)[0] || { parts: [] }).parts.find(p => p.inlineData);
+      const bytes = part ? Buffer.from(part.inlineData.data, 'base64') : Buffer.alloc(0);
+      calls.push({ mime: part && part.inlineData.mimeType, riff: bytes.subarray(0, 4).toString(), rate: bytes.length > 28 ? bytes.readUInt32LE(24) : 0, bytes: bytes.length, sys: ((body.systemInstruction || {}).parts || [{}])[0].text || '', temp: (body.generationConfig || {}).temperature });
+      return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(reply.v) }] }, finishReason: 'STOP' }] });
+    }
+    if (u.pathname.endsWith('documents:runQuery')) return json(200, [{ readTime: '2026-12-10T10:00:00Z' }]);
+    if (u.pathname.endsWith('documents:batchGet')) return json(200, []);
+    if (req.method() === 'GET') return json(200, { fields: {}, updateTime: '2026-12-10T10:00:00Z' });
+    return json(200, { updateTime: '2026-12-10T10:00:01Z' });
+  });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(15000);
+  diagPage = page;
+  const errs = watch(page, 'voz-ia');
+  await step('voz pela IA: mostra exatamente o que foi dito e recusa português', async () => {
+    await page.goto(BASE);
+    await onboard(page);
+    await page.waitForSelector('.hero');
+    await go(page, '#/practice/pronuncia');
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('.run');
+    const mic = page.locator('#rbody [data-k="mic"]');
+    const listening = () => page.evaluate(() => /Ouvindo/.test(document.querySelector('#rbody [data-k="status"]').textContent));
+    reply.v = { english: true, text: 'i goed to brazil last year' };
+    await mic.click();
+    await page.waitForSelector('#rbody .mic.on.lvl');
+    await page.waitForTimeout(2500);
+    if (await listening()) await mic.click();
+    await page.waitForSelector('#rbody .heard');
+    const heard = await page.locator('#rbody .heard').innerText();
+    expect(/i goed to brazil last year/.test(heard), 'não mostrou exatamente o que a IA ouviu: ' + heard);
+    const c = calls[0] || {};
+    expect(calls.length >= 1 && c.mime === 'audio/wav' && c.riff === 'RIFF' && c.rate === 16000 && c.bytes > 30000 && c.temp === 0 && /word for word/i.test(c.sys), 'áudio enviado à IA está errado: ' + JSON.stringify({ ...c, sys: c.sys.slice(0, 40) }));
+    // Fala em português: avisa e não dá nota.
+    if (await mic.isEnabled()) {
+      reply.v = { english: false, text: '' };
+      await mic.click();
+      await page.waitForSelector('#rbody .mic.on.lvl');
+      await page.waitForTimeout(1500);
+      if (await listening()) await mic.click();
+      await page.waitForFunction(() => /Não reconheci inglês/.test(document.querySelector('#rbody [data-k="status"]').textContent));
+    }
+    expect(!errs.length, errs.join(' || '));
+  });
+  await browser.close();
+}
+
 async function placementTest() {
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
@@ -749,16 +817,34 @@ async function cloudTest() {
       const me = auth.replace('Bearer tok-', ''), get = k => k === 'config/notice' ? notice.v : k.startsWith('admins/') ? (k === 'admins/' + me && admins.has(me) ? { on: { booleanValue: true } } : null) : pub[k];
       return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1], v = get(k); return v ? { found: { name, fields: v } } : { missing: name }; }));
     }
-    const pm = u.pathname.match(/documents\/((profiles|codes)\/[\w-]+)$/);
+    // Consultas: convites recebidos (só os meus) e busca de pessoas pelo nome (no máximo 20).
+    if (u.pathname.endsWith('documents:runQuery')) {
+      const me = auth.replace('Bearer tok-', ''), q = body.structuredQuery || {}, col = q.from && q.from[0] && q.from[0].collectionId, f = (q.where && q.where.fieldFilter) || {};
+      const fp = f.field && f.field.fieldPath, val = f.value && f.value.stringValue;
+      if (!auth.startsWith('Bearer tok-') || (col === 'invites' && (fp !== 'to' || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || !['invites', 'people'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      const hit = Object.entries(pub).filter(([k, v]) => k.startsWith(col + '/') && (f.op === 'EQUAL' ? (v[fp] || {}).stringValue === val : (((v[fp] || {}).arrayValue || {}).values || []).some(x => x.stringValue === val))).slice(0, q.limit || 50);
+      queries.push(col);
+      return json(200, hit.length ? hit.map(([k, v]) => ({ document: { name: 'projects/p/databases/(default)/documents/' + k, fields: v }, readTime: '2026-12-10T10:00:00Z' })) : [{ readTime: '2026-12-10T10:00:00Z' }]);
+    }
+    const pm = u.pathname.match(/documents\/((profiles|codes|people|invites)\/[\w-]+)$/);
     if (pm) {
       if (!auth.startsWith('Bearer tok-')) return json(403, { error: { status: 'PERMISSION_DENIED' } });
-      const k = pm[1];
+      const k = pm[1], me = auth.slice(11), deny = () => json(403, { error: { status: 'PERMISSION_DENIED' } });
       if (req.method() === 'PATCH') {
         if (u.searchParams.get('currentDocument.exists') === 'false' && pub[k]) return json(409, { error: { status: 'ALREADY_EXISTS' } });
-        if (k.startsWith('profiles/') && k !== 'profiles/' + auth.slice(11)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+        if ((k.startsWith('profiles/') || k.startsWith('people/')) && k.split('/')[1] !== me) return deny();
+        if (k.startsWith('invites/')) {
+          // Mesmas regras do Firestore: quem envia é o dono, o id é <para>_<de> e "code" exige o código verdadeiro.
+          const v = Object.fromEntries(Object.entries(body.fields || {}).map(([a, b]) => [a, b.stringValue ?? b.integerValue]));
+          if (v.from !== me || k !== `invites/${v.to}_${me}` || v.to === me || !['req', 'ok', 'rm', 'code'].includes(v.kind)) return deny();
+          if (v.kind === 'code' && !((pub['codes/' + v.code] || {}).uid && pub['codes/' + v.code].uid.stringValue === v.to)) return deny();
+        }
         pub[k] = body.fields; return json(200, { fields: body.fields });
       }
-      if (req.method() === 'DELETE') { delete pub[k]; return json(200, {}); }
+      if (req.method() === 'DELETE') {
+        if (k.startsWith('invites/')) { const v = pub[k]; if (!v || (v.to.stringValue !== me && v.from.stringValue !== me)) return deny(); }
+        delete pub[k]; return json(200, {});
+      }
       return pub[k] ? json(200, { name: k, fields: pub[k] }) : json(404, { error: { status: 'NOT_FOUND' } });
     }
     // IA (Gemini pelo Firebase AI Logic)
@@ -781,7 +867,7 @@ async function cloudTest() {
     if (/documents\/(push|config)\//.test(u.pathname)) return req.method() === 'GET' ? json(404, { error: { status: 'NOT_FOUND' } }) : json(200, {});
     return json(404, {});
   };
-  const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 }, admins = new Set(), notice = { v: null };
+  const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 }, admins = new Set(), notice = { v: null }, queries = [];
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
     await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p', appId: 'app1' }; export const APP_CHECK = { provider: 'v3', siteKey: 'sk' };" }));
@@ -891,6 +977,66 @@ async function cloudTest() {
     expect(/Bia/.test(await a.locator('.rank .li').first().textContent()), 'amiga com mais XP deveria liderar');
     expect((await state(a)).social.friends.includes('u9'), 'amigo não salvo');
     expect(/1/.test(await a.locator('#top .stat.friends .n').textContent()), 'contador de amigos no topo não atualizou');
+    // A outra pessoa fica sabendo: convite "code" com o código verdadeiro dela.
+    const inv = pub['invites/u9_u1'];
+    expect(inv && inv.kind.stringValue === 'code' && inv.code.stringValue === 'BIA222' && inv.from.stringValue === 'u1', 'Bia não foi avisada da amizade');
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  await step('conta: amizade dos dois lados (primo pelo código, pedidos, busca pelo nome)', async () => {
+    const code = (await a.locator('.code-big').textContent()).trim();
+    const wk = pub['profiles/u1'].week, S = v => ({ stringValue: v }), I = v => ({ integerValue: String(v) });
+    const prof = (name, xp) => ({ name: S(name), photo: S(''), level: I(2), streak: I(1), week: wk, weekXP: I(xp) });
+    // 1) O primo adicionou a Ana pelo código dela: ao abrir o app, ele aparece sozinho na lista da Ana.
+    pub['profiles/u8'] = prof('Primo Léo', 40);
+    pub['invites/u1_u8'] = { from: S('u8'), to: S('u1'), kind: S('code'), code: S(code), at: I(Date.now()) };
+    await go(a, '#/home');
+    await a.evaluate(() => import('./js/views/friends.js').then(m => m.checkInvites({ force: true })));
+    await a.waitForSelector('text=Primo Léo adicionou você');
+    expect((await state(a)).social.friends.includes('u8'), 'primo não entrou na lista da Ana');
+    expect(!pub['invites/u1_u8'], 'convite do primo não foi apagado depois de usado');
+    await go(a, '#/friends');
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 3);
+    // 2) Pedido recebido de alguém da busca: aparece com Aceitar/Recusar e um ponto no botão Amigos.
+    pub['profiles/u6'] = prof('Davi Souza', 10);
+    pub['invites/u1_u6'] = { from: S('u6'), to: S('u1'), kind: S('req'), code: S(''), at: I(Date.now()) };
+    pub['profiles/u5'] = prof('Eva', 5);
+    pub['invites/u1_u5'] = { from: S('u5'), to: S('u1'), kind: S('req'), code: S(''), at: I(Date.now()) };
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.waitForSelector('#reqs [data-acc="u6"]');
+    expect(await a.locator('#top .stat.friends .req-dot').count() === 1, 'sem aviso de pedido no botão Amigos');
+    await a.click('#reqs [data-acc="u6"]');
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 4);
+    expect(pub['invites/u6_u1'] && pub['invites/u6_u1'].kind.stringValue === 'ok' && !pub['invites/u1_u6'], 'aceitar não avisou o Davi');
+    await a.click('#reqs [data-dec="u5"]');
+    await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
+    expect(!pub['invites/u1_u5'] && !(await state(a)).social.friends.includes('u5'), 'recusar não funcionou');
+    expect(!(await a.locator('#top .stat.friends .req-dot').count()), 'aviso de pedido não sumiu');
+    // 3) Busca pelo nome: acha, pede amizade; quando a pessoa aceita, entra na lista.
+    const toks = ['ca', 'car', 'carl', 'carlo', 'carlos', 'li', 'lim', 'lima'];
+    pub['people/u7'] = { name: S('Carlos Lima'), photo: S(''), level: I(4), find: { arrayValue: { values: toks.map(S) } } };
+    pub['profiles/u7'] = prof('Carlos Lima', 70);
+    await a.fill('#fcode', 'carlos');
+    await a.click('[data-add]');
+    await a.waitForSelector('#found [data-req="u7"]');
+    expect(queries.includes('people'), 'a busca não consultou as pessoas');
+    await a.click('#found [data-req="u7"]');
+    await a.waitForSelector('#found >> text=Pedido enviado');
+    expect(pub['invites/u7_u1'] && pub['invites/u7_u1'].kind.stringValue === 'req' && (await state(a)).social.sent.u7, 'pedido não enviado');
+    pub['invites/u1_u7'] = { from: S('u7'), to: S('u1'), kind: S('ok'), code: S(''), at: I(Date.now()) };
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 5);
+    expect(!(await state(a)).social.sent.u7, 'pedido aceito continuou como pendente');
+    // A Ana aparece na busca dos outros (cartão com o nome em pedaços).
+    const card = pub['people/u1'];
+    expect(card && card.name.stringValue === 'Ana' && card.find.arrayValue.values.some(v => v.stringValue === 'an'), 'Ana não aparece na busca');
+    // 4) Remover desfaz dos dois lados.
+    await a.click('.rank [data-rm="u9"]');
+    await a.locator('.modal-wrap button', { hasText: 'Remover' }).click();
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 4);
+    expect(pub['invites/u9_u1'].kind.stringValue === 'rm', 'Bia não foi avisada da remoção');
+    await a.screenshot({ path: path.join(OUT, 'amigos.png'), fullPage: true });
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: painel do administrador só abre para o admin', async () => {
@@ -1077,8 +1223,9 @@ async function cloudTest() {
 
 const t0 = Date.now();
 const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
-const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud');
+const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud') || process.argv.includes('--voz');
 if (process.argv.includes('--cloud')) await cloudTest();
+if (process.argv.includes('--cloud') || process.argv.includes('--voz')) await aiSpeechTest();
 if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
 if (process.argv.includes('--whisper')) await whisperTest();
 if (!ONLY) await suite(chromium, 'pc-escuro', { theme: 'dark', args: chromeArgs });
@@ -1087,6 +1234,7 @@ if (!QUICK && !ONLY) {
   await suite(chromium, 'celular-claro', { mobile: true, theme: 'light', args: chromeArgs });
   await placementTest();
   await cloudTest();
+  await aiSpeechTest();
   await micDenied();
   await (async () => {
     const browser = await chromium.launch({ args: chromeArgs });

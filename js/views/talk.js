@@ -7,7 +7,7 @@ import { LEVELS } from '../core/stats.js';
 import { esc } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast, confetti } from '../ui/dom.js';
-import { sent, sayBtn } from '../ui/widgets.js';
+import { sent, sayBtn, lvl } from '../ui/widgets.js';
 import { say, stopSpeech } from '../media/tts.js';
 import { voice } from '../media/voice.js';
 import { sfx } from '../media/sfx.js';
@@ -114,12 +114,12 @@ function chat(el, d) {
       busy = true; mic.classList.add('on');
       const st = ctl.querySelector('[data-st]'), lv = ctl.querySelector('[data-live]');
       if (st) st.textContent = 'Abrindo o microfone…';
-      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, onReady: () => { if (st && busy) st.textContent = 'Ouvindo… pode falar. Toque de novo quando terminar.'; }, maxMs: 15000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
+      handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, onLevel: lvl(mic), onReady: () => { if (st && busy) st.textContent = 'Ouvindo… pode falar. Toque de novo quando terminar.'; }, maxMs: 15000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
       const r = await handle.promise;
-      handle = null; busy = false; mic.classList.remove('on');
+      handle = null; busy = false; mic.classList.remove('on', 'lvl');
       if (lv) lv.textContent = '';
       if (r.ok) return tryMatch(r.alts, true);
-      if (st) st.textContent = r.error === 'wrong-lang' ? 'Seu aparelho entendeu em português. Toque no microfone e fale de novo: agora o app usa o reconhecimento em inglês dele.' : r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'no-speech' ? 'Nenhuma fala foi detectada. Tente novamente.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
+      if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : ['wrong-lang', 'no-speech', 'aborted', 'retry', 'switch'].includes(r.error) ? voice.explain(r) : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
     }
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-txt]') && e.target.value.trim()) tryMatch([{ text: e.target.value }], false); });

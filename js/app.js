@@ -66,9 +66,9 @@ export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
-  const onFr = /^#\/friends/.test(location.hash), nFr = (s.social && s.social.friends || []).length;
+  const onFr = /^#\/friends/.test(location.hash), nFr = (s.social && s.social.friends || []).length, nReq = app.friendReqs || 0;
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
-    <a class="stat friends${onFr ? ' on' : ''}" href="#/friends"${onFr ? ' aria-current="page"' : ''} aria-label="Amigos${nFr ? `: ${nFr} ${nFr === 1 ? 'amigo' : 'amigos'}` : ''}. Ver ranking da semana" title="Amigos">${icon('users')}<span class="lbl">Amigos</span>${nFr ? `<span class="n">${nFr}</span>` : ''}</a>
+    <a class="stat friends${onFr ? ' on' : ''}" href="#/friends"${onFr ? ' aria-current="page"' : ''} aria-label="Amigos${nFr ? `: ${nFr} ${nFr === 1 ? 'amigo' : 'amigos'}` : ''}${nReq ? `, ${nReq} ${nReq === 1 ? 'pedido de amizade' : 'pedidos de amizade'}` : ''}. Ver ranking da semana" title="Amigos">${icon('users')}<span class="lbl">Amigos</span>${nFr ? `<span class="n">${nFr}</span>` : ''}${nReq ? '<span class="req-dot" aria-hidden="true"></span>' : ''}</a>
     <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
 }
@@ -389,6 +389,7 @@ async function boot() {
       const before = app.today; today(); if (app.today !== before) route();
       // Voltou ao app: traz o que foi feito em outro aparelho nesse meio-tempo.
       if (cloudUser() && !app.frozen && Date.now() - lastPull > 60000) cloudPull();
+      if (cloudUser()) import('./views/friends.js').then(m => m.checkInvites()).catch(() => {});
     }
   });
   window.addEventListener('pagehide', () => { save(true); diskSave(true); });
@@ -399,6 +400,8 @@ async function boot() {
   b.classList.add('out');
   setTimeout(() => b.remove(), 350);
   await route();
+  // Alguém adicionou esta conta como amiga (ou pediu amizade) enquanto o app estava fechado?
+  if (cloudUser()) setTimeout(() => import('./views/friends.js').then(m => m.checkInvites()).catch(() => {}), 2500);
   loadDict().catch(() => {});
   registerSW();
   if (app.from === 'backup') toast('Seu progresso foi recuperado da cópia de segurança automática.', { emoji: '💾', ms: 5000 });

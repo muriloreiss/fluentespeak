@@ -77,7 +77,7 @@ export async function deleteAccount(password) {
   if (!u) throw new CloudError('TOKEN_EXPIRED');
   const j = await post('signInWithPassword', { email: u.email, password, returnSecureToken: true });
   start(j);
-  for (const p of [`profiles/${u.uid}`, `push/${u.uid}`, `users/${u.uid}`]) { try { await fsDelete(p); } catch { /* já não existe */ } }
+  for (const p of [`profiles/${u.uid}`, `people/${u.uid}`, `push/${u.uid}`, `users/${u.uid}`]) { try { await fsDelete(p); } catch { /* já não existe */ } }
   await post('delete', { idToken: j.idToken });
   keep(null);
 }
@@ -101,8 +101,9 @@ const docUrl = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.pr
 const DOCS = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents`;
 
 // ---------- documentos públicos (amigos e ranking) ----------
-const enc = v => (typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v ?? '') });
-const dec = f => { const o = {}; for (const [k, v] of Object.entries(f || {})) o[k] = 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue : v.stringValue ?? null; return o; };
+const enc = v => (Array.isArray(v) ? { arrayValue: { values: v.map(enc) } } : typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v ?? '') });
+const decV = v => (!v || typeof v !== 'object' ? null : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue : 'arrayValue' in v ? ((v.arrayValue && v.arrayValue.values) || []).map(decV) : v.stringValue ?? null);
+const dec = f => { const o = {}; for (const [k, v] of Object.entries(f || {})) o[k] = decV(v); return o; };
 async function fsCall(url, opts = {}) {
   const tok = await idToken();
   let r;
@@ -136,6 +137,12 @@ export async function fsGetMany(paths) {
   const out = {};
   for (const x of Array.isArray(j) ? j : []) if (x.found) out[x.found.name.slice(base.length)] = dec(x.found.fields);
   return out;
+}
+
+// Consulta com um filtro (op: 'EQUAL' | 'ARRAY_CONTAINS'). Resultado: [{ id, data }]
+export async function fsQuery(col, field, op, value, limit = 20) {
+  const j = await fsCall(`${DOCS()}:runQuery`, { method: 'POST', body: JSON.stringify({ structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: field }, op, value: enc(value) } }, limit } }) });
+  return (Array.isArray(j) ? j : []).filter(x => x && x.document).map(x => ({ id: x.document.name.split('/').pop(), data: dec(x.document.fields) }));
 }
 
 // Lista uma coleção inteira (página a página). Só o administrador tem permissão para listar.

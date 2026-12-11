@@ -5,7 +5,7 @@ import { currentLevel } from '../content.js';
 import { esc, md } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { toast } from '../ui/dom.js';
-import { sayBtn, sent } from '../ui/widgets.js';
+import { sayBtn, sent, lvl } from '../ui/widgets.js';
 import { aiCheck, aiChat } from '../media/ai.js';
 import { gemini, cloudAIPossible, appCheckOn, S } from '../media/cloudai.js';
 import { voice } from '../media/voice.js';
@@ -180,14 +180,14 @@ Also:
     stopSpeech();
     if (mic) mic.classList.add('on');
     status('Abrindo o microfone…');
-    handle = voice.listen({ expectWords: 40, maxMs: 25000, onReady: () => status('Ouvindo… fale e toque de novo quando terminar'), onInterim: x => { const l = el.querySelector('#ailive'); if (l) l.textContent = x; }, onStatus: x => status(x) });
+    handle = voice.listen({ expectWords: 40, maxMs: 30000, onLevel: lvl(mic), onReady: () => status('Ouvindo… fale e toque de novo quando terminar'), onInterim: x => { const l = el.querySelector('#ailive'); if (l) l.textContent = x; }, onStatus: x => status(x) });
     const r = await handle.promise;
     handle = null;
     if (!el.isConnected) return;
-    const m2 = el.querySelector('[data-mic]'); if (m2) m2.classList.remove('on');
+    const m2 = el.querySelector('[data-mic]'); if (m2) m2.classList.remove('on', 'lvl');
     const l = el.querySelector('#ailive'); if (l) l.textContent = '';
     if (r.ok && r.alts && r.alts[0]) return userSays(r.alts[0].text);
-    status(r.error === 'wrong-lang' ? 'Seu aparelho entendeu em português. Toque no microfone e fale de novo.' : r.error === 'denied' ? 'O microfone está bloqueado. Libere nas configurações do navegador ou escreva.' : r.error === 'switch' ? 'Toque no microfone de novo para usar o reconhecimento do aparelho.' : 'Não entendi. Toque no microfone e fale de novo, ou escreva.');
+    status(r.error === 'denied' ? 'O microfone está bloqueado. Libere nas configurações do navegador ou escreva.' : r.error === 'switch' && voice.local ? 'Toque no microfone de novo para usar o reconhecimento do aparelho.' : `${voice.explain(r)} Se preferir, escreva.`);
   }
   function summary() {
     stopSpeech();

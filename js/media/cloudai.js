@@ -75,9 +75,11 @@ function classify(status, text) {
 }
 
 // messages: [{ role: 'user' | 'assistant', content }]. schema: resposta em JSON (objeto) com esse formato.
-export async function gemini({ system = '', messages, schema = null, temperature = 0.8, maxTokens = 700, signal } = {}) {
+// audio: { mimeType, data (base64) } vai junto da última mensagem da pessoa.
+export async function gemini({ system = '', messages, schema = null, temperature = 0.8, maxTokens = 700, signal, audio = null } = {}) {
   if (!cloudAIPossible()) throw new AIError('disabled');
   const contents = messages.filter(m => m && m.content).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content).slice(0, 6000) }] }));
+  if (audio && contents.length) contents[contents.length - 1].parts.unshift({ inlineData: { mimeType: audio.mimeType, data: audio.data } });
   const order = model ? [model, ...MODELS.filter(x => x !== model)] : MODELS;
   let last = null, ac = await appCheckToken(), retried = false;
   for (let i = 0; i < order.length; i++) {
@@ -152,5 +154,29 @@ export const S = {
       vocab: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, pt: { type: 'STRING' } }, required: ['en', 'pt'] } }
     },
     required: ['title', 'paragraphs', 'questions', 'vocab']
+  },
+  stt: {
+    type: 'OBJECT',
+    properties: {
+      english: { type: 'BOOLEAN', description: 'false when most of the speech is not English (for example Portuguese) or there is no speech.' },
+      text: { type: 'STRING', description: 'Exact word-for-word transcription of the English speech. Empty when english is false.' }
+    },
+    required: ['english', 'text']
   }
 };
+
+// ---------- transcrição da fala (fiel, palavra por palavra, só inglês) ----------
+// A pessoa precisa ver exatamente o que disse: nada de corrigir gramática ou trocar palavras.
+const STT_SYS = `You are a strict speech-to-text engine inside an English pronunciation app for Brazilian learners.
+Transcribe EXACTLY the English words the speaker actually says, in the order they say them, word for word.
+- Do NOT correct grammar, verb forms, plurals or word order. Keep mistakes exactly as spoken (e.g. "I goed", "she dont like", "two apple").
+- Do NOT add, remove, replace or complete words. Never guess the sentence they probably meant.
+- The accent may be Brazilian. Write the English word that the sounds really match; if they pronounce a different word, write that different word.
+- If a word is hard to hear, still write the English word it sounds most like. Do not skip words.
+- Ignore hesitations like "uh", "um", "hmm". Write numbers as words.
+- If most of the speech is in Portuguese or another language that is not English, or there is no speech at all, set english to false and text to "".`;
+export async function transcribeSpeech(wavB64, { signal } = {}) {
+  const r = await gemini({ system: STT_SYS, messages: [{ role: 'user', content: 'Transcribe this audio.' }], audio: { mimeType: 'audio/wav', data: wavB64 }, schema: S.stt, temperature: 0, maxTokens: 400, signal });
+  const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
+  return { english: !!(r && r.english !== false) && !!text, text, pt: !!(r && r.english === false) };
+}

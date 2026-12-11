@@ -40,3 +40,42 @@ export function newCode(rand = Math.random) {
   return c;
 }
 export const cleanCode = x => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+// Parece um código de amigo (6 letras/números, sem espaço no meio)?
+export const looksLikeCode = x => /^[A-Za-z2-9]{6}$/.test(String(x || '').trim());
+
+// ---------- busca pelo nome ----------
+export const normName = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Começos de cada palavra do nome ("Murilo Reis" → mu, mur, …, murilo, re, rei, reis): a busca acha por qualquer palavra.
+export function nameTokens(name) {
+  const out = new Set();
+  for (const w of normName(name).split(' ').filter(Boolean).slice(0, 5)) for (let i = 2; i <= Math.min(w.length, 12); i++) out.add(w.slice(0, i));
+  return [...out].slice(0, 80);
+}
+// Palavra usada na consulta (a maior que a pessoa digitou).
+export function searchKey(q) {
+  const ws = normName(q).split(' ').filter(w => w.length >= 2).sort((a, b) => b.length - a.length);
+  return ws.length ? ws[0].slice(0, 12) : '';
+}
+// O nome bate com tudo o que foi digitado? ("mur re" acha "Murilo Reis")
+export const nameMatches = (name, q) => {
+  const n = normName(name).split(' ');
+  return normName(q).split(' ').filter(Boolean).every(w => n.some(x => x.startsWith(w)));
+};
+
+// ---------- lista de amigos com histórico ----------
+// fat = quando cada amigo foi adicionado; rm = quando foi removido. Assim, juntar o progresso de dois
+// aparelhos nunca "ressuscita" um amigo removido nem apaga um adicionado depois.
+export function liveFriends(soc) {
+  const all = new Set([...(soc.friends || []), ...Object.keys(soc.fat || {})]);
+  return [...all].filter(u => ((soc.fat || {})[u] || 1) > ((soc.rm || {})[u] || 0));
+}
+export function addFriendTo(soc, uid, now = Date.now()) {
+  soc.fat[uid] = Math.max(now, (soc.rm[uid] || 0) + 1);
+  delete soc.sent[uid];
+  soc.friends = liveFriends(soc);
+}
+export function dropFriendFrom(soc, uid, now = Date.now()) {
+  soc.rm[uid] = Math.max(now, (soc.fat[uid] || 1) + 1);
+  delete soc.sent[uid];
+  soc.friends = liveFriends(soc);
+}

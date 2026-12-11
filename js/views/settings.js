@@ -93,7 +93,7 @@ export function render(el, [sec] = []) {
     </section>
     <section class="card" id="set-microfone"><h3>Microfone</h3>
       <div class="kv"><span>Exercícios de fala</span>${sw('mic', micOn)}</div>
-      <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="stt"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
+      <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;max-width:52vw;min-height:40px;font-size:15px" data-sel="stt"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático (IA)</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
       ${localSupported() ? `<div class="kv"><span class="small muted" id="lmst">${localReady() ? 'Reconhecimento offline pronto neste aparelho.' : 'Reconhecimento offline: baixa ~75 MB uma vez e depois funciona sem internet.'}</span>${localReady() ? '' : `<button class="btn sm" type="button" data-act="getlocal">${icon('download', 'sm')} Baixar</button>`}</div>` : ''}
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
@@ -254,7 +254,7 @@ export function render(el, [sec] = []) {
     }
     if (t.id === 'rtime' && /^\d\d:\d\d$/.test(t.value)) { st.remind = t.value; commit(); writeReminderMeta(); toast('Horário salvo. Para valer no celular, adicione de novo ao calendário.', { ms: 4500 }); return; }
     if (t.dataset.sel === 'accent') { st.accent = t.value; commit(); say('Nice to meet you!', { accent: st.accent, rate: st.rate }); }
-    if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'O melhor reconhecimento será escolhido automaticamente.', { emoji: '🎤' }); }
+    if (t.dataset.sel === 'stt') { st.stt = t.value; voice.resetLang(); commit(); toast(t.value === 'local' ? 'Será usado o reconhecimento no aparelho (funciona offline).' : t.value === 'web' ? 'Será usado o reconhecimento do navegador.' : 'A IA vai transcrever exatamente o que você falar em inglês. Sem internet, o app usa outro reconhecimento.', { emoji: '🎤' }); }
     if (t.dataset.act === 'photo') {
       const f = t.files && t.files[0];
       if (!f) return;
