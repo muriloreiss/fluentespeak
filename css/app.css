@@ -647,7 +647,7 @@ a.li { text-decoration: none; color: inherit; }
 .composer .input { min-height: 48px; }
 .composer .live:empty { display: none; }
 @media (min-width: 900px) { .composer { bottom: calc(var(--tab-h) + 34px); } .chat-head { margin: -14px -28px 0; padding: 8px 28px; } }
-.grecaptcha-badge { visibility: hidden; }
+.grecaptcha-badge { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; width: 0 !important; height: 0 !important; overflow: hidden !important; }
 .chat-b .say-btn.sm, .chat-hint .say-btn.sm, .chat-fix .say-btn.sm { width: 34px; height: 34px; min-width: 34px; border-radius: 50%; background: var(--card2); color: var(--brand); box-shadow: none; flex: none; }
 .chat-b.me .say-btn.sm { background: color-mix(in srgb, var(--brand) 14%, var(--card)); }
 
