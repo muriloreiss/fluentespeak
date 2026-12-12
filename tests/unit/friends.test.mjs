@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState, mergeStates, sanitize } from '../../js/core/store.js';
-import { liveFriends, addFriendTo, dropFriendFrom, nameTokens, searchKey, nameMatches, normName, looksLikeCode } from '../../js/core/social.js';
+import { liveFriends, addFriendTo, dropFriendFrom, nameTokens, searchKey, nameMatches, normName, looksLikeCode, isPending, pendingSent, cancelSent } from '../../js/core/social.js';
 
 test('amigos antigos (sem histórico) continuam amigos depois da atualização', () => {
   const old = defaultState(1000);
@@ -35,6 +35,25 @@ test('amigo adicionado num aparelho aparece no outro e o pedido enviado some', (
   assert.ok(m.social.friends.includes('uC'));
   assert.equal(m.social.sent.uC, undefined);
   assert.deepEqual(liveFriends(m.social), m.social.friends);
+});
+
+test('pedido cancelado não volta ao juntar aparelhos, e pedir de novo vale', () => {
+  const a = defaultState(1000), b = defaultState(1000);
+  a.social.sent.uD = 2000; b.social.sent.uD = 2000;
+  assert.deepEqual(pendingSent(a.social), ['uD']);
+  cancelSent(a.social, 'uD', 3000);
+  assert.ok(!isPending(a.social, 'uD'));
+  const m = mergeStates(a, b);
+  assert.equal(m.social.sent.uD, undefined);
+  assert.deepEqual(pendingSent(m.social), []);
+  assert.deepEqual(m.social.friends, []);
+  // Pedir de novo depois do cancelamento.
+  m.social.sent.uD = 4000;
+  const m2 = sanitize(m);
+  assert.ok(isPending(m2.social, 'uD'));
+  // Virou amigo: deixa de ser pedido pendente.
+  addFriendTo(m2.social, 'uD', 5000);
+  assert.ok(!isPending(m2.social, 'uD') && m2.social.friends.includes('uD'));
 });
 
 test('busca pelo nome: sem acento, por qualquer palavra, começo da palavra', () => {

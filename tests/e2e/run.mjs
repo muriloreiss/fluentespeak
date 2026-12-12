@@ -643,9 +643,11 @@ async function whisperTest() {
     // O áudio de teste repete a frase sem parar: grava tempo suficiente para pegar uma frase inteira.
     await page.waitForTimeout(6500);
     await mic.click();
-    await page.waitForFunction(() => /brazil/i.test(document.querySelector('#rbody').innerText) || !!document.querySelector('#rnext'), null, { timeout: 180000 });
+    // Áudio: "Hello! I am from Brazil." (voz sintética). O nome do país varia na voz do Windows
+    // ("Ifran Brazil", "Ifrangbrasio"), então confere o começo da frase, que sai sempre igual.
+    await page.waitForFunction(() => /Você disse/.test(document.querySelector('#rbody').innerText) || !!document.querySelector('#rnext'), null, { timeout: 180000 });
     const txt = await page.locator('#rbody').innerText();
-    expect(/brazil/i.test(txt), 'o Whisper não reconheceu "Brazil": ' + txt.replace(/\s+/g, ' ').slice(0, 160));
+    expect(/hello\W+i am\b/i.test(txt), 'o Whisper não reconheceu "Hello, I am": ' + txt.replace(/\s+/g, ' ').slice(0, 160));
     expect(!errs.length, errs.join(' || '));
   });
   await browser.close();
@@ -817,13 +819,13 @@ async function cloudTest() {
       const me = auth.replace('Bearer tok-', ''), get = k => k === 'config/notice' ? notice.v : k.startsWith('admins/') ? (k === 'admins/' + me && admins.has(me) ? { on: { booleanValue: true } } : null) : pub[k];
       return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1], v = get(k); return v ? { found: { name, fields: v } } : { missing: name }; }));
     }
-    // Consultas: convites recebidos (só os meus) e busca de pessoas pelo nome (no máximo 20).
+    // Consultas: convites recebidos ou enviados (só os meus) e busca de pessoas pelo nome (no máximo 20).
     if (u.pathname.endsWith('documents:runQuery')) {
       const me = auth.replace('Bearer tok-', ''), q = body.structuredQuery || {}, col = q.from && q.from[0] && q.from[0].collectionId, f = (q.where && q.where.fieldFilter) || {};
       const fp = f.field && f.field.fieldPath, val = f.value && f.value.stringValue;
-      if (!auth.startsWith('Bearer tok-') || (col === 'invites' && (fp !== 'to' || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || !['invites', 'people'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      if (!auth.startsWith('Bearer tok-') || (col === 'invites' && (!['to', 'from'].includes(fp) || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || !['invites', 'people'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       const hit = Object.entries(pub).filter(([k, v]) => k.startsWith(col + '/') && (f.op === 'EQUAL' ? (v[fp] || {}).stringValue === val : (((v[fp] || {}).arrayValue || {}).values || []).some(x => x.stringValue === val))).slice(0, q.limit || 50);
-      queries.push(col);
+      queries.push(col === 'invites' ? `invites:${fp}` : col);
       return json(200, hit.length ? hit.map(([k, v]) => ({ document: { name: 'projects/p/databases/(default)/documents/' + k, fields: v }, readTime: '2026-12-10T10:00:00Z' })) : [{ readTime: '2026-12-10T10:00:00Z' }]);
     }
     const pm = u.pathname.match(/documents\/((profiles|codes|people|invites)\/[\w-]+)$/);
@@ -967,14 +969,20 @@ async function cloudTest() {
     await a.waitForSelector('.code-big');
     const code = (await a.locator('.code-big').textContent()).trim();
     expect(/^[A-Z2-9]{6}$/.test(code) && pub['codes/' + code], 'código de amigo não criado');
+    expect(await a.locator('.fr-pane[data-pane="add"]:not([hidden])').count() === 1, 'sem amigos, a tela deveria abrir em Adicionar');
     const mine = pub['profiles/u1'];
     expect(mine && mine.name.stringValue === 'Ana', 'perfil público não publicado');
     pub['codes/BIA222'] = { uid: { stringValue: 'u9' } };
     pub['profiles/u9'] = { name: { stringValue: 'Bia' }, photo: { stringValue: '' }, level: { integerValue: '3' }, streak: { integerValue: '5' }, week: mine.week, weekXP: { integerValue: '99999' } };
+    // Pelo código: mostra quem é a pessoa antes de adicionar.
     await a.fill('#fcode', 'bia222');
     await a.click('[data-add]');
-    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 2);
+    await a.waitForSelector('#found [data-addcode="BIA222"]');
+    expect(/Bia/.test(await a.locator('#found').textContent()), 'a busca pelo código não mostrou a Bia');
+    await a.click('#found [data-addcode="BIA222"]');
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 2 && !document.querySelector('.fr-pane[data-pane="rank"]').hidden);
     expect(/Bia/.test(await a.locator('.rank .li').first().textContent()), 'amiga com mais XP deveria liderar');
+    expect(/2º/.test(await a.locator('.lg-pos').textContent()) && /passar Bia/.test(await a.locator('.lg-txt').textContent()), 'o destaque do ranking não mostra a posição e quanto falta');
     expect((await state(a)).social.friends.includes('u9'), 'amigo não salvo');
     expect(/1/.test(await a.locator('#top .stat.friends .n').textContent()), 'contador de amigos no topo não atualizou');
     // A outra pessoa fica sabendo: convite "code" com o código verdadeiro dela.
@@ -1012,10 +1020,12 @@ async function cloudTest() {
     await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
     expect(!pub['invites/u1_u5'] && !(await state(a)).social.friends.includes('u5'), 'recusar não funcionou');
     expect(!(await a.locator('#top .stat.friends .req-dot').count()), 'aviso de pedido não sumiu');
-    // 3) Busca pelo nome: acha, pede amizade; quando a pessoa aceita, entra na lista.
-    const toks = ['ca', 'car', 'carl', 'carlo', 'carlos', 'li', 'lim', 'lima'];
-    pub['people/u7'] = { name: S('Carlos Lima'), photo: S(''), level: I(4), find: { arrayValue: { values: toks.map(S) } } };
-    pub['profiles/u7'] = prof('Carlos Lima', 70);
+    // 3) Busca pelo nome: acha, pede amizade; o pedido fica em "Pedidos enviados" até a resposta.
+    const person = (uid, name, lv) => { pub['people/' + uid] = { name: S(name), photo: S(''), level: I(lv), find: { arrayValue: { values: name.toLowerCase().split(' ').flatMap(w => [...Array(w.length - 1)].map((_, i) => w.slice(0, i + 2))).map(S) } } }; };
+    person('u7', 'Carlos Lima', 4); pub['profiles/u7'] = prof('Carlos Lima', 70);
+    person('u4', 'Carla Dias', 2);
+    person('u3', 'Caio Melo', 1);
+    await a.click('.fr-tabs [data-tab="add"]');
     await a.fill('#fcode', 'carlos');
     await a.click('[data-add]');
     await a.waitForSelector('#found [data-req="u7"]');
@@ -1023,20 +1033,95 @@ async function cloudTest() {
     await a.click('#found [data-req="u7"]');
     await a.waitForSelector('#found >> text=Pedido enviado');
     expect(pub['invites/u7_u1'] && pub['invites/u7_u1'].kind.stringValue === 'req' && (await state(a)).social.sent.u7, 'pedido não enviado');
+    await a.click('.fr-tabs [data-tab="list"]');
+    await a.waitForSelector('#flist [data-cancel="u7"]');
+    expect(/Aguardando resposta/.test(await a.locator('#flist').textContent()), 'pedido enviado não aparece como pendente');
+    // 4) Cancelar um pedido: some da lista e do servidor; se a pessoa aceitar depois, a amizade não fica pela metade.
+    await a.click('.fr-tabs [data-tab="add"]');
+    await a.fill('#fcode', 'carla');
+    await a.click('[data-add]');
+    await a.waitForSelector('#found [data-req="u4"]');
+    await a.click('#found [data-req="u4"]');
+    await a.waitForFunction(() => /Pedido enviado/.test(document.querySelector('#found').textContent) && !document.querySelector('#found [data-req="u4"]'));
+    expect(pub['invites/u4_u1'], 'pedido para a Carla não enviado');
+    await a.click('.fr-tabs [data-tab="list"]');
+    await a.click('#flist [data-cancel="u4"]');
+    await a.waitForFunction(() => !document.querySelector('#flist [data-cancel="u4"]'));
+    for (let i = 0; i < 50 && pub['invites/u4_u1']; i++) await a.waitForTimeout(100);
+    let st = await state(a);
+    expect(!pub['invites/u4_u1'] && !st.social.sent.u4 && st.social.rm.u4 > 0, 'cancelar o pedido não funcionou');
+    pub['invites/u1_u4'] = { from: S('u4'), to: S('u1'), kind: S('ok'), code: S(''), at: I(Date.now()) };
+    await a.evaluate(() => import('./js/views/friends.js').then(m => m.checkInvites({ force: true })));
+    st = await state(a);
+    expect(pub['invites/u4_u1'] && pub['invites/u4_u1'].kind.stringValue === 'rm' && !st.social.friends.includes('u4') && !pub['invites/u1_u4'], 'aceite depois do cancelamento deixou amizade pela metade');
+    // 5) Pedido recusado (a pessoa apagou) sai de "enviados"; pedido aceito vira amizade.
+    await a.click('.fr-tabs [data-tab="add"]');
+    await a.fill('#fcode', 'caio');
+    await a.click('[data-add]');
+    await a.waitForSelector('#found [data-req="u3"]');
+    await a.click('#found [data-req="u3"]');
+    await a.waitForSelector('#found >> text=Pedido enviado');
+    delete pub['invites/u3_u1'];
+    delete pub['invites/u7_u1'];
     pub['invites/u1_u7'] = { from: S('u7'), to: S('u1'), kind: S('ok'), code: S(''), at: I(Date.now()) };
     await go(a, '#/home');
     await go(a, '#/friends');
     await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 5);
-    expect(!(await state(a)).social.sent.u7, 'pedido aceito continuou como pendente');
+    await a.waitForFunction(() => document.querySelector('#flist .fr-sec'));
+    st = await state(a);
+    expect(!st.social.sent.u7 && st.social.friends.includes('u7'), 'pedido aceito continuou como pendente');
+    expect(!st.social.sent.u3 && !(await a.locator('#flist [data-cancel]').count()), 'pedido recusado continuou como pendente');
+    expect(queries.includes('invites:from'), 'não conferiu os pedidos enviados');
     // A Ana aparece na busca dos outros (cartão com o nome em pedaços).
     const card = pub['people/u1'];
     expect(card && card.name.stringValue === 'Ana' && card.find.arrayValue.values.some(v => v.stringValue === 'an'), 'Ana não aparece na busca');
-    // 4) Remover desfaz dos dois lados.
-    await a.click('.rank [data-rm="u9"]');
-    await a.locator('.modal-wrap button', { hasText: 'Remover' }).click();
-    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 4);
-    expect(pub['invites/u9_u1'].kind.stringValue === 'rm', 'Bia não foi avisada da remoção');
+    // 6) Perfil do amigo pelo ranking.
+    await a.click('.fr-tabs [data-tab="rank"]');
     await a.screenshot({ path: path.join(OUT, 'amigos.png'), fullPage: true });
+    await a.click('.rank [data-who="u6"]');
+    await a.waitForSelector('.modal .pf');
+    expect(/Davi Souza/.test(await a.locator('.modal .pf').textContent()) && /no ranking/.test(await a.locator('.modal .pf').textContent()), 'perfil do amigo incompleto');
+    await a.locator('.modal-wrap button', { hasText: 'Fechar' }).click();
+    await a.waitForFunction(() => !document.querySelector('.modal-wrap'));
+    // 7) Remover (botão visível na lista de amigos) desfaz dos dois lados.
+    await a.click('.fr-tabs [data-tab="list"]');
+    expect(await a.locator('#flist [data-rm]').count() === 4, 'cada amigo deveria ter o botão Remover');
+    await a.screenshot({ path: path.join(OUT, 'amigos-lista.png'), fullPage: true });
+    await a.click('#flist [data-rm="u9"]');
+    await a.locator('.modal-wrap button', { hasText: 'Remover' }).click();
+    await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 4 && !document.querySelector('#flist [data-rm="u9"]'));
+    expect(pub['invites/u9_u1'].kind.stringValue === 'rm', 'Bia não foi avisada da remoção');
+    // Fotos da tela no celular (claro e escuro), para conferir o visual.
+    const vp = a.viewportSize();
+    await a.setViewportSize({ width: 390, height: 844 });
+    pub['invites/u1_u5'] = { from: S('u5'), to: S('u1'), kind: S('req'), code: S(''), at: I(Date.now() - 3 * 3600e3) };
+    await a.evaluate(() => import('./js/views/friends.js').then(m => m.checkInvites({ force: true })));
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.waitForSelector('#reqs [data-acc="u5"]');
+    for (const th of ['light', 'dark']) {
+      await a.evaluate(t => document.documentElement.setAttribute('data-theme', t), th);
+      for (const t of ['rank', 'list', 'add']) {
+        await a.click(`.fr-tabs [data-tab="${t}"]`);
+        await a.waitForTimeout(900);
+        await a.screenshot({ path: path.join(OUT, `amigos-${th}-${t}.png`), fullPage: true });
+      }
+    }
+    expect(!(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), 'tela de amigos passa da largura do celular');
+    await a.click('.fr-tabs [data-tab="rank"]');
+    await a.click('.rank [data-who="u6"]');
+    await a.waitForTimeout(500);
+    await a.screenshot({ path: path.join(OUT, 'amigos-perfil.png') });
+    await a.locator('.modal-wrap button', { hasText: 'Fechar' }).click();
+    await a.waitForFunction(() => !document.querySelector('.modal-wrap'));
+    await a.click('[data-prefs]');
+    await a.waitForTimeout(500);
+    await a.screenshot({ path: path.join(OUT, 'amigos-privacidade.png') });
+    await a.locator('.modal-wrap button', { hasText: 'Pronto' }).click();
+    await a.waitForFunction(() => !document.querySelector('.modal-wrap'));
+    await a.click('#reqs [data-dec="u5"]');
+    await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
+    await a.setViewportSize(vp);
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: painel do administrador só abre para o admin', async () => {

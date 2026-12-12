@@ -12,6 +12,7 @@ import { sanitize, mergeStates, isBlank, studyAmount } from './core/store.js';
 import { voice } from './media/voice.js';
 import { openStreak, openLevel } from './ui/panels.js';
 import { cloudEnabled, cloudUser, pull, push, signOut, knowsCloud } from './cloud.js';
+import { keepInvite, readInvite } from './core/social.js';
 
 const VIEWS = {
   login: () => import('./views/login.js'),
@@ -79,15 +80,19 @@ function renderShell(key) {
 }
 
 // ---------- rotas ----------
-let cleanup = null, navToken = 0;
+let cleanup = null, navToken = 0, inviteShown = false;
 async function route() {
   const token = ++navToken;
   const raw = location.hash.replace(/^#\/?/, '');
   const [name, ...args] = raw.split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } });
   let key = name || 'home';
+  // Link de convite: guarda o código antes de qualquer desvio (entrar na conta, apresentação).
+  if (name === 'friends' && args[0] === 'add' && args[1]) keepInvite(args[1]);
   if (cloudEnabled() && !cloudUser()) key = 'login';
   else if (key === 'login') key = 'home';
   if (key !== 'login' && !app.s.profile.onboarded && key !== 'onboarding' && key !== 'placement') key = 'onboarding';
+  // Quem chegou por um convite e acabou de entrar vai direto para Amigos (uma vez por abertura do app).
+  if (key === 'home' && !inviteShown && cloudUser() && readInvite()) { inviteShown = true; location.replace('#/friends'); return; }
   if (!VIEWS[key]) key = 'home';
   try { if (cleanup) cleanup(); } catch (e) { report(e); }
   cleanup = null;

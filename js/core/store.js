@@ -98,6 +98,8 @@ export function sanitize(raw) {
   }
   s.social.friends = liveFriends({ ...s.social, friends: s.social.friends.filter(okUid) }).slice(0, 100);
   for (const u of s.social.friends) delete s.social.sent[u];
+  // Pedido cancelado ou recusado (rm mais novo que o envio) não volta quando os aparelhos se juntam.
+  for (const [u, t] of Object.entries(s.social.sent)) if ((s.social.rm[u] || 0) >= t) delete s.social.sent[u];
   for (const [w, v] of Object.entries(s.social.claimed)) if (!Array.isArray(v)) delete s.social.claimed[w];
   s.exams = s.exams.filter(x => x && Number.isFinite(x.day) && typeof x.level === 'string').slice(-40);
   return s;

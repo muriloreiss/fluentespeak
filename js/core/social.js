@@ -42,6 +42,17 @@ export function newCode(rand = Math.random) {
 export const cleanCode = x => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 // Parece um código de amigo (6 letras/números, sem espaço no meio)?
 export const looksLikeCode = x => /^[A-Za-z2-9]{6}$/.test(String(x || '').trim());
+// Convite aberto pelo link (#/friends/add/CÓDIGO): fica guardado no aparelho até a pessoa entrar na
+// conta e ativar os amigos, mesmo que ela precise criar a conta e fazer a apresentação antes.
+const INVITE_KEY = 'fluente2027.invite';
+export function keepInvite(code) {
+  const c = cleanCode(code);
+  if (/^[A-Z2-9]{6}$/.test(c)) try { localStorage.setItem(INVITE_KEY, JSON.stringify({ c, at: Date.now() })); } catch { /* sem espaço */ }
+}
+export function readInvite() {
+  try { const v = JSON.parse(localStorage.getItem(INVITE_KEY) || 'null'); return v && /^[A-Z2-9]{6}$/.test(v.c) && Date.now() - v.at < 30 * 86400000 ? v.c : ''; } catch { return ''; }
+}
+export function dropInviteCode() { try { localStorage.removeItem(INVITE_KEY); } catch { /* ok */ } }
 
 // ---------- busca pelo nome ----------
 export const normName = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -78,4 +89,12 @@ export function dropFriendFrom(soc, uid, now = Date.now()) {
   soc.rm[uid] = Math.max(now, (soc.fat[uid] || 1) + 1);
   delete soc.sent[uid];
   soc.friends = liveFriends(soc);
+}
+// Pedido enviado ainda valendo: mais novo que qualquer cancelamento/recusa (rm) e a pessoa ainda não é amiga.
+export const isPending = (soc, uid) => ((soc.sent || {})[uid] || 0) > ((soc.rm || {})[uid] || 0) && !liveFriends(soc).includes(uid);
+export const pendingSent = soc => Object.keys(soc.sent || {}).filter(u => isPending(soc, u)).sort((a, b) => soc.sent[b] - soc.sent[a]);
+// Cancela (ou dá como recusado) um pedido enviado. O "rm" com a hora impede que outro aparelho traga o pedido de volta.
+export function cancelSent(soc, uid, now = Date.now()) {
+  soc.rm[uid] = Math.max(now, (soc.sent[uid] || 0) + 1, (soc.rm[uid] || 0));
+  delete soc.sent[uid];
 }
