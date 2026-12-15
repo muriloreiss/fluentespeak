@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEV = process.argv[2] || process.env.FL_DEV;
 const QUICK = process.argv.includes('--quick');
+let SW_BUMP = '';
 const { chromium, webkit } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
 const OUT = path.join(ROOT, 'tests', 'e2e', 'out');
 fs.mkdirSync(OUT, { recursive: true });
@@ -18,6 +19,8 @@ const server = http.createServer((req, res) => {
   if (p === '/') p = '/index.html';
   // Os testes gerais rodam sem login; o teste da conta usa um Firebase simulado.
   if (p === '/js/config.js') { res.writeHead(200, { 'Content-Type': MIME['.js'] }); return res.end("export const FIREBASE = { apiKey: '', projectId: '' };"); }
+  // Teste de atualização: finge que saiu uma versão nova do app trocando a VERSION do service worker.
+  if (p === '/sw.js' && SW_BUMP) { res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-cache' }); return res.end(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').replace(/VERSION = '[^']*'/, `VERSION = '${SW_BUMP}'`)); }
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Length': fs.statSync(f).size });
@@ -615,6 +618,46 @@ async function micDenied() {
     await page.waitForSelector('#rbody .opt, #rbody .bank, #rbody textarea');
     expect(!errs.length, errs.join(' || '));
   });
+  await browser.close();
+}
+
+// Atualização do app: no meio de uma lição só aparece o botão Atualizar; ao abrir o app de novo,
+// a versão nova que ficou esperando entra sozinha (antes ficava presa até fechar o app de vez).
+async function updateTest() {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(15000);
+  diagPage = page;
+  const errs = watch(page, 'atualizacao');
+  const cores = () => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('fluente-core-')));
+  const swInfo = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { ctl: !!navigator.serviceWorker.controller, waiting: !!(r && r.waiting), installing: !!(r && r.installing) }; });
+  const until = async (fn, what, ms = 15000) => { const t = Date.now(); for (;;) { try { if (await fn()) return; } catch { /* página recarregando */ } if (Date.now() - t > ms) throw new Error('esperou demais: ' + what); await page.waitForTimeout(250); } };
+  await step('versão nova do app: botão na lição e troca sozinha ao abrir de novo', async () => {
+    SW_BUMP = '';
+    await onboard(page);
+    await page.waitForSelector('.hero');
+    await until(async () => (await swInfo()).ctl && (await cores()).length === 1, 'service worker instalar');
+    await go(page, '#/practice/pronuncia');
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('.run');
+    expect(await page.evaluate(() => document.body.classList.contains('full')), 'a lição não está em tela cheia');
+    SW_BUMP = 'upd' + Date.now().toString(36);
+    await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
+    await until(async () => (await swInfo()).waiting, 'versão nova ficar esperando');
+    await page.getByText('Nova versão do app disponível').waitFor();
+    await page.waitForTimeout(1000);
+    expect(await page.locator('.run').count() === 1, 'a lição foi interrompida pela atualização');
+    expect((await cores()).length === 2, 'a versão nova entrou no meio da lição');
+    // Fecha e abre o app de novo: a versão que estava esperando entra sem pedir nada.
+    await page.goto(BASE);
+    await until(async () => { const i = await swInfo(), c = await cores(); return i.ctl && !i.waiting && c.length === 1; }, 'versão nova entrar sozinha');
+    await page.waitForSelector('.hero');
+    const after = await cores();
+    expect(after[0] === 'fluente-core-' + SW_BUMP, 'a versão nova não entrou: ' + after.join(','));
+    expect(!errs.length, errs.join(' || '));
+  });
+  SW_BUMP = '';
   await browser.close();
 }
 
@@ -1431,7 +1474,8 @@ async function cloudTest() {
 
 const t0 = Date.now();
 const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
-const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud') || process.argv.includes('--voz');
+const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud') || process.argv.includes('--voz') || process.argv.includes('--update');
+if (process.argv.includes('--update') || !ONLY) await updateTest();
 if (process.argv.includes('--cloud')) await cloudTest();
 if (process.argv.includes('--cloud') || process.argv.includes('--voz')) await aiSpeechTest();
 if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });

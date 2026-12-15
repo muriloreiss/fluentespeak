@@ -318,15 +318,33 @@ function registerSW() {
   if (!('serviceWorker' in navigator) || /[?&]nosw/.test(location.search)) return;
   if (location.protocol !== 'https:' && !IS_LOCAL) return;
   const had = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(reg => {
+  // Versão nova já baixada: troca sozinha quando ninguém está no meio de uma lição (logo ao abrir o app
+  // ou ao voltar para ele depois de um tempo). No meio de uma lição, só oferece o botão Atualizar.
+  // Antes, quem perdia o aviso ficava preso na versão velha até fechar o app de vez.
+  const busy = () => document.body.classList.contains('full');
+  const apply = w => { save(true); w.postMessage('skip'); };
+  let offered = null, hiddenAt = 0, quietUntil = 15000;
+  const offer = (reg, quiet) => {
+    const w = reg.waiting;
+    if (!w || !navigator.serviceWorker.controller) return;
+    if (quiet && !busy()) return apply(w);
+    if (offered === w) return;
+    offered = w;
+    toast('Nova versão do app disponível. Seu progresso continua salvo.', { action: 'Atualizar', ms: 30000, emoji: '✨', onAction: () => apply(w) });
+  };
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    offer(reg, true);
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       if (!nw) return;
-      nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          toast('Nova versão do app disponível. Seu progresso continua salvo.', { action: 'Atualizar', ms: 15000, emoji: '✨', onAction: () => { save(true); nw.postMessage('skip'); } });
-        }
-      });
+      nw.addEventListener('statechange', () => { if (nw.state === 'installed') offer(reg, performance.now() < quietUntil); });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      const away = hiddenAt && Date.now() - hiddenAt > 10 * 60000;
+      if (away) quietUntil = performance.now() + 15000;
+      if (reg.waiting) offer(reg, away);
+      else if (away) reg.update().catch(() => {});
     });
   }).catch(() => {});
   let reloading = false;
