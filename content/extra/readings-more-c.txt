@@ -1,0 +1,196 @@
+# Leituras novas — C1 e C2
+
+@reading r-c1-21 | C1 | O paradoxo da escolha | comportamento
+We tend to assume that the more options we have, the happier we'll be. | A gente costuma achar que, quanto mais opções tivermos, mais felizes seremos.
+Psychologists, however, have found that too much choice can be paralyzing. | Os psicólogos, porém, descobriram que escolha demais pode paralisar.
+Faced with dozens of streaming shows, many people end up watching nothing at all. | Diante de dezenas de séries no streaming, muita gente acaba não assistindo a nada.
+
+Even when we do decide, we're often left wondering whether another option would have been better. | Mesmo quando decidimos, muitas vezes ficamos pensando se outra opção teria sido melhor.
+This constant comparison undermines our satisfaction with whatever we chose. | Essa comparação constante mina a nossa satisfação com o que quer que tenhamos escolhido.
+One strategy is to set clear criteria in advance and stop searching once they are met. | Uma estratégia é definir critérios claros com antecedência e parar de procurar assim que forem atendidos.
+In other words, aiming for good enough rather than perfect can make us far more content. | Em outras palavras, buscar o bom o suficiente em vez do perfeito pode nos deixar bem mais satisfeitos.
+? What can too much choice cause? | O que o excesso de escolha pode causar? | *Paralysis | Happiness | Better decisions
+? What undermines our satisfaction? | O que mina a nossa satisfação? | *Constantly comparing options | Having few options | Deciding quickly
+? What strategy does the text suggest? | Que estratégia o texto sugere? | *Aim for good enough, not perfect | Always look for more options | Ask friends to decide
+
+@reading r-c1-22 | C1 | Quem escreveu este texto? | tecnologia
+Not long ago, telling a human writer from a machine was relatively easy. | Não faz muito tempo, distinguir um autor humano de uma máquina era relativamente fácil.
+Today, artificial intelligence can produce essays, poems and news articles in seconds. | Hoje, a inteligência artificial consegue produzir redações, poemas e notícias em segundos.
+This has raised difficult questions for schools, publishers and journalists. | Isso levantou perguntas difíceis para escolas, editoras e jornalistas.
+
+Some argue that these tools, much like calculators, will simply become part of everyday work. | Alguns argumentam que essas ferramentas, assim como as calculadoras, vão simplesmente fazer parte do trabalho do dia a dia.
+Others fear that, if we rely on them too heavily, we'll gradually lose the ability to think for ourselves. | Outros temem que, se dependermos demais delas, vamos perder aos poucos a capacidade de pensar por conta própria.
+What seems undeniable is that the value of original ideas and personal experience is likely to increase. | O que parece inegável é que o valor das ideias originais e da experiência pessoal tende a aumentar.
+After all, a machine can imitate a voice, but it hasn't lived a life. | Afinal, uma máquina consegue imitar uma voz, mas não viveu uma vida.
+? What questions has AI raised? | Que perguntas a IA levantou? | *Difficult questions for schools and journalists | Questions about calculators | Questions about poetry prizes
+? What do some people fear? | O que algumas pessoas temem? | *Losing the ability to think for ourselves | Losing their jobs to calculators | Writing too much
+? What is likely to become more valuable? | O que tende a ficar mais valioso? | *Original ideas and personal experience | Speed | Perfect grammar
+
+@reading r-c1-23 | C1 | A arte de dizer não | carreira
+For many professionals, saying no to a colleague feels almost impossible. | Para muitos profissionais, dizer não a um colega parece quase impossível.
+We worry about seeming unhelpful, or about damaging our chances of promotion. | Temos medo de parecer pouco prestativos ou de prejudicar as nossas chances de promoção.
+As a result, we take on far more than we can realistically handle. | Como resultado, assumimos muito mais do que conseguimos dar conta de verdade.
+
+Paradoxically, those who never refuse often end up delivering poorer work. | Paradoxalmente, quem nunca recusa muitas vezes acaba entregando um trabalho pior.
+A well-placed no, by contrast, signals that you take your commitments seriously. | Um não bem colocado, por outro lado, mostra que você leva os seus compromissos a sério.
+The key lies in how you phrase it: offering an alternative or a later deadline softens the refusal. | O segredo está em como você fala: oferecer uma alternativa ou um prazo mais tarde suaviza a recusa.
+Learning to say no, then, is less about rejecting others than about protecting what matters most. | Aprender a dizer não, então, tem menos a ver com rejeitar os outros e mais com proteger o que mais importa.
+? Why do people find it hard to say no at work? | Por que as pessoas acham difícil dizer não no trabalho? | *They worry about seeming unhelpful. | They like extra work. | Their boss forbids it.
+? What happens to people who never refuse? | O que acontece com quem nunca recusa? | *They often deliver poorer work. | They get promoted faster. | They work less.
+? How can you soften a refusal? | Como dá para suavizar uma recusa? | *By offering an alternative or a later deadline | By saying yes later | By ignoring the request
+
+@reading r-c1-24 | C1 | O idioma que desaparece | cultura
+Linguists estimate that one language disappears roughly every few weeks. | Os linguistas estimam que uma língua desaparece mais ou menos a cada poucas semanas.
+When the last fluent speaker dies, an entire way of describing the world goes with them. | Quando o último falante fluente morre, todo um jeito de descrever o mundo vai junto.
+Brazil alone is home to more than a hundred and fifty indigenous languages, many of which are endangered. | Só o Brasil abriga mais de cento e cinquenta línguas indígenas, muitas delas ameaçadas.
+
+Some communities are fighting back by recording elders and teaching children in their native language. | Algumas comunidades estão reagindo gravando os mais velhos e ensinando as crianças na língua nativa.
+Technology, often blamed for spreading a handful of dominant languages, is proving surprisingly useful. | A tecnologia, muitas vezes culpada por espalhar um punhado de línguas dominantes, vem se mostrando surpreendentemente útil.
+Apps and online dictionaries now allow young people to learn the language of their grandparents. | Aplicativos e dicionários online agora permitem que os jovens aprendam a língua dos avós.
+Preserving a language, it turns out, is also a way of preserving memory, identity and knowledge. | Preservar uma língua, no fim das contas, também é uma forma de preservar a memória, a identidade e o conhecimento.
+? What is lost when a language disappears? | O que se perde quando uma língua desaparece? | *A way of describing the world | Only some words | Nothing important
+? What are some communities doing? | O que algumas comunidades estão fazendo? | *Recording elders and teaching children | Moving to big cities | Banning technology
+? How is technology helping? | Como a tecnologia está ajudando? | *Through apps and online dictionaries | By replacing old languages | By translating everything
+
+@reading r-c1-25 | C1 | Tédio, um aliado inesperado | comportamento
+Rarely do we allow ourselves to be bored anymore. | Raramente nos permitimos ficar entediados hoje em dia.
+The moment we have a spare minute, we reach for our phones. | No momento em que temos um minuto livre, pegamos o celular.
+Yet a growing body of research suggests that boredom plays a vital role in creativity. | Mesmo assim, um número crescente de pesquisas sugere que o tédio tem um papel essencial na criatividade.
+
+When the mind is left to wander, it makes unexpected connections between ideas. | Quando a mente fica livre para divagar, ela faz conexões inesperadas entre as ideias.
+Many people report having their best ideas in the shower or on long walks. | Muita gente conta que tem as melhores ideias no banho ou em longas caminhadas.
+By constantly filling every gap with content, we may be depriving ourselves of these moments. | Ao preencher todo intervalo com conteúdo, talvez estejamos nos privando desses momentos.
+Perhaps the next time you're waiting in line, it's worth leaving your phone in your pocket. | Talvez, da próxima vez que você estiver numa fila, valha a pena deixar o celular no bolso.
+? What do we do when we have a spare minute? | O que fazemos quando temos um minuto livre? | *We reach for our phones. | We take a nap. | We read a book.
+? What role does boredom play? | Que papel o tédio tem? | *It helps creativity. | It causes stress. | It makes us lazy.
+? Where do many people have their best ideas? | Onde muita gente tem as melhores ideias? | *In the shower or on walks | At their desks | On social media
+
+@reading r-c1-26 | C1 | Por que adiamos as coisas | comportamento
+Procrastination is often dismissed as simple laziness, but the reality is more complex. | A procrastinação costuma ser vista como simples preguiça, mas a realidade é mais complexa.
+Most people who put things off are not avoiding work; they're avoiding a feeling. | A maioria das pessoas que adiam as coisas não está fugindo do trabalho; está fugindo de um sentimento.
+A difficult task might trigger anxiety, self-doubt or fear of failure. | Uma tarefa difícil pode despertar ansiedade, insegurança ou medo de fracassar.
+
+Distracting ourselves offers short-term relief, but the problem only grows. | Nos distrair traz um alívio momentâneo, mas o problema só cresce.
+Experts suggest breaking tasks into steps so small that they feel almost effortless. | Os especialistas sugerem dividir as tarefas em etapas tão pequenas que pareçam quase fáceis.
+Being kind to yourself after procrastinating also helps, since guilt tends to fuel further delay. | Ser gentil consigo mesmo depois de procrastinar também ajuda, já que a culpa tende a alimentar mais atraso.
+The goal is not to eliminate the feeling, but to act in spite of it. | O objetivo não é eliminar o sentimento, mas agir apesar dele.
+? What are procrastinators usually avoiding? | Do que quem procrastina costuma fugir? | *A feeling | Work in general | Other people
+? What do experts suggest? | O que os especialistas sugerem? | *Breaking tasks into very small steps | Working all night | Avoiding difficult tasks
+? Why does being kind to yourself help? | Por que ser gentil consigo mesmo ajuda? | *Guilt fuels further delay. | It makes tasks easier. | It saves time.
+
+@reading r-c1-27 | C1 | O futebol e a economia | esporte
+Football is far more than a game in Brazil; it is also a major industry. | O futebol é muito mais do que um jogo no Brasil; é também uma grande indústria.
+Every year, talented young players are sold to European clubs for millions. | Todo ano, jovens jogadores talentosos são vendidos para clubes europeus por milhões.
+While these sales bring money to Brazilian clubs, they also weaken the national league. | Embora essas vendas tragam dinheiro aos clubes brasileiros, elas também enfraquecem o campeonato nacional.
+
+Fans often complain that they barely get to see their idols play at home. | Os torcedores costumam reclamar que mal conseguem ver os ídolos jogarem no Brasil.
+Some clubs have responded by becoming companies and attracting foreign investors. | Alguns clubes reagiram virando empresas e atraindo investidores estrangeiros.
+Supporters of the change claim it brings professional management; critics fear clubs will lose their identity. | Os defensores da mudança dizem que ela traz gestão profissional; os críticos temem que os clubes percam a identidade.
+Whatever the outcome, the debate shows how deeply football is woven into Brazilian life. | Seja qual for o resultado, o debate mostra o quanto o futebol está entranhado na vida brasileira.
+? What happens to talented young players? | O que acontece com os jovens jogadores talentosos? | *They are sold to European clubs. | They stop playing. | They become coaches.
+? What do fans complain about? | Do que os torcedores reclamam? | *They rarely see their idols play at home. | Tickets are free. | There are too many games.
+? What do critics fear about clubs becoming companies? | O que os críticos temem com os clubes virando empresas? | *Clubs will lose their identity. | Players will earn less. | Stadiums will close.
+
+@reading r-c2-21 | C2 | O peso das palavras não ditas | reflexão
+There is a peculiar eloquence in what people choose to leave unsaid. | Existe uma eloquência curiosa naquilo que as pessoas escolhem não dizer.
+A pause before an answer, a change of subject, a smile that doesn't quite reach the eyes: each speaks volumes. | Uma pausa antes de responder, uma mudança de assunto, um sorriso que não chega aos olhos: cada um diz muito.
+Fluency in a language, then, entails far more than mastering its grammar. | Ser fluente numa língua, então, envolve muito mais do que dominar a gramática.
+
+It requires an ear for subtext, for the irony lurking beneath a seemingly innocent remark. | Exige ouvido para o subtexto, para a ironia escondida por trás de um comentário aparentemente inocente.
+Native speakers acquire this sensitivity almost imperceptibly, over years of immersion. | Os falantes nativos adquirem essa sensibilidade quase sem perceber, ao longo de anos de imersão.
+Learners, by contrast, must cultivate it deliberately, through films, novels and countless conversations. | Quem aprende, por outro lado, precisa cultivá-la de propósito, com filmes, romances e incontáveis conversas.
+Only then does a language cease to be a code and become a means of genuine connection. | Só então uma língua deixa de ser um código e se torna um meio de conexão verdadeira.
+? According to the text, what does fluency require? | Segundo o texto, o que a fluência exige? | *An ear for subtext and irony | Perfect pronunciation | A large vocabulary only
+? How do native speakers acquire this sensitivity? | Como os nativos adquirem essa sensibilidade? | *Almost imperceptibly, through immersion | Through grammar classes | By reading dictionaries
+? When does a language become a means of connection? | Quando uma língua vira um meio de conexão? | *When learners cultivate that sensitivity | When they pass an exam | When they live abroad for a year
+
+@reading r-c2-22 | C2 | A ilusão da produtividade | trabalho
+Seldom has a generation been so preoccupied with getting things done. | Raramente uma geração esteve tão obcecada em dar conta das coisas.
+Apps track our habits, our steps and even the quality of our sleep. | Aplicativos monitoram os nossos hábitos, os nossos passos e até a qualidade do nosso sono.
+And yet, many people report feeling busier than ever while accomplishing less of what truly matters. | E, no entanto, muita gente diz se sentir mais ocupada do que nunca enquanto realiza menos do que realmente importa.
+
+The trap, some argue, lies in mistaking motion for progress. | A armadilha, segundo alguns, está em confundir movimento com progresso.
+Answering emails promptly feels productive, yet it rarely moves an important project forward. | Responder e-mails na hora parece produtivo, mas raramente faz um projeto importante avançar.
+Deep, meaningful work demands long stretches of uninterrupted attention, which modern offices seem designed to destroy. | Um trabalho profundo e significativo exige longos períodos de atenção sem interrupções, que os escritórios modernos parecem feitos para destruir.
+Perhaps true productivity has less to do with doing more and more to do with doing fewer things, but better. | Talvez a verdadeira produtividade tenha menos a ver com fazer mais e mais a ver com fazer menos coisas, só que melhor.
+? What do many people report? | O que muita gente relata? | *Feeling busier while accomplishing less | Having too much free time | Sleeping better
+? What is the trap, according to some? | Qual é a armadilha, segundo alguns? | *Mistaking motion for progress | Using too many apps | Working from home
+? What does deep work demand? | O que o trabalho profundo exige? | *Long stretches of uninterrupted attention | Quick replies | Many meetings
+
+@reading r-c2-23 | C2 | A memória é uma contadora de histórias | ciência
+We like to think of memory as a faithful recording of the past. | A gente gosta de pensar na memória como uma gravação fiel do passado.
+In truth, it is closer to a storyteller who revises the plot each time it is told. | Na verdade, ela está mais para uma contadora de histórias que revisa o enredo a cada vez que conta.
+Every time we recall an event, our brain reconstructs it, subtly altering the details. | Toda vez que lembramos de um acontecimento, o cérebro o reconstrói, alterando sutilmente os detalhes.
+
+This explains why two siblings can have wildly different recollections of the same childhood holiday. | Isso explica por que dois irmãos podem ter lembranças totalmente diferentes das mesmas férias da infância.
+It also has sobering implications for the justice system, where eyewitness testimony carries enormous weight. | Isso também tem implicações preocupantes para a justiça, em que o depoimento de testemunhas tem um peso enorme.
+Far from being a flaw, however, this flexibility may be what allows us to learn and adapt. | Longe de ser um defeito, porém, essa flexibilidade talvez seja o que nos permite aprender e nos adaptar.
+Our memories, it seems, are less about preserving the past than about preparing us for the future. | As nossas memórias, ao que parece, têm menos a ver com preservar o passado e mais com nos preparar para o futuro.
+? What happens each time we recall an event? | O que acontece toda vez que lembramos de um acontecimento? | *The brain reconstructs it. | The memory gets clearer. | Nothing changes.
+? Why is this worrying for the justice system? | Por que isso é preocupante para a justiça? | *Eyewitness testimony carries great weight. | Judges forget cases. | Trials take too long.
+? What may be the purpose of memory's flexibility? | Qual pode ser a função da flexibilidade da memória? | *Helping us learn and adapt | Making us forget pain | Storing more data
+
+@reading r-c2-24 | C2 | Saudade não tem tradução? | cultura
+Brazilians are fond of claiming that saudade has no translation. | Os brasileiros adoram dizer que saudade não tem tradução.
+It is true that no single English word captures its bittersweet blend of longing, love and absence. | É verdade que nenhuma palavra em inglês capta sozinha essa mistura agridoce de anseio, amor e ausência.
+Yet the feeling itself is hardly unique to speakers of Portuguese. | Mesmo assim, o sentimento em si dificilmente é exclusivo de quem fala português.
+
+English speakers might say they miss someone terribly, or describe a place as haunted by memories. | Quem fala inglês pode dizer que sente uma falta terrível de alguém, ou descrever um lugar como assombrado por lembranças.
+What differs is not the emotion but how readily a culture names it and gives it a place in everyday speech. | O que muda não é a emoção, mas a facilidade com que uma cultura dá nome a ela e a coloca no dia a dia.
+Untranslatable words, then, are less barriers than invitations to look at the world through another lens. | As palavras intraduzíveis, então, são menos barreiras e mais convites para olhar o mundo por outra lente.
+Learning a language means not only finding equivalents, but also noticing what each language chooses to treasure. | Aprender uma língua significa não só encontrar equivalentes, mas também perceber o que cada língua escolhe valorizar.
+? What does no single English word capture? | O que nenhuma palavra em inglês capta sozinha? | *The bittersweet blend of saudade | The idea of love | The word home
+? What differs between cultures, according to the text? | O que muda entre as culturas, segundo o texto? | *How readily they name the emotion | The emotion itself | The way people cry
+? How does the text describe untranslatable words? | Como o texto descreve as palavras intraduzíveis? | *As invitations to see the world differently | As barriers to learning | As mistakes in dictionaries
+
+@reading r-c2-25 | C2 | O custo invisível da gentileza | sociedade
+Much of the work that keeps families and workplaces running goes entirely unnoticed. | Boa parte do trabalho que mantém famílias e empresas funcionando passa totalmente despercebida.
+Remembering birthdays, smoothing over conflicts and checking in on struggling colleagues all require considerable effort. | Lembrar aniversários, apaziguar conflitos e perguntar como está o colega que passa por dificuldades exigem um esforço considerável.
+Sociologists call this emotional labor, and it falls disproportionately on women. | Os sociólogos chamam isso de trabalho emocional, e ele recai de forma desproporcional sobre as mulheres.
+
+Because it is invisible, it is rarely rewarded, let alone acknowledged. | Por ser invisível, raramente é recompensado, quanto mais reconhecido.
+Some companies have begun to recognize these contributions in performance reviews. | Algumas empresas começaram a reconhecer essas contribuições nas avaliações de desempenho.
+At home, the first step may simply be to name the tasks and divide them fairly. | Em casa, o primeiro passo pode ser simplesmente dar nome às tarefas e dividi-las de forma justa.
+After all, what goes unseen can hardly be shared. | Afinal, o que não é visto dificilmente pode ser dividido.
+? What is emotional labor? | O que é trabalho emocional? | *Invisible effort that keeps people and places running | Physical work in factories | Paid overtime
+? Who does most emotional labor, according to sociologists? | Quem faz a maior parte do trabalho emocional, segundo os sociólogos? | *Women | Managers | Young people
+? What may be the first step at home? | Qual pode ser o primeiro passo em casa? | *Naming the tasks and dividing them fairly | Hiring help | Ignoring the problem
+
+@reading r-c2-26 | C2 | Viajar sem sair do lugar | reflexão
+It has become fashionable to measure a life by the number of countries visited. | Virou moda medir uma vida pelo número de países visitados.
+Social media feeds overflow with passport stamps and sunsets in exotic locations. | Os feeds das redes sociais transbordam de carimbos de passaporte e pores do sol em lugares exóticos.
+Yet one might argue that the essence of travel lies not in distance but in attention. | Mesmo assim, dá para argumentar que a essência da viagem está não na distância, mas na atenção.
+
+A traveler who rushes through ten cities, camera in hand, may see less than someone who truly notices their own street. | Um viajante que passa correndo por dez cidades, de câmera na mão, pode ver menos do que alguém que realmente repara na própria rua.
+The writer who described a journey around his bedroom was only half joking. | O escritor que descreveu uma viagem ao redor do próprio quarto só estava meio brincando.
+Curiosity, rather than a plane ticket, is what transforms the familiar into the extraordinary. | É a curiosidade, e não uma passagem de avião, que transforma o familiar em extraordinário.
+That is not to say we should stop exploring, merely that we needn't wait for a vacation to start. | Isso não quer dizer que devemos parar de explorar, apenas que não precisamos esperar as férias para começar.
+? How do some people measure a life today? | Como algumas pessoas medem uma vida hoje? | *By the number of countries visited | By their salary | By their friends
+? Where does the essence of travel lie, according to the text? | Onde está a essência da viagem, segundo o texto? | *In attention | In distance | In photos
+? What transforms the familiar into the extraordinary? | O que transforma o familiar em extraordinário? | *Curiosity | Money | A plane ticket
+
+@reading r-c2-27 | C2 | A ciência da esperança | ciência
+Hope is often dismissed as naive optimism, a refusal to face reality. | A esperança costuma ser descartada como otimismo ingênuo, uma recusa em encarar a realidade.
+Researchers who study it, however, describe something altogether more practical. | Os pesquisadores que a estudam, porém, descrevem algo bem mais prático.
+In their view, hope combines a clear goal, a plan for reaching it and the belief that one can carry it out. | Na visão deles, a esperança junta um objetivo claro, um plano para alcançá-lo e a crença de que se é capaz de executá-lo.
+
+Unlike wishful thinking, it anticipates obstacles and prepares alternative routes. | Ao contrário do pensamento mágico, ela prevê obstáculos e prepara caminhos alternativos.
+Studies have linked high levels of hope to better academic results and faster recovery from illness. | Estudos ligaram níveis altos de esperança a melhores resultados acadêmicos e a uma recuperação mais rápida de doenças.
+Encouragingly, it appears to be a skill that can be taught rather than a trait one is born with. | Felizmente, ela parece ser uma habilidade que pode ser ensinada, e não uma característica de nascença.
+Hope, in short, is not a feeling that happens to us, but something we can deliberately build. | A esperança, em resumo, não é um sentimento que acontece com a gente, mas algo que podemos construir de propósito.
+? How do researchers describe hope? | Como os pesquisadores descrevem a esperança? | *A goal, a plan and belief in oneself | Naive optimism | A refusal to face reality
+? How is hope different from wishful thinking? | Como a esperança é diferente do pensamento mágico? | *It anticipates obstacles. | It ignores problems. | It needs luck.
+? What is encouraging about hope? | O que há de animador na esperança? | *It can be taught. | It is genetic. | It never changes.
+
+@reading r-c2-28 | C2 | Ouvir de verdade | comunicação
+Most of us listen not to understand but to reply. | A maioria de nós escuta não para entender, mas para responder.
+While the other person is still speaking, we are already rehearsing our counterargument. | Enquanto a outra pessoa ainda está falando, já estamos ensaiando o nosso contra-argumento.
+Little wonder, then, that so many conversations leave both sides feeling unheard. | Não é de admirar, então, que tantas conversas deixem os dois lados com a sensação de não terem sido ouvidos.
+
+Genuine listening is a surprisingly demanding discipline. | Ouvir de verdade é uma disciplina surpreendentemente exigente.
+It involves suspending judgment, tolerating silence and asking questions that invite the speaker to go further. | Envolve suspender o julgamento, tolerar o silêncio e fazer perguntas que convidem quem fala a ir além.
+Paraphrasing what we have heard, far from being redundant, shows that we have truly taken it in. | Repetir com as nossas palavras o que ouvimos, longe de ser redundante, mostra que realmente entendemos.
+Ironically, the people we find most fascinating are often those who talk the least and listen the most. | Ironicamente, as pessoas que achamos mais fascinantes muitas vezes são as que menos falam e mais escutam.
+? Why do most people listen, according to the text? | Por que a maioria das pessoas escuta, segundo o texto? | *To reply | To understand | To learn
+? What does genuine listening involve? | O que ouvir de verdade envolve? | *Suspending judgment and tolerating silence | Interrupting often | Giving advice quickly
+? Who do we often find most fascinating? | Quem costumamos achar mais fascinante? | *People who listen the most | People who talk the most | People who agree with us

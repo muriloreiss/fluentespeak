@@ -1,0 +1,166 @@
+# Escuta nova — A1 e A2
+
+@listen l-a1-21 | A1 | Na padaria | Uma cliente compra pão.
+A: Good morning! What would you like? | Bom dia! O que você gostaria?
+B: Good morning. Six rolls, please. | Bom dia. Seis pãezinhos, por favor.
+A: Anything else? | Mais alguma coisa?
+B: Yes, a small cake. How much is it? | Sim, um bolo pequeno. Quanto custa?
+A: It's twelve reais. | São doze reais.
+B: OK. Here you are. | Tá bom. Aqui está.
+? How many rolls does the woman want? | Quantos pãezinhos a mulher quer? | *Six | Two | Ten
+? How much is the cake? | Quanto custa o bolo? | *Twelve reais | Six reais | Twenty reais
+
+@listen l-a1-22 | A1 | Conhecendo alguém | Duas pessoas se conhecem numa festa.
+A: Hi! I'm Lucas. What's your name? | Oi! Eu sou o Lucas. Qual é o seu nome?
+B: Hi, Lucas. I'm Sofia. | Oi, Lucas. Eu sou a Sofia.
+A: Nice to meet you, Sofia. Where are you from? | Prazer, Sofia. De onde você é?
+B: I'm from Argentina, but I live in Florianópolis. | Eu sou da Argentina, mas moro em Florianópolis.
+A: Cool! What do you do? | Legal! O que você faz?
+B: I'm a designer. And you? | Eu sou designer. E você?
+A: I'm a student. | Eu sou estudante.
+? Where is Sofia from? | De onde é a Sofia? | *Argentina | Brazil | Chile
+? What is Lucas? | O que o Lucas é? | *A student | A designer | A teacher
+
+@listen l-a1-23 | A1 | Que horas são? | Duas pessoas no ponto de ônibus.
+A: Excuse me, what time is it? | Com licença, que horas são?
+B: It's ten past eight. | São oito e dez.
+A: Oh no! I'm late for work. | Ah, não! Estou atrasado para o trabalho.
+B: The bus comes every ten minutes. | O ônibus passa a cada dez minutos.
+A: Thank you very much. | Muito obrigado.
+B: You're welcome. | De nada.
+? What time is it? | Que horas são? | *Ten past eight | Eight o'clock | Ten to eight
+? How often does the bus come? | De quanto em quanto tempo o ônibus passa? | *Every ten minutes | Every hour | Every five minutes
+
+@listen l-a1-24 | A1 | Minha família | Uma menina mostra uma foto.
+A: Who is this in the photo? | Quem é este na foto?
+B: This is my brother, Tiago. He's fifteen. | Este é o meu irmão, o Tiago. Ele tem quinze anos.
+A: And who is the woman? | E quem é a mulher?
+B: That's my mother. She's a teacher. | Essa é a minha mãe. Ela é professora.
+A: Do you have a sister? | Você tem irmã?
+B: No, I don't. Only one brother. | Não, não tenho. Só um irmão.
+? How old is Tiago? | Quantos anos o Tiago tem? | *Fifteen | Fifty | Five
+? What is the mother's job? | Qual é a profissão da mãe? | *Teacher | Doctor | Nurse
+
+@listen l-a1-25 | A1 | No restaurante | Um homem pede o almoço.
+A: Hello. Are you ready to order? | Olá. Já pode pedir?
+B: Yes. I'd like the fish with salad, please. | Sim. Eu queria o peixe com salada, por favor.
+A: And to drink? | E para beber?
+B: A glass of water, please. | Um copo de água, por favor.
+A: Sparkling or still? | Com gás ou sem gás?
+B: Still, please. | Sem gás, por favor.
+? What does the man order? | O que o homem pede? | *Fish with salad | Chicken with rice | Pasta
+? What does he drink? | O que ele bebe? | *Still water | Sparkling water | Juice
+
+@listen l-a1-26 | A1 | O fim de semana | Dois colegas conversam na segunda-feira.
+A: How was your weekend? | Como foi o seu fim de semana?
+B: Great! I went to the beach with my friends. | Ótimo! Fui à praia com os meus amigos.
+A: Nice! Was it hot? | Legal! Estava calor?
+B: Yes, very hot. And you? | Sim, muito calor. E você?
+A: I stayed at home and watched movies. | Eu fiquei em casa e vi filmes.
+B: That sounds relaxing. | Parece relaxante.
+? Where did the woman go? | Aonde a mulher foi? | *To the beach | To the cinema | To the park
+? What did the man do? | O que o homem fez? | *He stayed home and watched movies. | He went to work. | He played football.
+
+@listen l-a1-27 | A1 | Na loja de roupas | Uma cliente procura uma camiseta.
+A: Can I help you? | Posso ajudar?
+B: Yes, do you have this T-shirt in blue? | Sim, vocês têm esta camiseta em azul?
+A: Yes, we do. What size? | Temos, sim. Qual tamanho?
+B: Medium, please. | Médio, por favor.
+A: Here you are. The fitting room is over there. | Aqui está. O provador é ali.
+B: Thanks! | Obrigada!
+? What color does the woman want? | Que cor a mulher quer? | *Blue | Red | Black
+? What size does she need? | Que tamanho ela precisa? | *Medium | Small | Large
+
+@listen l-a1-28 | A1 | Pedindo informação | Um turista procura o museu.
+A: Excuse me, where is the museum? | Com licença, onde fica o museu?
+B: Go straight and turn left at the church. | Siga reto e vire à esquerda na igreja.
+A: Is it far? | É longe?
+B: No, it's about five minutes on foot. | Não, uns cinco minutos a pé.
+A: Great. Thank you! | Ótimo. Obrigado!
+B: No problem. Have a nice day! | Imagina. Tenha um bom dia!
+? Where should the man turn left? | Onde o homem deve virar à esquerda? | *At the church | At the bank | At the school
+? How far is the museum? | A que distância fica o museu? | *Five minutes on foot | Twenty minutes by bus | One hour
+
+@listen l-a2-21 | A2 | Marcando uma consulta | Um paciente liga para a clínica.
+A: Good afternoon, Saúde Clinic. How can I help you? | Boa tarde, Clínica Saúde. Como posso ajudar?
+B: Hi, I'd like to make an appointment with Dr. Costa. | Oi, eu queria marcar uma consulta com o Dr. Costa.
+A: He's free on Thursday at three or on Friday at ten. | Ele tem horário na quinta às três ou na sexta às dez.
+B: Thursday is better for me. | Quinta é melhor para mim.
+A: OK. Can I have your name, please? | Tudo bem. Pode me dizer o seu nome, por favor?
+B: It's Roberto Lima. | É Roberto Lima.
+A: Perfect. Please arrive ten minutes early. | Perfeito. Por favor, chegue dez minutos antes.
+? When is the appointment? | Quando é a consulta? | *Thursday at three | Friday at ten | Thursday at ten
+? What does the receptionist ask? | O que a recepcionista pede? | *To arrive ten minutes early | To bring a photo | To call again
+
+@listen l-a2-22 | A2 | Planos para sábado | Dois amigos combinam um programa.
+A: Are you doing anything on Saturday? | Você vai fazer alguma coisa no sábado?
+B: Not really. Why? | Não muito. Por quê?
+A: There's a food festival in the park. Do you want to go? | Tem um festival de comida no parque. Quer ir?
+B: Sounds great! What time does it start? | Parece ótimo! Que horas começa?
+A: At eleven. We could meet at the entrance. | Às onze. A gente podia se encontrar na entrada.
+B: OK, but I can only stay until four. I have a party later. | Tá, mas eu só posso ficar até as quatro. Tenho uma festa depois.
+? Where is the festival? | Onde é o festival? | *In the park | At the beach | At a restaurant
+? Why can the man only stay until four? | Por que o homem só pode ficar até as quatro? | *He has a party later. | He has to work. | He is tired.
+
+@listen l-a2-23 | A2 | Problema no hotel | Uma hóspede reclama na recepção.
+A: Good evening. How can I help you? | Boa noite. Em que posso ajudar?
+B: Hi, I'm in room 304. The air conditioning isn't working. | Oi, estou no quarto 304. O ar-condicionado não está funcionando.
+A: I'm sorry about that. I'll send someone to fix it. | Sinto muito. Vou mandar alguém consertar.
+B: Can I change rooms instead? It's really hot. | Posso trocar de quarto? Está muito calor.
+A: Of course. Room 410 is free. Here's your new key. | Claro. O quarto 410 está livre. Aqui está a sua nova chave.
+B: Thank you so much! | Muito obrigada!
+? What is the problem? | Qual é o problema? | *The air conditioning isn't working. | The room is dirty. | The TV is broken.
+? What is the new room number? | Qual é o número do novo quarto? | *410 | 304 | 314
+
+@listen l-a2-24 | A2 | Uma receita simples | Uma mãe ensina o filho a cozinhar.
+A: First, break three eggs into a bowl. | Primeiro, quebre três ovos numa tigela.
+B: OK. Now what? | Tá. E agora?
+A: Add a little salt and mix them well. | Coloque um pouco de sal e misture bem.
+B: Do I need milk? | Preciso de leite?
+A: Just a little. Then heat the pan with some butter. | Só um pouco. Depois esquente a frigideira com um pouco de manteiga.
+B: This is easy! | Isso é fácil!
+A: Yes, scrambled eggs are the first thing everyone should learn. | É, ovos mexidos são a primeira coisa que todo mundo deveria aprender.
+? How many eggs do they use? | Quantos ovos eles usam? | *Three | Two | Six
+? What are they making? | O que eles estão fazendo? | *Scrambled eggs | A cake | An omelet with cheese
+
+@listen l-a2-25 | A2 | Comprando passagem | Um passageiro na rodoviária.
+A: One ticket to Campinas, please. | Uma passagem para Campinas, por favor.
+B: One way or return? | Só ida ou ida e volta?
+A: Return, please. I'm coming back on Sunday. | Ida e volta, por favor. Volto no domingo.
+B: The next bus leaves at two fifteen. | O próximo ônibus sai às duas e quinze.
+A: Great. Which platform? | Ótimo. Qual plataforma?
+B: Platform seven. That's sixty-eight reais, please. | Plataforma sete. São sessenta e oito reais, por favor.
+? When is the man coming back? | Quando o homem volta? | *On Sunday | On Monday | Tomorrow
+? Which platform does the bus leave from? | De que plataforma o ônibus sai? | *Seven | Two | Fifteen
+
+@listen l-a2-26 | A2 | O novo emprego | Duas amigas conversam no café.
+A: So, how's your new job? | E aí, como está o emprego novo?
+B: It's good, but I'm still learning everything. | Está bom, mas ainda estou aprendendo tudo.
+A: Are your colleagues nice? | Os seus colegas são legais?
+B: Yes, very. My boss is a bit strict, though. | Sim, muito. Mas a minha chefe é meio rígida.
+A: Is it far from your house? | É longe da sua casa?
+B: It's about forty minutes by metro, so I read books on the way. | Uns quarenta minutos de metrô, então eu leio livros no caminho.
+? What does the woman say about her boss? | O que a mulher diz sobre a chefe? | *She is a bit strict. | She is very funny. | She is never there.
+? What does she do on the metro? | O que ela faz no metrô? | *She reads books. | She sleeps. | She listens to music.
+
+@listen l-a2-27 | A2 | Perdido no shopping | Um pai procura o filho.
+A: Excuse me, I can't find my son. | Com licença, não estou achando o meu filho.
+B: Don't worry, sir. What does he look like? | Não se preocupe, senhor. Como ele é?
+A: He's seven, he has curly hair and he's wearing a red cap. | Ele tem sete anos, cabelo cacheado e está de boné vermelho.
+B: Where did you see him last? | Onde o senhor o viu pela última vez?
+A: Near the toy store, about five minutes ago. | Perto da loja de brinquedos, uns cinco minutos atrás.
+B: I'll call security. Oh, wait! Is that him by the ice cream shop? | Vou chamar a segurança. Ah, espera! É ele perto da sorveteria?
+A: Yes! Thank goodness! | Sim! Graças a Deus!
+? What is the boy wearing? | O que o menino está usando? | *A red cap | A blue jacket | Glasses
+? Where do they find the boy? | Onde eles acham o menino? | *By the ice cream shop | In the toy store | At the security office
+
+@listen l-a2-28 | A2 | Alugando um apartamento | Uma moça liga sobre um anúncio.
+A: Hello, I'm calling about the apartment for rent. | Alô, estou ligando por causa do apartamento para alugar.
+B: Yes, it's still available. It has two bedrooms and a balcony. | Sim, ainda está disponível. Tem dois quartos e uma varanda.
+A: How much is the rent? | Quanto é o aluguel?
+B: Two thousand a month, including water. | Dois mil por mês, com a água incluída.
+A: Can I have pets? | Posso ter animais?
+B: Small pets are fine. Would you like to visit tomorrow? | Animais pequenos, tudo bem. Quer visitar amanhã?
+A: Yes, please. After six, if possible. | Quero, sim. Depois das seis, se possível.
+? How many bedrooms does the apartment have? | Quantos quartos o apartamento tem? | *Two | One | Three
+? What is included in the rent? | O que está incluído no aluguel? | *Water | Electricity | Internet

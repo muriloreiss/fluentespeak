@@ -1,0 +1,178 @@
+# Escuta nova — C1 e C2
+
+@listen l-c1-21 | C1 | Lançamento de produto | Uma equipe discute uma estratégia.
+A: The early feedback on the app has been encouraging, but retention is lower than we'd hoped. | O retorno inicial sobre o aplicativo foi animador, mas a retenção está menor do que esperávamos.
+B: People download it, use it twice and then forget about it. | As pessoas baixam, usam duas vezes e depois esquecem.
+A: Exactly. I'd argue the onboarding is far too long. | Exatamente. Eu diria que o cadastro inicial está longo demais.
+B: Agreed. We're asking for too much information before users see any value. | Concordo. Estamos pedindo informação demais antes de o usuário ver algum valor.
+A: What if we let them try the main feature first and ask for details later? | E se a gente deixasse a pessoa testar a função principal primeiro e pedisse os dados depois?
+B: It's worth testing. Let's run it with half of the new users and compare the results. | Vale testar. Vamos rodar com metade dos novos usuários e comparar os resultados.
+? What is the problem with the app? | Qual é o problema do aplicativo? | *Users stop using it quickly. | Nobody downloads it. | It has too many bugs.
+? What do they think is too long? | O que eles acham que está longo demais? | *The onboarding | The loading time | The videos
+? How will they test the idea? | Como eles vão testar a ideia? | *With half of the new users | With all users at once | With a survey
+
+@listen l-c1-22 | C1 | Entrevista com uma cientista | Um programa de rádio sobre o clima.
+A: Many listeners feel overwhelmed by news about climate change. What would you say to them? | Muitos ouvintes se sentem sobrecarregados com as notícias sobre a mudança do clima. O que você diria a eles?
+B: That feeling is understandable, but despair tends to lead to inaction. | Esse sentimento é compreensível, mas o desespero costuma levar à inação.
+A: So what should people focus on? | Então no que as pessoas deveriam se concentrar?
+B: On the things within their reach: how they travel, what they eat and, above all, how they vote. | Nas coisas ao alcance delas: como se deslocam, o que comem e, acima de tudo, como votam.
+A: Do individual choices really make a difference? | As escolhas individuais fazem mesmo diferença?
+B: On their own, they're limited. But they shift social norms, and that's what ultimately changes policies. | Sozinhas, são limitadas. Mas elas mudam as normas sociais, e é isso que, no fim, muda as políticas.
+? What does despair tend to lead to? | Ao que o desespero costuma levar? | *Inaction | Protests | New laws
+? What does the scientist highlight above all? | O que a cientista destaca acima de tudo? | *How people vote | What people eat | How people travel
+? How do individual choices matter, according to her? | Como as escolhas individuais importam, segundo ela? | *They shift social norms. | They solve the problem alone. | They don't matter at all.
+
+@listen l-c1-23 | C1 | Conversa sobre mudança de país | Dois amigos conversam num bar.
+A: So, have you made up your mind about the job in Lisbon? | E aí, decidiu sobre o emprego em Lisboa?
+B: I'm torn, to be honest. The salary's better, but I'd be leaving everyone behind. | Sinceramente, estou dividido. O salário é melhor, mas eu deixaria todo mundo para trás.
+A: You've been talking about living abroad for years, though. | Mas você fala em morar fora há anos.
+B: I know. It's just that now it's real, it feels completely different. | Eu sei. É que agora que é real, parece totalmente diferente.
+A: Why not take it for a year and see how it goes? You can always come back. | Por que não aceita por um ano e vê no que dá? Você sempre pode voltar.
+B: That's a fair point. Framing it as an experiment makes it less daunting. | Faz sentido. Pensar nisso como um experimento deixa a coisa menos assustadora.
+? Why is the man torn? | Por que o homem está dividido? | *He'd leave everyone behind. | The salary is lower. | He doesn't like Lisbon.
+? What does the friend remind him? | O que o amigo lembra a ele? | *He has wanted to live abroad for years. | He hates his current job. | He speaks Portuguese.
+? What makes the decision less daunting? | O que deixa a decisão menos assustadora? | *Seeing it as a one-year experiment | Getting a higher salary | Moving with friends
+
+@listen l-c1-24 | C1 | Palestra sobre memória | Um professor fala para alunos.
+A: Most of you probably study by rereading your notes over and over. | A maioria de vocês provavelmente estuda relendo as anotações várias vezes.
+A: It feels productive, but research shows it's one of the least effective methods. | Parece produtivo, mas as pesquisas mostram que é um dos métodos menos eficazes.
+A: What works far better is testing yourself, trying to recall the information without looking. | O que funciona muito melhor é se testar, tentando lembrar a informação sem olhar.
+A: It's harder, and that's precisely why it works. | É mais difícil, e é justamente por isso que funciona.
+A: Spacing your study sessions over several days also makes a huge difference. | Espaçar as sessões de estudo ao longo de vários dias também faz uma diferença enorme.
+A: In short, if learning feels too easy, you're probably not learning much. | Em resumo, se aprender parece fácil demais, você provavelmente não está aprendendo muito.
+? What does research say about rereading notes? | O que as pesquisas dizem sobre reler anotações? | *It's one of the least effective methods. | It's the best method. | It works only at night.
+? What works far better? | O que funciona muito melhor? | *Testing yourself | Highlighting texts | Studying all night
+? What is the professor's conclusion? | Qual é a conclusão do professor? | *If learning feels too easy, you're not learning much. | Studying should be fun. | Exams are useless.
+
+@listen l-c1-25 | C1 | Negociação de aluguel | Uma inquilina conversa com o proprietário.
+A: I've been very happy here, but the new rent is about thirty percent higher. | Tenho gostado muito daqui, mas o aluguel novo está uns trinta por cento mais alto.
+B: I understand, but prices in the neighborhood have gone up considerably. | Eu entendo, mas os preços no bairro subiram bastante.
+A: That's true, but I've always paid on time and taken good care of the apartment. | É verdade, mas sempre paguei em dia e cuidei bem do apartamento.
+B: That's why I'd like you to stay. What did you have in mind? | É por isso que eu gostaria que você ficasse. O que você tem em mente?
+A: Would you consider a fifteen percent increase if I signed for two years? | O senhor aceitaria um aumento de quinze por cento se eu assinasse por dois anos?
+B: Let's meet halfway: eighteen percent, with a two-year contract. | Vamos chegar a um meio-termo: dezoito por cento, com contrato de dois anos.
+? How much higher was the new rent? | Quanto mais alto estava o aluguel novo? | *About thirty percent | Fifteen percent | Eighteen percent
+? What argument does the tenant use? | Que argumento a inquilina usa? | *She always paid on time and took care of the place. | She is moving soon. | Her salary went down.
+? What do they agree on? | Em que eles concordam? | *Eighteen percent with a two-year contract | Fifteen percent for one year | No increase at all
+
+@listen l-c1-26 | C1 | O fim do escritório aberto | Dois colegas comentam uma mudança.
+A: Have you heard? They're getting rid of the open-plan office next month. | Você ficou sabendo? Vão acabar com o escritório aberto no mês que vem.
+B: Finally! I can barely hear myself think with all the phone calls. | Finalmente! Eu mal consigo pensar com tantas ligações.
+A: I'll miss the buzz, though. It's easier to ask quick questions. | Mas eu vou sentir falta do movimento. É mais fácil fazer perguntas rápidas.
+B: Apparently there'll be quiet zones and some shared spaces for collaboration. | Parece que vai ter zonas de silêncio e alguns espaços compartilhados para colaboração.
+A: That sounds like a sensible compromise. | Parece um meio-termo sensato.
+B: As long as nobody books the quiet room for a two-hour video call. | Desde que ninguém reserve a sala silenciosa para uma videochamada de duas horas.
+? What is the company changing? | O que a empresa está mudando? | *Getting rid of the open-plan office | Closing the office | Moving to another city
+? What will the woman miss? | Do que a mulher vai sentir falta? | *The buzz and quick questions | The phone calls | The coffee machine
+? What does the new office include? | O que o novo escritório inclui? | *Quiet zones and shared spaces | Private offices for all | A gym
+
+@listen l-c1-27 | C1 | Crítica de restaurante | Uma crítica gastronômica grava um vídeo.
+A: I'll be honest: I came in with fairly low expectations. | Vou ser sincera: entrei com expectativas bem baixas.
+A: The menu looked overly ambitious, mixing Japanese and northeastern Brazilian cuisine. | O cardápio parecia ambicioso demais, misturando a culinária japonesa com a nordestina.
+A: To my surprise, it works remarkably well. | Para a minha surpresa, funciona muito bem.
+A: The sun-dried beef gyoza was the highlight of the evening. | O guioza de carne de sol foi o ponto alto da noite.
+A: My only complaint is the service, which was friendly but painfully slow. | A minha única reclamação é o atendimento, que foi simpático, mas lento demais.
+A: Overall, I'd recommend it, but don't go if you're in a hurry. | No geral, eu recomendo, mas não vá se estiver com pressa.
+? What were the critic's expectations? | Quais eram as expectativas da crítica? | *Fairly low | Very high | She had none.
+? What was the highlight of the evening? | Qual foi o ponto alto da noite? | *The sun-dried beef gyoza | The dessert | The drinks
+? What is her complaint? | Qual é a reclamação dela? | *The slow service | The high prices | The noise
+
+@listen l-c1-28 | C1 | Voluntários na enchente | Uma reportagem de rádio.
+A: The water has started to recede, but the cleanup is only just beginning. | A água começou a baixar, mas a limpeza está só começando.
+B: We've had volunteers arriving from all over the state, bringing food, water and cleaning supplies. | Recebemos voluntários do estado inteiro, trazendo comida, água e material de limpeza.
+A: What's the most urgent need right now? | Qual é a necessidade mais urgente agora?
+B: Drinking water and mattresses. Many families lost absolutely everything. | Água potável e colchões. Muitas famílias perderam absolutamente tudo.
+A: And how can people help from a distance? | E como as pessoas podem ajudar à distância?
+B: Financial donations to registered organizations are the most effective, since they let us buy exactly what's needed. | Doações em dinheiro para organizações registradas são as mais eficazes, já que nos permitem comprar exatamente o que falta.
+? What stage are they at now? | Em que fase eles estão agora? | *The cleanup is beginning. | The water is rising. | Everything is back to normal.
+? What is most urgently needed? | O que é mais urgente? | *Drinking water and mattresses | Clothes and toys | Volunteers
+? What is the most effective way to help from a distance? | Qual é a forma mais eficaz de ajudar à distância? | *Financial donations to registered groups | Sending clothes by mail | Sharing posts online
+
+@listen l-c2-21 | C2 | Mesa-redonda sobre o trabalho | Especialistas discutem o futuro do emprego.
+A: There's a widespread fear that automation will render millions of jobs obsolete. | Existe um medo generalizado de que a automação torne milhões de empregos obsoletos.
+B: History suggests otherwise. Every technological leap has destroyed some jobs while creating others we couldn't have imagined. | A história sugere o contrário. Todo salto tecnológico destruiu alguns empregos e criou outros que nem poderíamos imaginar.
+C: That may well be true in the long run, but it's cold comfort to a fifty-year-old truck driver. | Isso pode até ser verdade a longo prazo, mas é um consolo fraco para um caminhoneiro de cinquenta anos.
+B: Fair enough. The transition is where the real pain lies. | É justo. É na transição que está o verdadeiro sofrimento.
+A: So the question isn't whether jobs will exist, but who will bear the cost of change. | Então a pergunta não é se vão existir empregos, mas quem vai pagar o preço da mudança.
+C: Precisely. Without serious investment in retraining, inequality is bound to deepen. | Exatamente. Sem um investimento sério em requalificação, a desigualdade tende a aumentar.
+? What does history suggest, according to the second speaker? | O que a história sugere, segundo o segundo participante? | *Technology destroys some jobs and creates others. | Jobs always disappear. | Nothing changes.
+? Why is it cold comfort to a truck driver? | Por que é um consolo fraco para um caminhoneiro? | *He may lose his job before new ones appear. | He earns too much. | He likes technology.
+? What is needed to avoid deeper inequality? | O que é preciso para evitar mais desigualdade? | *Investment in retraining | Banning automation | Lower taxes
+
+@listen l-c2-22 | C2 | Bastidores de um livro | Um autor fala sobre o processo criativo.
+A: Your novel took almost a decade to write. Was there a moment you nearly gave up? | O seu romance levou quase uma década para ser escrito. Houve um momento em que você quase desistiu?
+B: Countless times. At one point, I scrapped three hundred pages and started from scratch. | Inúmeras vezes. Em certo momento, joguei fora trezentas páginas e recomecei do zero.
+A: That must have been devastating. | Deve ter sido devastador.
+B: Oddly enough, it was liberating. Those pages had taught me who the characters really were. | Curiosamente, foi libertador. Aquelas páginas tinham me mostrado quem os personagens realmente eram.
+A: So nothing was wasted, in a sense. | Então nada foi desperdiçado, de certa forma.
+B: Not a word. Writing, I've come to realize, is mostly rewriting. | Nem uma palavra. Escrever, como acabei percebendo, é principalmente reescrever.
+? What did the author do at one point? | O que o autor fez em certo momento? | *Threw away three hundred pages | Stopped writing for years | Changed publishers
+? How did he feel about it? | Como ele se sentiu com isso? | *Liberated | Devastated | Indifferent
+? What has he come to realize about writing? | O que ele acabou percebendo sobre escrever? | *It is mostly rewriting. | It should be fast. | It needs no planning.
+
+@listen l-c2-23 | C2 | Discussão sobre arte e IA | Dois amigos discutem numa exposição.
+A: Would you have guessed that piece was generated by a machine? | Você teria adivinhado que aquela obra foi gerada por uma máquina?
+B: Not in a million years. Which rather unsettles me, I must admit. | Nunca na vida. O que me deixa um tanto incomodado, tenho que admitir.
+A: Why? If it moves you, does it matter who or what made it? | Por quê? Se ela emociona você, importa quem ou o que a fez?
+B: I think it does. Part of what I value in art is the sense of another mind reaching out to mine. | Acho que importa. Parte do que eu valorizo na arte é a sensação de outra mente tentando alcançar a minha.
+A: But you can't verify that even with human artists. You're projecting. | Mas você não consegue confirmar isso nem com artistas humanos. Você está projetando.
+B: Perhaps. Then again, perhaps projecting is precisely what art invites us to do. | Talvez. Por outro lado, talvez projetar seja justamente o que a arte nos convida a fazer.
+? How does the man feel about the machine-made piece? | Como o homem se sente em relação à obra feita por máquina? | *Unsettled | Delighted | Bored
+? What does he value in art? | O que ele valoriza na arte? | *The sense of another mind reaching out | The price | The technique only
+? What is the woman's objection? | Qual é a objeção da mulher? | *He can't verify that even with human artists. | Machines are better artists. | Art has no value.
+
+@listen l-c2-24 | C2 | Conselho de uma mentora | Uma executiva conversa com uma jovem colega.
+A: You seem hesitant to put yourself forward for the director role. | Você parece hesitante em se candidatar à vaga de diretora.
+B: I just don't think I tick every box yet. | Só acho que ainda não cumpro todos os requisitos.
+A: Nobody does. Plenty of people apply when they meet half the criteria, and many of them get the job. | Ninguém cumpre. Muita gente se candidata quando atende à metade dos critérios, e muitos conseguem a vaga.
+B: But what if I'm out of my depth? | Mas e se eu não der conta?
+A: Then you'll learn, the same way you did in every role you've had. Competence tends to follow responsibility, not precede it. | Aí você vai aprender, do mesmo jeito que aprendeu em todos os cargos que já teve. A competência costuma vir depois da responsabilidade, não antes.
+B: When you put it that way, it sounds far less intimidating. | Falando assim, parece bem menos assustador.
+? Why is the young woman hesitant? | Por que a jovem está hesitante? | *She doesn't think she meets every requirement. | She doesn't want more money. | She plans to leave the company.
+? What does the mentor say about other applicants? | O que a mentora diz sobre outros candidatos? | *Many apply meeting only half the criteria. | They are all experts. | Nobody applies.
+? According to the mentor, what follows responsibility? | Segundo a mentora, o que vem depois da responsabilidade? | *Competence | Stress | A higher salary
+
+@listen l-c2-25 | C2 | O caso do quadro roubado | Um detetive explica a solução.
+A: The alarm never went off, which ruled out a break-in from the very start. | O alarme nunca tocou, o que descartou uma invasão desde o começo.
+B: So it had to be someone with a key? | Então tinha que ser alguém com chave?
+A: Or someone who knew the system was being serviced that night. | Ou alguém que sabia que o sistema estava em manutenção naquela noite.
+B: Which narrows it down to the staff and the maintenance company. | O que reduz a lista aos funcionários e à empresa de manutenção.
+A: Precisely. And only one person on that list had recently paid off a rather substantial debt. | Exatamente. E só uma pessoa dessa lista tinha acabado de quitar uma dívida bem considerável.
+B: The technician, I presume? | O técnico, imagino?
+A: Not quite. It was the curator herself, who'd arranged the maintenance in the first place. | Não exatamente. Foi a própria curadora, que tinha marcado a manutenção, para começo de conversa.
+? Why was a break-in ruled out? | Por que uma invasão foi descartada? | *The alarm never went off. | The door was open. | A guard saw the thief.
+? What clue pointed to the thief? | Que pista apontou para o ladrão? | *A recently paid-off debt | Fingerprints | A video recording
+? Who stole the painting? | Quem roubou o quadro? | *The curator | The technician | A visitor
+
+@listen l-c2-26 | C2 | Debate sobre redes sociais | Dois convidados num programa de TV.
+A: Social media has given a voice to people who were historically excluded from public debate. | As redes sociais deram voz a pessoas que historicamente foram excluídas do debate público.
+B: Undeniably. But they've also rewarded outrage, because outrage keeps us scrolling. | Sem dúvida. Mas elas também premiaram a indignação, porque a indignação nos mantém rolando a tela.
+A: That's a design choice, not an inevitability. Platforms could prioritize different signals. | Isso é uma escolha de design, não algo inevitável. As plataformas poderiam priorizar outros sinais.
+B: They could, but there's little incentive when anger is so profitable. | Poderiam, mas há pouco incentivo quando a raiva dá tanto lucro.
+A: Hence the case for regulation. | Daí o argumento a favor da regulamentação.
+B: On that, at least, we're in complete agreement. | Nisso, pelo menos, estamos totalmente de acordo.
+? What positive effect does the first guest mention? | Que efeito positivo o primeiro convidado menciona? | *Giving a voice to excluded people | Making people calmer | Reducing screen time
+? Why does outrage spread, according to the second guest? | Por que a indignação se espalha, segundo o segundo convidado? | *It keeps people scrolling. | It is illegal to block it. | People like to argue.
+? What do they agree on? | Em que eles concordam? | *The need for regulation | Banning social media | Nothing at all
+
+@listen l-c2-27 | C2 | Reflexões de um maratonista | Um atleta dá uma entrevista depois da prova.
+A: You were in fifth place at the thirty-kilometer mark. What happened after that? | Você estava em quinto lugar no quilômetro trinta. O que aconteceu depois?
+B: I stopped thinking about the finish line and focused purely on the next kilometer. | Parei de pensar na linha de chegada e me concentrei só no próximo quilômetro.
+A: And that made the difference? | E isso fez a diferença?
+B: It's the only way to cope. If you contemplate the whole distance when you're exhausted, your mind gives up before your body does. | É o único jeito de aguentar. Se você pensa na distância inteira quando está exausto, a mente desiste antes do corpo.
+A: Is that a lesson you apply outside running? | É uma lição que você aplica fora da corrida?
+B: Constantly. Most daunting things become manageable once you break them into small enough pieces. | O tempo todo. A maioria das coisas assustadoras fica administrável quando você as divide em partes pequenas o bastante.
+? What position was the runner in at thirty kilometers? | Em que posição o corredor estava no quilômetro trinta? | *Fifth | First | Tenth
+? What did he focus on? | No que ele se concentrou? | *The next kilometer | The finish line | The other runners
+? What lesson does he apply outside running? | Que lição ele aplica fora da corrida? | *Break daunting things into small pieces | Always run faster | Never give up sleep
+
+@listen l-c2-28 | C2 | A tradutora e o poema | Uma tradutora fala do seu ofício.
+A: People often assume translation is a matter of swapping words from one language for another. | As pessoas costumam achar que traduzir é trocar palavras de uma língua por outra.
+B: If only it were that simple! With poetry, you're constantly forced to choose what to sacrifice. | Quem dera fosse tão simples! Com poesia, você é o tempo todo obrigada a escolher o que sacrificar.
+A: Such as? | Por exemplo?
+B: The rhyme, the rhythm or the literal meaning. You can rarely keep all three. | A rima, o ritmo ou o sentido literal. Raramente dá para manter os três.
+A: How do you decide? | Como você decide?
+B: I ask myself what the poem is trying to make the reader feel, and I protect that above everything else. | Eu me pergunto o que o poema está tentando fazer o leitor sentir e protejo isso acima de tudo.
+? What do people often assume about translation? | O que as pessoas costumam achar sobre tradução? | *It's just swapping words. | It's impossible. | It's done by machines.
+? What can a poetry translator rarely keep? | O que uma tradutora de poesia raramente consegue manter? | *Rhyme, rhythm and literal meaning all together | The title | The author's name
+? What does she protect above everything else? | O que ela protege acima de tudo? | *What the poem makes the reader feel | The exact words | The rhyme

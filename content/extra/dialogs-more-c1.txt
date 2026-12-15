@@ -1,0 +1,148 @@
+# Diálogos novos — B2 (1) e C1
+
+@dialog d-b2-carrental | B2 | Alugando um carro | 🗺️ | Você está retirando um carro alugado nas férias.
+@npc Atendente
+[start] Here's your car. Would you like to add full insurance for twenty dollars a day? | Aqui está o seu carro. Gostaria de incluir o seguro completo por vinte dólares por dia?
+> What does the basic insurance already cover? | O que o seguro básico já cobre? | basic, cover | cover
+> No, thanks. My credit card already covers rental cars. | Não, obrigado. O meu cartão de crédito já cobre carros alugados. | credit card | card
+[cover] Only damage to other cars. Scratches and theft would be your responsibility. | Só danos a outros carros. Arranhões e roubo seriam por sua conta.
+> In that case, I'll take the full insurance. | Nesse caso, vou levar o seguro completo. | full insurance | check
+> That seems risky. Is there a cheaper option? | Parece arriscado. Tem uma opção mais barata? | cheaper | check
+[card] That's fine, but you'll need to sign this form. | Tudo bem, mas você vai precisar assinar este formulário.
+> Sure. Could I check the car for damage first? | Claro. Posso conferir se o carro tem algum dano antes? | damage | check
+> No problem. Where do I sign? | Sem problema. Onde eu assino? | sign | check
+[check] Of course. As you can see, there's a small scratch on the back door. | Claro. Como você pode ver, tem um arranhão pequeno na porta de trás.
+> Could you write that down, so I'm not charged for it later? | Você pode anotar isso, para eu não ser cobrado depois? | write that down | end
+> I'll take a photo of it, just in case. | Vou tirar uma foto, só por garantia. | photo | end
+[end] Good idea. Enjoy your trip, and remember to return it with a full tank! | Boa ideia. Aproveite a viagem e lembre de devolver com o tanque cheio! | =good
+
+@dialog d-c1-offer | C1 | Negociando uma proposta | 💼 | Você recebeu uma proposta de emprego e conversa com o recrutador.
+@npc Recrutador
+[start] We're delighted to offer you the position. How do you feel about the package? | Estamos muito felizes em oferecer a vaga. O que você achou do pacote?
+> I'm thrilled about the role, but I was hoping for a slightly higher salary. | Estou animadíssimo com a vaga, mas esperava um salário um pouco maior. | higher salary | salary
+> The offer is attractive, though I'd like to discuss a few details first. | A proposta é atraente, mas eu gostaria de discutir alguns detalhes antes. | details | details
+[salary] What figure did you have in mind? | Que valor você tinha em mente?
+> Based on my experience and market rates, around fifteen percent more. | Com base na minha experiência e nos valores de mercado, uns quinze por cento a mais. | fifteen percent | counter
+> I'd be comfortable with ten percent more, given the responsibilities involved. | Eu ficaria confortável com dez por cento a mais, considerando as responsabilidades. | ten percent | counter
+[details] Of course. What would you like to discuss? | Claro. O que você gostaria de discutir?
+> I'd like to know whether there's flexibility to work from home. | Queria saber se há flexibilidade para trabalhar de casa. | work from home | counter
+> Could we talk about the training budget? | Podemos falar sobre o orçamento para cursos? | training | counter
+[counter] I can't move much on the base salary, but I could offer two remote days a week and a training allowance. | Não consigo mexer muito no salário fixo, mas posso oferecer dois dias remotos por semana e uma verba para cursos.
+> That sounds like a fair compromise. I'm happy to accept. | Parece um meio-termo justo. Fico feliz em aceitar. | accept | end
+> Could we review the salary after six months, based on performance? | Podemos rever o salário depois de seis meses, com base no desempenho? | review | review
+[review] That's reasonable. I'll include a six-month review in the contract. | É razoável. Vou incluir uma revisão em seis meses no contrato.
+> Then we have a deal. Thank you for being so flexible. | Então estamos combinados. Obrigado pela flexibilidade. | deal | end
+> Perfect. I look forward to receiving the updated offer. | Perfeito. Aguardo a proposta atualizada. | updated offer | end
+[end] Wonderful. Welcome aboard! | Maravilha. Seja bem-vindo à equipe! | =good
+
+@dialog d-c1-mediate | C1 | Mediando um conflito | 🤝 | Dois colegas da sua equipe brigaram, e você conversa com um deles.
+@npc Patrícia
+[start] I'm sorry, but I can't work with Daniel anymore. He keeps taking credit for my ideas. | Desculpa, mas não consigo mais trabalhar com o Daniel. Ele vive levando o crédito pelas minhas ideias.
+> That's a serious accusation. Can you give me a specific example? | É uma acusação séria. Você pode me dar um exemplo concreto? | example | example
+> I can see you're upset. Let's try to understand what happened. | Dá para ver que você está chateada. Vamos tentar entender o que aconteceu. | understand | example
+[example] In yesterday's meeting, he presented my proposal as if it were his own. | Na reunião de ontem, ele apresentou a minha proposta como se fosse dele.
+> Did you raise it with him directly afterwards? | Você falou disso diretamente com ele depois? | directly | direct
+> Is it possible there was a misunderstanding about who would present it? | É possível que tenha havido um mal-entendido sobre quem ia apresentar? | misunderstanding | direct
+[direct] No. I was too angry, and I didn't want to make a scene. | Não. Eu estava com raiva demais e não queria fazer escândalo.
+> That's understandable. Would you be open to a conversation with the three of us? | É compreensível. Você toparia uma conversa nós três? | conversation | process
+> Going forward, we could document who contributes what in each project. | Daqui para frente, a gente poderia registrar quem contribui com o quê em cada projeto. | document | process
+[process] I suppose that could work, as long as it's handled fairly. | Acho que pode funcionar, desde que seja conduzido de forma justa.
+> You have my word. I'll make sure both sides are heard. | Você tem a minha palavra. Vou garantir que os dois lados sejam ouvidos. | both sides | end
+> I'll also make sure your work gets proper recognition. | Também vou garantir que o seu trabalho tenha o devido reconhecimento. | recognition | end
+[end] Thank you. I really appreciate you taking this seriously. | Obrigada. Agradeço muito você levar isso a sério. | =good
+
+@dialog d-c1-advisor | C1 | Reunião com o orientador | 🎓 | Você mostra o seu projeto de pesquisa para o professor orientador.
+@npc Professor
+[start] I've read your proposal. The topic is fascinating, but it's far too broad. | Li a sua proposta. O tema é fascinante, mas está amplo demais.
+> I was afraid of that. How would you suggest narrowing it down? | Eu tinha esse receio. Como o senhor sugere delimitar? | narrowing | narrow
+> I see your point, but I think the broad view is essential to the argument. | Entendo, mas acho que a visão ampla é essencial para o argumento. | essential | defend
+[defend] Perhaps, but you have eighteen months. Depth will impress the committee more than breadth. | Talvez, mas você tem dezoito meses. A profundidade vai impressionar a banca mais do que a amplitude.
+> That's fair. Then I'd rather focus on a single case study. | É justo. Então prefiro focar num único estudo de caso. | case study | narrow
+> Could I keep the broad framework in the introduction, at least? | Eu poderia manter o panorama geral na introdução, pelo menos? | introduction | narrow
+[narrow] I'd focus on one city over the last decade. That would make the data manageable. | Eu focaria numa cidade só, na última década. Isso deixaria os dados administráveis.
+> That makes sense. Which sources would you recommend? | Faz sentido. Que fontes o senhor recomendaria? | sources | sources
+> Would interviews with residents be a valid method? | Entrevistas com moradores seriam um método válido? | interviews | sources
+[sources] Start with the municipal records, and combine them with a few in-depth interviews. | Comece pelos registros da prefeitura e combine com algumas entrevistas aprofundadas.
+> Great. I'll send you a revised outline by next week. | Ótimo. Mando um esboço revisado até a semana que vem. | revised outline | end
+> Thank you. This feedback has been incredibly helpful. | Obrigado. Esse retorno foi extremamente útil. | helpful | end
+[end] Good. I think you're on the right track. | Ótimo. Acho que você está no caminho certo. | =good
+
+@dialog d-c1-press | C1 | Entrevista sobre a sua startup | 📰 | Uma jornalista entrevista você sobre a empresa que você fundou.
+@npc Jornalista
+[start] Your startup has grown remarkably fast. What do you attribute that to? | A sua startup cresceu de forma impressionante. A que você atribui isso?
+> Mostly to listening to our users and adapting quickly to their feedback. | Principalmente a ouvir os usuários e se adaptar rápido ao que eles dizem. | users, feedback | criticism
+> To an outstanding team, honestly. I've been lucky to work with brilliant people. | A uma equipe excepcional, sinceramente. Tive sorte de trabalhar com pessoas brilhantes. | team | criticism
+[criticism] Some critics say you've expanded too quickly and neglected profitability. | Alguns críticos dizem que vocês cresceram rápido demais e deixaram o lucro de lado.
+> That's a fair concern. This year, our priority is sustainable growth. | É uma preocupação justa. Neste ano, a nossa prioridade é o crescimento sustentável. | sustainable | future
+> I'd disagree. We've been profitable for the last two quarters. | Eu discordaria. Tivemos lucro nos últimos dois trimestres. | profitable | future
+[future] Where do you see the company in five years? | Onde você vê a empresa daqui a cinco anos?
+> Operating across Latin America, while keeping the culture that got us here. | Atuando em toda a América Latina, sem perder a cultura que nos trouxe até aqui. | latin america | advice
+> I'd rather not make predictions. Our focus is on doing today's work well. | Prefiro não fazer previsões. O nosso foco é fazer bem o trabalho de hoje. | predictions | advice
+[advice] Finally, what advice would you give to young entrepreneurs? | Por fim, que conselho você daria a jovens empreendedores?
+> Fall in love with the problem, not with your solution. | Apaixone-se pelo problema, não pela sua solução. | problem | end
+> Surround yourself with people who aren't afraid to disagree with you. | Cerque-se de pessoas que não têm medo de discordar de você. | disagree | end
+[end] Great advice. Thank you for your time. | Ótimo conselho. Obrigada pelo seu tempo. | =good
+
+@dialog d-c1-sorry | C1 | Um erro com o cliente | 📧 | A sua empresa cometeu um erro grave e você liga para o cliente.
+@npc Cliente
+[start] I have to say, I'm extremely disappointed. The wrong product was shipped to all our stores. | Devo dizer que estou extremamente decepcionada. O produto errado foi enviado para todas as nossas lojas.
+> You're absolutely right to be upset, and I take full responsibility. | A senhora tem toda razão de estar chateada, e eu assumo total responsabilidade. | responsibility | how
+> I'm truly sorry. I'm calling to explain what happened and how we'll fix it. | Sinto muito, de verdade. Estou ligando para explicar o que aconteceu e como vamos resolver. | explain, fix | how
+[how] How could something like this happen? | Como algo assim pôde acontecer?
+> A labeling error in our warehouse. We've already changed the process to prevent it. | Um erro de etiquetagem no nosso depósito. Já mudamos o processo para evitar isso. | labeling | fix
+> I won't make excuses. There was a failure in our checks, and it's unacceptable. | Não vou dar desculpas. Houve uma falha nas nossas conferências, e isso é inaceitável. | unacceptable | fix
+[fix] What are you going to do about it? | O que vocês vão fazer a respeito?
+> The correct products will be delivered within forty-eight hours, at no cost to you. | Os produtos corretos serão entregues em até quarenta e oito horas, sem custo para vocês. | forty-eight | trust
+> We'll collect the wrong items and give you a discount on your next order. | Vamos recolher os itens errados e dar um desconto no seu próximo pedido. | discount | trust
+[trust] I appreciate the quick response, but it can't happen again. | Agradeço a resposta rápida, mas isso não pode se repetir.
+> You have my word. I'll personally oversee your next orders. | A senhora tem a minha palavra. Vou acompanhar pessoalmente os seus próximos pedidos. | personally | end
+> Understood. I'll send you a written report on the changes we've made. | Entendido. Vou mandar um relatório por escrito sobre as mudanças que fizemos. | report | end
+[end] Thank you. I appreciate your honesty. | Obrigada. Agradeço a sua honestidade. | =good
+
+@dialog d-c1-pitch | C1 | Apresentando para um investidor | 🚀 | Você tem cinco minutos para convencer uma investidora.
+@npc Investidora
+[start] You've got five minutes. What problem are you solving? | Você tem cinco minutos. Que problema vocês resolvem?
+> Small farmers lose up to a third of their harvest because they can't reach buyers in time. | Pequenos agricultores perdem até um terço da colheita porque não conseguem chegar aos compradores a tempo. | farmers, harvest | how
+> Millions of people struggle to find affordable mental health support. | Milhões de pessoas têm dificuldade de encontrar apoio psicológico acessível. | mental health | how
+[how] And how exactly does your solution work? | E como exatamente a sua solução funciona?
+> We connect them directly with buyers through a simple app that works offline. | Nós conectamos diretamente com compradores por meio de um aplicativo simples que funciona sem internet. | offline | traction
+> We match users with qualified professionals at a fraction of the usual price. | Nós conectamos usuários a profissionais qualificados por uma fração do preço normal. | fraction | traction
+[traction] Interesting. Do you have any traction yet? | Interessante. Vocês já têm tração?
+> Yes, we have three thousand active users and revenue has doubled every quarter. | Sim, temos três mil usuários ativos, e a receita dobrou a cada trimestre. | doubled | ask
+> We've just finished a pilot with very promising results. | Acabamos de terminar um piloto com resultados muito promissores. | pilot | ask
+[ask] How much are you raising, and what will you use it for? | Quanto vocês estão captando, e para que vão usar?
+> Two million, mainly to expand to three new states. | Dois milhões, principalmente para expandir para mais três estados. | two million | end
+> One million, to grow the team and improve the product. | Um milhão, para aumentar a equipe e melhorar o produto. | one million | end
+[end] Send me your numbers. I'd like to continue this conversation. | Me mande os números. Quero continuar essa conversa. | =good
+
+@dialog d-c1-friend | C1 | Um amigo passando por um momento difícil | 💬 | Um amigo próximo parece abatido, e você puxa conversa.
+@npc Henrique
+[start] Sorry I've been so distant lately. Things haven't been great. | Desculpa andar tão sumido. As coisas não estão muito bem.
+> There's no need to apologize. Do you want to talk about it? | Não precisa pedir desculpas. Quer conversar sobre isso? | talk | share
+> I noticed something was off. I'm here if you need me. | Percebi que tinha algo errado. Estou aqui se você precisar. | here for you | share
+[share] I lost my job last month, and I haven't told my family yet. | Perdi o emprego no mês passado e ainda não contei para a minha família.
+> That must be really hard. How are you coping? | Deve ser muito difícil. Como você está lidando com isso? | coping | coping
+> I'm so sorry. Why haven't you told them? | Sinto muito. Por que você não contou para eles? | told them | coping
+[coping] Not well, to be honest. I feel like I've let everyone down. | Não muito bem, para ser sincero. Sinto que decepcionei todo mundo.
+> Losing a job doesn't define your worth. It happens to great people all the time. | Perder um emprego não define o seu valor. Isso acontece com pessoas incríveis o tempo todo. | worth | help
+> I don't think your family would see it that way. They'd want to support you. | Não acho que a sua família veria assim. Eles iam querer te apoiar. | support | help
+[help] Maybe you're right. I just don't know where to start. | Talvez você tenha razão. Só não sei por onde começar.
+> How about we update your CV together this weekend? | Que tal a gente atualizar o seu currículo junto neste fim de semana? | cv | end
+> Let's start small. Maybe talk to your sister first? | Vamos começar devagar. Que tal falar primeiro com a sua irmã? | sister | end
+[end] Thanks. I feel a lot lighter just talking about it. | Valeu. Já me sinto bem mais leve só de conversar. | =good
+
+@dialog d-c1-treatment | C1 | Segunda opinião médica | 🩺 | Você conversa com uma médica sobre opções de tratamento.
+@npc Médica
+[start] I've looked at your exams. Surgery is one option, but it's not the only one. | Olhei os seus exames. A cirurgia é uma opção, mas não é a única.
+> What would the alternative be? | Qual seria a alternativa? | alternative | alternative
+> What are the risks of the surgery? | Quais são os riscos da cirurgia? | risks | risks
+[risks] They're low, but recovery takes about six weeks, and you couldn't work during that time. | São baixos, mas a recuperação leva umas seis semanas, e você não poderia trabalhar nesse período.
+> Six weeks would be difficult. What's the alternative? | Seis semanas seria complicado. Qual é a alternativa? | alternative | alternative
+> Would the surgery solve the problem permanently? | A cirurgia resolveria o problema de vez? | permanently | alternative
+[alternative] Physiotherapy three times a week for three months. It works in most cases like yours. | Fisioterapia três vezes por semana por três meses. Funciona na maioria dos casos como o seu.
+> And if the physiotherapy doesn't work? | E se a fisioterapia não funcionar? | doesn't work | decide
+> I'd prefer to try the less invasive option first. | Prefiro tentar primeiro a opção menos invasiva. | less invasive | decide
+[decide] Then we'd reconsider surgery. There's no harm in trying physiotherapy first. | Aí a gente reconsideraria a cirurgia. Não há mal nenhum em tentar a fisioterapia primeiro.
+> In that case, I'll start the physiotherapy. | Nesse caso, vou começar a fisioterapia. | start | end
+> Could I take a few days to think it over? | Posso pensar por alguns dias? | think | end
+[end] Of course. Whatever you decide, we'll monitor your progress closely. | Claro. O que você decidir, vamos acompanhar a sua evolução de perto. | =good

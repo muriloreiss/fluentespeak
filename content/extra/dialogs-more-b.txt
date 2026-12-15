@@ -1,0 +1,216 @@
+# Diálogos novos — B1 e B2
+
+@dialog d-b1-delay | B1 | Voo atrasado | ✈️ | O seu voo atrasou e você está no balcão da companhia aérea.
+@npc Atendente
+[start] I'm sorry, the flight to Recife has been delayed by four hours. | Sinto muito, o voo para Recife atrasou quatro horas.
+> Four hours? I have an important meeting this afternoon! | Quatro horas? Tenho uma reunião importante hoje à tarde! | meeting | options
+> Why has it been delayed? | Por que atrasou? | why | why
+[why] There's a technical problem with the plane. Your safety comes first. | Há um problema técnico no avião. A sua segurança vem primeiro.
+> I understand. Are there any other options? | Entendo. Tem alguma outra opção? | other options | options
+> Will I get any compensation? | Vou receber alguma compensação? | compensation | food
+[options] There's a flight with a connection in Salvador that arrives at three. | Tem um voo com conexão em Salvador que chega às três.
+> I'll take it, please. | Vou nesse, por favor. | take it | bags
+> Is there anything direct? | Tem algum direto? | direct | food
+[food] I can give you a meal voucher, and you can wait in the lounge. | Posso dar um vale-refeição, e você pode esperar na sala VIP.
+> That's kind of you. Thank you. | Muito gentil. Obrigado. | thank | end
+> OK, but please let me know if anything changes. | Tá, mas por favor me avise se algo mudar. | let me know | end
+[bags] Your bags will be transferred automatically. Here's your new boarding pass. | As suas malas serão transferidas automaticamente. Aqui está o novo cartão de embarque.
+> Great, thanks for your help. | Ótimo, obrigado pela ajuda. | thanks, help | end
+> Which gate does it leave from? | De qual portão ele sai? | gate | end
+[end] Gate twelve. Again, sorry for the inconvenience. | Portão doze. Mais uma vez, desculpe o transtorno. | =good
+
+@dialog d-b1-roommate | B1 | Conversa com quem divide o apê | 🏠 | Você divide apartamento e precisa falar sobre a limpeza.
+@npc Rafa
+[start] Hey, you wanted to talk to me? | Ei, você queria falar comigo?
+> Yes. I think we need to organize the cleaning better. | Sim. Acho que a gente precisa organizar melhor a limpeza. | organize, cleaning | defend
+> Yeah. The kitchen has been really messy lately. | É. A cozinha tem ficado bem bagunçada ultimamente. | kitchen, messy | defend
+[defend] Sorry, I've been working a lot. But you're right. | Desculpa, tenho trabalhado muito. Mas você tem razão.
+> What if we made a weekly schedule? | E se a gente fizesse uma escala semanal? | schedule | schedule
+> How about we split the tasks? | Que tal a gente dividir as tarefas? | split, tasks | schedule
+[schedule] Good idea. I can do the dishes and take out the trash. | Boa ideia. Eu posso lavar a louça e levar o lixo.
+> Great. I'll clean the bathroom and the living room. | Ótimo. Eu limpo o banheiro e a sala. | bathroom | weekend
+> Perfect. And we could clean together on Saturdays. | Perfeito. E a gente podia faxinar junto aos sábados. | together, saturdays | weekend
+[weekend] Deal. Should we write it on the fridge? | Fechado. Vamos escrever na geladeira?
+> Yes, so we don't forget. | Sim, para a gente não esquecer. | forget | end
+> Let's use a shared app instead. | Vamos usar um aplicativo compartilhado. | app | end
+[end] Sounds good. Thanks for bringing it up nicely. | Parece bom. Valeu por puxar o assunto com jeito. | =good
+
+@dialog d-b1-doctor | B1 | Consulta médica | 🩺 | Você está no médico porque não está se sentindo bem.
+@npc Médica
+[start] So, what brings you here today? | Então, o que traz você aqui hoje?
+> I've had a sore throat and a fever for three days. | Estou com dor de garganta e febre há três dias. | sore throat, fever | fever
+> I've been feeling very tired, and I can't sleep well. | Tenho me sentido muito cansado e não consigo dormir bem. | tired, sleep | sleep
+[fever] Have you taken anything for the fever? | Você tomou alguma coisa para a febre?
+> Only some painkillers. | Só uns analgésicos. | painkillers | exam
+> No, nothing yet. | Não, nada ainda. | nothing | exam
+[sleep] Have you been under a lot of stress recently? | Você tem passado por muito estresse ultimamente?
+> Yes, I've been working long hours. | Sim, tenho trabalhado muitas horas. | working | exam
+> Not really, it started out of nowhere. | Não muito, começou do nada. | nowhere | exam
+[exam] Let me take a look. I'd also like you to do a blood test. | Deixa eu examinar. Também queria que você fizesse um exame de sangue.
+> Of course. Is it something serious? | Claro. É algo sério? | serious | end
+> When will I get the results? | Quando sai o resultado? | results | end
+[end] Probably not, but it's better to be sure. The results take two days. | Provavelmente não, mas é melhor ter certeza. O resultado leva dois dias. | =good
+
+@dialog d-b1-return | B1 | Trocando um presente | 🛒 | Você ganhou uma blusa que não serviu e quer trocar.
+@npc Vendedor
+[start] Good afternoon. How can I help you? | Boa tarde. Em que posso ajudar?
+> I'd like to exchange this sweater. It's too small. | Eu queria trocar esta blusa. Ficou pequena. | exchange, small | receipt
+> I got this as a present, but it doesn't fit me. | Ganhei de presente, mas não serviu. | present, fit | receipt
+[receipt] Do you have the receipt or the gift tag? | Você tem a nota ou a etiqueta de presente?
+> Yes, here's the gift tag. | Tenho, aqui está a etiqueta. | gift tag | size
+> No, but it still has the label on it. | Não, mas ainda está com a etiqueta da loja. | label | size
+[size] No problem. What size do you need? | Sem problema. Que tamanho você precisa?
+> A large, please. | Um G, por favor. | large | color
+> One size bigger. | Um número maior. | bigger | color
+[color] We have it in large, but only in gray. Is that OK? | Temos no G, mas só em cinza. Pode ser?
+> Gray is fine. | Cinza está ótimo. | gray | end
+> Can I choose something else instead? | Posso escolher outra coisa no lugar? | something else | end_ok
+[end] Here you go. Thank you for coming back! | Aqui está. Obrigado por voltar! | =good
+[end_ok] Of course. Take a look around, and let me know when you're ready. | Claro. Dê uma olhada, e me avise quando escolher. | =ok
+
+@dialog d-b1-volunteer | B1 | Inscrição no voluntariado | 🤝 | Você quer ser voluntário numa ONG.
+@npc Coordenadora
+[start] Thanks for coming! Why are you interested in volunteering? | Obrigada por vir! Por que você se interessa pelo voluntariado?
+> I want to do something meaningful in my free time. | Quero fazer algo significativo no meu tempo livre. | meaningful | skills
+> A friend told me about your project, and I loved it. | Um amigo me falou do projeto de vocês, e eu adorei. | friend, project | skills
+[skills] Great. Do you have any experience or special skills? | Ótimo. Você tem alguma experiência ou habilidade especial?
+> I've taught children before. | Já dei aula para crianças. | children | time
+> I'm good with computers and social media. | Mando bem com computador e redes sociais. | computers, social media | time
+[time] How many hours a week could you help? | Quantas horas por semana você poderia ajudar?
+> About four hours, on Saturday mornings. | Umas quatro horas, aos sábados de manhã. | four, saturday | begin
+> I could come two evenings a week. | Eu poderia vir duas noites por semana. | evenings | begin
+[begin] Perfect. When would you like to start? | Perfeito. Quando você gostaria de começar?
+> Next week, if possible. | Na semana que vem, se possível. | next week | end
+> Whenever you need me. | Quando vocês precisarem. | whenever | end
+[end] Wonderful! I'll send you the details by email. Welcome to the team! | Maravilha! Vou mandar os detalhes por e-mail. Bem-vindo à equipe! | =good
+
+@dialog d-b2-feedback | B2 | Dando um retorno difícil | 💼 | Você precisa conversar com um colega cujo trabalho está atrasado.
+@npc Bruno
+[start] You wanted to see me? | Você queria falar comigo?
+> Yes. I wanted to talk about the report. It's a week late. | Sim. Queria falar sobre o relatório. Está uma semana atrasado. | report, late | excuse
+> I've noticed you've seemed a bit overwhelmed lately. Is everything OK? | Percebi que você anda meio sobrecarregado. Está tudo bem? | overwhelmed | open
+[excuse] I know, I'm sorry. I've had too much on my plate. | Eu sei, desculpa. Estou com coisa demais para fazer.
+> I understand, but the client is waiting. What's blocking you? | Entendo, mas o cliente está esperando. O que está travando? | blocking | open
+> I appreciate that, but we need to find a solution today. | Agradeço, mas a gente precisa encontrar uma solução hoje. | solution | plan
+[open] To be honest, I'm stuck on the data analysis. I didn't want to ask for help. | Para ser sincero, estou travado na análise dos dados. Não queria pedir ajuda.
+> You should never hesitate to ask. Let's go through it together. | Nunca hesite em pedir. Vamos ver juntos. | together | plan
+> Ana is great with data. I'll ask her to give you a hand. | A Ana é ótima com dados. Vou pedir para ela te dar uma mão. | ana | plan
+[plan] That would really help. I think I could finish it by Friday. | Isso ajudaria muito. Acho que eu conseguiria terminar até sexta.
+> Friday works. Let's check in on Wednesday to see how it's going. | Sexta funciona. Vamos conversar na quarta para ver como está indo. | wednesday | end
+> OK. I'll let the client know about the new deadline. | Tá. Vou avisar o cliente sobre o novo prazo. | client, deadline | end
+[end] Thanks for being so understanding. It won't happen again. | Obrigado pela compreensão. Não vai se repetir. | =good
+
+@dialog d-b2-landlord | B2 | Problema com o proprietário | 🏠 | Há uma infiltração no seu apartamento, e você liga para o proprietário.
+@npc Proprietário
+[start] Hello, Marcos speaking. | Alô, aqui é o Marcos.
+> Hi, Marcos. I'm calling about a leak in the bathroom ceiling. | Oi, Marcos. Estou ligando por causa de uma infiltração no teto do banheiro. | leak, ceiling | when
+> Hi. There's water coming through the bathroom ceiling, and it's getting worse. | Oi. Está entrando água pelo teto do banheiro, e está piorando. | water, worse | when
+[when] Oh no. When did you first notice it? | Ah, não. Quando você percebeu pela primeira vez?
+> About a week ago, but I thought it would stop. | Há uma semana, mais ou menos, mas achei que ia parar. | week | blame
+> Yesterday, after the heavy rain. | Ontem, depois da chuva forte. | rain | fix
+[blame] You should have told me straight away. It might be worse now. | Você devia ter me avisado na hora. Pode ter piorado.
+> You're right, I'm sorry. Can someone come and take a look? | Você tem razão, desculpa. Alguém pode vir dar uma olhada? | take a look | fix
+> I didn't realize it was serious. How soon can it be fixed? | Não percebi que era sério. Em quanto tempo dá para consertar? | how soon | fix
+[fix] I'll send a plumber tomorrow morning. Will you be home? | Vou mandar um encanador amanhã de manhã. Você vai estar em casa?
+> Yes, I'll be working from home all day. | Sim, vou trabalhar de casa o dia todo. | home | cost
+> I'll be out, but my neighbor has a key. | Vou sair, mas a minha vizinha tem a chave. | neighbor, key | cost
+[cost] Good. The repair will be on me, of course. | Ótimo. O conserto fica por minha conta, é claro.
+> Thank you. I really appreciate how quickly you're dealing with it. | Obrigado. Agradeço muito a rapidez. | appreciate | end
+> Thanks. Please let me know what the plumber says. | Obrigado. Por favor, me conta o que o encanador disser. | plumber | end
+[end] Will do. Sorry for the trouble. | Pode deixar. Desculpe o incômodo. | =good
+
+@dialog d-b2-dinner | B2 | Jantar com os sogros | 🍝 | Você vai jantar pela primeira vez com os pais da sua namorada.
+@npc Sogro
+[start] So, you're the famous Lucas! We've heard a lot about you. | Então você é o famoso Lucas! Ouvimos falar muito de você.
+> Only good things, I hope! | Só coisas boas, espero! | good things | job
+> It's a pleasure to finally meet you, sir. | É um prazer finalmente conhecer o senhor. | pleasure | job
+[job] Ha! Tell me, what do you do for a living? | Ha! Me conta, o que você faz da vida?
+> I'm an engineer. I work on renewable energy projects. | Sou engenheiro. Trabalho com projetos de energia renovável. | engineer, energy | future
+> I'm a nurse. I work night shifts at a hospital. | Sou enfermeiro. Trabalho no plantão noturno de um hospital. | nurse, hospital | future
+[future] That sounds demanding. And what are your plans for the future? | Parece puxado. E quais são os seus planos para o futuro?
+> I'd like to specialize and maybe do a master's degree. | Eu gostaria de me especializar e talvez fazer um mestrado. | master's | food
+> I'm saving up to buy an apartment. | Estou juntando dinheiro para comprar um apartamento. | saving, apartment | food
+[food] Very sensible. Now, what do you think of my wife's lasagna? | Muito sensato. Agora, o que você acha da lasanha da minha esposa?
+> Honestly, it's the best lasagna I've ever had. | Sinceramente, é a melhor lasanha que já comi. | best | end
+> It's delicious. Could I have the recipe? | Está deliciosa. Posso pegar a receita? | recipe | end
+[end] Ha! You're welcome here any time, young man. | Ha! Você é bem-vindo aqui sempre que quiser, rapaz. | =good
+
+@dialog d-b2-bank | B2 | Negociando com o banco | 🏢 | Você liga para o banco para renegociar uma dívida do cartão.
+@npc Gerente
+[start] Good morning. How can I help you today? | Bom dia. Como posso ajudar hoje?
+> I'm struggling to pay my credit card bill, and I'd like to renegotiate. | Estou com dificuldade para pagar a fatura do cartão e gostaria de renegociar. | renegotiate | situation
+> The interest on my card is too high. Is there anything you can do? | Os juros do meu cartão estão altos demais. Tem algo que vocês possam fazer? | interest | situation
+[situation] I can certainly look into that. Has your income changed recently? | Posso verificar, sim. A sua renda mudou recentemente?
+> Yes, I lost my job two months ago. | Sim, perdi o emprego há dois meses. | lost, job | offer
+> No, but I had some unexpected medical expenses. | Não, mas tive gastos médicos inesperados. | medical | offer
+[offer] I can offer you twelve monthly installments with a lower interest rate. | Posso oferecer doze parcelas mensais com juros menores.
+> What would the monthly payment be? | De quanto seria a parcela? | monthly payment | amount
+> Could we spread it over eighteen months instead? | Dá para dividir em dezoito meses? | eighteen | eighteen
+[amount] It would be about three hundred and fifty reais a month. | Seria cerca de trezentos e cinquenta reais por mês.
+> That's manageable. Let's do it. | Dá para pagar. Vamos fechar. | manageable | end
+> Is there any way to make it lower? | Tem como ficar mais baixo? | lower | eighteen
+[eighteen] Over eighteen months, it would be two hundred and forty, but the total interest would be higher. | Em dezoito meses, ficaria duzentos e quarenta, mas os juros no total seriam maiores.
+> I understand. I'll go with eighteen months. | Entendo. Vou de dezoito meses. | eighteen | end
+> In that case, I'll keep the twelve-month plan. | Nesse caso, fico com o plano de doze meses. | twelve | end
+[end] Perfect. I'll send the agreement to your email for you to sign. | Perfeito. Vou mandar o acordo para o seu e-mail para você assinar. | =good
+
+@dialog d-b2-neighbor | B2 | Barulho do vizinho | 🎵 | O vizinho de cima faz festas até tarde, e você resolve conversar.
+@npc Vizinho
+[start] Oh, hi! Can I help you? | Ah, oi! Posso ajudar?
+> Hi, I'm from downstairs. Sorry to bother you, but the music last night was really loud. | Oi, eu sou do andar de baixo. Desculpa incomodar, mas a música ontem à noite estava bem alta. | music, loud | react
+> Hi! I wanted to talk about the noise. I have to wake up at five for work. | Oi! Queria falar sobre o barulho. Tenho que acordar às cinco para trabalhar. | noise, wake up | react
+[react] Oh, I'm sorry. I didn't realize it was that loud. | Ah, desculpa. Não percebi que estava tão alto.
+> No problem. Could you keep it down after ten on weekdays? | Sem problema. Você poderia baixar o som depois das dez nos dias de semana? | after ten | deal
+> I get it, everyone likes a party. Maybe just turn the bass down? | Eu entendo, todo mundo gosta de uma festa. Talvez só baixar o grave? | bass | deal
+[deal] That's fair. I'll be more careful from now on. | É justo. Vou tomar mais cuidado daqui para frente.
+> Thanks, I really appreciate it. | Valeu, agradeço muito. | appreciate | end
+> Thanks! And let me know if I ever bother you too. | Obrigado! E me avisa se eu te incomodar também. | bother | end
+[end] Deal. And next time, come to the party! | Combinado. E da próxima vez, venha para a festa! | =good
+
+@dialog d-b2-presentation | B2 | Perguntas depois da apresentação | 📈 | Você acabou de apresentar um projeto e um diretor faz perguntas.
+@npc Diretora
+[start] Thanks for the presentation. My main concern is the budget. Isn't it too high? | Obrigada pela apresentação. A minha principal preocupação é o orçamento. Não está alto demais?
+> I understand the concern, but the investment would pay for itself within a year. | Entendo a preocupação, mas o investimento se pagaria em um ano. | pay for itself | proof
+> We could reduce it by twenty percent if we started with a pilot project. | A gente poderia reduzir em vinte por cento se começasse com um projeto-piloto. | pilot | pilot
+[proof] What makes you so confident? | O que deixa você tão confiante?
+> Similar companies saw a thirty percent increase in sales. | Empresas parecidas tiveram um aumento de trinta por cento nas vendas. | similar companies | risk
+> Our own test last quarter showed very promising results. | O nosso próprio teste no trimestre passado mostrou resultados muito promissores. | test | risk
+[pilot] Interesting. Which department would you start with? | Interessante. Com qual departamento você começaria?
+> With sales, since they'd see the impact fastest. | Com vendas, já que veriam o impacto mais rápido. | sales | risk
+> With customer service, where the problems are most urgent. | Com o atendimento, onde os problemas são mais urgentes. | customer service | risk
+[risk] And what's the biggest risk? | E qual é o maior risco?
+> The team will need training, which could slow things down at first. | A equipe vai precisar de treinamento, o que pode atrasar as coisas no começo. | training | end
+> If we delay too long, our competitors might get there first. | Se demorarmos demais, os concorrentes podem chegar antes. | competitors | end
+[end] Good answer. Send me a detailed plan by Friday. | Boa resposta. Me mande um plano detalhado até sexta. | =good
+
+@dialog d-b2-tech | B2 | Suporte técnico | 💻 | A internet da sua casa caiu, e você liga para o suporte.
+@npc Atendente
+[start] Thank you for calling. What seems to be the problem? | Obrigado por ligar. Qual parece ser o problema?
+> My internet has been down since this morning, and I work from home. | A minha internet está fora do ar desde hoje de manhã, e eu trabalho de casa. | down, work from home | restart
+> The connection keeps dropping every few minutes. | A conexão fica caindo a cada poucos minutos. | dropping | restart
+[restart] Have you tried restarting the router? | Você já tentou reiniciar o roteador?
+> Yes, twice, but nothing changed. | Sim, duas vezes, mas nada mudou. | twice | lights
+> Not yet. Let me try now. | Ainda não. Deixa eu tentar agora. | try | lights
+[lights] What color is the light on the front of the router? | De que cor está a luz na frente do roteador?
+> It's blinking red. | Está piscando em vermelho. | red | technician
+> There's no light at all. | Não tem luz nenhuma. | no light | technician
+[technician] That indicates a problem with the line. I'll need to send a technician. | Isso indica um problema na linha. Vou precisar mandar um técnico.
+> How soon can someone come? I can't work without internet. | Em quanto tempo alguém pode vir? Não consigo trabalhar sem internet. | how soon | end
+> Will I get a discount for the days without service? | Vou ter desconto pelos dias sem serviço? | discount | end
+[end] A technician will be there tomorrow before noon, and you'll get a discount on your next bill. | Um técnico vai até aí amanhã antes do meio-dia, e você vai ter desconto na próxima fatura. | =good
+
+@dialog d-b2-reunion | B2 | Reencontro de escola | 🎓 | Você encontra um colega de escola depois de quinze anos.
+@npc Gustavo
+[start] No way! Is that you? I haven't seen you since school! | Não acredito! É você? Não te vejo desde a escola!
+> Gustavo! It's been ages! How have you been? | Gustavo! Quanto tempo! Como você tem andado? | ages | life
+> I can't believe it! You haven't changed a bit! | Não acredito! Você não mudou nada! | changed | life
+[life] I've been great! I moved to Canada, got married and have two kids. What about you? | Tenho estado ótimo! Me mudei para o Canadá, casei e tenho dois filhos. E você?
+> I'm still in town. I opened my own bakery a few years ago. | Ainda moro na cidade. Abri a minha própria padaria há alguns anos. | bakery | memories
+> I've been traveling a lot for work. I'm a photographer now. | Tenho viajado muito a trabalho. Agora sou fotógrafo. | photographer | memories
+[memories] That's amazing! Do you remember when we got lost on the school trip? | Que incrível! Lembra quando a gente se perdeu na excursão da escola?
+> How could I forget? The teacher was furious! | Como esquecer? A professora ficou furiosa! | furious | keep
+> Of course! We ended up having the best day ever. | Claro! A gente acabou tendo o melhor dia da vida. | best day | keep
+[keep] Ha! We have to keep in touch this time. | Ha! Dessa vez a gente tem que manter contato.
+> Definitely. Let me give you my number. | Com certeza. Deixa eu te passar o meu número. | number | end
+> Let's have dinner before you go back to Canada. | Vamos jantar antes de você voltar para o Canadá. | dinner | end
+[end] Perfect! It was so good to see you. | Perfeito! Foi muito bom te ver. | =good

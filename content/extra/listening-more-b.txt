@@ -1,0 +1,193 @@
+# Escuta nova — B1 e B2
+
+@listen l-b1-21 | B1 | Reclamação de entrega | Um cliente liga para uma loja online.
+A: Hi, I ordered a coffee machine two weeks ago, and it still hasn't arrived. | Oi, pedi uma cafeteira há duas semanas e ela ainda não chegou.
+B: I'm sorry to hear that. Could you give me your order number? | Sinto muito. Pode me passar o número do pedido?
+A: Sure, it's 58712. | Claro, é 58712.
+B: I see. It seems the package was sent to an old address. | Entendi. Parece que o pacote foi enviado para um endereço antigo.
+A: That's strange. I updated my address last month. | Que estranho. Atualizei o meu endereço no mês passado.
+B: I apologize. We'll send a new one today, with free express delivery. | Peço desculpas. Vamos mandar uma nova hoje, com entrega expressa grátis.
+A: OK, thanks. When will it arrive? | Tá, obrigado. Quando vai chegar?
+B: By Thursday at the latest. | Até quinta, no máximo.
+? Why didn't the package arrive? | Por que o pacote não chegou? | *It was sent to an old address. | The store forgot it. | It was stolen.
+? What will the company do? | O que a empresa vai fazer? | *Send a new one with free express delivery | Give a full refund | Call back next week
+? When will it arrive at the latest? | Até quando vai chegar, no máximo? | *Thursday | Tomorrow | Next week
+
+@listen l-b1-22 | B1 | Conselho de amigo | Dois amigos conversam sobre trabalho.
+A: You look tired. Are you OK? | Você parece cansado. Está tudo bem?
+B: Not really. I've been working until ten every night this month. | Nem tanto. Tenho trabalhado até as dez da noite todo dia neste mês.
+A: That's too much! Have you talked to your manager? | Isso é demais! Você já falou com o seu gerente?
+B: Not yet. I'm afraid he'll think I can't handle it. | Ainda não. Tenho medo de ele achar que eu não dou conta.
+A: If I were you, I'd tell him. Nobody can work like that forever. | Se eu fosse você, eu falaria. Ninguém consegue trabalhar assim para sempre.
+B: You're right. I'll ask for a meeting tomorrow. | Você tem razão. Vou pedir uma reunião amanhã.
+? How long has the man been working late? | Há quanto tempo o homem está trabalhando até tarde? | *All month | Since yesterday | For a year
+? Why hasn't he talked to his manager? | Por que ele não falou com o gerente? | *He's afraid of what the manager will think. | The manager is on vacation. | He likes working late.
+? What does the friend advise? | O que o amigo aconselha? | *To tell the manager | To quit the job | To work faster
+
+@listen l-b1-23 | B1 | No aeroporto | Uma passageira faz o check-in.
+A: Good morning. Can I see your passport, please? | Bom dia. Posso ver o seu passaporte, por favor?
+B: Here you are. | Aqui está.
+A: Are you checking any bags today? | Vai despachar alguma mala hoje?
+B: Just this one. I think it's a bit heavy. | Só esta. Acho que está um pouco pesada.
+A: It's twenty-five kilos. The limit is twenty-three, so there's an extra fee. | Está com vinte e cinco quilos. O limite é vinte e três, então tem uma taxa extra.
+B: Oh no. Can I move some things to my hand luggage? | Ah, não. Posso passar algumas coisas para a mala de mão?
+A: Of course. Take your time. | Claro. Fique à vontade.
+? How heavy is the bag? | Quanto a mala pesa? | *Twenty-five kilos | Twenty-three kilos | Thirty kilos
+? How does the woman solve the problem? | Como a mulher resolve o problema? | *She moves things to her hand luggage. | She pays the fee. | She leaves the bag.
+
+@listen l-b1-24 | B1 | Organizando uma festa surpresa | Duas colegas planejam uma festa.
+A: Carlos is leaving the company next Friday. Should we organize something? | O Carlos vai sair da empresa na sexta que vem. Vamos organizar alguma coisa?
+B: Definitely! How about a surprise party in the meeting room? | Com certeza! Que tal uma festa surpresa na sala de reunião?
+A: Good idea. I'll buy a cake if you can get a card for everyone to sign. | Boa ideia. Eu compro um bolo se você conseguir um cartão para todo mundo assinar.
+B: Deal. What time should we do it? | Combinado. Que horas a gente faz?
+A: Around four, after his last meeting. | Lá pelas quatro, depois da última reunião dele.
+B: Perfect. Let's keep it secret! | Perfeito. Vamos manter segredo!
+? Why are they organizing a party? | Por que elas estão organizando uma festa? | *Carlos is leaving the company. | It's Carlos's birthday. | Carlos got promoted.
+? What will the second woman get? | O que a segunda mulher vai providenciar? | *A card | A cake | Balloons
+? When will the party be? | Quando vai ser a festa? | *Around four on Friday | Friday morning | Monday at four
+
+@listen l-b1-25 | B1 | Escolhendo um celular | Um cliente pede ajuda numa loja.
+A: I'm looking for a new phone, but I don't want to spend too much. | Estou procurando um celular novo, mas não quero gastar muito.
+B: What do you mainly use it for? | Para que você usa mais?
+A: Messages, photos and some videos. | Mensagens, fotos e alguns vídeos.
+B: Then this model is a good choice. The camera is excellent, and the battery lasts two days. | Então este modelo é uma boa escolha. A câmera é excelente, e a bateria dura dois dias.
+A: How much is it? | Quanto custa?
+B: It's on sale this week, so it's twenty percent off. | Está em promoção nesta semana, com vinte por cento de desconto.
+A: Great, I'll take it. | Ótimo, vou levar.
+? What does the man use his phone for? | Para que o homem usa o celular? | *Messages, photos and videos | Only calls | Games
+? How long does the battery last? | Quanto tempo dura a bateria? | *Two days | One day | A week
+? Why is the phone cheaper this week? | Por que o celular está mais barato nesta semana? | *It's on sale. | It's an old model. | It's used.
+
+@listen l-b1-26 | B1 | Notícia do trânsito | Um locutor fala no rádio.
+A: Good morning, this is the traffic report. | Bom dia, este é o boletim do trânsito.
+A: There's been an accident on the main bridge, and two lanes are closed. | Houve um acidente na ponte principal, e duas faixas estão fechadas.
+A: Drivers should expect delays of up to forty minutes. | Os motoristas devem esperar atrasos de até quarenta minutos.
+A: If possible, use the tunnel instead. | Se possível, usem o túnel.
+A: The metro is running normally, and buses are on time. | O metrô está funcionando normalmente, e os ônibus estão no horário.
+A: The weather will be sunny, with a high of thirty-one degrees. | O tempo vai ficar ensolarado, com máxima de trinta e um graus.
+? What happened on the bridge? | O que aconteceu na ponte? | *There was an accident. | It is being repaired. | It is closed for a race.
+? What does the reporter suggest? | O que o locutor sugere? | *Using the tunnel | Taking a taxi | Staying at home
+? How is the metro running? | Como está o metrô? | *Normally | With delays | It's closed.
+
+@listen l-b1-27 | B1 | Matrícula na academia | Uma pessoa se informa na recepção.
+A: Hi, I'm thinking about joining the gym. What plans do you have? | Oi, estou pensando em me matricular na academia. Que planos vocês têm?
+B: We have a monthly plan and a yearly plan. The yearly one is cheaper per month. | Temos um plano mensal e um anual. O anual sai mais barato por mês.
+A: Do the classes cost extra? | As aulas são pagas à parte?
+B: No, yoga, dance and spinning are all included. | Não, ioga, dança e spinning estão incluídos.
+A: And are you open on weekends? | E vocês abrem no fim de semana?
+B: Yes, from eight to two on Saturdays and Sundays. | Sim, das oito às duas, aos sábados e domingos.
+A: Great. Can I try it first? | Ótimo. Posso experimentar antes?
+B: Sure, the first class is free. | Claro, a primeira aula é grátis.
+? Which plan is cheaper per month? | Qual plano é mais barato por mês? | *The yearly plan | The monthly plan | They cost the same.
+? What are the weekend hours? | Qual é o horário no fim de semana? | *From eight to two | From six to ten | It's closed.
+? What can the woman do first? | O que a mulher pode fazer primeiro? | *Try a free class | Get a discount | Meet a trainer
+
+@listen l-b1-28 | B1 | Mudança de planos | Um casal conversa sobre as férias.
+A: I just saw the weather forecast. It's going to rain all week at the beach. | Acabei de ver a previsão do tempo. Vai chover a semana toda na praia.
+B: Oh no. Should we cancel the trip? | Ah, não. Será que a gente cancela a viagem?
+A: Not necessarily. What if we went to the mountains instead? | Não necessariamente. E se a gente fosse para a serra?
+B: That's a good idea. I've always wanted to visit Gramado. | Boa ideia. Sempre quis conhecer Gramado.
+A: We could stay in a cabin and try the famous fondue. | A gente podia ficar num chalé e provar o famoso fondue.
+B: I'll check if we can change the hotel booking. | Vou ver se dá para mudar a reserva do hotel.
+? Why do they want to change their plans? | Por que eles querem mudar os planos? | *It's going to rain at the beach. | The hotel is too expensive. | They are sick.
+? Where do they decide to go? | Para onde eles decidem ir? | *To the mountains | To another beach | To a big city
+? What will the man check? | O que o homem vai verificar? | *If they can change the hotel booking | The bus times | The price of fondue
+
+@listen l-b2-21 | B2 | Negociando um prazo | Uma designer conversa com um cliente.
+A: I've had a look at the brief, and I'm afraid the deadline is a bit tight. | Dei uma olhada no briefing e acho que o prazo está um pouco apertado.
+B: We really need the logo by the end of the month. Is that impossible? | A gente precisa muito do logotipo até o fim do mês. É impossível?
+A: Not impossible, but I'd only have time for two concepts instead of four. | Não é impossível, mas eu só teria tempo para dois conceitos em vez de quatro.
+B: Hmm. What if we pushed the website to next month? | Hum. E se a gente passasse o site para o mês que vem?
+A: That would work. I could focus on the logo and still give you four options. | Daria certo. Eu poderia focar no logotipo e ainda entregar quatro opções.
+B: Let's do that, then. I'll update the schedule. | Então vamos fazer isso. Eu atualizo o cronograma.
+? What is the designer's concern? | Qual é a preocupação da designer? | *The deadline is tight. | The budget is too low. | The client is rude.
+? What do they decide to postpone? | O que eles decidem adiar? | *The website | The logo | The meeting
+? How many logo options will the designer deliver? | Quantas opções de logotipo a designer vai entregar? | *Four | Two | One
+
+@listen l-b2-22 | B2 | Opiniões sobre um filme | Dois amigos saem do cinema.
+A: So, what did you think? | E aí, o que você achou?
+B: Honestly, I was a bit disappointed. The trailer made it look much better. | Sinceramente, fiquei meio decepcionado. O trailer fazia parecer bem melhor.
+A: Really? I thought the acting was brilliant, especially the main character. | Sério? Achei a atuação brilhante, principalmente a do protagonista.
+B: The acting was fine, but the plot was so predictable. I guessed the ending in the first half hour. | A atuação foi boa, mas a história era muito previsível. Adivinhei o final na primeira meia hora.
+A: Fair enough, but the soundtrack alone was worth the ticket. | Justo, mas só a trilha sonora já valeu o ingresso.
+B: I'll give you that. The music was amazing. | Nisso eu concordo. A música era incrível.
+? Why was the man disappointed? | Por que o homem ficou decepcionado? | *The plot was predictable. | The acting was bad. | The film was too long.
+? What did the woman like most? | Do que a mulher mais gostou? | *The acting | The ending | The special effects
+? What do they both agree on? | Em que os dois concordam? | *The music was amazing. | The film was boring. | The trailer was bad.
+
+@listen l-b2-23 | B2 | Entrevista sobre carreira | Uma jornalista entrevista uma chef.
+A: When did you realize you wanted to become a chef? | Quando você percebeu que queria ser chef?
+B: Quite late, actually. I'd been working as a lawyer for six years. | Bem tarde, na verdade. Eu já trabalhava como advogada havia seis anos.
+A: What made you change? | O que fez você mudar?
+B: I was cooking for friends every weekend, and it was the only time I felt truly happy. | Eu cozinhava para os amigos todo fim de semana, e era o único momento em que eu me sentia feliz de verdade.
+A: Wasn't it risky to start over? | Não foi arriscado recomeçar?
+B: Absolutely. I took a huge pay cut, but I've never regretted it for a second. | Com certeza. Tive uma queda enorme no salário, mas nunca me arrependi nem por um segundo.
+? What was the chef's previous job? | Qual era o trabalho anterior da chef? | *Lawyer | Journalist | Teacher
+? When did she feel truly happy? | Quando ela se sentia feliz de verdade? | *When cooking for friends | When she won a case | When she traveled
+? How does she feel about her decision? | Como ela se sente em relação à decisão? | *She has never regretted it. | She sometimes regrets it. | She wants to go back.
+
+@listen l-b2-24 | B2 | Reunião de condomínio | Moradores discutem um problema.
+A: The main issue tonight is the noise from the gym on the ground floor. | O principal assunto de hoje é o barulho da academia no térreo.
+B: It's unbearable. People are dropping weights at six in the morning. | Está insuportável. As pessoas derrubam pesos às seis da manhã.
+C: To be fair, the gym is the only time many of us can exercise. | Para ser justo, a academia é o único horário em que muitos de nós conseguem fazer exercício.
+A: What if we installed rubber floor mats and changed the opening hours to seven? | E se a gente instalasse tapetes de borracha no chão e mudasse o horário de abertura para as sete?
+B: That would definitely help. | Isso com certeza ajudaria.
+C: I'm fine with that, as long as it stays open late at night. | Por mim tudo bem, desde que continue aberta até tarde da noite.
+? What is the main problem? | Qual é o problema principal? | *Noise from the gym | Lack of parking | A broken elevator
+? What solution is proposed? | Que solução é proposta? | *Rubber mats and later opening hours | Closing the gym | Building a new gym
+? What condition does the third resident set? | Que condição o terceiro morador coloca? | *The gym stays open late at night. | The gym is free. | Nobody uses weights.
+
+@listen l-b2-25 | B2 | Atendimento do banco | Uma cliente fala com o banco sobre uma cobrança.
+A: I've noticed a charge on my card that I don't recognize. | Notei uma cobrança no meu cartão que eu não reconheço.
+B: I can look into that for you. Which transaction is it? | Posso verificar isso para a senhora. Qual transação é?
+A: It's a payment of four hundred reais to an online store, made yesterday at three in the morning. | É um pagamento de quatrocentos reais para uma loja online, feito ontem às três da manhã.
+B: That does look suspicious. I'm going to block your card right away. | Isso parece mesmo suspeito. Vou bloquear o seu cartão agora mesmo.
+A: Will I get my money back? | Vou receber o meu dinheiro de volta?
+B: We'll open an investigation. In most cases, the amount is refunded within ten days. | Vamos abrir uma investigação. Na maioria dos casos, o valor é devolvido em até dez dias.
+? Why does the woman call the bank? | Por que a mulher liga para o banco? | *She doesn't recognize a charge. | She wants a loan. | She lost her card.
+? What does the bank do immediately? | O que o banco faz na hora? | *Blocks the card | Refunds the money | Calls the store
+? How long does a refund usually take? | Quanto tempo o reembolso costuma levar? | *Up to ten days | One day | A month
+
+@listen l-b2-26 | B2 | Planejando uma viagem de carro | Três amigos discutem o roteiro.
+A: If we leave at five, we'll avoid the traffic and reach the coast by lunchtime. | Se a gente sair às cinco, evita o trânsito e chega ao litoral na hora do almoço.
+B: Five? That's way too early. Can't we leave at seven? | Às cinco? Cedo demais. Não dá para sair às sete?
+C: If we leave at seven, we'll be stuck on the highway for hours. | Se a gente sair às sete, vai ficar preso na estrada por horas.
+B: Fine, but someone else is driving the first part. | Tá bom, mas outra pessoa dirige a primeira parte.
+A: I'll drive until the gas station, and then we can switch. | Eu dirijo até o posto, e aí a gente troca.
+C: And I'll bring the snacks and the playlist. | E eu levo os petiscos e a playlist.
+? Why do they want to leave at five? | Por que eles querem sair às cinco? | *To avoid the traffic | To see the sunrise | To get a cheap hotel
+? What condition does the second friend set? | Que condição o segundo amigo coloca? | *Someone else drives first. | They stop for breakfast. | They take a bus.
+? What will the third friend bring? | O que o terceiro amigo vai levar? | *Snacks and music | The car | Sandwiches only
+
+@listen l-b2-27 | B2 | Pedindo feedback | Um funcionário conversa com a chefe.
+A: Do you have a minute? I wanted to ask for some feedback on my presentation. | Você tem um minuto? Queria pedir um retorno sobre a minha apresentação.
+B: Of course. Overall, it was very well structured, and the data was clear. | Claro. No geral, estava muito bem estruturada, e os dados estavam claros.
+A: Thanks. Was there anything I could improve? | Obrigado. Teve alguma coisa que eu poderia melhorar?
+B: You spoke a little fast, and you didn't leave much time for questions. | Você falou um pouco rápido e não deixou muito tempo para perguntas.
+A: That's fair. I was nervous and wanted to finish on time. | É justo. Eu estava nervoso e queria terminar no horário.
+B: Next time, cut a couple of slides. Less is often more. | Da próxima vez, tire alguns slides. Muitas vezes, menos é mais.
+? What did the boss like? | Do que a chefe gostou? | *The structure and the clear data | The jokes | The design of the slides
+? What could the man improve? | O que o homem poderia melhorar? | *He spoke too fast. | He was late. | He forgot the data.
+? What does the boss suggest? | O que a chefe sugere? | *Cutting some slides | Adding more slides | Speaking louder
+
+@listen l-b2-28 | B2 | O debate do café | Um podcast sobre hábitos.
+A: Today's question: is coffee good or bad for you? | A pergunta de hoje: café faz bem ou mal?
+B: The evidence suggests that moderate consumption, about three cups a day, is actually linked to some health benefits. | As evidências sugerem que o consumo moderado, cerca de três xícaras por dia, está até ligado a alguns benefícios para a saúde.
+A: So all those warnings were wrong? | Então todos aqueles alertas estavam errados?
+B: Not entirely. Too much caffeine can cause anxiety and ruin your sleep. | Não totalmente. Cafeína demais pode causar ansiedade e atrapalhar o sono.
+A: What about the sugar people add? | E o açúcar que as pessoas colocam?
+B: That's the real problem. A sweet coffee three times a day adds up quickly. | Esse é o problema de verdade. Um café adoçado três vezes por dia faz diferença rápido.
+? What does the evidence suggest? | O que as evidências sugerem? | *Moderate coffee may have benefits. | Coffee is always bad. | Coffee cures anxiety.
+? What can too much caffeine cause? | O que cafeína demais pode causar? | *Anxiety and poor sleep | Weight loss | Headaches only
+? What is the real problem, according to the guest? | Qual é o problema de verdade, segundo o convidado? | *The sugar people add | The milk | The price
+
+@listen l-b2-29 | B2 | Devolvendo um produto | Um cliente tenta devolver um tênis.
+A: I bought these running shoes last week, but they're too tight. | Comprei este tênis de corrida na semana passada, mas está apertado demais.
+B: Do you have the receipt? | O senhor tem a nota?
+A: Yes, here it is. I've only worn them once, indoors. | Tenho, aqui está. Usei só uma vez, dentro de casa.
+B: I'm afraid we can't give refunds after seven days, but you can exchange them. | Infelizmente não fazemos reembolso depois de sete dias, mas o senhor pode trocar.
+A: That's fine. Do you have them half a size bigger? | Tudo bem. Vocês têm meio número maior?
+B: Let me check in the stockroom. I'll be right back. | Deixa eu ver no estoque. Já volto.
+? What is wrong with the shoes? | Qual é o problema do tênis? | *They're too tight. | They're the wrong color. | They're damaged.
+? Why can't the man get a refund? | Por que o homem não pode receber o reembolso? | *More than seven days have passed. | He lost the receipt. | He wore them outside.
+? What does the man ask for? | O que o homem pede? | *Half a size bigger | A different model | A discount

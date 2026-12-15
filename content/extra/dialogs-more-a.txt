@@ -1,0 +1,202 @@
+# Diálogos novos — A1 e A2
+
+@dialog d-a1-neighbor | A1 | O vizinho novo | 👋 | Você encontra um vizinho novo no elevador.
+@npc Vizinho
+[start] Hi! I'm Tom. I'm new in the building. | Oi! Eu sou o Tom. Sou novo no prédio.
+> Hi, Tom! I'm Bia. Nice to meet you. | Oi, Tom! Eu sou a Bia. Prazer. | nice to meet | from
+> Hello! Welcome to the building! | Olá! Bem-vindo ao prédio! | welcome | from
+[from] Thanks! Do you live on this floor? | Obrigado! Você mora neste andar?
+> Yes, I live in apartment 52. | Sim, eu moro no apartamento 52. | apartment | work
+> No, I live on the third floor. | Não, eu moro no terceiro andar. | third floor | work
+[work] Cool. I work at the hospital near here. What do you do? | Legal. Eu trabalho no hospital aqui perto. O que você faz?
+> I'm a teacher. | Eu dou aula. | teacher | end
+> I'm a student at the university. | Eu estudo na universidade. | student | end
+[end] Great! Nice to meet you. See you around! | Ótimo! Prazer em te conhecer. A gente se vê por aí! | =good
+
+@dialog d-a1-icecream | A1 | Na sorveteria | 🍦 | Você está numa sorveteria num dia quente.
+@npc Atendente
+[start] Hi! What flavor would you like? | Oi! Que sabor você quer?
+> Chocolate, please. | Chocolate, por favor. | chocolate | size
+> Can I have strawberry, please? | Pode ser morango, por favor? | strawberry | size
+[size] Small, medium or large? | Pequeno, médio ou grande?
+> Small, please. | Pequeno, por favor. | small | cone
+> Large, please! | Grande, por favor! | large | cone
+[cone] In a cone or in a cup? | Na casquinha ou no copinho?
+> In a cone, please. | Na casquinha, por favor. | cone | pay
+> In a cup, please. | No copinho, por favor. | cup | pay
+[pay] OK. That's eight reais. | Tá bom. São oito reais.
+> Here you are. Thank you! | Aqui está. Obrigado! | here, thank | end
+> Can I pay with my card? | Posso pagar com cartão? | card | end
+[end] Sure! Enjoy your ice cream! | Claro! Aproveite o seu sorvete! | =good
+
+@dialog d-a1-taxi | A1 | No táxi | 🚕 | Você pega um táxi no aeroporto.
+@npc Taxista
+[start] Hello! Where to? | Olá! Para onde?
+> To the Central Hotel, please. | Para o Hotel Central, por favor. | hotel | far
+> To Copacabana Beach, please. | Para a praia de Copacabana, por favor. | beach | far
+[far] OK. Is this your first time here? | Tá bom. É a sua primeira vez aqui?
+> Yes, it is. | Sim, é. | yes | like
+> No, I come here every year. | Não, eu venho aqui todo ano. | every year | like
+[like] Do you like the city? | Você gosta da cidade?
+> Yes, I love it! | Sim, eu amo! | love | arrive
+> It's beautiful, but very hot. | É linda, mas muito quente. | beautiful, hot | arrive
+[arrive] Here we are. It's forty reais. | Chegamos. São quarenta reais.
+> Here you are. Keep the change. | Aqui está. Pode ficar com o troco. | keep, change | end
+> Can I have a receipt, please? | Pode me dar um recibo, por favor? | receipt | end
+[end] Thank you! Have a great day! | Obrigado! Tenha um ótimo dia! | =good
+
+@dialog d-a1-phone | A1 | Ligando para um amigo | 📱 | Você liga para um amigo para combinar um programa.
+@npc Leo
+[start] Hello? | Alô?
+> Hi, Leo! It's me, Ana. | Oi, Leo! Sou eu, a Ana. | ana, me | plan
+> Hi, Leo! How are you? | Oi, Leo! Tudo bem? | how are you | plan
+[plan] Oh, hi! What's up? | Ah, oi! E aí?
+> Do you want to go to the cinema tonight? | Quer ir ao cinema hoje à noite? | cinema, tonight | time
+> Are you free on Saturday? | Você está livre no sábado? | free, saturday | time
+[time] Sure! What time? | Claro! Que horas?
+> At seven o'clock. | Às sete horas. | seven | where
+> At eight, after dinner. | Às oito, depois do jantar. | eight, dinner | where
+[where] Great. Where can we meet? | Ótimo. Onde a gente se encontra?
+> At the mall entrance. | Na entrada do shopping. | mall, entrance | end
+> At my house. | Na minha casa. | my house | end
+[end] Perfect. See you then! | Perfeito. Até lá! | =good
+
+@dialog d-a1-pharmacy | A1 | Na farmácia | 💊 | Você está com dor de cabeça e vai à farmácia.
+@npc Farmacêutica
+[start] Hello. Can I help you? | Olá. Posso ajudar?
+> Yes, I have a headache. | Sim, estou com dor de cabeça. | headache | since
+> I need something for a cold. | Preciso de algo para resfriado. | cold | since
+[since] Since when? | Desde quando?
+> Since this morning. | Desde hoje de manhã. | morning | allergy
+> Since yesterday. | Desde ontem. | yesterday | allergy
+[allergy] Are you allergic to any medicine? | Você tem alergia a algum remédio?
+> No, I'm not. | Não, não tenho. | no | take
+> I'm not sure. | Não tenho certeza. | not sure | take
+[take] Take one of these every eight hours, with water. | Tome um destes a cada oito horas, com água.
+> OK. Thank you very much. | Tá bom. Muito obrigado. | thank | end
+> How much is it? | Quanto custa? | how much | end
+[end] It's fifteen reais. Feel better soon! | São quinze reais. Melhoras! | =good
+
+@dialog d-a1-hotel | A1 | Chegando no hotel | 🏨 | Você chega a um hotel para fazer o check-in.
+@npc Recepcionista
+[start] Good evening! Do you have a reservation? | Boa noite! Você tem reserva?
+> Yes, my name is Paulo Souza. | Sim, meu nome é Paulo Souza. | name | nights
+> Yes, I booked online. | Sim, reservei pela internet. | booked, online | nights
+[nights] Let me see. Two nights, right? | Deixa eu ver. Duas noites, certo?
+> Yes, that's right. | Sim, isso mesmo. | right | breakfast
+> No, three nights. | Não, três noites. | three | breakfast
+[breakfast] OK. Breakfast is from six to ten. | Tudo bem. O café da manhã é das seis às dez.
+> Great. Where is the restaurant? | Ótimo. Onde fica o restaurante? | restaurant | key
+> Is there Wi-Fi in the room? | Tem Wi-Fi no quarto? | wi-fi | key
+[key] It's on the first floor. Here is your key. Room 215. | Fica no primeiro andar. Aqui está a sua chave. Quarto 215.
+> Thank you! | Obrigado! | thank | end
+> Thanks. What time is check-out? | Obrigado. Que horas é o check-out? | check-out | end
+[end] You're welcome. Check-out is at noon. Enjoy your stay! | De nada. O check-out é ao meio-dia. Boa estadia! | =good
+
+@dialog d-a1-class | A1 | Primeiro dia no curso | 🎓 | É o seu primeiro dia num curso de inglês.
+@npc Professora
+[start] Welcome to the class! What's your name? | Bem-vindo à turma! Qual é o seu nome?
+> My name is Diego. | Meu nome é Diego. | name | why
+> I'm Diego. Nice to meet you. | Eu sou o Diego. Prazer. | diego | why
+[why] Why do you want to learn English, Diego? | Por que você quer aprender inglês, Diego?
+> For my job. | Para o meu trabalho. | job | free
+> Because I want to travel. | Porque eu quero viajar. | travel | free
+[free] Great! What do you like to do in your free time? | Ótimo! O que você gosta de fazer no tempo livre?
+> I like to play video games. | Eu gosto de jogar videogame. | video games | end
+> I like to watch series. | Eu gosto de assistir a séries. | series | end
+[end] Excellent! Series and games are great for learning English! | Excelente! Séries e jogos são ótimos para aprender inglês! | =good
+
+@dialog d-a2-repair | A2 | O celular quebrado | 📱 | O seu celular caiu e você vai a uma assistência técnica.
+@npc Técnico
+[start] Hi there. What's the problem? | Oi. Qual é o problema?
+> I dropped my phone, and the screen is broken. | Deixei o celular cair, e a tela quebrou. | dropped, screen | when
+> My phone fell in the water yesterday. | O meu celular caiu na água ontem. | water | water
+[when] Let me look. Does it still turn on? | Deixa eu ver. Ainda liga?
+> Yes, but I can't see anything. | Liga, mas não dá para ver nada. | can't see | price
+> No, it doesn't turn on at all. | Não, não liga de jeito nenhum. | doesn't turn on | price
+[water] Did you turn it off right away? | Você desligou na hora?
+> Yes, I did. | Sim, desliguei. | yes | price
+> No, I didn't know I had to. | Não, eu não sabia que precisava. | didn't know | price
+[price] I can fix it, but it will cost about three hundred reais. | Eu consigo consertar, mas vai custar uns trezentos reais.
+> How long will it take? | Quanto tempo vai levar? | how long | ready
+> That's expensive. Can you do it for less? | Está caro. Dá para fazer por menos? | expensive, less | discount
+[discount] I can give you a ten percent discount. | Posso dar dez por cento de desconto.
+> OK, that's fair. | Tá bom, é justo. | fair | ready
+> Thanks, but I'll think about it. | Obrigado, mas vou pensar. | think | end_ok
+[ready] It'll be ready tomorrow afternoon. | Fica pronto amanhã à tarde.
+> Perfect. I'll come back tomorrow. | Perfeito. Volto amanhã. | come back, tomorrow | end
+> Can you send me a message when it's ready? | Pode me mandar uma mensagem quando ficar pronto? | message | end
+[end] No problem. See you tomorrow! | Sem problema. Até amanhã! | =good
+[end_ok] Sure. Here's my card if you change your mind. | Claro. Aqui está o meu cartão, se mudar de ideia. | =ok
+
+@dialog d-a2-gym | A2 | Na academia | 💪 | Você quer começar a treinar e conversa com um instrutor.
+@npc Instrutor
+[start] Hi! Is this your first time at the gym? | Oi! É a sua primeira vez na academia?
+> Yes, it is. I want to get fit. | É, sim. Quero entrar em forma. | fit | goal
+> No, I used to train, but I stopped a year ago. | Não, eu treinava, mas parei há um ano. | stopped | goal
+[goal] What's your main goal? | Qual é o seu principal objetivo?
+> I want to lose weight. | Quero emagrecer. | lose weight | often
+> I want to get stronger. | Quero ficar mais forte. | stronger | often
+[often] How many days a week can you come? | Quantos dias por semana você pode vir?
+> Three days, in the morning. | Três dias, de manhã. | three | plan
+> Only on weekends. | Só nos fins de semana. | weekends | plan
+[plan] OK. I'll make a plan for you. Do you have any injuries? | Tá bom. Vou montar um plano para você. Você tem alguma lesão?
+> No, I don't. | Não, não tenho. | no | end
+> My knee hurts sometimes. | O meu joelho dói às vezes. | knee | end
+[end] Thanks for telling me. Let's start slowly and see how you feel. | Obrigado por me contar. Vamos começar devagar e ver como você se sente. | =good
+
+@dialog d-a2-party | A2 | Convite para festa | 🎉 | Uma colega convida você para uma festa de aniversário.
+@npc Carol
+[start] Hey! I'm having a birthday party on Saturday. Can you come? | Ei! Vou fazer uma festa de aniversário no sábado. Você pode ir?
+> Of course! I'd love to. | Claro! Adoraria. | love | where
+> Sorry, I'm traveling this weekend. | Desculpa, vou viajar neste fim de semana. | traveling | sorry
+[sorry] Oh, what a pity! Where are you going? | Ah, que pena! Para onde você vai?
+> To my parents' house in Bahia. | Para a casa dos meus pais na Bahia. | parents | end_ok
+> To the mountains with some friends. | Para a serra com uns amigos. | mountains | end_ok
+[where] Great! It's at my place, at eight o'clock. | Ótimo! É na minha casa, às oito.
+> Can I bring something? | Posso levar alguma coisa? | bring | bring
+> Can I bring a friend? | Posso levar um amigo? | friend | friend
+[bring] You could bring some drinks, if you want. | Você poderia levar umas bebidas, se quiser.
+> Sure, no problem! | Claro, sem problema! | sure | end
+> OK! I'll bring juice and soda. | Tá! Vou levar suco e refrigerante. | juice, soda | end
+[friend] Of course! The more, the merrier. | Claro! Quanto mais gente, melhor.
+> Thanks! See you on Saturday! | Valeu! Até sábado! | saturday | end
+> Great! What's your address again? | Ótimo! Qual é o seu endereço mesmo? | address | end
+[end] I'll send you the address. See you there! | Vou te mandar o endereço. A gente se vê lá! | =good
+[end_ok] Have a great trip! We'll celebrate another time. | Boa viagem! A gente comemora outra hora. | =ok
+
+@dialog d-a2-lost | A2 | Bagagem extraviada | 🧳 | A sua mala não apareceu na esteira do aeroporto.
+@npc Atendente
+[start] Hello. How can I help you? | Olá. Como posso ajudar?
+> My suitcase didn't arrive. | A minha mala não chegou. | suitcase | flight
+> I can't find my bag. | Não estou achando a minha mala. | bag | flight
+[flight] I'm sorry. What was your flight number? | Sinto muito. Qual era o número do seu voo?
+> It was flight 2045 from Lisbon. | Era o voo 2045, vindo de Lisboa. | lisbon | look
+> I don't remember. Here's my ticket. | Não lembro. Aqui está a minha passagem. | ticket | look
+[look] What does your suitcase look like? | Como é a sua mala?
+> It's big and black, with a red ribbon. | É grande e preta, com uma fita vermelha. | black, red | address
+> It's a small blue suitcase. | É uma mala pequena azul. | small, blue | address
+[address] We'll find it. Where are you staying? | Vamos encontrá-la. Onde você está hospedado?
+> At the Sol Hotel, downtown. | No Hotel Sol, no centro. | hotel | end
+> At my friend's house. I'll write the address. | Na casa de um amigo. Vou escrever o endereço. | friend, address | end
+[end] We'll deliver it within twenty-four hours. Sorry for the trouble. | Vamos entregar em até vinte e quatro horas. Desculpe o transtorno. | =good
+
+@dialog d-a2-apartment | A2 | Visitando um apartamento | 🏠 | Você visita um apartamento para alugar.
+@npc Corretora
+[start] Welcome! This is the living room. What do you think? | Bem-vindo! Esta é a sala. O que você acha?
+> It's very bright. I like it! | É bem iluminada. Gostei! | bright | rooms
+> It's a bit small, isn't it? | É um pouco pequena, não é? | small | rooms
+[rooms] There are two bedrooms and a balcony with a view of the park. | São dois quartos e uma varanda com vista para o parque.
+> Can I see the kitchen? | Posso ver a cozinha? | kitchen | kitchen
+> Is the building quiet? | O prédio é tranquilo? | quiet | quiet
+[kitchen] Of course. The kitchen is new. It was renovated last year. | Claro. A cozinha é nova. Foi reformada no ano passado.
+> It's really nice. How much is the rent? | É muito bonita. Quanto é o aluguel? | rent | rent
+> Is the fridge included? | A geladeira está incluída? | fridge | rent
+[quiet] Yes, very. Most residents are families. | Sim, muito. A maioria dos moradores são famílias.
+> Good. How much is the rent? | Que bom. Quanto é o aluguel? | rent | rent
+> Is there a garage? | Tem garagem? | garage | rent
+[rent] The rent is two thousand two hundred, plus building fees. | O aluguel é dois mil e duzentos, mais o condomínio.
+> I'm interested. What do I need to rent it? | Tenho interesse. O que eu preciso para alugar? | interested | end
+> I need to think about it. | Preciso pensar. | think | end_ok
+[end] I'll send you the list of documents by email. | Vou te mandar a lista de documentos por e-mail. | =good
+[end_ok] No problem. Call me if you have any questions. | Sem problema. Me liga se tiver alguma dúvida. | =ok

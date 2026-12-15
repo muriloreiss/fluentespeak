@@ -1,0 +1,145 @@
+# Diálogos novos — C2
+
+@dialog d-c2-podcast | C2 | Convidado num podcast | 🎙️ | Você é convidado de um podcast sobre o futuro do trabalho.
+@npc Apresentadora
+[start] Let's dive straight in. Is artificial intelligence going to make us redundant? | Vamos direto ao ponto. A inteligência artificial vai nos tornar dispensáveis?
+> I think that framing is somewhat misleading. It'll reshape most jobs rather than eliminate them. | Acho esse enquadramento um tanto enganoso. Ela vai transformar a maioria dos empregos, e não eliminá-los. | reshape | reshape
+> Some roles will undoubtedly vanish, and pretending otherwise does people a disservice. | Algumas funções sem dúvida vão desaparecer, e fingir o contrário prejudica as pessoas. | vanish | vanish
+[reshape] Isn't that what every optimist says before a wave of layoffs? | Não é isso que todo otimista diz antes de uma onda de demissões?
+> Fair point. The transition could be brutal if we don't prepare for it. | Bem lembrado. A transição pode ser brutal se a gente não se preparar. | transition | prepare
+> History is on my side, but I'll concede the pace this time is unprecedented. | A história está do meu lado, mas admito que o ritmo desta vez é inédito. | unprecedented | prepare
+[vanish] That's a rather bleak outlook. Is there any cause for hope? | É uma visão bem sombria. Há algum motivo para esperança?
+> Plenty, provided we invest in retraining before the damage is done. | Muitos, desde que a gente invista em requalificação antes do estrago. | retraining | prepare
+> Certainly. New fields tend to emerge that we can scarcely imagine today. | Com certeza. Costumam surgir áreas novas que mal conseguimos imaginar hoje. | new fields | prepare
+[prepare] So what should a listener do this week to stay relevant? | Então o que um ouvinte deveria fazer nesta semana para continuar relevante?
+> Learn to use these tools rather than compete with them. | Aprender a usar essas ferramentas em vez de competir com elas. | tools | end
+> Double down on what machines struggle with: judgment, empathy and trust. | Investir no que as máquinas têm dificuldade: discernimento, empatia e confiança. | empathy | end
+[end] A thought-provoking note to end on. Thank you for joining us. | Uma reflexão provocadora para encerrar. Obrigada por participar. | =good
+
+@dialog d-c2-trade | C2 | Negociação internacional | ⚖️ | Você representa uma empresa brasileira numa negociação com um fornecedor estrangeiro.
+@npc Negociador
+[start] I'm afraid our price is non-negotiable, given the current cost of raw materials. | Infelizmente o nosso preço não é negociável, dado o custo atual da matéria-prima.
+> I appreciate your position, but volume is surely worth something to you. | Entendo a sua posição, mas o volume certamente vale algo para vocês. | volume | volume
+> Then perhaps we should explore other terms beyond the unit price. | Então talvez devêssemos explorar outras condições além do preço unitário. | other terms | terms
+[volume] How much volume are we talking about? | De que volume estamos falando?
+> We'd be prepared to double our annual order. | Estaríamos dispostos a dobrar o nosso pedido anual. | double | concession
+> A three-year commitment, with guaranteed minimum quantities. | Um compromisso de três anos, com quantidades mínimas garantidas. | three-year | concession
+[terms] Such as? | Por exemplo?
+> Extended payment terms of ninety days instead of thirty. | Prazos de pagamento de noventa dias em vez de trinta. | ninety days | concession
+> You could cover shipping costs, which would amount to a similar saving. | Vocês poderiam cobrir o frete, o que daria uma economia parecida. | shipping | concession
+[concession] That changes things somewhat. We could offer a five percent reduction. | Isso muda um pouco as coisas. Poderíamos oferecer uma redução de cinco por cento.
+> Let's split the difference at seven and a half, and we have a deal. | Vamos fechar no meio, em sete e meio, e temos um acordo. | split | end
+> Five percent is acceptable, provided delivery times are guaranteed in the contract. | Cinco por cento é aceitável, desde que os prazos de entrega estejam garantidos no contrato. | delivery | end
+[end] Very well. I'll have our lawyers draft the agreement. | Muito bem. Vou pedir aos nossos advogados que redijam o acordo. | =good
+
+@dialog d-c2-bookclub | C2 | Clube do livro | 📚 | No clube do livro, vocês discutem um romance polêmico.
+@npc Helena
+[start] I have to confess, I found the narrator utterly insufferable. | Tenho que confessar, achei o narrador absolutamente insuportável.
+> Isn't that precisely the point? We're meant to be complicit and repelled at the same time. | Não é justamente essa a ideia? A gente deve se sentir cúmplice e repelido ao mesmo tempo. | complicit | point
+> I felt the same, which made the final chapters rather hard going. | Senti o mesmo, o que deixou os últimos capítulos bem difíceis de ler. | hard going | ending
+[point] Perhaps, but a book shouldn't feel like a punishment. | Talvez, mas um livro não deveria parecer um castigo.
+> I'd argue discomfort can be a form of insight, not just punishment. | Eu diria que o desconforto pode ser uma forma de compreensão, não só um castigo. | discomfort | ending
+> True, though the prose alone kept me going. It's exquisite. | É verdade, mas só a escrita já me fez continuar. É primorosa. | prose | ending
+[ending] And what did you make of that ambiguous ending? | E o que você achou daquele final ambíguo?
+> I loved it. It trusts the reader to draw their own conclusions. | Adorei. Ele confia que o leitor tire as próprias conclusões. | trusts the reader | next
+> It felt like a cop-out, to be honest, as if the author ran out of ideas. | Pareceu uma saída fácil, para ser sincero, como se o autor tivesse ficado sem ideias. | cop-out | next
+[next] Well, it certainly sparked a debate. What should we read next? | Bom, certamente gerou debate. O que a gente lê na próxima?
+> Something lighter, perhaps. We've earned it. | Algo mais leve, talvez. A gente merece. | lighter | end
+> How about a Brazilian classic? We've neglected our own literature. | Que tal um clássico brasileiro? A gente tem deixado de lado a nossa literatura. | brazilian classic | end
+[end] Agreed. I'll send around a few suggestions. | Concordo. Vou mandar algumas sugestões para o grupo. | =good
+
+@dialog d-c2-crisis | C2 | Coletiva de imprensa | 🎤 | Você é porta-voz de uma empresa depois de um vazamento de dados.
+@npc Repórter
+[start] Millions of customers' details were exposed. Why did it take you a week to inform them? | Dados de milhões de clientes foram expostos. Por que vocês levaram uma semana para avisar?
+> We needed to establish the full scope of the breach before issuing accurate information. | Precisávamos entender a dimensão total do vazamento antes de dar informações precisas. | scope | delay
+> You're right to ask, and frankly, we should have communicated sooner. | A sua pergunta é justa e, francamente, deveríamos ter comunicado antes. | sooner | admit
+[delay] Surely customers deserved a warning, even an incomplete one? | Os clientes certamente mereciam um aviso, mesmo que incompleto?
+> In hindsight, yes. An earlier warning would have been the right call. | Olhando para trás, sim. Um aviso antes teria sido a decisão certa. | hindsight | measures
+> We were concerned that partial information might cause unnecessary panic. | Tínhamos receio de que uma informação parcial causasse pânico desnecessário. | panic | measures
+[admit] That's a rare admission. What are you doing to put it right? | É uma admissão rara. O que vocês estão fazendo para corrigir?
+> We're offering free credit monitoring to every affected customer for two years. | Estamos oferecendo monitoramento de crédito gratuito por dois anos a todos os clientes afetados. | monitoring | measures
+> We've appointed an independent firm to audit our entire security system. | Contratamos uma empresa independente para auditar todo o nosso sistema de segurança. | audit | measures
+[measures] Will anyone at the company be held accountable? | Alguém na empresa vai ser responsabilizado?
+> The independent review will determine that, and we'll publish its findings in full. | A revisão independente vai determinar isso, e vamos publicar as conclusões na íntegra. | publish | end
+> Ultimately, the responsibility lies with the leadership, myself included. | No fim das contas, a responsabilidade é da liderança, inclusive minha. | leadership | end
+[end] Thank you. We'll be following this closely. | Obrigado. Vamos acompanhar isso de perto. | =good
+
+@dialog d-c2-gallery | C2 | Na galeria de arte | 🎭 | Você conversa com a curadora numa exposição de arte contemporânea.
+@npc Curadora
+[start] So, what's your first impression of the exhibition? | Então, qual é a sua primeira impressão da exposição?
+> I'll admit I'm somewhat baffled, but intrigued nonetheless. | Admito que estou um tanto perplexo, mas intrigado mesmo assim. | baffled, intrigued | explain
+> It's striking. The use of recycled materials feels almost confrontational. | É impactante. O uso de materiais reciclados parece quase provocador. | recycled | materials
+[explain] That's a perfectly valid reaction. The artist wants us to question what counts as art. | É uma reação totalmente válida. O artista quer que a gente questione o que conta como arte.
+> In that case, I'd say he's succeeded, at least with me. | Nesse caso, eu diria que ele conseguiu, pelo menos comigo. | succeeded | piece
+> Isn't there a risk that the concept overshadows the work itself? | Não há o risco de o conceito ofuscar a própria obra? | overshadows | piece
+[materials] Exactly. Everything here was found within a kilometer of the gallery. | Exatamente. Tudo aqui foi encontrado num raio de um quilômetro da galeria.
+> That gives it a powerful sense of place. | Isso dá à obra uma forte noção de lugar. | sense of place | piece
+> So the city itself becomes a kind of co-author. | Então a própria cidade vira uma espécie de coautora. | co-author | piece
+[piece] Which piece has stayed with you the most? | Qual obra mais ficou com você?
+> The installation of empty chairs. It's haunting in its simplicity. | A instalação das cadeiras vazias. É perturbadora na sua simplicidade. | chairs | end
+> The wall of old photographs. It made me think of my grandparents. | O mural de fotos antigas. Me fez pensar nos meus avós. | photographs | end
+[end] Then the work has done its job. Thank you for coming. | Então a obra cumpriu o seu papel. Obrigada pela visita. | =good
+
+@dialog d-c2-ethics | C2 | Dilema no comitê | 🧠 | Num comitê da empresa, vocês discutem se lançam um produto com um pequeno defeito.
+@npc Diretor
+[start] The launch date is fixed, and the flaw affects less than one percent of users. I say we go ahead. | A data de lançamento está marcada, e o defeito afeta menos de um por cento dos usuários. Eu digo que a gente lance.
+> One percent of a million users is ten thousand people. That's hardly negligible. | Um por cento de um milhão de usuários são dez mil pessoas. Isso está longe de ser desprezível. | ten thousand | risk
+> Could we launch on schedule but be fully transparent about the issue? | Poderíamos lançar na data, mas sendo totalmente transparentes sobre o problema? | transparent | transparent
+[risk] And delaying would cost us our biggest client. Where do you draw the line? | E atrasar nos faria perder o nosso maior cliente. Onde você coloca o limite?
+> If the flaw puts anyone's safety at risk, the line is already crossed. | Se o defeito coloca a segurança de alguém em risco, o limite já foi ultrapassado. | safety | compromise
+> I'd rather lose a client than our reputation. Trust takes years to rebuild. | Prefiro perder um cliente a perder a reputação. A confiança leva anos para ser reconstruída. | reputation | compromise
+[transparent] Admitting a flaw at launch could undermine confidence in the whole product. | Admitir um defeito no lançamento pode abalar a confiança no produto inteiro.
+> Concealing it and being found out would be far more damaging. | Esconder e ser descoberto seria muito mais prejudicial. | concealing | compromise
+> Customers tend to forgive mistakes, but not dishonesty. | Os clientes costumam perdoar erros, mas não desonestidade. | dishonesty | compromise
+[compromise] So what do you propose, specifically? | Então o que você propõe, especificamente?
+> A two-week delay, while we explain the reason openly to the client. | Um atraso de duas semanas, explicando o motivo abertamente ao cliente. | two-week | end
+> Launch only in markets where the flaw doesn't apply, and fix it before expanding. | Lançar só nos mercados onde o defeito não se aplica e corrigir antes de expandir. | markets | end
+[end] That's a reasonable middle ground. Let's put it to a vote. | É um meio-termo razoável. Vamos colocar em votação. | =good
+
+@dialog d-c2-tour | C2 | Guiando um visitante | 🏛️ | Você mostra o centro histórico de Salvador a um professor estrangeiro.
+@npc Professor
+[start] This square is breathtaking. What's the story behind it? | Esta praça é de tirar o fôlego. Qual é a história por trás dela?
+> It was the heart of colonial Brazil, and, tragically, also a center of the slave trade. | Foi o coração do Brasil colonial e, tragicamente, também um centro do tráfico de escravizados. | colonial, slave trade | history
+> Salvador was the country's first capital, and much of its wealth was built on forced labor. | Salvador foi a primeira capital do país, e boa parte da riqueza foi construída com trabalho forçado. | first capital | history
+[history] How does the city deal with that legacy today? | Como a cidade lida com esse legado hoje?
+> Through its culture, above all. Afro-Brazilian traditions are everywhere here. | Por meio da cultura, acima de tudo. As tradições afro-brasileiras estão por toda parte aqui. | afro-brazilian | culture
+> Unevenly, I'd say. The beauty sometimes overshadows the painful history. | De forma desigual, eu diria. A beleza às vezes ofusca a história dolorosa. | unevenly | culture
+[culture] I've heard drums all morning. Is there a festival? | Ouvi tambores a manhã toda. Tem algum festival?
+> Not today. Drumming groups rehearse here almost every week. | Hoje não. Os grupos de percussão ensaiam aqui quase toda semana. | rehearse | food
+> It's a rehearsal for Carnival, which, here, is a year-round affair. | É um ensaio para o Carnaval, que aqui é coisa do ano inteiro. | carnival | food
+[food] Fascinating. And what should I absolutely try before I leave? | Fascinante. E o que eu não posso deixar de provar antes de ir embora?
+> Acarajé, without a doubt, though be careful with the pepper. | Acarajé, sem dúvida, mas cuidado com a pimenta. | acarajé | end
+> Moqueca. It tells the whole story of the region on a single plate. | Moqueca. Ela conta toda a história da região num prato só. | moqueca | end
+[end] I'll take your word for it. You're an excellent guide. | Vou confiar em você. Você é um excelente guia. | =good
+
+@dialog d-c2-resign | C2 | Pedindo demissão | 📧 | Você conta ao seu chefe que vai deixar a empresa.
+@npc Chefe
+[start] You look serious. Is everything all right? | Você está com uma cara séria. Está tudo bem?
+> I wanted to tell you in person: I've decided to accept an offer elsewhere. | Eu queria te contar pessoalmente: decidi aceitar uma proposta em outro lugar. | offer elsewhere | why
+> This isn't easy to say, but I'll be leaving the company at the end of next month. | Não é fácil dizer, mas vou sair da empresa no fim do mês que vem. | leaving | why
+[why] I'm genuinely sorry to hear that. May I ask what prompted the decision? | Sinto muito mesmo. Posso perguntar o que motivou a decisão?
+> It's an opportunity to lead a team, which I couldn't pass up. | É uma oportunidade de liderar uma equipe, que eu não podia deixar passar. | lead a team | counter
+> Frankly, I've felt I'd stopped growing here for some time. | Francamente, faz um tempo que sinto que parei de crescer aqui. | growing | counter
+[counter] Is there anything we could offer to change your mind? | Tem algo que a gente possa oferecer para você mudar de ideia?
+> I'm grateful, but my mind is made up. | Agradeço, mas já estou decidido. | made up | transition
+> I appreciate it, but it isn't really about money. | Agradeço, mas não é uma questão de dinheiro. | money | transition
+[transition] I understand. How can we make the transition as smooth as possible? | Entendo. Como podemos fazer a transição da forma mais tranquila possível?
+> I'll document all my projects and help train whoever replaces me. | Vou documentar todos os meus projetos e ajudar a treinar quem me substituir. | train | end
+> I'd suggest Marina take over my clients. She knows them well. | Eu sugeriria que a Marina assumisse os meus clientes. Ela os conhece bem. | marina | end
+[end] Thank you. You'll be missed, and the door will always be open. | Obrigado. Vamos sentir a sua falta, e a porta vai estar sempre aberta. | =good
+
+@dialog d-c2-wedding | C2 | Discurso no casamento | 🎉 | Você é padrinho e conversa com a noiva antes de fazer o discurso.
+@npc Noiva
+[start] Please tell me your speech won't include that story from our college trip. | Por favor, me diz que o seu discurso não vai incluir aquela história da viagem da faculdade.
+> I couldn't possibly comment. You'll have to wait and see. | Não posso comentar. Você vai ter que esperar para ver. | wait and see | worry
+> Relax, I've toned it down considerably. Mostly. | Relaxa, eu dei uma bela suavizada. Quase toda. | toned it down | worry
+[worry] You're enjoying this far too much! | Você está se divertindo demais com isso!
+> Guilty as charged. But I promise the ending will make you cry, in a good way. | Culpado. Mas prometo que o final vai te fazer chorar, no bom sentido. | cry | serious
+> Only a little. Most of it is about how perfect you two are together. | Só um pouco. A maior parte é sobre como vocês dois combinam. | perfect together | serious
+[serious] Honestly, I'm glad it's you giving the speech. Nobody knows us better. | Sinceramente, fico feliz que seja você fazendo o discurso. Ninguém conhece a gente melhor.
+> It's an honor. I've watched your story unfold from the very first date. | É uma honra. Vi a história de vocês acontecer desde o primeiro encontro. | honor | nerves
+> I'm touched. I just hope I can get through it without my voice breaking. | Fico emocionado. Só espero conseguir falar sem a voz embargar. | voice breaking | nerves
+[nerves] You'll be wonderful. Now go, they're calling your name! | Você vai arrasar. Agora vai, estão chamando o seu nome!
+> Wish me luck! | Me deseje sorte! | luck | end
+> Here goes nothing! | Lá vou eu! | here goes | end
+[end] Break a leg! And remember: no college stories! | Merda! E lembra: nada de histórias da faculdade! | =good
