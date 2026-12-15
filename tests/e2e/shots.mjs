@@ -42,6 +42,8 @@ for (const kind of MODE === 'both' ? ['mobile', 'desktop'] : [MODE]) {
   for (const r of ROUTES) {
     await page.evaluate(h => { location.hash = h; }, '#/' + r);
     await page.waitForTimeout(900);
+    // Jogos: passa da tela de começo e da contagem para fotografar a partida em andamento.
+    if (await page.locator('[data-go]').count()) { await page.click('[data-go]'); await page.waitForTimeout(3200); }
     await page.screenshot({ path: path.join(OUT, `${kind}-${r.replace(/\//g, '_')}.png`), fullPage: kind === 'mobile' && !process.env.SHOT_DPR });
   }
   console.log(kind, 'ok', errs.length ? 'ERROS: ' + errs.join(' | ') : '');

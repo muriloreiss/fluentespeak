@@ -29,6 +29,8 @@ export function defaultState(now = Date.now()) {
     stats: {
       lessons: 0, perfect: 0, bosses: 0, speakOk: 0, speakSum: 0, speakN: 0, pron95: 0, talks: 0, reads: 0, writes: 0, games: 0,
       diary: 0, yt: 0, shadow: 0, reviews: 0, answers: 0, correct: 0, bestCombo: 0, secs: {}, skills: {}, gameBest: {},
+      // Jogos: estrelas por fase ("jogo:fase" -> 0 a 3) e desafio do dia feito (dia -> estrelas).
+      gameStars: {}, gameDays: {},
       night: false, early: false, comeback: false, lastSeen: null
     },
     achievements: {},
@@ -74,6 +76,12 @@ export function sanitize(raw) {
   const secs = {};
   for (const [d, x] of Object.entries(s.stats.secs || {})) if (Number.isFinite(x) && x >= 0) secs[d] = x;
   s.stats.secs = secs;
+  const gs = {};
+  for (const [k, v] of Object.entries(s.stats.gameStars || {})) if (/^[a-z]+:\d{1,2}$/.test(k) && Number.isFinite(v) && v > 0) gs[k] = Math.min(3, Math.floor(v));
+  s.stats.gameStars = gs;
+  const gd = {};
+  for (const [k, v] of Object.entries(s.stats.gameDays || {}).sort((a, b) => +a[0] - +b[0]).slice(-60)) if (/^\d+$/.test(k) && Number.isFinite(v) && v > 0) gd[k] = Math.min(3, Math.floor(v));
+  s.stats.gameDays = gd;
   if (s.streak.lastDay !== null && !Number.isFinite(s.streak.lastDay)) s.streak.lastDay = null;
   s.streak.freezes = Math.max(0, Math.min(2, Math.floor(s.streak.freezes || 0)));
   if (s.active && (typeof s.active !== 'object' || !Array.isArray(s.active.q) || !Number.isFinite(s.active.i))) s.active = null;
@@ -173,6 +181,8 @@ export function mergeStates(localRaw, remoteRaw) {
   }
   s.stats.secs = maxMap(a.stats.secs, b.stats.secs);
   s.stats.gameBest = maxMap(a.stats.gameBest, b.stats.gameBest);
+  s.stats.gameStars = maxMap(a.stats.gameStars, b.stats.gameStars);
+  s.stats.gameDays = maxMap(a.stats.gameDays, b.stats.gameDays);
   for (const [k, v] of Object.entries(older.stats.skills || {})) { const x = s.stats.skills[k]; if (!x || num(v.n) > num(x.n)) s.stats.skills[k] = clone(v); }
   s.stats.lastSeen = Math.max(num(a.stats.lastSeen), num(b.stats.lastSeen)) || null;
   for (const [id, d] of Object.entries(older.achievements)) s.achievements[id] = earlier(s.achievements[id], d);

@@ -91,6 +91,36 @@ async function noOverflow(page, where) {
 }
 async function go(page, hash) { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(250); }
 async function state(page) { return page.evaluate(() => window.__fluente.app.s); }
+// Joga uma partida até a tela de resultado, respondendo qualquer coisa (o objetivo é ver o jogo
+// funcionar do começo ao fim sem travar, não ganhar).
+async function playGame(page, id, n, maxMs = 150000, url = '') {
+  await go(page, url || `#/game/${id}/${n}`);
+  await page.waitForSelector('[data-go]');
+  await page.click('[data-go]');
+  await page.waitForFunction(() => !document.querySelector('.gm-ov'), null, { timeout: 6000 });
+  const t = Date.now();
+  while (!(await page.locator('.gm-end').count())) {
+    if (Date.now() - t > maxMs) throw new Error(`o jogo ${id} (fase ${n}) não terminou`);
+    if (id === 'pairs') {
+      // Memória: tenta os pares em ordem até achar todos (ou o tempo acabar).
+      const k = await page.locator('.mm-c').count();
+      outer: for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) {
+        if (await page.locator('.gm-end').count()) break outer;
+        const a = page.locator('.mm-c').nth(i), b = page.locator('.mm-c').nth(j);
+        if ((await a.getAttribute('class')).includes('ok') || (await b.getAttribute('class')).includes('ok')) continue;
+        await a.click(); await b.click(); await page.waitForTimeout(950);
+      }
+      continue;
+    }
+    if (id === 'spell' && await page.locator('.sp-in:not([disabled])').count()) {
+      const len = await page.locator('.sp-s').count();
+      await page.fill('.sp-in', 'q'.repeat(len)); await page.waitForTimeout(400); continue;
+    }
+    const b = page.locator('.ff-b, .rc-q .opt:not([disabled]), .sv .opt:not([disabled]), .er-o:not([disabled]), .rn-o:not([disabled]), .ce-sent button:not([disabled]), .ce-fb [data-n], .bd-bank .bd-t:not(.used):not([disabled])').first();
+    if (await b.count()) await b.click({ timeout: 2000 }).catch(() => {});
+    await page.waitForTimeout(160);
+  }
+}
 
 async function onboard(page, test = false) {
   await page.goto(BASE);
@@ -342,31 +372,21 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('[data-self="2"]');
     await page.waitForSelector('text=Texto salvo');
   });
-  await step(`${label}: minijogos`, async () => {
-    for (const g of ['gap', 'errors', 'ear']) {
-      await go(page, '#/games/' + g);
-      for (let k = 0; k < 12 && !(await page.locator('.score-big').count()); k++) {
-        const o = page.locator('.opt:not([disabled]), .err-sent button:not([disabled])').first();
-        if (await o.count()) await o.click();
-        const n = page.locator('[data-n]');
-        await page.waitForTimeout(950);
-        if (await n.count()) await n.click();
-      }
-      expect(await page.locator('.score-big').count(), `jogo ${g} não terminou`);
-    }
-    await go(page, '#/games/pairs');
-    await page.waitForSelector('.match');
-    for (const l of await page.locator('.match [data-s="l"]').all()) { const p = await l.getAttribute('data-p'); await l.click(); await page.locator(`.match [data-s="r"][data-p="${p}"]`).click(); }
-    await page.waitForSelector('.score-big');
-    await go(page, '#/games/spell');
-    for (let k = 0; k < 8; k++) { await page.fill('#sp', 'x'); await page.press('#sp', 'Enter'); await page.keyboard.press('Enter'); }
-    await page.waitForSelector('.score-big');
-    await go(page, '#/games/flash');
-    for (let k = 0; k < 5; k++) await page.locator('.opt').first().click();
-    await go(page, '#/games/build');
-    await page.waitForSelector('.bank');
+  await step(`${label}: jogos`, async () => {
     await go(page, '#/games');
+    await page.waitForSelector('.gh-card');
+    expect(await page.locator('.gh-card').count() === 10, 'a lista não mostra os 10 jogos');
+    await noOverflow(page, 'jogos');
     await shot('09-games');
+    await go(page, '#/games/rain');
+    await page.waitForSelector('.lm-grid');
+    await noOverflow(page, 'fases');
+    // Uma partida inteira (Sobrevivência acaba rápido errando) e a tela de resultado.
+    await playGame(page, 'survival', 1);
+    await page.waitForSelector('.gm-end .gm-final');
+    await shot('09-game-end');
+    await page.click('.gm-end a.btn.ghost');
+    await page.waitForSelector('.gh-card');
   });
   await step(`${label}: vocabulário por tema`, async () => {
     await go(page, '#/themes');
@@ -616,6 +636,63 @@ async function micDenied() {
       await page.waitForTimeout(1200);
     }
     await page.waitForSelector('#rbody .opt, #rbody .bank, #rbody textarea');
+    expect(!errs.length, errs.join(' || '));
+  });
+  await browser.close();
+}
+
+// Jogos: cada um dos 10 jogos do começo ao fim, na fase 1 e na última, mais o desafio do dia.
+async function gamesTest() {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(15000);
+  diagPage = page;
+  const errs = watch(page, 'jogos');
+  const ids = ['rain', 'flash', 'pairs', 'gap', 'build', 'dictation', 'errors', 'ear', 'spell', 'survival'];
+  await step('jogos: preparar', async () => { await onboard(page); await page.waitForSelector('.hero'); });
+  for (const id of ids) {
+    await step(`jogos: ${id} fase 1 até o fim`, async () => {
+      await playGame(page, id, 1);
+      const txt = await page.locator('.gm-end').innerText();
+      expect(/XP/.test(txt), 'resultado sem XP: ' + txt.slice(0, 80));
+      await noOverflow(page, `jogo ${id}`);
+      if (['rain', 'pairs', 'gap', 'build'].includes(id)) await page.screenshot({ path: path.join(OUT, `jogo-${id}-fim.png`) });
+    });
+  }
+  await step('jogos: estrela libera a próxima fase e não dá para pular fases', async () => {
+    await page.evaluate(() => { const s = window.__fluente.app.s; s.stats.gameStars = { 'build:1': 2 }; });
+    await go(page, '#/games/build');
+    await page.waitForSelector('.lm-grid');
+    expect(await page.locator('.lm-n.lock').count() === 10, 'deveria ter 10 fases bloqueadas');
+    await go(page, '#/game/build/9');
+    await page.waitForSelector('.gm-sub');
+    expect(/Fase 2\b/.test(await page.locator('.gm-sub').innerText()), 'pulou para uma fase bloqueada');
+  });
+  await step('jogos: última fase (mais difícil) funciona', async () => {
+    await page.evaluate(() => { const s = window.__fluente.app.s; const g = {}; for (const id of ['rain', 'build', 'gap', 'pairs', 'spell']) for (let n = 1; n <= 11; n++) g[`${id}:${n}`] = 1; s.stats.gameStars = g; });
+    for (const id of ['rain', 'build', 'gap', 'pairs', 'spell']) {
+      await go(page, `#/game/${id}/12`);
+      await page.waitForSelector('[data-go]');
+      expect(/Fase 12\b/.test(await page.locator('.gm-sub').innerText()), `${id}: não abriu a fase 12`);
+      await playGame(page, id, 12);
+    }
+  });
+  await step('jogos: desafio do dia dá o bônus uma vez', async () => {
+    await page.evaluate(() => { const s = window.__fluente.app.s; s.stats.gameDays = {}; });
+    await go(page, '#/games');
+    await page.waitForSelector('.gh-daily');
+    const xp0 = (await state(page)).xp.total;
+    const dg = await page.evaluate(async () => { const m = await import('./js/games/list.js'); return m.daily(window.__fluente.app.s, window.__fluente.app.today).g.id; });
+    await playGame(page, dg, 0, 150000, '#/game/daily');
+    const s = await state(page);
+    const got = Object.keys(s.stats.gameDays).length;
+    const txt = await page.locator('.gm-end').innerText();
+    if (got) expect(/desafio do dia/.test(txt) && s.xp.total - xp0 >= 30, 'o bônus do desafio do dia não veio');
+    await go(page, '#/games');
+    await page.waitForSelector('.gh-daily');
+    if (got) expect(await page.locator('.gh-daily.done').count() === 1, 'o desafio feito não aparece como feito');
+    await page.screenshot({ path: path.join(OUT, 'jogos-lista.png') });
     expect(!errs.length, errs.join(' || '));
   });
   await browser.close();
@@ -1474,8 +1551,9 @@ async function cloudTest() {
 
 const t0 = Date.now();
 const chromeArgs = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
-const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud') || process.argv.includes('--voz') || process.argv.includes('--update');
+const ONLY = process.argv.includes('--webkit') || process.argv.includes('--whisper') || process.argv.includes('--cloud') || process.argv.includes('--voz') || process.argv.includes('--update') || process.argv.includes('--games');
 if (process.argv.includes('--update') || !ONLY) await updateTest();
+if (process.argv.includes('--games') || (!ONLY && !QUICK)) await gamesTest();
 if (process.argv.includes('--cloud')) await cloudTest();
 if (process.argv.includes('--cloud') || process.argv.includes('--voz')) await aiSpeechTest();
 if (process.argv.includes('--webkit')) await suite(webkit, 'iphone-webkit', { mobile: true, theme: 'light' });
