@@ -815,6 +815,7 @@ async function cloudTest() {
     }
     // Perfis públicos e códigos de amigo
     const auth = req.headers().authorization || '';
+    if (u.pathname.endsWith('documents:batchGet') && denyNew.on && (body.documents || []).some(n => NEWCOLS.some(c => n.includes('/documents/' + c + '/')))) return json(403, { error: { status: 'PERMISSION_DENIED' } });
     if (u.pathname.endsWith('documents:batchGet')) {
       const me = auth.replace('Bearer tok-', ''), get = k => k === 'config/notice' ? notice.v : k.startsWith('admins/') ? (k === 'admins/' + me && admins.has(me) ? { on: { booleanValue: true } } : null) : pub[k];
       return json(200, (body.documents || []).map(name => { const k = name.split('/documents/')[1], v = get(k); return v ? { found: { name, fields: v } } : { missing: name }; }));
@@ -824,6 +825,7 @@ async function cloudTest() {
       const me = auth.replace('Bearer tok-', ''), q = body.structuredQuery || {}, col = q.from && q.from[0] && q.from[0].collectionId, f = (q.where && q.where.fieldFilter) || {};
       const fp = f.field && f.field.fieldPath, val = f.value && f.value.stringValue;
       const mineOnly = { invites: ['to', 'from'], duels: ['a', 'b'], alerts: ['to'] }[col];
+      if (denyNew.on && NEWCOLS.includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       if (!auth.startsWith('Bearer tok-') || (mineOnly && (!mineOnly.includes(fp) || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || (col === 'league' && !(q.limit <= 30)) || !['invites', 'people', 'duels', 'alerts', 'league'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       const hit = Object.entries(pub).filter(([k, v]) => k.startsWith(col + '/') && (f.op === 'EQUAL' ? (v[fp] || {}).stringValue === val : (((v[fp] || {}).arrayValue || {}).values || []).some(x => x.stringValue === val))).slice(0, q.limit || 50);
       queries.push(mineOnly ? `${col}:${fp}` : col);
@@ -833,6 +835,7 @@ async function cloudTest() {
     if (pm) {
       if (!auth.startsWith('Bearer tok-')) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       const k = pm[1], me = auth.slice(11), deny = () => json(403, { error: { status: 'PERMISSION_DENIED' } });
+      if (denyNew.on && NEWCOLS.includes(k.split('/')[0])) return deny();
       if (req.method() === 'PATCH') {
         if (u.searchParams.get('currentDocument.exists') === 'false' && pub[k]) return json(409, { error: { status: 'ALREADY_EXISTS' } });
         if ((k.startsWith('profiles/') || k.startsWith('people/')) && k.split('/')[1] !== me) return deny();
@@ -884,6 +887,8 @@ async function cloudTest() {
     return json(404, {});
   };
   const pub = {}, aiCalls = [], deleted = [], aiFail = { n: 0 }, admins = new Set(), notice = { v: null }, queries = [];
+  // denyNew.on: simula o servidor antes de publicar as regras de desafios, avisos e ligas.
+  const denyNew = { on: false }, NEWCOLS = ['duels', 'alerts', 'league'];
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
     await ctx.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "export const FIREBASE = { apiKey: 'k', projectId: 'p', appId: 'app1' }; export const APP_CHECK = { provider: 'v3', siteKey: 'sk' };" }));
@@ -1141,6 +1146,25 @@ async function cloudTest() {
     await a.click('#reqs [data-dec="u5"]');
     await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
     await a.setViewportSize(vp);
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  await step('conta: antes das regras novas no servidor, desafios e ligas avisam sem dar erro', async () => {
+    denyNew.on = true;
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.click('.fr-tabs [data-tab="list"]');
+    await a.waitForSelector('#flist [data-rm]');
+    expect(!(await a.locator('#flist .fr-duel').count()), 'botão de desafio apareceu sem o servidor aceitar desafios');
+    await a.click('.fr-tabs [data-tab="rank"]');
+    await a.click('.rk-switch [data-mode="league"]');
+    await a.click('[data-lgjoin]');
+    await a.waitForSelector('text=As ligas estão quase prontas');
+    await go(a, '#/duel/new/u6');
+    await a.click('[data-go]');
+    await a.waitForSelector('text=Os desafios estão quase prontos');
+    denyNew.on = false;
+    for (let i = errsA.length - 1; i >= 0; i--) if (/status of 403/.test(errsA[i])) errsA.splice(i, 1);
+    await a.evaluate(() => import('./js/state.js').then(m => { m.app.s.social.league = false; m.save(true); }));
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: desafio entre amigos (desafiar, responder e ver o resultado)', async () => {

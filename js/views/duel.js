@@ -7,7 +7,7 @@ import { confirmBox, confetti } from '../ui/dom.js';
 import { avatar } from '../ui/panels.js';
 import { sfx } from '../media/sfx.js';
 import { cloudUser, myUid, fsGetMany } from '../cloud.js';
-import { BANDS, bandOf, N_Q, Q_MS, points, makeQuestions, createDuel, getDuel, answerDuel, dropDuel, outcome, recordDuel } from '../duels.js';
+import { BANDS, bandOf, N_Q, Q_MS, points, makeQuestions, createDuel, getDuel, answerDuel, dropDuel, outcome, recordDuel, duelsAllowed } from '../duels.js';
 import { go } from '../app.js';
 
 export const meta = { full: true };
@@ -106,6 +106,8 @@ export async function render(el, [a, b]) {
       if (bd) { band = bd.dataset.band; return intro(); }
       if (!e.target.closest('[data-go]')) return;
       el.removeEventListener('click', onIntro);
+      const soon = () => shell(`<div class="grow center stack" style="align-items:center"><div class="big-ic">${icon('swords')}</div><h2>Os desafios estão quase prontos</h2><p class="muted">Eles ainda estão sendo liberados no servidor. Volte daqui a pouco.</p></div><a class="btn primary block" href="#/friends">Voltar para Amigos</a>`);
+      if (await duelsAllowed().catch(() => true) === false) return soon();
       let qs;
       try { qs = await makeQuestions(band); }
       catch { shell(`<div class="grow center stack" style="align-items:center"><p class="muted">Não consegui montar as perguntas agora. Confira a internet e tente de novo.</p></div><a class="btn primary block" href="#/friends">Voltar</a>`); return; }

@@ -13,6 +13,14 @@ export const BANDS = [
 ];
 export const bandOf = L => (BANDS.find(b => b.levels.includes(L)) || BANDS[0]).id;
 export const N_Q = 5, Q_MS = 15000;
+// O servidor já aceita desafios? (null = ainda não sei; false = regras do Firestore ainda não publicadas)
+export const duelState = { ok: null };
+export const forbidden = e => !!e && (e.status === 403 || e.code === 'FORBIDDEN');
+export async function duelsAllowed() {
+  try { await fsQuery('duels', 'a', 'EQUAL', myUid(), 1); duelState.ok = true; }
+  catch (e) { if (forbidden(e)) duelState.ok = false; else throw e; }
+  return duelState.ok;
+}
 // Pontos de uma resposta: 100 pelo acerto + até 50 pela rapidez.
 export const points = (ok, ms) => (ok ? 100 + Math.round(50 * Math.max(0, 1 - ms / Q_MS)) : 0);
 const WEEK = 7 * 86400000;
@@ -79,7 +87,9 @@ export function duelStats(s) {
 export async function loadDuels() {
   const me = myUid();
   if (!me) return { toPlay: [], results: [], waiting: [] };
-  const [mine, theirs] = await Promise.all([fsQuery('duels', 'a', 'EQUAL', me, 30), fsQuery('duels', 'b', 'EQUAL', me, 30)]);
+  let mine, theirs;
+  try { [mine, theirs] = await Promise.all([fsQuery('duels', 'a', 'EQUAL', me, 30), fsQuery('duels', 'b', 'EQUAL', me, 30)]); duelState.ok = true; }
+  catch (e) { if (forbidden(e)) { duelState.ok = false; return { toPlay: [], results: [], waiting: [] }; } throw e; }
   const now = Date.now(), toPlay = [], results = [], waiting = [];
   for (const { id, data: d } of theirs) { d.id = id; if (!(d.sb >= 0) && now - d.at < WEEK) toPlay.push(d); }
   for (const { id, data: d } of mine) {
