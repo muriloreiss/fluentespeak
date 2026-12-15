@@ -18,11 +18,11 @@ export function render(el) {
   const dots = () => `<div class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;
   const bodies = [
     () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;border-radius:24px"><img src="icons/icon.svg" alt=""></div>
-      <h1>Fluente Speak</h1><p class="muted" style="font-size:17px">Inglês do básico à fluência. Lições curtas, prática de fala desde o primeiro dia e revisão inteligente para fixar o que você aprendeu.</p></div>
+      <h1>Fluente Speak</h1><p class="muted" style="font-size:17px">Inglês para quem quer falar de verdade. Uns 10 minutos por dia, do primeiro "hello" até conversar sem travar.</p></div>
       <div class="list">
-        <div class="li"><span class="emo">${icon('puzzle')}</span><div><b>Gramática em blocos</b><div class="sub">Você aprende a estrutura montando frases palavra por palavra.</div></div></div>
-        <div class="li"><span class="emo">${icon('mic')}</span><div><b>Fale desde o 1º dia</b><div class="sub">Nota de pronúncia palavra por palavra.</div></div></div>
-        <div class="li"><span class="emo">${icon('brain')}</span><div><b>Revisão inteligente</b><div class="sub">O app lembra por você o que precisa revisar.</div></div></div>
+        <div class="li"><span class="emo">${icon('mic')}</span><div><b>Você fala desde a primeira lição</b><div class="sub">O app escuta e mostra, palavra por palavra, o que saiu bem.</div></div></div>
+        <div class="li"><span class="emo">${icon('puzzle')}</span><div><b>Gramática sem decoreba</b><div class="sub">Você aprende a estrutura montando frases de verdade.</div></div></div>
+        <div class="li"><span class="emo">${icon('repeat')}</span><div><b>Revisão na hora certa</b><div class="sub">Cada frase volta quando você está quase esquecendo.</div></div></div>
       </div>`,
     () => `<h1>Como podemos te chamar?</h1><p class="muted">Opcional. Fica só neste aparelho.</p>
       <input class="input" id="nm" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido" value="${esc(draft.name)}">`,

@@ -17,7 +17,7 @@ import { go } from '../app.js';
 
 export const meta = { full: true };
 let R = null;
-const PRAISE = ['Correto!', 'Muito bem!', 'Perfeito!', 'Excelente!', 'Ótimo!', 'Resposta correta!'];
+const PRAISE = ['Isso!', 'Certinho.', 'Boa!', 'Acertou.', 'Exato.', 'É isso aí.'];
 export const speakOK = () => voice.available() && (app.s.ui.micOffUntil || 0) < Date.now();
 const O = () => ({ speak: speakOK(), audio: true });
 
@@ -378,7 +378,12 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   const lose = bossEnd === 'lose';
   const emoji = icon(lose ? 'refresh' : bossEnd === 'win' ? 'trophy' : perfect ? 'award' : acc >= 80 ? 'check' : 'trend');
   const title = lose ? 'Avaliação não concluída' : bossEnd === 'win' ? 'Avaliação concluída!' : run.kind === 'session' ? 'Sessão concluída!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
-  const sub = lose ? 'Revise o módulo e tente novamente.' : bossEnd === 'win' ? 'Módulo concluído. O próximo módulo foi liberado.' : perfect ? 'Nenhum erro nesta atividade.' : acc >= 80 ? 'Ótimo desempenho. Continue assim.' : 'As frases com erro voltarão nas próximas revisões.';
+  const tot = run.ok + run.bad;
+  const sub = lose ? 'Revise o módulo com calma e tente de novo quando quiser.' : bossEnd === 'win' ? 'Módulo concluído. O próximo já está liberado.'
+    : !tot ? 'Pronto por hoje nesta atividade.'
+      : perfect ? `Você acertou tudo: ${tot} de ${tot}.`
+        : acc >= 80 ? `Você acertou ${run.ok} de ${tot}. O que você errou volta na próxima revisão.`
+          : `Você acertou ${run.ok} de ${tot}. Sem pressa: o que você errou volta na revisão até ficar fácil.`;
   const secs = Math.round(run.ms / 1000);
   const time = secs < 60 ? `${secs}s` : `${Math.round(secs / 60)} min`;
   const st = nextStep(app.s);

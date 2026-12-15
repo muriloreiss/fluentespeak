@@ -335,7 +335,19 @@ function registerSW() {
 // ---------- eventos de gamificação ----------
 function bindEvents() {
   on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
-  on('achievement', a => { sfx.unlock(); toast(`Conquista: ${a.t}`, { emoji: a.ic, kind: 'ok', ms: 4000 }); });
+  // Conquistas: junta as que chegam juntas num aviso só; no resumo da lição elas já aparecem na tela.
+  let achQ = [], achT = null;
+  on('achievement', a => {
+    achQ.push(a);
+    clearTimeout(achT);
+    achT = setTimeout(() => {
+      const list = achQ; achQ = [];
+      if (document.querySelector('.ach-it')) return;
+      sfx.unlock();
+      if (list.length === 1) toast(`Conquista nova: ${list[0].t}`, { emoji: list[0].ic, kind: 'ok', ms: 4000 });
+      else toast(`${list.length} conquistas novas: ${list.map(x => x.t).slice(0, 3).join(', ')}${list.length > 3 ? '…' : ''}`, { emoji: '🏆', kind: 'ok', ms: 5000 });
+    }, 300);
+  });
   on('mission', m => { const d = missionDef(m.id); toast(`Meta cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
   on('allmissions', () => toast('Todas as metas de hoje foram cumpridas. Você ganhou uma proteção de sequência.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));
   on('streak', r => {

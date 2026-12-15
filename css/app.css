@@ -830,3 +830,31 @@ a.li { text-decoration: none; color: inherit; }
 .adm-col:hover i, .adm-col:focus-visible i { opacity: .75; }
 .adm-v { font-size: 11px; font-weight: 700; color: var(--text2); margin-bottom: 3px; min-height: 14px; }
 .adm-x { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- identidade visual: cor por tipo de atividade e botões com "peso" (dez/2026) ---------- */
+[data-theme="dark"] { --btn: #5462EE; --c-orange: #FF8A3D; --c-pink: #FF6B9A; --c-green: #34D399; --c-violet: #A78BFA; --c-teal: #2DD4BF; --c-gold: #FFC83D; --c-sky: #60A5FA; --c-red: #FF6B81; }
+[data-theme="light"] { --btn: #3F51E0; --c-orange: #DD5A0E; --c-pink: #D33A6F; --c-green: #138A4A; --c-violet: #7442E0; --c-teal: #0E7C72; --c-gold: #A87300; --c-sky: #1D6FC2; --c-red: #D92B4B; }
+.li .emo, .fn-ic, .mod-icon { --tc: var(--brand); color: var(--tc); background: color-mix(in srgb, var(--tc) 13%, var(--card)); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="zap"], [data-i="flame"], [data-i="trend"], [data-i="rocket"], [data-i="dumbbell"], [data-i="gauge"], [data-i="utensils"], [data-i="coffee"])) { --tc: var(--c-orange); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="mic"], [data-i="ear"], [data-i="headphones"], [data-i="vol"], [data-i="music"], [data-i="heart"], [data-i="drum"], [data-i="wave"])) { --tc: var(--c-pink); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="book"], [data-i="pen"], [data-i="type"], [data-i="feather"], [data-i="leaf"], [data-i="clipboard"], [data-i="quote"], [data-i="steth"])) { --tc: var(--c-green); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="puzzle"], [data-i="blocks"], [data-i="layers"], [data-i="brain"], [data-i="sparkles"], [data-i="bulb"], [data-i="mask"], [data-i="flask"])) { --tc: var(--c-violet); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="search"], [data-i="eye"], [data-i="target"], [data-i="mirror"], [data-i="compass"], [data-i="map"], [data-i="globe"], [data-i="plane"], [data-i="shield"], [data-i="pin"])) { --tc: var(--c-teal); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="trophy"], [data-i="star"], [data-i="award"], [data-i="crown"], [data-i="grad"], [data-i="key"])) { --tc: var(--c-gold); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="chat"], [data-i="users"], [data-i="smile"], [data-i="phone"], [data-i="mail"], [data-i="film"], [data-i="youtube"], [data-i="monitor"], [data-i="gamepad"], [data-i="building"], [data-i="briefcase"])) { --tc: var(--c-sky); }
+:is(.li .emo, .fn-ic, .mod-icon):has(> .ic:is([data-i="alert"], [data-i="micoff"])) { --tc: var(--c-red); }
+.ai-cta .mod-icon, .suggest .mod-icon { --tc: #fff; }
+/* Botão principal: cor sólida com uma borda inferior que "afunda" ao tocar (no lugar do brilho em degradê). */
+.btn.primary { background: var(--btn, var(--brand)); box-shadow: 0 3px 0 color-mix(in srgb, var(--btn, var(--brand)) 55%, #000); }
+.btn.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--btn, var(--brand)) 55%, #000); }
+.btn.ok { box-shadow: 0 3px 0 color-mix(in srgb, var(--ok) 55%, #000); }
+.btn.bad { box-shadow: 0 3px 0 color-mix(in srgb, var(--bad) 55%, #000); }
+.btn.ok:active:not(:disabled), .btn.bad:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.btn.white { box-shadow: 0 3px 0 rgba(10, 14, 40, .22); }
+.btn.white:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.btn.wa { box-shadow: 0 3px 0 #127538; }
+.stat-card small { display: flex; align-items: center; gap: 6px; }
+.stat-card small .ic { width: 16px; height: 16px; flex: none; color: var(--brand); }
+.stat-card .ic[data-i="flame"] { color: var(--c-orange); } .stat-card .ic[data-i="mic"], .stat-card .ic[data-i="wave"] { color: var(--c-pink); }
+.stat-card .ic[data-i="book"], .stat-card .ic[data-i="check"] { color: var(--c-green); } .stat-card .ic[data-i="trophy"] { color: var(--c-gold); }
+.stat-card .ic[data-i="target"] { color: var(--c-teal); } .stat-card .ic[data-i="clock"], .stat-card .ic[data-i="calendar"] { color: var(--c-sky); }

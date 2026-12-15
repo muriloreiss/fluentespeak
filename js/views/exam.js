@@ -78,7 +78,7 @@ export async function render(el) {
     addXP(50); addTime((Date.now() - t0) / 1000); achievements(); save(true);
     const up = prev && LEVELS.indexOf(level) > LEVELS.indexOf(prev.level);
     const msg = !prev ? 'Este é o seu ponto de partida. Refaça a prova todo mês para acompanhar a evolução.'
-      : up ? `Você subiu de ${prev.level} para ${level}. Excelente evolução!`
+      : up ? `Você subiu de ${prev.level} para ${level}. Bela evolução.`
         : level === prev.level ? `Mesmo nível da última prova (${prev.level}). Continue: a próxima subida está perto.`
           : `Na última prova o resultado foi ${prev.level}. Revise e tente de novo em alguns dias.`;
     const canSkip = top >= 0 && LEVELS.indexOf(s.profile.placed || '') < top;

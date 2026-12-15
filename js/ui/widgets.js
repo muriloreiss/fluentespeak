@@ -77,7 +77,7 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     live('');
     // Mostra exatamente o que foi entendido, palavra por palavra, junto com a nota de cada palavra da frase.
     res(`${scoredWords(best.words)}${scorePill(best.score)}${best.heard ? `<p class="heard small" lang="en"><span class="muted">Você disse:</span> “${esc(best.heard)}”</p>` : ''}`);
-    if (best.score >= passAt) { status(best.score >= 90 ? 'Excelente pronúncia!' : 'Muito bem!'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }
+    if (best.score >= passAt) { status(best.score >= 90 ? 'Pronúncia ótima.' : 'Boa! Deu para entender bem.'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }
     if (tries >= maxTries) { status('Esta frase voltará nas próximas revisões.'); return finish({ ok: false, score: best.score, words: best.words, heard: best.heard }); }
     status('Quase lá. Ouça o modelo e repita.');
     say(targets[0], { rate: 0.85 });

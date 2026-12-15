@@ -22,7 +22,7 @@ function list(el, all) {
   const s = app.s, cur = currentLevel(s);
   el.innerHTML = `${backTo('escrita')}
     <div class="page-head"><h1>Redação</h1><p>Escreva, receba correções de erros comuns e compare com uma resposta modelo. Seu nível: ${cur}.</p></div>
-    ${LEVELS.map(L => [L, all.filter(w => w.level === L)]).filter(([, a]) => a.length).map(([L, ws]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ws.map(w => `<a class="li click" href="#/write/${w.id}" style="text-decoration:none;color:inherit"><span class="emo">✍️</span><div class="grow"><b>${esc(w.title)}</b><div class="sub">${esc(w.prompt)}</div></div>${s.done.writes[w.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`).join('')}`;
+    ${LEVELS.map(L => [L, all.filter(w => w.level === L)]).filter(([, a]) => a.length).map(([L, ws]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ws.map(w => `<a class="li click" href="#/write/${w.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('pen')}</span><div class="grow"><b>${esc(w.title)}</b><div class="sub">${esc(w.prompt)}</div></div>${s.done.writes[w.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`).join('')}`;
 }
 
 function editor(el, w) {

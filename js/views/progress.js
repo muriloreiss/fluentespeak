@@ -32,14 +32,14 @@ export function render(el, [focus] = []) {
   if (tab === 'resumo') body = `
     <div class="card stack" style="margin-top:10px"><div class="row between"><b>Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
     <div class="stat-grid" style="margin-top:12px">
-      <div class="stat-card"><small>Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
-      <div class="stat-card"><small>Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
-      <div class="stat-card"><small>Acertos</small><div class="big-num">${acc}%</div></div>
-      <div class="stat-card"><small>Maior sequência</small><div class="big-num">${s.streak.best} ${s.streak.best === 1 ? 'dia' : 'dias'}</div></div>
-      <div class="stat-card"><small>Lições concluídas</small><div class="big-num">${s.stats.lessons}</div></div>
-      <div class="stat-card"><small>Avaliações concluídas</small><div class="big-num">${s.stats.bosses}</div></div>
-      <div class="stat-card"><small>Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
-      <div class="stat-card"><small>Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div></div>
+      <div class="stat-card"><small>${icon('clock', 'sm')}Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
+      <div class="stat-card"><small>${icon('book', 'sm')}Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
+      <div class="stat-card"><small>${icon('target', 'sm')}Acertos</small><div class="big-num">${acc}%</div></div>
+      <div class="stat-card"><small>${icon('flame', 'sm')}Maior sequência</small><div class="big-num">${s.streak.best} ${s.streak.best === 1 ? 'dia' : 'dias'}</div></div>
+      <div class="stat-card"><small>${icon('check', 'sm')}Lições concluídas</small><div class="big-num">${s.stats.lessons}</div></div>
+      <div class="stat-card"><small>${icon('trophy', 'sm')}Avaliações concluídas</small><div class="big-num">${s.stats.bosses}</div></div>
+      <div class="stat-card"><small>${icon('mic', 'sm')}Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
+      <div class="stat-card"><small>${icon('wave', 'sm')}Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div></div>
     </div>
     <div class="prog-cols">
       <div><div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
@@ -117,9 +117,9 @@ function drawGoals(box, s, d, limit) {
     return `<div class="goal-day"><div class="gd-h"><b>${dayLabel(x, d)}</b>${g.all ? `<span class="badge ok">${icon('check', 'sm')} Todas as metas</span>` : `<span class="badge">${g.done.length} de ${g.list.length}</span>`}</div>${items}</div>`;
   }).join('');
   box.innerHTML = `<div class="stat-grid sk-stats">
-      <div class="stat-card"><small>Metas cumpridas</small><div class="big-num">${total}</div></div>
-      <div class="stat-card"><small>Dias com todas</small><div class="big-num">${allDays}</div></div>
-      <div class="stat-card"><small>Dias seguidos com todas</small><div class="big-num">${run}</div></div>
+      <div class="stat-card"><small>${icon('target', 'sm')}Metas cumpridas</small><div class="big-num">${total}</div></div>
+      <div class="stat-card"><small>${icon('calendar', 'sm')}Dias com todas</small><div class="big-num">${allDays}</div></div>
+      <div class="stat-card"><small>${icon('flame', 'sm')}Dias seguidos com todas</small><div class="big-num">${run}</div></div>
     </div>
     <div class="card" style="margin-top:12px"><div class="cal"><div class="cal-h">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(w => `<span>${w}</span>`).join('')}</div><div class="goal-cal">${cal.join('')}</div></div><p class="tiny muted center" style="margin-top:8px">Quanto mais verde, mais metas cumpridas no dia.</p></div>
     <div class="goal-days" style="margin-top:12px">${list || '<div class="card"><p class="small muted">Suas metas de cada dia vão aparecer aqui.</p></div>'}</div>
