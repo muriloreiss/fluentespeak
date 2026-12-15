@@ -21,8 +21,9 @@ export function defaultState(now = Date.now()) {
     goals: {},
     // Ranking de amigos e metas da semana: código público, amigos, participação no ranking, metas resgatadas.
     // fat/rm: quando cada amigo foi adicionado/removido; sent: pedidos enviados; told: amigos já avisados;
-    // findable: aparece na busca por nome.
-    social: { code: '', friends: [], on: false, claimed: {}, fat: {}, rm: {}, sent: {}, told: {}, findable: true },
+    // findable: aparece na busca por nome; duels: resultado de cada desafio (1 vitória, 2 derrota, 3 empate);
+    // alerts: avisos de amigos no celular; league: participa das ligas semanais.
+    social: { code: '', friends: [], on: false, claimed: {}, fat: {}, rm: {}, sent: {}, told: {}, findable: true, duels: {}, alerts: true, league: false },
     // Provas de nível: [{ day, level, pct, parts }]
     exams: [],
     stats: {
@@ -91,7 +92,7 @@ export function sanitize(raw) {
   s.goals = goals;
   s.social.code = /^[A-Z2-9]{6}$/.test(s.social.code) ? s.social.code : '';
   const okUid = x => typeof x === 'string' && /^[\w-]{1,128}$/.test(x);
-  for (const k of ['fat', 'rm', 'sent', 'told']) {
+  for (const k of ['fat', 'rm', 'sent', 'told', 'duels']) {
     const m = {};
     for (const [u, t] of Object.entries(s.social[k] || {}).slice(-300)) if (okUid(u) && Number.isFinite(t) && t > 0) m[u] = t;
     s.social[k] = m;
@@ -178,7 +179,7 @@ export function mergeStates(localRaw, remoteRaw) {
   for (const k of Object.keys(s.done)) for (const [id, v] of Object.entries(older.done[k] || {})) if (!(id in s.done[k])) s.done[k][id] = clone(v);
   // Amigos, metas da semana e provas
   if (!s.social.code && older.social.code) s.social.code = older.social.code;
-  for (const k of ['fat', 'rm', 'sent', 'told']) s.social[k] = maxMap(a.social[k], b.social[k]);
+  for (const k of ['fat', 'rm', 'sent', 'told', 'duels']) s.social[k] = maxMap(a.social[k], b.social[k]);
   s.social.friends = [...new Set([...s.social.friends, ...older.social.friends])];
   for (const [w, v] of Object.entries(older.social.claimed)) s.social.claimed[w] = [...new Set([...(s.social.claimed[w] || []), ...v])];
   const ex = new Set(s.exams.map(x => x.day + ':' + x.at));

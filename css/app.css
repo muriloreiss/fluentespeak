@@ -858,3 +858,42 @@ a.li { text-decoration: none; color: inherit; }
 .stat-card .ic[data-i="flame"] { color: var(--c-orange); } .stat-card .ic[data-i="mic"], .stat-card .ic[data-i="wave"] { color: var(--c-pink); }
 .stat-card .ic[data-i="book"], .stat-card .ic[data-i="check"] { color: var(--c-green); } .stat-card .ic[data-i="trophy"] { color: var(--c-gold); }
 .stat-card .ic[data-i="target"] { color: var(--c-teal); } .stat-card .ic[data-i="clock"], .stat-card .ic[data-i="calendar"] { color: var(--c-sky); }
+.inv-qr { margin-top: -4px; font-size: 14px; min-height: 44px; }
+.qr-box { width: min(280px, 78vw); margin: 2px auto 6px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.qr-box .qr { display: block; width: 100%; height: auto; }
+.code-sm { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; color: var(--text); }
+/* ---------- desafio entre amigos ---------- */
+@keyframes drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.duel-card { padding: 14px 14px 8px; margin-bottom: 16px; border-radius: var(--r); background: linear-gradient(180deg, color-mix(in srgb, var(--c-orange) 11%, var(--card)), var(--card) 70%); border: 1px solid color-mix(in srgb, var(--c-orange) 38%, var(--line)); animation: fade .3s var(--ease) both; }
+.duel-ic { background: var(--c-orange); }
+.duel-rec { margin-left: auto; }
+.duel-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; }
+.duel-row + .duel-row { border-top: 1px solid var(--line); }
+.duel-row .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.duel-row .nm { font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duel-row > .btn { flex: none; pointer-events: none; }
+.duel-row.wait > .ic { color: var(--muted); flex: none; }
+.fr-duel { flex: none; color: var(--c-orange); border: 1px solid var(--line); }
+.pf-duel { margin-top: 14px; }
+.duel .onb, .onb.duel { gap: 12px; }
+.duel-dots { flex: 1; display: flex; gap: 6px; justify-content: center; }
+.duel-dots i { width: 28px; height: 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); }
+.duel-dots i.done { background: var(--c-orange); border-color: transparent; }
+.duel-dots i.on { background: color-mix(in srgb, var(--c-orange) 45%, var(--card2)); border-color: var(--c-orange); }
+.duel-pts { font-variant-numeric: tabular-nums; }
+.duel-plus { color: var(--ok); margin-left: 4px; animation: pop .35s var(--ease); }
+.duel-timer { height: 6px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-bottom: 14px; }
+.duel-timer i { display: block; height: 100%; background: linear-gradient(90deg, var(--c-orange), var(--gold)); transform-origin: left; animation: drain linear forwards; }
+.duel-ask { margin-bottom: 4px; }
+.duel-vs { display: flex; align-items: flex-start; justify-content: center; gap: 14px; width: 100%; margin: 6px 0 4px; }
+.duel-vs > div { flex: 1; max-width: 140px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 18px; border: 1.5px solid transparent; }
+.duel-vs > div.won { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.duel-vs b { font-size: 15px; }
+.duel-vs .pts { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.duel-vs > div.won .pts { color: var(--gold); font-weight: 800; }
+.duel-x { align-self: center; font-size: 22px; font-weight: 900; color: var(--muted); }
+.duel-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 420px; }
+.duel-band button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); }
+.duel-band button b { font-size: 14px; }
+.duel-band button small { font-size: 11.5px; color: var(--muted); }
+.duel-band button.on { border-color: var(--c-orange); background: color-mix(in srgb, var(--c-orange) 12%, var(--card)); }

@@ -62,5 +62,38 @@ service cloud.firestore {
       allow create, update: if validInvite();
       allow read, delete: if request.auth != null && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
     }
+    // Desafio entre amigos (duels/<de>_<para>_<hora>): quem desafia cria já com a própria pontuação;
+    // o desafiado só pode gravar a dele, uma vez. Só os dois leem e apagam.
+    match /duels/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.a == request.auth.uid
+        && request.resource.data.b is string && request.resource.data.b != request.auth.uid
+        && id.matches(request.auth.uid + '_' + request.resource.data.b + '_[a-z0-9]{1,12}')
+        && request.resource.data.keys().hasOnly(['a', 'b', 'q', 'lv', 'sa', 'ca', 'at', 'sb', 'cb', 'bt'])
+        && request.resource.data.q is string && request.resource.data.q.size() < 8000
+        && request.resource.data.lv in ['A', 'B', 'C']
+        && request.resource.data.sa is int && request.resource.data.sa >= 0 && request.resource.data.sa <= 750
+        && request.resource.data.sb == -1;
+      allow update: if request.auth != null && resource.data.b == request.auth.uid && resource.data.sb == -1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sb', 'cb', 'bt'])
+        && request.resource.data.sb is int && request.resource.data.sb >= 0 && request.resource.data.sb <= 750;
+      allow read, delete: if request.auth != null && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+    }
+    // Avisos para o celular de um amigo (alerts/<para>_<de>_<tipo>); o robô envia e apaga.
+    match /alerts/{id} {
+      allow create, update: if request.auth != null
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && request.resource.data.kind in ['friend', 'req', 'ok', 'duel', 'duelr', 'pass']
+        && id == request.resource.data.to + '_' + request.auth.uid + '_' + request.resource.data.kind
+        && request.resource.data.keys().hasOnly(['to', 'from', 'kind', 'at', 'x'])
+        && request.resource.data.x is string && request.resource.data.x.size() <= 80;
+      allow read, delete: if request.auth != null && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+    }
+    // Ligas semanais: o robô monta os grupos (league/<uid>); quem está logado vê o próprio grupo.
+    match /league/{uid} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 30;
+    }
   }
 }

@@ -10,6 +10,7 @@ import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { toast, confirmBox, modal, confetti } from '../ui/dom.js';
 import { avatar } from '../ui/panels.js';
+import { qrSvg } from '../ui/qr.js';
 import { streakNow, levelInfo } from '../core/gamify.js';
 import {
   weekId, weekXP, daysLeft, newCode, cleanCode, looksLikeCode, nameTokens, searchKey, nameMatches,
@@ -17,6 +18,8 @@ import {
 } from '../core/social.js';
 import { cloudUser, myUid, fsSet, fsCreate, fsDelete, fsGetMany, fsQuery } from '../cloud.js';
 import { go, refreshTop } from '../app.js';
+import { loadDuels, duelStats, outcome } from '../duels.js';
+import { sendAlert, clearMyAlerts } from '../alerts.js';
 
 const shareUrl = code => `${location.origin}${location.pathname}#/friends/add/${code}`;
 const inviteText = code => `Bora estudar inglês juntos no Fluente Speak? Toque no link para virarmos amigos no app (ou use o meu código ${code})`;
@@ -41,7 +44,9 @@ export async function publishProfile() {
   const d = today();
   if (thumbCache.at !== s.profile.photoAt) thumbCache = { at: s.profile.photoAt, data: await thumb(s.profile.photo) };
   const name = (s.profile.name || 'Estudante').slice(0, 30), level = levelInfo(s.xp.total).level;
-  await fsSet(`profiles/${uid}`, { name, photo: thumbCache.data, level, streak: streakNow(s.streak, d), week: weekId(d), weekXP: weekXP(s, d), updated: Date.now() });
+  const wk = weekId(d), xp = weekXP(s, d);
+  await alertPassed(uid, wk, xp);
+  await fsSet(`profiles/${uid}`, { name, photo: thumbCache.data, level, streak: streakNow(s.streak, d), week: wk, weekXP: xp, pweek: weekId(d - 7), pweekXP: weekXP(s, d - 7), lg: s.social.league ? 1 : 0, updated: Date.now() });
   try {
     if (s.social.findable !== false && s.profile.name) { await fsSet(`people/${uid}`, { name, photo: thumbCache.data, level, find: nameTokens(name), updated: Date.now() }); peopleGone = ''; }
     else if (peopleGone !== uid) { await fsDelete(`people/${uid}`); peopleGone = uid; }
@@ -49,6 +54,24 @@ export async function publishProfile() {
   return true;
 }
 let peopleGone = '';
+// Avisa o amigo que eu acabei de passar no ranking da semana (no máximo um aviso por amigo por dia).
+async function alertPassed(uid, wk, xp) {
+  const friends = liveFriends(app.s.social).slice(0, 60);
+  if (!friends.length || !xp) return;
+  let sentDay = {};
+  try { sentDay = JSON.parse(localStorage.getItem('fluente2027.passed') || '{}'); } catch { sentDay = {}; }
+  const day = today();
+  try {
+    const got = await fsGetMany([uid, ...friends].map(i => `profiles/${i}`));
+    const mine = got[`profiles/${uid}`], prev = mine && mine.week === wk ? mine.weekXP || 0 : 0;
+    for (const f of friends) {
+      const p = got[`profiles/${f}`], fx = p && p.week === wk ? p.weekXP || 0 : 0;
+      if (fx > 0 && prev <= fx && xp > fx && sentDay[f] !== day) { sentDay[f] = day; sendAlert(f, 'pass', String(xp)); }
+    }
+    for (const k of Object.keys(sentDay)) if (sentDay[k] < day - 7) delete sentDay[k];
+    localStorage.setItem('fluente2027.passed', JSON.stringify(sentDay));
+  } catch { /* o aviso é um extra */ }
+}
 let pubTimer = null, lastPub = 0;
 export function publishSoon() {
   if (!app.s || !app.s.social.on || !cloudUser()) return;
@@ -73,7 +96,7 @@ async function ensureCode() {
 // ---------- convites (o outro lado da amizade) ----------
 const sendInvite = (to, kind, code = '') => fsSet(`invites/${to}_${myUid()}`, { from: myUid(), to, kind, code, at: Date.now() });
 const dropInvite = (to, from) => fsDelete(`invites/${to}_${from}`).catch(() => {});
-let reqs = [], lastCheck = 0, checking = null;
+let reqs = [], lastCheck = 0, checking = null, duels = { toPlay: [], results: [], waiting: [] };
 const names = list => list.length === 1 ? list[0] : `${list.slice(0, -1).join(', ')} e ${list[list.length - 1]}`;
 
 // Lê os convites recebidos: adiciona quem usou o código ou aceitou o pedido, tira quem desfez a
@@ -108,7 +131,9 @@ export function checkInvites({ force = false, page = false } = {}) {
       await dropInvite(me, f);
     }
     reqs = next.sort((a, b) => b.at - a.at);
-    app.friendReqs = reqs.length;
+    try { duels = await loadDuels(); } catch { /* fica a lista anterior */ }
+    clearMyAlerts();
+    app.friendReqs = reqs.length + duels.toPlay.length + duels.results.length;
     if (changed) { save(true); achievements(); }
     refreshTop();
     if (added.length) {
@@ -178,6 +203,7 @@ export async function render(el, [sub, arg]) {
       ${s.social.on ? `<button class="icon-btn" type="button" data-prefs aria-label="Privacidade e ranking" title="Privacidade e ranking">${icon('gear')}</button>` : ''}
     </div>
     <div id="reqs"></div>
+    <div id="duels"></div>
     <div id="fr-msg"></div>
     ${s.social.on ? shell() : joinHtml()}`;
 
@@ -244,6 +270,36 @@ export async function render(el, [sub, arg]) {
       <div class="req-head"><span class="req-ic">${icon('users', 'sm')}</span><b>Pedidos de amizade</b><span class="cnt">${reqs.length}</span></div>
       ${reqs.map(r => { const p = profs[r.uid] || {}; return `<div class="req-row">${avatar(p)}<div class="grow"><b class="nm">${esc(p.name || 'Estudante')}</b><span class="tiny muted">Quer adicionar você · ${ago(r.at)}</span>
         <div class="req-acts"><button class="btn sm primary" type="button" data-acc="${esc(r.uid)}">${icon('check', 'sm')} Aceitar</button><button class="btn sm" type="button" data-dec="${esc(r.uid)}">Recusar</button></div></div></div>`; }).join('')}
+    </div>`;
+  };
+
+  // ---------- desafios (para jogar, resultados e enviados) ----------
+  const drawDuels = async () => {
+    const box = el.querySelector('#duels');
+    if (!box) return;
+    const me = myUid();
+    const items = [
+      ...duels.toPlay.map(d => ({ d, k: 'play', u: d.a })),
+      ...duels.results.map(d => ({ d, k: 'res', u: d.b })),
+      ...duels.waiting.slice(0, 3).map(d => ({ d, k: 'wait', u: d.b }))
+    ];
+    if (!items.length) { box.innerHTML = ''; return; }
+    const miss = [...new Set(items.map(x => x.u))].filter(u => !profs[u]);
+    if (miss.length) { try { const p = await fsGetMany(miss.flatMap(u => [`profiles/${u}`, `people/${u}`])); for (const u of miss) profs[u] = p[`profiles/${u}`] || p[`people/${u}`] || { name: 'Seu amigo' }; } catch { /* sem nomes */ } }
+    if (!el.isConnected) return;
+    const st = duelStats(s), played = st.w + st.l + st.d;
+    const row = ({ d, k, u }) => {
+      const p = profs[u] || {}, nm = firstName(p);
+      if (k === 'play') return `<a class="duel-row" href="#/duel/${esc(d.id)}">${avatar(p)}<span class="grow"><b class="nm">${nm} desafiou você</b><span class="tiny muted">${nf(d.sa)} pontos para bater · ${ago(d.at)}</span></span><span class="btn sm primary">Jogar</span></a>`;
+      if (k === 'res') {
+        const r = outcome(d, me);
+        return `<a class="duel-row" href="#/duel/${esc(d.id)}">${avatar(p)}<span class="grow"><b class="nm">${r === 1 ? `Você ganhou de ${nm}` : r === 2 ? `${nm} ganhou de você` : `Empate com ${nm}`}</b><span class="tiny muted">${nf(d.sa)} × ${nf(d.sb)} pontos</span></span><span class="btn sm">Ver</span></a>`;
+      }
+      return `<div class="duel-row wait">${avatar(p)}<span class="grow"><b class="nm">Esperando ${nm} jogar</b><span class="tiny muted">Você fez ${nf(d.sa)} pontos · ${ago(d.at)}</span></span>${icon('clock', 'sm')}</div>`;
+    };
+    box.innerHTML = `<div class="duel-card">
+      <div class="req-head"><span class="req-ic duel-ic">${icon('swords', 'sm')}</span><b>Desafios</b>${played ? `<span class="tiny muted duel-rec">${st.w} ${st.w === 1 ? 'vitória' : 'vitórias'} · ${st.l} ${st.l === 1 ? 'derrota' : 'derrotas'}</span>` : ''}</div>
+      ${items.map(row).join('')}
     </div>`;
   };
 
@@ -314,7 +370,7 @@ export async function render(el, [sub, arg]) {
     }
     box.innerHTML = `
       ${fr.length ? `<div class="fr-sec"><h3>Seus amigos</h3><span class="cnt">${fr.length}</span></div>
-      <div class="list">${fr.map((x, k) => `<div class="li fr-row" style="--i:${k}">${who(x.u, x.p, fsub(x.p))}<button type="button" class="btn sm fr-rm" data-rm="${esc(x.u)}" aria-label="Remover ${esc(x.p.name || 'amigo')}">Remover</button></div>`).join('')}</div>`
+      <div class="list">${fr.map((x, k) => `<div class="li fr-row" style="--i:${k}">${who(x.u, x.p, fsub(x.p))}<a class="icon-btn fr-duel" href="#/duel/new/${esc(x.u)}" aria-label="Desafiar ${esc(x.p.name || 'amigo')}" title="Desafiar">${icon('swords', 'sm')}</a><button type="button" class="btn sm fr-rm" data-rm="${esc(x.u)}" aria-label="Remover ${esc(x.p.name || 'amigo')}">Remover</button></div>`).join('')}</div>`
       : `<div class="fr-empty sm"><b>Nenhum amigo ainda</b><p class="small muted">Quando aceitarem seu pedido, a pessoa aparece aqui.</p></div>`}
       ${pend.length ? `<div class="fr-sec"><h3>Pedidos enviados</h3><span class="cnt">${pend.length}</span></div>
       <p class="tiny muted fr-note">A pessoa vê seu pedido quando abrir o app. Se aceitar, ela passa para a lista de amigos.</p>
@@ -333,6 +389,7 @@ export async function render(el, [sub, arg]) {
         <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(`${inviteText(code)}: ${shareUrl(code)}`)}" target="_blank" rel="noopener" data-wa>${icon('chat', 'sm')} WhatsApp</a>
         <button class="btn primary" type="button" data-share>${icon('share', 'sm')} Enviar link</button>
       </div>
+      <button class="btn ghost block inv-qr" type="button" data-qr>${icon('qr', 'sm')} Mostrar QR code (para adicionar pessoalmente)</button>
     </div>`;
   }
 
@@ -405,7 +462,7 @@ export async function render(el, [sub, arg]) {
     save(true); achievements(); refreshTop();
     // Avisa a outra pessoa: ela também passa a ter você como amigo, sem precisar fazer nada.
     // Se o aviso falhar (sem internet), ela recebe um pedido depois (amigo ainda não avisado = told vazio).
-    try { await sendInvite(owner.uid, 'code', c); } catch { delete s.social.told[owner.uid]; save(true); }
+    try { await sendInvite(owner.uid, 'code', c); sendAlert(owner.uid, 'friend'); } catch { delete s.social.told[owner.uid]; save(true); }
     let nm = profs[owner.uid] && profs[owner.uid].name;
     if (!nm) { try { const p = await fsGetMany([`profiles/${owner.uid}`]); nm = (p[`profiles/${owner.uid}`] || {}).name; } catch { /* sem nome */ } }
     toast(nm ? `Agora você e ${nm} são amigos! Você também aparece na lista dele(a).` : 'Amigo adicionado! Você também aparece na lista dele(a).', { kind: 'ok', emoji: '🤝', ms: 4500 });
@@ -416,7 +473,7 @@ export async function render(el, [sub, arg]) {
   async function sendReq(uid, btn) {
     if (btn) btn.disabled = true;
     s.social.sent[uid] = Math.max(Date.now(), (s.social.rm[uid] || 0) + 1); save(true);
-    try { await sendInvite(uid, 'req'); }
+    try { await sendInvite(uid, 'req'); sendAlert(uid, 'req'); }
     catch (err) {
       delete s.social.sent[uid]; save(true);
       if (btn) btn.disabled = false;
@@ -435,10 +492,10 @@ export async function render(el, [sub, arg]) {
   }
   async function accept(uid) {
     addFriendTo(s.social, uid);
-    reqs = reqs.filter(r => r.uid !== uid); app.friendReqs = reqs.length;
+    reqs = reqs.filter(r => r.uid !== uid); app.friendReqs = reqs.length + duels.toPlay.length + duels.results.length;
     save(true); achievements(); refreshTop();
     let ok = false;
-    try { await sendInvite(uid, 'ok'); ok = true; } catch { /* sem internet: ela recebe um pedido depois */ }
+    try { await sendInvite(uid, 'ok'); ok = true; sendAlert(uid, 'ok'); } catch { /* sem internet: ela recebe um pedido depois */ }
     if (ok) { s.social.told[uid] = Date.now(); save(true); await dropInvite(myUid(), uid); }
     const p = profs[uid] || {};
     toast(p.name ? `Agora você e ${p.name} são amigos!` : 'Pedido aceito. Agora vocês são amigos!', { kind: 'ok', emoji: '🤝' });
@@ -447,7 +504,7 @@ export async function render(el, [sub, arg]) {
     drawReqs(); draw();
   }
   async function decline(uid) {
-    reqs = reqs.filter(r => r.uid !== uid); app.friendReqs = reqs.length; refreshTop();
+    reqs = reqs.filter(r => r.uid !== uid); app.friendReqs = reqs.length + duels.toPlay.length + duels.results.length; refreshTop();
     drawReqs(); drawFound();
     await dropInvite(myUid(), uid);
     toast('Pedido recusado. A pessoa não é avisada.');
@@ -473,8 +530,13 @@ export async function render(el, [sub, arg]) {
         <div><b class="fire">${icon('flame', 'sm')}${p.streak || 0}</b><small>${(p.streak || 0) === 1 ? 'dia seguido' : 'dias seguidos'}</small></div>
         <div><b>${p.level || 1}</b><small>nível</small></div>
       </div>` : '<p class="small muted">Ainda não entrou no ranking. Aparece lá assim que ativar os amigos no app.</p>'}
+      ${isF ? `<a class="btn primary block pf-duel" href="#/duel/new/${esc(uid)}" data-duel>${icon('swords', 'sm')} Desafiar ${firstName(p)}</a>` : ''}
     </div>`;
-    const v = await modal({ body, actions: isF ? [{ label: 'Remover', kind: 'danger', value: 'rm' }, { label: 'Fechar', kind: 'primary', value: false }] : [{ label: 'Fechar', kind: 'primary', value: false }] });
+    const v = await modal({
+      body,
+      actions: isF ? [{ label: 'Remover', kind: 'danger', value: 'rm' }, { label: 'Fechar', value: false }] : [{ label: 'Fechar', kind: 'primary', value: false }],
+      onMount: (w, close) => { const b = w.querySelector('[data-duel]'); if (b) b.addEventListener('click', () => close(false)); }
+    });
     if (v === 'rm') removeFriend(uid);
   }
   async function prefs() {
@@ -505,7 +567,7 @@ export async function render(el, [sub, arg]) {
   };
   async function doDraw() {
     await checkInvites({ force: true, page: true });
-    drawReqs();
+    drawReqs(); drawDuels();
     if (!s.social.on || !el.querySelector('#rank')) return;
     const msg = el.querySelector('#fr-msg');
     try {
@@ -563,6 +625,16 @@ export async function render(el, [sub, arg]) {
       try { await navigator.clipboard.writeText(`${text}: ${url}`); toast('Convite copiado! Cole numa conversa com seu amigo.', { kind: 'ok' }); }
       catch { toast(`Seu código: ${code}`, { ms: 6000 }); }
       return;
+    }
+    if (t.closest('[data-qr]')) {
+      const code = s.social.code;
+      return modal({
+        title: 'Adicionar pessoalmente',
+        body: `<div class="qr-box">${qrSvg(shareUrl(code), { label: 'QR code do seu convite' })}</div>
+          <p class="small" style="text-align:center">Seu amigo abre a câmera do celular, aponta para o código e toca no link que aparecer. Pronto: vocês viram amigos.</p>
+          <p class="tiny muted" style="text-align:center">Seu código: <b class="code-sm">${esc(code)}</b></p>`,
+        actions: [{ label: 'Fechar', kind: 'primary', value: true }]
+      });
     }
     if (t.closest('[data-copy]')) {
       try { await navigator.clipboard.writeText(s.social.code); toast('Código copiado!', { kind: 'ok' }); }

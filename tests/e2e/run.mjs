@@ -823,12 +823,13 @@ async function cloudTest() {
     if (u.pathname.endsWith('documents:runQuery')) {
       const me = auth.replace('Bearer tok-', ''), q = body.structuredQuery || {}, col = q.from && q.from[0] && q.from[0].collectionId, f = (q.where && q.where.fieldFilter) || {};
       const fp = f.field && f.field.fieldPath, val = f.value && f.value.stringValue;
-      if (!auth.startsWith('Bearer tok-') || (col === 'invites' && (!['to', 'from'].includes(fp) || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || !['invites', 'people'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      const mineOnly = { invites: ['to', 'from'], duels: ['a', 'b'], alerts: ['to'] }[col];
+      if (!auth.startsWith('Bearer tok-') || (mineOnly && (!mineOnly.includes(fp) || val !== me || f.op !== 'EQUAL')) || (col === 'people' && !(q.limit <= 20)) || (col === 'league' && !(q.limit <= 30)) || !['invites', 'people', 'duels', 'alerts', 'league'].includes(col)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       const hit = Object.entries(pub).filter(([k, v]) => k.startsWith(col + '/') && (f.op === 'EQUAL' ? (v[fp] || {}).stringValue === val : (((v[fp] || {}).arrayValue || {}).values || []).some(x => x.stringValue === val))).slice(0, q.limit || 50);
-      queries.push(col === 'invites' ? `invites:${fp}` : col);
+      queries.push(mineOnly ? `${col}:${fp}` : col);
       return json(200, hit.length ? hit.map(([k, v]) => ({ document: { name: 'projects/p/databases/(default)/documents/' + k, fields: v }, readTime: '2026-12-10T10:00:00Z' })) : [{ readTime: '2026-12-10T10:00:00Z' }]);
     }
-    const pm = u.pathname.match(/documents\/((profiles|codes|people|invites)\/[\w-]+)$/);
+    const pm = u.pathname.match(/documents\/((profiles|codes|people|invites|duels|alerts|league)\/[\w-]+)$/);
     if (pm) {
       if (!auth.startsWith('Bearer tok-')) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       const k = pm[1], me = auth.slice(11), deny = () => json(403, { error: { status: 'PERMISSION_DENIED' } });
@@ -841,10 +842,23 @@ async function cloudTest() {
           if (v.from !== me || k !== `invites/${v.to}_${me}` || v.to === me || !['req', 'ok', 'rm', 'code'].includes(v.kind)) return deny();
           if (v.kind === 'code' && !((pub['codes/' + v.code] || {}).uid && pub['codes/' + v.code].uid.stringValue === v.to)) return deny();
         }
-        pub[k] = body.fields; return json(200, { fields: body.fields });
+        const S = x => x && (x.stringValue ?? x.integerValue);
+        if (k.startsWith('league/')) return deny();
+        if (k.startsWith('alerts/')) { const v = body.fields || {}; if (S(v.from) !== me || k !== `alerts/${S(v.to)}_${me}_${S(v.kind)}`) return deny(); }
+        if (k.startsWith('duels/')) {
+          const v = body.fields || {}, old = pub[k];
+          if (!old) { if (S(v.a) !== me || !k.startsWith(`duels/${me}_${S(v.b)}_`) || S(v.sb) !== '-1') return deny(); }
+          else if (S(old.b) !== me || S(old.sb) !== '-1' || u.searchParams.getAll('updateMask.fieldPaths').some(x => !['sb', 'cb', 'bt'].includes(x))) return deny();
+        }
+        // updateMask: altera só os campos citados (como o Firestore).
+        const mask = u.searchParams.getAll('updateMask.fieldPaths');
+        pub[k] = mask.length ? { ...(pub[k] || {}), ...body.fields } : body.fields;
+        for (const x of mask) if (!(body.fields || {})[x]) delete pub[k][x];
+        return json(200, { fields: pub[k] });
       }
       if (req.method() === 'DELETE') {
-        if (k.startsWith('invites/')) { const v = pub[k]; if (!v || (v.to.stringValue !== me && v.from.stringValue !== me)) return deny(); }
+        if (k.startsWith('invites/') || k.startsWith('alerts/')) { const v = pub[k]; if (!v || (v.to.stringValue !== me && v.from.stringValue !== me)) return deny(); }
+        if (k.startsWith('duels/')) { const v = pub[k]; if (!v || (v.a.stringValue !== me && v.b.stringValue !== me)) return deny(); }
         delete pub[k]; return json(200, {});
       }
       return pub[k] ? json(200, { name: k, fields: pub[k] }) : json(404, { error: { status: 'NOT_FOUND' } });
@@ -970,6 +984,11 @@ async function cloudTest() {
     const code = (await a.locator('.code-big').textContent()).trim();
     expect(/^[A-Z2-9]{6}$/.test(code) && pub['codes/' + code], 'código de amigo não criado');
     expect(await a.locator('.fr-pane[data-pane="add"]:not([hidden])').count() === 1, 'sem amigos, a tela deveria abrir em Adicionar');
+    await a.click('[data-qr]');
+    await a.waitForSelector('.modal .qr-box svg.qr path');
+    expect((await a.locator('.modal .qr-box svg.qr path').getAttribute('d')).length > 500, 'QR code vazio');
+    await a.locator('.modal-wrap button', { hasText: 'Fechar' }).click();
+    await a.waitForFunction(() => !document.querySelector('.modal-wrap'));
     const mine = pub['profiles/u1'];
     expect(mine && mine.name.stringValue === 'Ana', 'perfil público não publicado');
     pub['codes/BIA222'] = { uid: { stringValue: 'u9' } };
@@ -1122,6 +1141,55 @@ async function cloudTest() {
     await a.click('#reqs [data-dec="u5"]');
     await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
     await a.setViewportSize(vp);
+    expect(!errsA.length, errsA.join(' || '));
+  });
+  await step('conta: desafio entre amigos (desafiar, responder e ver o resultado)', async () => {
+    const S = v => ({ stringValue: v }), I = v => ({ integerValue: String(v) });
+    const answerAll = async () => {
+      for (let i = 1; i <= 5; i++) {
+        await a.waitForSelector(`.duel-dots i:nth-child(${i}).on`);
+        await a.click('.opt[data-o="0"]:not(:disabled)');
+      }
+    };
+    // 1) Ana desafia o Davi: joga primeiro e o desafio vai para o servidor com a pontuação dela.
+    await go(a, '#/friends');
+    await a.click('.fr-tabs [data-tab="list"]');
+    await a.click('#flist .fr-duel[href="#/duel/new/u6"]');
+    await a.waitForSelector('.duel-band [data-band]');
+    await a.click('[data-go]');
+    await answerAll();
+    await a.waitForSelector('text=Desafio enviado');
+    const id1 = Object.keys(pub).find(k => k.startsWith('duels/u1_u6_'));
+    expect(id1 && pub[id1].sb.integerValue === '-1' && +pub[id1].sa.integerValue >= 0 && JSON.parse(pub[id1].q.stringValue).length === 5, 'desafio não foi gravado');
+    expect(pub['alerts/u6_u1_duel'], 'Davi não recebeu o aviso do desafio');
+    const q1 = pub[id1].q;
+    // 2) Davi responde (simulado): o resultado aparece para a Ana e o desafio sai do servidor.
+    pub[id1] = { ...pub[id1], sb: I(400), cb: I(4), bt: I(Date.now()) };
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    const href1 = `#/duel/${id1.slice(6)}`;
+    await a.waitForSelector(`#duels a[href="${href1}"]`);
+    expect(/ganhou de você|Você ganhou|Empate/.test(await a.locator('#duels').textContent()), 'resultado do desafio não aparece');
+    await a.click(`#duels a[href="${href1}"]`);
+    await a.waitForSelector('.duel-vs');
+    for (let i = 0; i < 30 && pub[id1]; i++) await a.waitForTimeout(100);
+    expect(!pub[id1] && Object.keys((await state(a)).social.duels).length === 1, 'resultado visto não foi guardado/limpo');
+    // 3) Carlos desafiou a Ana: ela joga as mesmas perguntas e o resultado volta para ele.
+    const id2 = `duels/u7_u1_${Date.now().toString(36)}`, href2 = `#/duel/${id2.slice(6)}`;
+    pub[id2] = { a: S('u7'), b: S('u1'), q: q1, lv: S('A'), sa: I(320), ca: I(3), at: I(Date.now()), sb: I(-1), cb: I(-1), bt: I(0) };
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.waitForSelector('#duels >> text=desafiou você');
+    expect(await a.locator('#top .stat.friends .req-dot').count() === 1, 'sem aviso de desafio no botão Amigos');
+    await a.screenshot({ path: path.join(OUT, 'desafio-card.png') });
+    await a.click(`#duels a[href="${href2}"]`);
+    await a.waitForSelector('text=Faça mais de');
+    await a.click('[data-go]');
+    await answerAll();
+    await a.waitForFunction(() => document.querySelector('.duel-vs') && /ganhou|empate/i.test(document.querySelector('.onb h1').textContent));
+    await a.screenshot({ path: path.join(OUT, 'desafio-resultado.png') });
+    expect(+pub[id2].sb.integerValue >= 0 && pub['alerts/u7_u1_duelr'], 'resposta do desafio não foi enviada');
+    expect(Object.keys((await state(a)).social.duels).length === 2, 'resultado do desafio não foi guardado');
     expect(!errsA.length, errsA.join(' || '));
   });
   await step('conta: painel do administrador só abre para o admin', async () => {
