@@ -1192,6 +1192,37 @@ async function cloudTest() {
     expect(Object.keys((await state(a)).social.duels).length === 2, 'resultado do desafio não foi guardado');
     expect(!errsA.length, errsA.join(' || '));
   });
+  await step('conta: liga da semana (entrar, grupo, zonas de subida e descida)', async () => {
+    const S = v => ({ stringValue: v }), I = v => ({ integerValue: String(v) });
+    await go(a, '#/friends');
+    await a.click('.fr-tabs [data-tab="rank"]');
+    await a.click('.rk-switch [data-mode="league"]');
+    await a.waitForSelector('[data-lgjoin]');
+    await a.click('[data-lgjoin]');
+    for (let i = 0; i < 40 && !(pub['profiles/u1'].lg && pub['profiles/u1'].lg.integerValue === '1'); i++) await a.waitForTimeout(100);
+    expect(pub['profiles/u1'].lg && pub['profiles/u1'].lg.integerValue === '1', 'entrar na liga não foi publicado');
+    await a.waitForSelector('.lg-wait');
+    const cur = pub['profiles/u1'].week.stringValue, prev = 'w' + (+cur.slice(1) - 7), G = cur + '-1-0';
+    expect(pub['profiles/u1'].pweek && pub['profiles/u1'].pweek.stringValue === prev, 'perfil sem o XP da semana anterior');
+    pub['league/u1'] = { tier: I(1), grp: S(G), week: S(cur), lastWeek: S(prev), lastPos: I(2), lastN: I(12), lastMove: S('up'), lastTier: I(0) };
+    for (let i = 0; i < 6; i++) {
+      pub[`league/L${i}`] = { tier: I(1), grp: S(G), week: S(cur) };
+      pub[`profiles/L${i}`] = { name: S('Pessoa ' + (i + 1)), photo: S(''), level: I(3), streak: I(1), week: S(cur), weekXP: I(900 - i * 150), lg: I(1) };
+    }
+    const vp = a.viewportSize();
+    await a.setViewportSize({ width: 390, height: 844 });
+    await go(a, '#/home');
+    await go(a, '#/friends');
+    await a.waitForFunction(() => document.querySelectorAll('.lg-rank .li').length === 7);
+    expect(await a.locator('.lg-cut.up').count() === 1 && await a.locator('.lg-cut.down').count() === 1, 'zonas da liga não aparecem');
+    expect(/subiu para a Liga Prata/.test(await a.locator('#league').textContent()), 'resultado da semana passada não aparece');
+    expect(queries.includes('league'), 'não consultou o grupo da liga');
+    await a.waitForTimeout(700);
+    await a.screenshot({ path: path.join(OUT, 'liga.png'), fullPage: true });
+    await a.click('.rk-switch [data-mode="friends"]');
+    await a.setViewportSize(vp);
+    expect(!errsA.length, errsA.join(' || '));
+  });
   await step('conta: painel do administrador só abre para o admin', async () => {
     await go(a, '#/admin');
     await a.waitForSelector('text=Acesso restrito');

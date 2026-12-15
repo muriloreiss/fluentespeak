@@ -40,8 +40,9 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title || 'Fluente Speak', {
       body: d.body || 'Hora de estudar inglês! A sessão do dia leva só alguns minutos.',
-      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lembrete', data: { url: d.url || './' }
+      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'lembrete', data: { url: d.url || './' }
     });
+    if (d.tag && d.tag !== 'lembrete') return; // aviso de amigo: não conta como lembrete do dia
     try {
       const c = await caches.open('fluente-meta'), r = await c.match('meta');
       if (r) { const m = await r.json(); m.notified = dayNum(); await c.put('meta', new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } })); }
@@ -50,7 +51,14 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => (ws[0] ? ws[0].focus() : self.clients.openWindow('./'))));
+  // Abre o app na tela do aviso (ex.: Amigos); se já estiver aberto, leva a janela até lá.
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    const w = ws[0];
+    if (!w) return self.clients.openWindow(url);
+    const hash = url.includes('#') ? url.slice(url.indexOf('#')) : '';
+    return w.focus().then(f => (hash && f && 'navigate' in f ? f.navigate(f.url.split('#')[0] + hash).catch(() => f) : f));
+  }));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;

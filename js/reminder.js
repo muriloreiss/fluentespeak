@@ -74,6 +74,18 @@ export async function enableNotify() {
     return { ok: true, shown, push };
   } catch { return { ok: false, why: 'error' }; }
 }
+// Avisos de amigos (pedido, desafio, ranking): pede a permissão se precisar e inscreve o aparelho.
+export async function enableFriendAlerts() {
+  const sup = notifySupport();
+  if (sup !== 'ok') return { ok: false, why: sup };
+  try {
+    const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (p !== 'granted') return { ok: false, why: p === 'denied' ? 'denied' : 'dismissed' };
+    app.s.social.alerts = true;
+    const push = await pushSubscribe();
+    return { ok: push === 'ok', why: push === 'ok' ? '' : 'error' };
+  } catch { return { ok: false, why: 'error' }; }
+}
 export const NOTIFY_HELP = {
   'ios-install': 'No iPhone, os avisos só funcionam com o app instalado: no Safari toque em Compartilhar > Adicionar à Tela de Início, abra pelo ícone e ligue de novo aqui.',
   unsupported: 'Este navegador não permite avisos de apps. Use o lembrete pelo calendário, logo acima.',
@@ -115,13 +127,15 @@ export async function syncPush(sub, force = false) {
   try {
     const uid = myUid(), s = app.s;
     if (!uid || !s) return;
-    const on = !!s.settings.notify && typeof Notification !== 'undefined' && Notification.permission === 'granted';
+    // A mesma inscrição serve para o lembrete diário (rem) e para os avisos de amigos (fr).
+    const rem = !!s.settings.notify, fr = !!s.social.on && s.social.alerts !== false;
+    const on = (rem || fr) && typeof Notification !== 'undefined' && Notification.permission === 'granted';
     // Quem ligou os avisos antes desta versão é inscrito sozinho na próxima vez que abrir o app.
     sub = sub || await currentSub(null, on);
     if (!sub) return;
     const j = sub.toJSON(), key = 's_' + FNV(j.endpoint);
     const [h, m] = s.settings.remind.split(':').map(Number);
-    const data = { h, m, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo', lastDay: s.streak.lastDay || 0, streak: streakNow(s.streak, dayNum()) };
+    const data = { h, m, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo', lastDay: s.streak.lastDay || 0, streak: streakNow(s.streak, dayNum()), rem, fr };
     if (on) data[key] = JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
     const sig = JSON.stringify([uid, data, on]);
     if (!force && sig === lastSync) return;

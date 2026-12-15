@@ -17,6 +17,8 @@ import {
   liveFriends, addFriendTo, dropFriendFrom, isPending, pendingSent, cancelSent, keepInvite, readInvite, dropInviteCode
 } from '../core/social.js';
 import { cloudUser, myUid, fsSet, fsCreate, fsDelete, fsGetMany, fsQuery } from '../cloud.js';
+import { TIERS, zones, xpIn, tierName } from '../core/league.js';
+import { enableFriendAlerts, syncPush, NOTIFY_HELP } from '../reminder.js';
 import { go, refreshTop } from '../app.js';
 import { loadDuels, duelStats, outcome } from '../duels.js';
 import { sendAlert, clearMyAlerts } from '../alerts.js';
@@ -184,6 +186,7 @@ const firstName = p => esc(String((p && p.name) || 'Estudante').trim().split(/\s
 const skel = n => `<div class="fr-skel" aria-hidden="true">${'<div class="sk"><i></i><span><b></b><em></em></span></div>'.repeat(n)}</div>`;
 
 let tab = '';      // aba aberta (lembrada enquanto o app está aberto)
+let rkMode = 'friends'; // ranking entre amigos ou liga da semana
 let found = null;  // resultado da última busca
 
 export async function render(el, [sub, arg]) {
@@ -230,7 +233,9 @@ export async function render(el, [sub, arg]) {
       <button type="button" role="tab" data-tab="list" aria-controls="pane-list">${icon('users', 'sm')}<span>Amigos</span><i class="cnt" id="fr-n"></i></button>
       <button type="button" role="tab" data-tab="add" aria-controls="pane-add">${icon('plus', 'sm')}<span>Adicionar</span></button>
     </div>
-    <section class="fr-pane" id="pane-rank" data-pane="rank" role="tabpanel" hidden><div id="rank">${skel(3)}</div></section>
+    <section class="fr-pane" id="pane-rank" data-pane="rank" role="tabpanel" hidden>
+      <div class="rk-switch" role="group" aria-label="Tipo de ranking"><button type="button" data-mode="friends">${icon('users', 'sm')} Entre amigos</button><button type="button" data-mode="league">${icon('shield', 'sm')} Liga da semana</button></div>
+      <div id="rank">${skel(3)}</div><div id="league" hidden></div></section>
     <section class="fr-pane" id="pane-list" data-pane="list" role="tabpanel" hidden><div id="flist">${skel(3)}</div></section>
     <section class="fr-pane" id="pane-add" data-pane="add" role="tabpanel" hidden>
       <div id="invite">${skel(1)}</div>
@@ -352,6 +357,73 @@ export async function render(el, [sub, arg]) {
       ${waiting ? `<p class="fr-hint">${icon('info', 'sm')}<span>${waiting === 1 ? '1 amigo ainda não entrou' : `${waiting} amigos ainda não entraram`} no ranking. ${waiting === 1 ? 'Ele aparece' : 'Eles aparecem'} aqui assim que ${waiting === 1 ? 'ativar' : 'ativarem'} os amigos no app.</span></p>` : ''}
       ${rows.length > 1 ? '<p class="tiny muted fr-foot">Toque em um amigo para ver o perfil. O ranking recomeça toda segunda-feira.</p>' : ''}`;
     if (fresh) { const f = box.querySelector('.fresh'); if (f) setTimeout(() => { try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch { /* ok */ } }, 120); fresh = ''; }
+  }
+
+  // ---------- liga da semana ----------
+  const setMode = m => {
+    rkMode = m;
+    for (const b of el.querySelectorAll('.rk-switch [data-mode]')) { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    const r = el.querySelector('#rank'), l = el.querySelector('#league');
+    if (r) r.hidden = m !== 'friends';
+    if (l) { l.hidden = m !== 'league'; if (m === 'league') drawLeague(); }
+  };
+  let leagueBusy = false;
+  async function drawLeague() {
+    const box = el.querySelector('#league');
+    if (!box || leagueBusy) return;
+    if (!s.social.league) {
+      box.innerHTML = `<div class="lg-join">
+        <div class="lg-badges" aria-hidden="true">${TIERS.map((_, i) => `<span class="lg-badge lt${i}">${icon('shield')}</span>`).join('')}</div>
+        <h3>Ligas da semana</h3>
+        <p class="small muted">Dispute com até 20 pessoas do app, não só seus amigos. Quem fica entre os primeiros da semana sobe de liga (Bronze, Prata, Ouro, Platina e Diamante) e os últimos descem.</p>
+        <p class="pf-note">${icon('shield', 'sm')}<span>No grupo, as pessoas veem só seu nome, foto, nível e XP da semana. Dá para sair quando quiser.</span></p>
+        <button class="btn primary block" type="button" data-lgjoin>Entrar na liga</button></div>`;
+      return;
+    }
+    leagueBusy = true;
+    if (!box.querySelector('.lg-head')) box.innerHTML = skel(4);
+    try {
+      const me = myUid(), cur = weekId(d), L = (await fsGetMany([`league/${me}`]))[`league/${me}`] || null, tier = L ? L.tier || 0 : 0;
+      const left = daysLeft(d), ends = left <= 1 ? 'Último dia!' : `Faltam ${left} dias`;
+      let last = '';
+      if (L && L.lastWeek === weekId(d - 7) && L.lastN) {
+        const pos = `${L.lastPos}º de ${L.lastN}`;
+        last = L.lastMove === 'up' ? `Você subiu para a Liga ${tierName(tier)}! Ficou em ${pos} na semana passada.`
+          : L.lastMove === 'down' ? `Você desceu para a Liga ${tierName(tier)} (ficou em ${pos}). Dá para voltar já nesta semana.`
+            : `Na semana passada você ficou em ${pos} e continua na Liga ${tierName(tier)}.`;
+      }
+      const head = `<div class="lg-head lt${tier}"><span class="lg-badge lt${tier}">${icon('shield')}</span><div class="grow"><small>Sua liga</small><b>Liga ${tierName(tier)}</b></div><span class="lg-end">${icon('clock', 'sm')} ${ends}</span></div>
+        ${last ? `<p class="fr-hint lg-last">${icon(L.lastMove === 'up' ? 'up' : L.lastMove === 'down' ? 'down' : 'info', 'sm')}<span>${last}</span></p>` : ''}`;
+      if (!L || !L.grp || L.week !== cur) {
+        const xp = weekXP(s, d);
+        box.innerHTML = head + `<div class="fr-empty sm lg-wait"><b>${xp > 0 ? 'Montando seu grupo da semana' : 'Ganhe XP para entrar num grupo'}</b><p class="small muted">${xp > 0 ? 'Leva até 15 minutos depois da sua primeira lição da semana. Volte daqui a pouco.' : `Faça uma lição nesta semana e você entra num grupo de até 20 pessoas da Liga ${tierName(tier)}.`}</p></div>`;
+        return;
+      }
+      const ids = (await fsQuery('league', 'grp', 'EQUAL', L.grp, 30)).map(x => x.id);
+      if (!ids.includes(me)) ids.push(me);
+      const got = await fsGetMany(ids.map(i => `profiles/${i}`));
+      const mineP = { ...(got[`profiles/${me}`] || {}), name: s.profile.name || 'Estudante', level: levelInfo(s.xp.total).level, streak: streakNow(s.streak, d) };
+      if (thumbCache.data) mineP.photo = thumbCache.data;
+      const lr = ids.map(id => id === me ? { id, p: mineP, xp: weekXP(s, d) } : { id, p: got[`profiles/${id}`] || { name: 'Estudante' }, xp: xpIn(got[`profiles/${id}`], cur) })
+        .sort((a, b) => b.xp - a.xp || String(a.p.name || '').localeCompare(String(b.p.name || ''), 'pt'));
+      const { up, down } = zones(lr.length), canUp = tier < TIERS.length - 1, canDown = tier > 0;
+      const friends = liveFriends(s.social), top = lr[0] ? lr[0].xp : 0;
+      let html = '';
+      lr.forEach((r, k) => {
+        if (canDown && down && k === lr.length - down) html += `<div class="lg-cut down">${icon('down', 'sm')} ${down === 1 ? 'O último desce' : `Os ${down} últimos descem`} para a Liga ${tierName(tier - 1)}</div>`;
+        const isMe = r.id === me, zone = canUp && k < up ? ' zu' : canDown && k >= lr.length - down ? ' zd' : '';
+        html += `<div class="li rk-row${isMe ? ' mine' : ''}${zone}" style="--i:${k}"><span class="rk">${k + 1}</span>${avatar({ name: r.p.name, photo: r.p.photo })}
+          <span class="grow rk-mid"><span class="rk-nm">${esc(r.p.name || 'Estudante')}${isMe ? ' <em>você</em>' : friends.includes(r.id) ? ' <em class="fr">amigo</em>' : ''}</span>
+          <span class="rk-bar"><i style="width:${top ? Math.max(4, Math.round(r.xp / top * 100)) : 0}%"></i></span></span>
+          <span class="rk-xp"><b>${nf(r.xp)}</b><small>XP</small></span></div>`;
+        if (canUp && up && k === up - 1 && lr.length > up) html += `<div class="lg-cut up">${icon('up', 'sm')} ${up === 1 ? 'O primeiro sobe' : `Os ${up} primeiros sobem`} para a Liga ${tierName(tier + 1)}</div>`;
+      });
+      if (!el.isConnected) return;
+      box.innerHTML = head + `<div class="list lg-rank">${html}</div>
+        <p class="tiny muted fr-foot">O grupo fecha no domingo à noite. Na segunda começa um grupo novo, com quem estudar na semana.</p>`;
+    } catch (e) {
+      box.innerHTML = `<div class="notice">${icon('alert', 'sm')}<div>${e && e.offline ? 'Sem internet agora. A liga aparece quando a conexão voltar.' : 'Não foi possível carregar a liga agora. Tente de novo em instantes.'}</div></div>`;
+    } finally { leagueBusy = false; }
   }
 
   // ---------- lista de amigos e pedidos enviados ----------
@@ -541,14 +613,34 @@ export async function render(el, [sub, arg]) {
   }
   async function prefs() {
     const v = await modal({
-      title: 'Privacidade e ranking',
-      body: `<label class="switch-row"><span class="grow"><b>Aparecer na busca por nome</b><span class="tiny muted">Outras pessoas podem achar você pelo nome e pedir amizade.</span></span><span class="switch"><input type="checkbox" data-findable${s.social.findable !== false ? ' checked' : ''}><span></span></span></label>
-        <p class="pf-note">${icon('shield', 'sm')}<span>Seus amigos veem só seu nome, foto, nível, sequência e XP da semana. Suas lições e respostas não aparecem para ninguém.</span></p>`,
+      title: 'Privacidade e avisos',
+      body: `<label class="switch-row"><span class="grow"><b>Avisos no celular</b><span class="tiny muted">Quando alguém pedir amizade, desafiar você ou passar você no ranking.</span></span><span class="switch"><input type="checkbox" data-alerts${s.social.alerts !== false && typeof Notification !== 'undefined' && Notification.permission === 'granted' ? ' checked' : ''}><span></span></span></label>
+        <p class="tiny muted" id="al-help" hidden></p>
+        <label class="switch-row"><span class="grow"><b>Participar das ligas</b><span class="tiny muted">Grupos semanais de até 20 pessoas do app.</span></span><span class="switch"><input type="checkbox" data-lgtoggle${s.social.league ? ' checked' : ''}><span></span></span></label>
+        <label class="switch-row"><span class="grow"><b>Aparecer na busca por nome</b><span class="tiny muted">Outras pessoas podem achar você pelo nome e pedir amizade.</span></span><span class="switch"><input type="checkbox" data-findable${s.social.findable !== false ? ' checked' : ''}><span></span></span></label>
+        <p class="pf-note">${icon('shield', 'sm')}<span>Seus amigos (e o seu grupo da liga) veem só seu nome, foto, nível, sequência e XP da semana. Suas lições e respostas não aparecem para ninguém.</span></p>`,
       actions: [{ label: 'Sair do ranking', kind: 'danger', value: 'leave' }, { label: 'Pronto', kind: 'primary', value: false }],
       onMount: w => w.addEventListener('change', async e => {
+        const on = e.target.checked;
+        if (e.target.matches('[data-alerts]')) {
+          const help = w.querySelector('#al-help');
+          if (!on) { s.social.alerts = false; save(true); syncPush(); toast('Avisos de amigos desligados.'); return; }
+          const r = await enableFriendAlerts();
+          save(true);
+          if (r.ok) { if (help) help.hidden = true; toast('Pronto! Você vai receber os avisos dos seus amigos.', { kind: 'ok' }); }
+          else { e.target.checked = false; s.social.alerts = false; save(true); if (help) { help.hidden = false; help.textContent = NOTIFY_HELP[r.why] || NOTIFY_HELP.error; } }
+          return;
+        }
+        if (e.target.matches('[data-lgtoggle]')) {
+          s.social.league = on; save(true);
+          try { await publishProfile(); } catch { /* publica de novo no próximo salvamento */ }
+          toast(on ? 'Você entrou nas ligas.' : 'Você saiu das ligas. Seu grupo some em alguns minutos.', { kind: 'ok' });
+          if (rkMode === 'league') drawLeague();
+          return;
+        }
         if (!e.target.matches('[data-findable]')) return;
-        s.social.findable = e.target.checked; save(true);
-        try { await publishProfile(); toast(e.target.checked ? 'Agora as pessoas podem encontrar você pelo nome.' : 'Você não aparece mais na busca por nome.', { kind: 'ok' }); } catch { /* volta a tentar no próximo salvamento */ }
+        s.social.findable = on; save(true);
+        try { await publishProfile(); toast(on ? 'Agora as pessoas podem encontrar você pelo nome.' : 'Você não aparece mais na busca por nome.', { kind: 'ok' }); } catch { /* volta a tentar no próximo salvamento */ }
       })
     });
     if (v !== 'leave') return;
@@ -598,6 +690,7 @@ export async function render(el, [sub, arg]) {
       if (!tab) tab = friends.length || pend.length ? 'rank' : 'add';
       setTab(tab);
       drawRank(friends);
+      setMode(rkMode);
       drawList();
       drawFound();
     } catch (e) {
@@ -617,6 +710,14 @@ export async function render(el, [sub, arg]) {
     if (t.closest('[data-join]')) { s.social.on = true; save(true); return go('#/friends'); }
     if (t.closest('[data-retry]')) { const m = el.querySelector('#fr-msg'); if (m) m.innerHTML = ''; return draw(); }
     if (t.closest('[data-prefs]')) return prefs();
+    const md = t.closest('[data-mode]');
+    if (md) return setMode(md.dataset.mode);
+    if (t.closest('[data-lgjoin]')) {
+      s.social.league = true; save(true);
+      try { await publishProfile(); } catch { /* publica de novo no próximo salvamento */ }
+      toast('Pronto! Você entra num grupo da liga assim que ganhar XP nesta semana.', { kind: 'ok', ms: 4500 });
+      return drawLeague();
+    }
     const tb = t.closest('[data-tab]');
     if (tb) { setTab(tb.dataset.tab); if (!tb.closest('.fr-tabs')) { try { el.querySelector('.fr-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* ok */ } } return; }
     if (t.closest('[data-share]')) {

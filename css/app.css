@@ -897,3 +897,34 @@ a.li { text-decoration: none; color: inherit; }
 .duel-band button b { font-size: 14px; }
 .duel-band button small { font-size: 11.5px; color: var(--muted); }
 .duel-band button.on { border-color: var(--c-orange); background: color-mix(in srgb, var(--c-orange) 12%, var(--card)); }
+/* ---------- liga da semana ---------- */
+.rk-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+.rk-switch button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 12px; font-size: 13.5px; font-weight: 750; color: var(--text2); background: var(--card); border: 1px solid var(--line); }
+.rk-switch button .ic { width: 16px; height: 16px; }
+.rk-switch button.on { color: var(--text); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); background: color-mix(in srgb, var(--brand) 10%, var(--card)); }
+.rk-switch button.on .ic { color: var(--brand); }
+#league[hidden], #rank[hidden] { display: none; }
+.lg-badge { --lc: #C27A44; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--lc) 75%, #fff), var(--lc)); box-shadow: 0 3px 0 color-mix(in srgb, var(--lc) 60%, #000); flex: none; }
+.lg-badge .ic { width: 24px; height: 24px; }
+.lt0 { --lc: #C27A44; } .lt1 { --lc: #8C99AA; } .lt2 { --lc: #E0A000; } .lt3 { --lc: #2BA7A0; } .lt4 { --lc: #6C63FF; }
+.lg-join { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 22px 18px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
+.lg-join h3 { margin: 0; font-size: 19px; }
+.lg-join .pf-note { text-align: left; }
+.lg-badges { display: flex; gap: 6px; margin-bottom: 4px; }
+.lg-badges .lg-badge { width: 38px; height: 38px; border-radius: 12px; }
+.lg-badges .lg-badge:nth-child(odd) { transform: translateY(4px); }
+.lg-head { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--lc) 22%, var(--card)), var(--card)); border: 1px solid color-mix(in srgb, var(--lc) 45%, var(--line)); }
+.lg-head small { display: block; font-size: 11.5px; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.lg-head b { font-size: 19px; }
+.lg-head .lg-end { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 750; background: var(--card2); color: var(--text2); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lg-head .lg-end .ic { width: 14px; height: 14px; }
+.lg-last { margin: 10px 2px 2px; }
+.lg-rank { margin-top: 12px; }
+.lg-rank .rk-row.zu .rk { background: var(--okbg); color: var(--ok); }
+.lg-rank .rk-row.zd .rk { background: var(--badbg); color: var(--bad); }
+.rk-nm em.fr { background: var(--card2); color: var(--text2); }
+.lg-cut { display: flex; align-items: center; gap: 6px; margin: 2px 4px; padding: 4px 0; font-size: 12px; font-weight: 750; border-top: 1.5px dashed; }
+.lg-cut .ic { width: 14px; height: 14px; }
+.lg-cut.up { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.lg-cut.down { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, transparent); }
+.lg-wait { margin-top: 12px; }

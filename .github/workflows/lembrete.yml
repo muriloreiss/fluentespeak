@@ -1,3 +1,4 @@
+# Robô do app: lembrete diário, avisos de amigos e ligas semanais (tools/push/send.mjs).
 name: Lembrete diário
 on:
   schedule:
