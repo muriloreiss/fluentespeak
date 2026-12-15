@@ -9,6 +9,7 @@ import { aiPossible } from '../media/ai.js';
 import { cloudAIPossible } from '../media/cloudai.js';
 import { extra } from '../content.js';
 import { suggestPack } from './themes.js';
+import { allStars, maxStars } from '../games/list.js';
 
 // Cada treino: [destino ou act:ação, ícone, nome, descrição]
 export function areas() {
@@ -55,6 +56,26 @@ const row = ([to, ic, t, d], badge = '') => {
   return `<${act ? `button type="button" data-act="${to.slice(4)}"` : `a href="${to}"`} class="li click fn"><span class="fn-ic">${icon(ic, 'sm')}</span><div class="grow"><b>${esc(t)}${badge ? ` <span class="tile-badge">${badge}</span>` : ''}</b><div class="sub">${esc(d)}</div></div>${icon('right', 'sm')}</${act ? 'button' : 'a'}>`;
 };
 
+// Barrinha de progresso em cada treino que tem uma lista para completar ("8/66").
+const PROG = { '#/read': ['readings', 'reads'], '#/listen': ['listening', 'listens'], '#/talk': ['dialogs', 'talks'], '#/write': ['writing', 'writes'], '#/pron': ['pron', 'pron'] };
+function showProgress(el, s) {
+  const put = (a, done, total) => {
+    const g = a.querySelector('.grow');
+    if (!g || !total || g.querySelector('.fn-prog')) return;
+    g.insertAdjacentHTML('beforeend', `<span class="fn-prog" title="${done} de ${total}"><span class="fn-bar"><i style="width:${Math.round((done / total) * 100)}%"></i></span><small>${done}/${total}</small></span>`);
+  };
+  for (const a of el.querySelectorAll('.area-list a[href]')) {
+    const href = a.getAttribute('href');
+    if (href === '#/games') { put(a, allStars(s), maxStars()); continue; }
+    const p = PROG[href];
+    if (!p) continue;
+    extra(p[0]).then(list => {
+      const ids = new Set(list.map(x => x.id)), done = Object.keys(s.done[p[1]] || {}).filter(k => ids.has(k)).length;
+      if (a.isConnected) put(a, done, list.length);
+    }).catch(() => {});
+  }
+}
+
 export function render(el, [id] = []) {
   const s = app.s, due = dueList(s.cards, today()).length;
   const all = areas(), area = all.find(a => a.id === id);
@@ -70,6 +91,7 @@ export function render(el, [id] = []) {
     <div id="foryou"></div>`;
   const cur = el.querySelector('.area-tabs .on');
   if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  showProgress(el, s);
   if (area.id === 'vocabulario' && s.profile.interests.length && Object.keys(s.cards).length >= 8) {
     extra('packs').then(packs => {
       const p = suggestPack(s, packs), box = el.querySelector('#foryou');

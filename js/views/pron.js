@@ -6,6 +6,7 @@ import { LEVELS } from '../core/stats.js';
 import { esc, shuffle, sample, pick, uid, fmtDay, seedOf } from '../core/util.js';
 import { words } from '../core/text.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
+import { areaList } from '../ui/progress.js';
 import { toast, confirmBox, bar } from '../ui/dom.js';
 import { sent, sayBtn, mountSpeak } from '../ui/widgets.js';
 import { say, stopSpeech, audioFile, fetchAudioBlob } from '../media/tts.js';
@@ -25,10 +26,14 @@ export async function render(el, [mode, id]) {
 
 async function hub(el) {
   const units = await extra('pron'), s = app.s;
-  el.innerHTML = `${backTo('pronuncia')}
-    <div class="page-head"><h1>Sons difíceis</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>
-    <div class="sec-title"><h2>Escolha um som</h2><span class="small muted">${Object.keys(s.done.pron).length}/${units.length} concluídos</span></div>
-    <div class="list">${units.map(u => `<a class="li click" href="#/pron/u/${u.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(u.icon, 'wave')}</span><div class="grow"><b>${esc(u.title)}</b><div class="sub">${esc(u.desc)}</div></div>${s.done.pron[u.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`;
+  el.innerHTML = '';
+  // Estrelas pela nota média de pronúncia da unidade (sem nota, quando feita sem microfone = 2).
+  const st = d => (!d ? 0 : d.score == null ? 2 : d.score >= 85 ? 3 : d.score >= 65 ? 2 : 1);
+  areaList(el, {
+    head: `${backTo('pronuncia')}<div class="page-head"><h1>Sons difíceis</h1><p>Sotaque não é problema: o objetivo é falar claro. Aqui estão os sons que mais confundem brasileiros.</p></div>`,
+    cur: 'A1', flat: true, noun: ['som', 'sons'],
+    items: units.map(u => ({ id: u.id, title: u.title, href: `#/pron/u/${u.id}`, ic: glyph(u.icon, 'wave'), sub: esc(u.desc), stars: st(s.done.pron[u.id]) }))
+  });
 }
 
 async function unit(el, id) {

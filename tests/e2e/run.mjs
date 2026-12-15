@@ -343,6 +343,19 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.click('[data-add]');
     await page.fill('[data-txt]', '').catch(() => {});
   });
+  await step(`${label}: progresso das áreas (níveis e próximo recomendado)`, async () => {
+    for (const r of ['read', 'listen', 'talk', 'write']) {
+      await go(page, '#/' + r);
+      await page.waitForSelector('.ap .ap-bar');
+      const tabs = await page.locator('.ap-tab').count();
+      expect(tabs === 6, `${r}: deveria ter 6 níveis, tem ${tabs}`);
+      expect(await page.locator('.ap-list .li').count() >= 8, `${r}: poucos itens no nível`);
+      await page.locator('.ap-tab').nth(4).click();
+      expect(/C1/.test(await page.locator('.ap-tab.on').innerText()), `${r}: a aba de nível não troca`);
+      expect(await page.locator('a.ap-next').count() === 1, `${r}: sem próximo recomendado`);
+    }
+    await noOverflow(page, 'progresso');
+  });
   await step(`${label}: leitura com tradução ao toque`, async () => {
     await go(page, '#/read/r-a1-01');
     await page.waitForSelector('.reader');

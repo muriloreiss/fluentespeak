@@ -31,25 +31,25 @@ B: You're welcome. | De nada.
 ? What time is it? | Que horas são? | *Ten past eight | Eight o'clock | Ten to eight
 ? How often does the bus come? | De quanto em quanto tempo o ônibus passa? | *Every ten minutes | Every hour | Every five minutes
 
-@listen l-a1-24 | A1 | Minha família | Uma menina mostra uma foto.
-A: Who is this in the photo? | Quem é este na foto?
-B: This is my brother, Tiago. He's fifteen. | Este é o meu irmão, o Tiago. Ele tem quinze anos.
-A: And who is the woman? | E quem é a mulher?
-B: That's my mother. She's a teacher. | Essa é a minha mãe. Ela é professora.
-A: Do you have a sister? | Você tem irmã?
-B: No, I don't. Only one brother. | Não, não tenho. Só um irmão.
-? How old is Tiago? | Quantos anos o Tiago tem? | *Fifteen | Fifty | Five
-? What is the mother's job? | Qual é a profissão da mãe? | *Teacher | Doctor | Nurse
+@listen l-a1-24 | A1 | O aniversário | Dois amigos falam de uma data especial.
+A: When is your birthday? | Quando é o seu aniversário?
+B: It's on March tenth. | É no dia dez de março.
+A: That's next week! How old are you going to be? | É semana que vem! Quantos anos você vai fazer?
+B: Twenty-five. | Vinte e cinco.
+A: Are you having a party? | Você vai fazer festa?
+B: Yes, a small party at my house on Saturday. | Vou, uma festa pequena na minha casa no sábado.
+? When is the birthday? | Quando é o aniversário? | *March tenth | May tenth | March second
+? Where is the party? | Onde é a festa? | *At his house | At a restaurant | At the park
 
-@listen l-a1-25 | A1 | No restaurante | Um homem pede o almoço.
-A: Hello. Are you ready to order? | Olá. Já pode pedir?
-B: Yes. I'd like the fish with salad, please. | Sim. Eu queria o peixe com salada, por favor.
-A: And to drink? | E para beber?
-B: A glass of water, please. | Um copo de água, por favor.
-A: Sparkling or still? | Com gás ou sem gás?
-B: Still, please. | Sem gás, por favor.
-? What does the man order? | O que o homem pede? | *Fish with salad | Chicken with rice | Pasta
-? What does he drink? | O que ele bebe? | *Still water | Sparkling water | Juice
+@listen l-a1-25 | A1 | Na biblioteca | Uma estudante pega um livro emprestado.
+A: Hi. Can I borrow this book, please? | Oi. Posso pegar este livro emprestado, por favor?
+B: Sure. Do you have a library card? | Claro. Você tem carteirinha da biblioteca?
+A: Yes, here it is. | Tenho, aqui está.
+B: Thank you. You can keep the book for two weeks. | Obrigado. Você pode ficar com o livro por duas semanas.
+A: Great. Is the library open on Sunday? | Ótimo. A biblioteca abre no domingo?
+B: No, it's closed on Sunday. | Não, fecha no domingo.
+? How long can she keep the book? | Por quanto tempo ela pode ficar com o livro? | *Two weeks | Two days | One month
+? When is the library closed? | Quando a biblioteca fecha? | *On Sunday | On Saturday | On Monday
 
 @listen l-a1-26 | A1 | O fim de semana | Dois colegas conversam na segunda-feira.
 A: How was your weekend? | Como foi o seu fim de semana?

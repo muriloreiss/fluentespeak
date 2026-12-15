@@ -1,17 +1,17 @@
 # Leituras novas — C1 e C2
 
-@reading r-c1-21 | C1 | O paradoxo da escolha | comportamento
-We tend to assume that the more options we have, the happier we'll be. | A gente costuma achar que, quanto mais opções tivermos, mais felizes seremos.
-Psychologists, however, have found that too much choice can be paralyzing. | Os psicólogos, porém, descobriram que escolha demais pode paralisar.
-Faced with dozens of streaming shows, many people end up watching nothing at all. | Diante de dezenas de séries no streaming, muita gente acaba não assistindo a nada.
+@reading r-c1-21 | C1 | A cidade de 15 minutos | cidade
+Imagine being able to reach your job, school, doctor and favorite café within a fifteen-minute walk. | Imagine conseguir chegar ao trabalho, à escola, ao médico e ao seu café favorito com quinze minutos de caminhada.
+This is the idea behind the fifteen-minute city, a concept that has gained traction among urban planners. | Essa é a ideia por trás da cidade de quinze minutos, um conceito que ganhou força entre os urbanistas.
+Rather than building ever more roads, it proposes bringing services closer to where people live. | Em vez de construir cada vez mais avenidas, ele propõe aproximar os serviços de onde as pessoas moram.
 
-Even when we do decide, we're often left wondering whether another option would have been better. | Mesmo quando decidimos, muitas vezes ficamos pensando se outra opção teria sido melhor.
-This constant comparison undermines our satisfaction with whatever we chose. | Essa comparação constante mina a nossa satisfação com o que quer que tenhamos escolhido.
-One strategy is to set clear criteria in advance and stop searching once they are met. | Uma estratégia é definir critérios claros com antecedência e parar de procurar assim que forem atendidos.
-In other words, aiming for good enough rather than perfect can make us far more content. | Em outras palavras, buscar o bom o suficiente em vez do perfeito pode nos deixar bem mais satisfeitos.
-? What can too much choice cause? | O que o excesso de escolha pode causar? | *Paralysis | Happiness | Better decisions
-? What undermines our satisfaction? | O que mina a nossa satisfação? | *Constantly comparing options | Having few options | Deciding quickly
-? What strategy does the text suggest? | Que estratégia o texto sugere? | *Aim for good enough, not perfect | Always look for more options | Ask friends to decide
+Supporters argue that it would cut pollution, revive local businesses and give people back hours lost in traffic. | Os defensores afirmam que isso reduziria a poluição, revitalizaria o comércio local e devolveria às pessoas as horas perdidas no trânsito.
+Critics, on the other hand, fear it could deepen inequality if only wealthy neighborhoods benefit. | Os críticos, por outro lado, temem que isso aumente a desigualdade se só os bairros ricos se beneficiarem.
+In sprawling cities like São Paulo, adapting the model would require decades of investment. | Em cidades espalhadas como São Paulo, adaptar o modelo exigiria décadas de investimento.
+Nonetheless, even small steps, such as opening health centers in every district, could make a tangible difference. | Mesmo assim, até passos pequenos, como abrir postos de saúde em todos os bairros, poderiam fazer uma diferença concreta.
+? What is the main idea of the fifteen-minute city? | Qual é a ideia principal da cidade de quinze minutos? | *Bringing services closer to where people live | Building more roads | Moving people to the countryside
+? What do critics fear? | O que os críticos temem? | *It could deepen inequality. | It would increase traffic. | It is too cheap.
+? What could make a tangible difference? | O que poderia fazer uma diferença concreta? | *Opening health centers in every district | Banning all cars | Building a new airport
 
 @reading r-c1-22 | C1 | Quem escreveu este texto? | tecnologia
 Not long ago, telling a human writer from a machine was relatively easy. | Não faz muito tempo, distinguir um autor humano de uma máquina era relativamente fácil.

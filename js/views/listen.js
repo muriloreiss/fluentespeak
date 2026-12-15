@@ -6,6 +6,7 @@ import { LEVELS } from '../core/stats.js';
 import { esc, shuffle, sample } from '../core/util.js';
 import { normalize } from '../core/text.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
+import { areaList, starsByScore } from '../ui/progress.js';
 import { toast, bar } from '../ui/dom.js';
 import { sent } from '../ui/widgets.js';
 import { say, stopSpeech, availableAccents } from '../media/tts.js';
@@ -27,18 +28,19 @@ const accentChips = cur => {
 
 async function hub(el) {
   const s = app.s, all = await extra('listening'), cur = currentLevel(s);
-  el.innerHTML = `${backTo('escuta')}
+  el.innerHTML = '';
+  areaList(el, {
+    cur, noun: ['áudio', 'áudios'],
+    items: all.map(p => { const d = s.done.listens[p.id]; return { id: p.id, level: p.level, title: p.title, href: `#/listen/c/${p.id}`, ic: icon('headphones'), sub: `${esc(p.ctx)}${d ? ` · ${d.score}/${p.q.length} acertos` : ''}`, stars: d ? starsByScore(d.score, p.q.length) : 0 }; }),
+    head: `${backTo('escuta')}
     <div class="page-head"><h1>Treinos de escuta</h1><p>Do inglês lento ao nativo rápido, com sotaques diferentes.</p></div>
     <div class="grid2 md3">
       <button class="tile" type="button" data-act="dict"><span class="t-ic c5">${icon('pen')}</span><b>Ditado</b><span>Ouça e escreva o que entendeu</span></button>
       <button class="tile" type="button" data-act="speed"><span class="t-ic c8">${icon('zap')}</span><b>Velocidade</b><span>Entenda o inglês rápido</span></button>
       <button class="tile" type="button" data-act="build"><span class="t-ic c1">${icon('blocks')}</span><b>Ouvir e montar</b><span>Monte a frase que ouviu</span></button>
     </div>
-    <div class="sec-title"><h2>Compreensão</h2><span class="small muted">seu nível: ${cur}</span></div>
-    ${LEVELS.map(L => [L, all.filter(p => p.level === L)]).filter(([, a]) => a.length).map(([L, ps]) => `<div class="list" style="margin-bottom:12px">${ps.map(p => {
-      const d = s.done.listens[p.id];
-      return `<a class="li click" href="#/listen/c/${p.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('headphones')}</span><div class="grow"><b>${esc(p.title)}</b><div class="sub">${L} · ${esc(p.ctx)}${d ? ` · ${d.score}/${p.q.length}` : ''}</div></div>${d ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
-    }).join('')}</div>`).join('')}`;
+    <div class="sec-title"><h2>Compreensão</h2><span class="small muted">seu nível: ${cur}</span></div>`
+  });
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');
     if (!a) return;

@@ -6,6 +6,7 @@ import { checkWriting, wordCount, usedPhrases } from '../core/writecheck.js';
 import { LEVELS } from '../core/stats.js';
 import { esc } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
+import { areaList } from '../ui/progress.js';
 import { sent, sayBtn } from '../ui/widgets.js';
 import { sfx } from '../media/sfx.js';
 import { stopSpeech } from '../media/tts.js';
@@ -20,9 +21,13 @@ export async function render(el, [id]) {
 
 function list(el, all) {
   const s = app.s, cur = currentLevel(s);
-  el.innerHTML = `${backTo('escrita')}
-    <div class="page-head"><h1>Redação</h1><p>Escreva, receba correções de erros comuns e compare com uma resposta modelo. Seu nível: ${cur}.</p></div>
-    ${LEVELS.map(L => [L, all.filter(w => w.level === L)]).filter(([, a]) => a.length).map(([L, ws]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ws.map(w => `<a class="li click" href="#/write/${w.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('pen')}</span><div class="grow"><b>${esc(w.title)}</b><div class="sub">${esc(w.prompt)}</div></div>${s.done.writes[w.id] ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`).join('')}</div>`).join('')}`;
+  el.innerHTML = '';
+  areaList(el, {
+    head: `${backTo('escrita')}<div class="page-head"><h1>Redação</h1><p>Escreva, receba correções de erros comuns e compare com uma resposta modelo. Seu nível: ${cur}.</p></div>`,
+    cur, noun: ['redação', 'redações'],
+    // A própria pessoa avalia o texto: precisa treinar = 1 estrela, ficou bom = 2, ficou ótimo = 3.
+    items: all.map(w => { const done = s.done.writes[w.id]; return { id: w.id, level: w.level, title: w.title, href: `#/write/${w.id}`, ic: icon('pen'), sub: esc(w.prompt), stars: done ? Math.max(1, Math.min(3, (Number(done.self) || 0) + 1)) : 0 }; })
+  });
 }
 
 function editor(el, w) {

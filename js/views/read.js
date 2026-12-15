@@ -7,6 +7,7 @@ import { esc, shuffle } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { toast } from '../ui/dom.js';
 import { sent } from '../ui/widgets.js';
+import { areaList, starsByScore } from '../ui/progress.js';
 import { say, stopSpeech } from '../media/tts.js';
 import { sfx } from '../media/sfx.js';
 
@@ -20,13 +21,17 @@ export async function render(el, [id]) {
 
 function list(el, texts) {
   const s = app.s, cur = currentLevel(s);
-  el.innerHTML = `${backTo('leitura')}
-    <div class="page-head"><h1>Textos para ler</h1><p>Toque em qualquer palavra para ver a tradução. Seu nível: ${cur}.</p></div>
-    ${LEVELS.map(L => [L, texts.filter(t => t.level === L)]).filter(([, a]) => a.length).map(([L, ts]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ts.map(t => {
-      const done = s.done.reads[t.id];
-      const n = t.paras.reduce((a, p) => a + p.length, 0);
-      return `<a class="li click" href="#/read/${t.id}" style="text-decoration:none;color:inherit"><span class="emo">${icon('book')}</span><div class="grow"><b>${esc(t.title)}</b><div class="sub">${n} frases · ${t.q.length} perguntas${done ? ` · ${done.score}/${t.q.length} acertos` : ''}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
-    }).join('')}</div>`).join('')}`;
+  el.innerHTML = '';
+  areaList(el, {
+    head: `${backTo('leitura')}<div class="page-head"><h1>Textos para ler</h1><p>Toque em qualquer palavra para ver a tradução. Seu nível: ${cur}.</p></div>`,
+    cur, noun: ['texto', 'textos'],
+    items: texts.map(t => {
+      const done = s.done.reads[t.id], n = t.paras.reduce((a, p) => a + p.length, 0);
+      return { id: t.id, level: t.level, title: t.title, href: `#/read/${t.id}`, ic: icon('book'),
+        sub: `${t.topic ? `${esc(t.topic)} · ` : ''}${n} frases${done ? ` · ${done.score}/${t.q.length} acertos` : ` · ${t.q.length} perguntas`}`,
+        stars: done ? starsByScore(done.score, t.q.length) : 0 };
+    })
+  });
 }
 
 function reader(el, r) {

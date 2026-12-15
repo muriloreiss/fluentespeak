@@ -6,6 +6,7 @@ import { bestOption } from '../core/scoring.js';
 import { LEVELS } from '../core/stats.js';
 import { esc } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
+import { areaList } from '../ui/progress.js';
 import { toast, confetti } from '../ui/dom.js';
 import { sent, sayBtn, lvl } from '../ui/widgets.js';
 import { say, stopSpeech } from '../media/tts.js';
@@ -23,13 +24,13 @@ export async function render(el, [id]) {
 
 function list(el, dialogs) {
   const s = app.s, cur = currentLevel(s);
-  const byLv = LEVELS.map(L => [L, dialogs.filter(d => d.level === L)]).filter(([, a]) => a.length);
-  el.innerHTML = `${backTo('conversa')}
-    <div class="page-head"><h1>Diálogos guiados</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>
-    ${byLv.map(([L, ds]) => `<div class="sec-title"><h2>${L}</h2></div><div class="list">${ds.map(d => {
-      const done = s.done.talks[d.id];
-      return `<a class="li click" href="#/talk/${d.id}" style="text-decoration:none;color:inherit"><span class="emo">${glyph(d.icon, 'chat')}</span><div class="grow"><b>${esc(d.title)}</b><div class="sub">${esc(d.scene)}</div></div>${done ? `<span class="done">${icon('check')}</span>` : icon('right')}</a>`;
-    }).join('')}</div>`).join('')}`;
+  el.innerHTML = '';
+  areaList(el, {
+    head: `${backTo('conversa')}<div class="page-head"><h1>Diálogos guiados</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>`,
+    cur, noun: ['diálogo', 'diálogos'],
+    // Terminou bem = 3 estrelas; terminou num final alternativo = 2.
+    items: dialogs.map(d => { const done = s.done.talks[d.id]; return { id: d.id, level: d.level, title: d.title, href: `#/talk/${d.id}`, ic: glyph(d.icon, 'chat'), sub: esc(d.scene), stars: done ? (done.e === 'good' ? 3 : 2) : 0 }; })
+  });
 }
 
 function chat(el, d) {
