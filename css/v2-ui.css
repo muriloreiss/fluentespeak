@@ -437,3 +437,11 @@ button.cal-d:active { transform: scale(.88); }
 }
 .tab.on .ic, .tab .ic { transform: none !important; }
 @media (min-width: 900px) { .tab.on, .tab:hover { background: none !important; } }
+
+/* ---------- nenhuma barra meio transparente ----------
+   Barras de cima, cabeçalhos de conversa e a área do botão no fim das lições ficam 100% sólidas,
+   com uma linha fina: o conteúdo que passa por trás nunca aparece desbotado/borrado. */
+:root, [data-theme] { --glass: var(--bg); }
+.top, .chat-head, .ch-head, .mp-live, .tabs { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.run-foot { background: var(--bg) !important; border-top: 1px solid var(--line); margin-top: 8px; }
+.gm-ov { background: var(--bg) !important; }
