@@ -116,4 +116,4 @@ Extras por nível: conversas (restaurante, aeroporto, hotel, direções, médico
 
 ### Multijogador online ranqueado — aprovado, não iniciado
 - [ ] Especificação completa em MULTIJOGADOR.md (Ranqueada Solo, Ranqueada Dupla, amistosos, robôs, temporadas, adaptação do app)
-- [ ] Mascote arara-azul **Fafá** (nome escolhido pelo dono em 16/12/2026): falta escolher o rascunho (1 redondinha, 2 de perfil, 3 animada de capelo) e aprovar a produção
+- [ ] Mascote arara-azul **Fafá**: nome e desenho aprovados pelo dono em 16/12/2026 (de lado, no galho, com capelo; ele prefere sobre fundo escuro). Arquivos em `marca/` (fafa.svg + PNGs). Falta aprovar a produção no app (expressões e onde aparece)
