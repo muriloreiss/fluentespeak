@@ -63,7 +63,7 @@ function editor(el, w) {
     const used = usedPhrases(text, w.use).filter(Boolean).length;
     out.innerHTML = `<div class="card stack"><h3>${errs.length ? `${errs.length} ${errs.length === 1 ? 'ponto para corrigir' : 'pontos para corrigir'}` : 'Nenhum erro comum encontrado'}</h3>
       ${issues.map(i => `<div class="li" style="align-items:flex-start"><span class="emo">${icon(i.tip ? 'bulb' : 'pen', 'sm')}</span><div class="grow"><div><b>${esc(i.hit)}</b></div><div class="small">${esc(i.msg)}</div><div class="small muted">Exemplo: ${esc(i.fix)}</div></div></div>`).join('')}
-      <p class="tiny muted">O corretor offline procura os erros mais comuns de brasileiros. Compare também com a resposta modelo.</p></div>
+      </div>
       <div class="card stack"><div class="row between"><h3>Resposta modelo</h3>${sayBtn(w.model, { sm: true })}</div><p style="font-size:17px;line-height:1.6">${sent(w.model)}</p><p class="small muted">${esc(w.modelpt)}</p></div>
       <div class="card stack"><h3>Como ficou o seu texto?</h3><p class="small muted">Você usou ${used} de ${w.use.length} expressões sugeridas.</p>
       <div class="row wrap"><button class="btn" type="button" data-self="0">Preciso treinar</button><button class="btn" type="button" data-self="1">Ficou bom</button><button class="btn ok" type="button" data-self="2">Ficou ótimo</button></div></div>`;

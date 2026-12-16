@@ -22,7 +22,7 @@ export function render(el) {
         <div class="field"><label>Tempo para responder</label>${seg('pause', [[2000, 'Curto'], [3500, 'Médio'], [5500, 'Longo']])}</div>
         <div class="field"><label>Velocidade</label>${seg('rate', [[0.8, '0.8×'], [1, '1×'], [1.2, '1.2×']])}</div>
         ${voicesFor('pt-BR').length || hasFileVoice('pt-BR') ? '' : '<div class="notice">Este aparelho não tem voz em português instalada: o português aparece só na tela.</div>'}
-        <p class="small muted">Dica: use fone de ouvido. A tela fica ligada enquanto o treino roda.</p>
+        
         <button class="btn primary lg block" type="button" data-start>${icon('play', 'sm')} Começar</button>
       </div>`;
   };

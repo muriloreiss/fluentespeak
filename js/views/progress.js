@@ -43,7 +43,7 @@ export function render(el, [focus] = []) {
 <button type="button" class="stat-card click" data-det="speak"><small>${icon('wave', 'sm')}Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
     </div>
     <div class="prog-cols">
-      <div><div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
+      <div><div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}</div>
         <div class="sec-title"><h2>Atividade</h2><span class="tiny muted">últimas 16 semanas</span></div><div class="card"><div class="heat">${heat.join('')}</div></div></div>
       <div><div class="sec-title"><h2>Vocabulário e compreensão</h2></div><a class="card click voc-card" id="voc" href="#/words"><p class="small muted">Calculando…</p></a>
         <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div></div>
@@ -81,7 +81,7 @@ export function render(el, [focus] = []) {
     const box = el.querySelector('#voc');
     if (!box) return;
     box.innerHTML = `<div class="row"><div class="big-num">${Math.round(k.coverage * 100)}%</div><div class="grow small muted">de uma conversa do dia a dia você já reconhece, com ${nf(k.words)} palavras estudadas.</div>${icon('right', 'sm')}</div><div style="margin-top:10px">${bar(k.coverage)}</div>
-      <p class="tiny muted" style="margin-top:8px">Com ~1.000 palavras certas você entende cerca de 80% de uma conversa; com ~3.000, uns 90%. As lições vão das mais usadas para as avançadas.</p>`;
+      `;
   }).catch(() => { const box = el.querySelector('#voc'); if (box) box.innerHTML = '<p class="small muted">Não foi possível calcular agora.</p>'; });
 }
 

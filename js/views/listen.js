@@ -57,7 +57,7 @@ function passage(el, p) {
   el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Ouvir e entender</a>
     <span class="chip">${p.level}</span><h1 style="margin:8px 0 4px">${esc(p.title)}</h1><p class="muted">${esc(p.ctx)}</p>
     <div class="card stack" style="margin-top:14px">
-      <p class="small muted">Ouça primeiro sem ler. Depois responda. Se precisar, ouça devagar ou veja o texto.</p>
+      
       <div class="row wrap"><button class="btn primary" type="button" data-play="1">${icon('play', 'sm')} Ouvir</button><button class="btn" type="button" data-play="0.75">Devagar</button><button class="btn" type="button" data-play="1.3">Rápido</button><button class="chip" type="button" data-text>Mostrar texto</button></div>
       ${accentChips(accent)}
       <div id="tx" class="hidden stack">${p.lines.map((l, i) => `<div class="small" data-ln="${i}"><b>${esc(l.s)}:</b> ${sent(l.en, { id: l.id })} <span class="muted">— ${esc(l.pt)}</span></div>`).join('')}</div>

@@ -504,39 +504,57 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.hero');
     expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
   });
-  await step(`${label}: abas, Treinar numa tela só, busca e Perfil`, async () => {
+  await step(`${label}: abas tipo rede social, Aprender (Trilha e Praticar), Jogar, Amigos e Perfil`, async () => {
     await go(page, '#/home');
     await page.waitForSelector('.hero');
-    expect(!(await page.locator('#view .tile, #view a[href="#/buscar"]').count()), 'o Início ainda mistura atalhos de outras áreas');
-    // As 5 abas, com nomes curtos
+    expect(await page.locator('#home-st .story').count() >= 4, 'Início sem as bolinhas de atalho');
+    expect(await page.locator('.hero .fafa').count() === 1, 'Início sem a Fafá');
+    // As 5 abas, com o Jogar no meio
     const tabs = await page.$$eval('#tabs a', as => as.map(a => a.textContent.trim() + '=' + a.getAttribute('href')));
-    expect(tabs.join(' ') === 'Início=#/home Lições=#/path Treinar=#/practice Jogos=#/games Perfil=#/me', 'abas erradas: ' + tabs.join(' '));
+    expect(tabs.join(' ') === 'Início=#/home Aprender=#/path Jogar=#/play Amigos=#/social Perfil=#/me', 'abas erradas: ' + tabs.join(' '));
+    expect(await page.locator('#tabs a.big[href="#/play"]').count() === 1, 'Jogar não é o botão do meio');
     // Cada aba abre e fica destacada (e as telas internas destacam a aba certa)
-    for (const [h, tab] of [['#/path', '#/path'], ['#/games', '#/games'], ['#/me', '#/me'], ['#/progress', '#/me'], ['#/settings', '#/me'], ['#/friends', '#/me'], ['#/listen', '#/practice'], ['#/home', '#/home']]) {
+    for (const [h, tab] of [['#/path', '#/path'], ['#/practice', '#/path'], ['#/play', '#/play'], ['#/games', '#/play'], ['#/social', '#/social'], ['#/friends', '#/social'], ['#/me', '#/me'], ['#/progress', '#/me'], ['#/settings', '#/me'], ['#/listen', '#/path'], ['#/home', '#/home']]) {
       await go(page, h);
       await page.waitForTimeout(150);
       const on = await page.getAttribute('#tabs a.on', 'href');
       expect(on === tab, `${h} destaca a aba ${on}, não ${tab}`);
+      expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
     }
-    // Perfil leva para progresso, metas, provas, conquistas, amigos e configurações
+    // Sem textos de tutorial embaixo dos títulos
+    for (const h of ['#/path', '#/practice', '#/listen', '#/read', '#/talk']) {
+      await go(page, h);
+      await page.waitForTimeout(150);
+      expect(!(await page.locator('.page-head p:visible').count()), h + ' ainda mostra texto explicativo no título');
+    }
+    // Jogar: modos online, contra robô e minijogos
+    await go(page, '#/play');
+    await page.waitForSelector('.pl-modes');
+    await noOverflow(page, 'jogar');
+    expect(await page.locator('.pl-mode').count() === 4, 'Jogar sem os 4 modos');
+    expect(await page.locator('.pl-g').count() === 10, 'Jogar sem os 10 minijogos');
+    // Perfil: grade com tudo o que é "sobre você"
     await go(page, '#/me');
     await page.waitForSelector('.me-head');
     await noOverflow(page, 'perfil');
-    const me = await page.$$eval('.me-list a', as => as.map(a => a.getAttribute('href')));
-    for (const h of ['#/progress', '#/progress/metas', '#/progress/provas', '#/progress/conquistas', '#/friends', '#/settings']) expect(me.includes(h), 'Perfil sem link para ' + h);
+    const me = await page.$$eval('.me-grid a', as => as.map(a => a.getAttribute('href')));
+    for (const h of ['#/words', '#/progress', '#/progress/metas', '#/progress/provas', '#/progress/conquistas', '#/play/rank', '#/social', '#/settings/backup']) expect(me.includes(h), 'Perfil sem link para ' + h);
+    expect(await page.locator('.me-top a[href="#/settings"]').count() === 1, 'Perfil sem a engrenagem das configurações');
     for (const h of ['#/progress', '#/settings']) {
       await go(page, h);
       await page.waitForTimeout(150);
       expect(await page.getAttribute('#view a.back', 'href') === '#/me', h + ' sem "voltar" para o Perfil');
     }
-    // Treinar: todos os treinos numa tela, separados por habilidade
-    await page.click('#tabs a[href="#/practice"]');
+    // Praticar: todos os treinos numa tela, em cartões por habilidade
+    await go(page, '#/path');
+    await page.click('.learn-seg a[href="#/practice"]');
     await page.waitForSelector('.tr-sec');
-    const secs = await page.$$eval('.tr-sec:not(#tr-else)', ss => ss.map(s => s.dataset.area));
+    const secs = await page.$$eval('.tr-sec', ss => ss.map(s => s.dataset.area));
     expect(secs.length === 6, 'deveriam ser 6 habilidades: ' + secs.join(' '));
-    await noOverflow(page, 'treinar');
-    expect(await page.locator('.tr-sec a[href="#/games"]').count() === 1, 'Treinar sem o atalho dos Jogos');
-    const hrefs = await page.$$eval('.tr-sec:not(#tr-else) a.tr-tile', as => as.map(a => [a.getAttribute('href'), a.closest('.tr-sec').dataset.area]));
+    await noOverflow(page, 'praticar');
+    expect(!(await page.locator('#tr-q').count()), 'Praticar ainda tem a busca');
+    expect(!(await page.locator('.tr-tile .tr-d').count()), 'cartões com descrição longa');
+    const hrefs = await page.$$eval('.tr-sec a.tr-tile', as => as.map(a => [a.getAttribute('href'), a.closest('.tr-sec').dataset.area]));
     expect(hrefs.length >= 10, 'poucos treinos: ' + hrefs.length);
     for (const [h, ar] of hrefs) {
       await go(page, h);
@@ -554,20 +572,6 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     const [top, vh] = await page.evaluate(() => [document.querySelector('#tr-vocabulario').getBoundingClientRect().top, innerHeight]);
     expect(top >= 0 && top < vh - 200, `a área pedida não ficou à vista: ${top} de ${vh}`);
     expect(await page.locator('.area-tabs .chip.on').count() === 1, 'área pedida sem destaque');
-    // Busca: acha treinos (sem acento) e outros lugares do app
-    await page.fill('#tr-q', 'musica');
-    await page.waitForTimeout(100);
-    expect(await page.locator('.tr-tile[href="#/yt"]:visible').count() === 1, 'busca "musica" não achou Músicas e vídeos');
-    expect(await page.locator('.tr-tile[href="#/read"]:visible').count() === 0, 'busca "musica" mostrou treino sem relação');
-    await page.fill('#tr-q', 'lembrete');
-    await page.waitForTimeout(100);
-    expect(await page.locator('#tr-else:visible .tr-tile:visible').count() >= 1, 'busca "lembrete" não achou a configuração');
-    await page.fill('#tr-q', 'zzzz');
-    await page.waitForTimeout(100);
-    expect(await page.locator('#tr-none:visible').count() === 1, 'busca sem resultado não avisou');
-    await page.fill('#tr-q', '');
-    await page.waitForTimeout(100);
-    expect(await page.locator('.tr-tile:visible').count() === hrefs.length + (await page.locator('.tr-sec button.tr-tile').count()), 'limpar a busca não mostrou tudo de volta');
     // Cada número do Progresso abre um detalhe
     await go(page, '#/progress');
     await page.waitForSelector('[data-det="time"]');

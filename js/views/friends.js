@@ -193,7 +193,7 @@ export async function render(el, [sub, arg]) {
   const s = app.s, d = today();
   const user = cloudUser();
   if (!user) {
-    el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a><div class="fr-head"><div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div></div>
+    el.innerHTML = `<a class="back" href="#/social">${icon('left', 'sm')} Amigos</a><div class="fr-head"><div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div></div>
       <div class="fr-empty"><div class="big-ic">${icon('users')}</div><b>Entre na sua conta para usar os amigos</b><p class="small muted">O ranking e a lista de amigos ficam guardados na sua conta.</p><a class="btn primary" href="#/login">Entrar na conta</a></div>`;
     return;
   }
@@ -201,7 +201,7 @@ export async function render(el, [sub, arg]) {
   if (['rank', 'list', 'add'].includes(sub)) tab = sub;
   if (s.ui.pendingFriend) { keepInvite(s.ui.pendingFriend); delete s.ui.pendingFriend; save(); }
 
-  el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a>
+  el.innerHTML = `<a class="back" href="#/social">${icon('left', 'sm')} Amigos</a>
     <div class="fr-head">
       <div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div>
       ${s.social.on ? `<button class="icon-btn" type="button" data-prefs aria-label="Privacidade e ranking" title="Privacidade e ranking">${icon('gear')}</button>` : ''}
@@ -242,7 +242,7 @@ export async function render(el, [sub, arg]) {
       <div id="invite">${skel(1)}</div>
       <div class="fr-search">
         <h3><label for="fcode">Procurar no app</label></h3>
-        <p class="tiny muted">Ache quem já usa o Fluente Speak pelo nome ou pelo código de 6 letras e números.</p>
+        
         <div class="sbox">${icon('search')}<input class="input" id="fcode" type="search" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Nome ou código do amigo"><button class="btn sm primary" type="button" data-add>Buscar</button></div>
         <div id="found" aria-live="polite"></div>
       </div>
@@ -440,7 +440,7 @@ export async function render(el, [sub, arg]) {
     const who = (u, p, sub) => `<button type="button" class="fr-who" data-who="${esc(u)}">${avatar(p)}<span class="grow"><b class="nm">${esc(p.name || 'Estudante')}</b><span class="tiny muted">${sub}</span></span></button>`;
     const fsub = p => p.week ? `${icon('star', 'sm')} Nível ${p.level || 1} · ${icon('flame', 'sm')} ${p.streak || 0} ${(p.streak || 0) === 1 ? 'dia seguido' : 'dias seguidos'}` : 'Ainda não entrou no ranking';
     if (!fr.length && !pend.length) {
-      box.innerHTML = `<div class="fr-empty"><div class="big-ic">${icon('users')}</div><b>Você ainda não tem amigos aqui</b><p class="small muted">Mande seu link pelo WhatsApp ou procure alguém pelo nome. Quem você adicionar aparece nesta lista.</p><button class="btn primary" type="button" data-tab="add">${icon('plus', 'sm')} Adicionar amigos</button></div>`;
+      box.innerHTML = `<div class="fr-empty"><div class="big-ic">${icon('users')}</div><b>Você ainda não tem amigos aqui</b><button class="btn primary" type="button" data-tab="add">${icon('plus', 'sm')} Adicionar amigos</button></div>`;
       return;
     }
     box.innerHTML = `

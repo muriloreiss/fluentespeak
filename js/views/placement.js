@@ -64,7 +64,7 @@ export async function render(el) {
       <div class="result-hero"><div class="e">${icon(passed ? 'trophy' : 'leaf')}</div></div>
       <p class="muted">Seu nível estimado</p><div class="level-badge" style="font-size:24px;min-width:72px;height:72px;border-radius:20px">${passed || 'A0'}</div>
       <h1>${passed ? LEVEL_NAMES[passed] : 'Iniciante'}</h1><p class="muted" style="font-size:17px">${msg}</p>
-      ${step && step.optional ? '<p class="small muted">Nas Lições, os módulos liberados ficam disponíveis para você revisar e praticar.</p>' : ''}</div>
+      ${step && step.optional ? '' : ''}</div>
       <button class="btn primary lg block" type="button" data-home>Ir para o início</button></div>`;
   };
   el.addEventListener('click', e => {

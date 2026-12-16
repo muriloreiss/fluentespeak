@@ -36,7 +36,7 @@ export async function render(el, [filter] = []) {
     <div class="page-head"><h1>Minhas frases</h1><p>Carregando…</p></div>`;
   if (!ids.length) {
     el.querySelector('.page-head p').textContent = 'Você ainda não aprendeu nenhuma frase.';
-    el.insertAdjacentHTML('beforeend', `<div class="empty-state card stack" style="align-items:center;text-align:center"><div class="big-ic">${icon('book')}</div><b>As frases aparecem aqui assim que você faz uma lição.</b><p class="small muted">Cada frase fica guardada com o lugar onde você aprendeu e o áudio.</p><a class="btn primary" href="#/path">Ir para as Lições</a></div>`);
+    el.insertAdjacentHTML('beforeend', `<div class="empty-state card stack" style="align-items:center;text-align:center"><div class="big-ic">${icon('book')}</div><b>As frases aparecem aqui assim que você faz uma lição.</b><a class="btn primary" href="#/path">Ir para as Lições</a></div>`);
     return;
   }
   await ensureItems(ids).catch(() => {});

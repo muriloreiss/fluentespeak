@@ -7,6 +7,7 @@ import { MODULES_PER_LEVEL } from '../core/stats.js';
 import { shuffle, sample, uid, esc, pick } from '../core/util.js';
 import { diffMark, findFocus, words } from '../core/text.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
+import { fafa } from '../ui/fafa.js';
 import { toast, confirmBox, confetti, bar } from '../ui/dom.js';
 import { sent, sayBtn, scoredWords } from '../ui/widgets.js';
 import { sfx } from '../media/sfx.js';
@@ -376,14 +377,12 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   if (!root) return;
   const acc = run.ok + run.bad ? Math.round(run.ok * 100 / (run.ok + run.bad)) : 100;
   const lose = bossEnd === 'lose';
-  const emoji = icon(lose ? 'refresh' : bossEnd === 'win' ? 'trophy' : perfect ? 'award' : acc >= 80 ? 'check' : 'trend');
   const title = lose ? 'Avaliação não concluída' : bossEnd === 'win' ? 'Avaliação concluída!' : run.kind === 'session' ? 'Estudo do dia concluído!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
   const tot = run.ok + run.bad;
-  const sub = lose ? 'Revise o módulo com calma e tente de novo quando quiser.' : bossEnd === 'win' ? 'Módulo concluído. O próximo já está liberado.'
-    : !tot ? 'Pronto por hoje nesta atividade.'
-      : perfect ? `Você acertou tudo: ${tot} de ${tot}.`
-        : acc >= 80 ? `Você acertou ${run.ok} de ${tot}. O que você errou volta na próxima revisão.`
-          : `Você acertou ${run.ok} de ${tot}. Sem pressa: o que você errou volta na revisão até ficar fácil.`;
+  const sub = lose ? 'Tente de novo quando quiser.' : bossEnd === 'win' ? 'Próximo módulo liberado.'
+    : !tot ? ''
+      : perfect ? `${tot} de ${tot}`
+        : `${run.ok} de ${tot}`;
   const secs = Math.round(run.ms / 1000);
   const time = secs < 60 ? `${secs}s` : `${Math.round(secs / 60)} min`;
   const st = nextStep(app.s);
@@ -393,7 +392,7 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   else if (st && st.type === 'boss' && run.kind !== 'boss') buttons = `<button class="btn primary lg block" type="button" data-boss="${st.mod.id}">Iniciar avaliação do módulo</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
   else buttons = `<button class="btn primary lg block" type="button" data-home>Continuar</button>`;
   root.innerHTML = `<div class="run"><div class="run-body" style="justify-content:center">
-    <div class="result-hero"><div class="e">${emoji}</div><h1 style="margin-top:8px">${esc(title)}</h1><p class="muted" style="margin-top:6px">${esc(sub)}</p></div>
+    <div class="result-hero"><div class="res-fafa">${fafa({ mood: lose ? 'sad' : perfect || bossEnd === 'win' ? 'party' : acc >= 80 ? 'happy' : 'think', size: 120 })}</div><h1 style="margin-top:8px">${esc(title)}</h1><p class="muted" style="margin-top:6px">${esc(sub)}</p></div>
     <div class="stat-grid" style="margin-top:18px">
       <div class="stat-card"><small>XP ganho</small><div class="big-num" style="color:var(--gold)">+${run.xp}</div></div>
       <div class="stat-card"><small>Acertos</small><div class="big-num">${acc}%</div></div>
