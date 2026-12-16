@@ -84,7 +84,7 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to is string && request.resource.data.to != request.auth.uid
-        && request.resource.data.kind in ['friend', 'req', 'ok', 'duel', 'duelr', 'pass']
+        && request.resource.data.kind in ['friend', 'req', 'ok', 'duel', 'duelr', 'pass', 'inv', 'msg', 'chal', 'chalr']
         && id == request.resource.data.to + '_' + request.auth.uid + '_' + request.resource.data.kind
         && request.resource.data.keys().hasOnly(['to', 'from', 'kind', 'at', 'x'])
         && request.resource.data.x is string && request.resource.data.x.size() <= 80;

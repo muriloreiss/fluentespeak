@@ -8,10 +8,12 @@ import { LEVELS } from '../core/stats.js';
 import { GAMES } from '../games/list.js';
 import * as L from './logic.js';
 import * as R from './rank.js';
+import { sendAlert } from '../alerts.js';
+import { render as renderMsg } from './phrases.js';
 
 export const online = () => rtReady();
 const me = () => myUid();
-export const MODES = GAMES.map(g => g.id);
+export const MODES = GAMES.filter(g => !g.mic).map(g => g.id);
 export const gameName = id => (GAMES.find(g => g.id === id) || {}).t || id;
 export const myName = () => String((app.s && app.s.profile.name) || 'Estudante').trim().split(/\s+/)[0].slice(0, 20) || 'Estudante';
 export const myLv = () => Math.max(0, LEVELS.indexOf(currentLevel(app.s)));
@@ -155,6 +157,7 @@ export function followLeader(leader, onMatch) {
 export async function partyCreate(friend) {
   await rtSet(`parties/${me()}`, { u: { [me()]: true, [friend.uid]: false }, n: { [me()]: myName(), [friend.uid]: String(friend.name || 'Amigo').slice(0, 40) }, t: SV });
   await notify(friend.uid, { k: 'duo', m: me() });
+  sendAlert(friend.uid, 'inv');
 }
 export const partyWatch = (leader, cb) => rtStream(`parties/${leader}`, cb);
 export const partyAccept = leader => rtSet(`parties/${leader}/u/${me()}`, true);
@@ -173,6 +176,7 @@ export async function invite(friends, { bots = false, game = '' } = {}) {
   if (bots) m.bots = { b1: { n: BOT_NAMES[0], tm: 1, k: 1 }, b2: { n: BOT_NAMES[1], tm: 1, k: 2 } };
   await rtSet(`matches/${id}`, m);
   await Promise.all(friends.map(f => notify(f.uid, { k: 'inv', m: id, a: bots ? 'bots2' : 'casual' })));
+  friends.forEach(f => sendAlert(f.uid, 'inv'));
   return id;
 }
 export async function acceptInvite(id) {
@@ -259,5 +263,8 @@ export async function sendMsg(friend, k, a = '') {
   const msg = { u: me(), k, t: SV, ...(a ? { a } : {}) };
   await rtPush(`chats/${chatId(me(), friend)}/m`, msg);
   notify(friend, { k, ...(a ? { a } : {}) }).catch(() => {});
+  if (k === 'chal') sendAlert(friend, 'chal', '');
+  else if (k === 'chalr') sendAlert(friend, 'chalr', '');
+  else { const r = renderMsg(k, a, gameName); if (r) sendAlert(friend, 'msg', r.emoji ? r.en : `${r.en} (${r.pt})`); }
 }
 export const markRead = friend => rtSet(`chats/${chatId(me(), friend)}/r/${me()}`, SV).catch(() => {});

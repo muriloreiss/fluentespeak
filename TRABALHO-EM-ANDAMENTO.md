@@ -25,9 +25,9 @@ Fora (precisa do dono): planos de assinatura (conta de pagamento), login com Goo
 - [x] 2. Salvar palavras
 - [x] 3. Meus erros
 - [x] 4. Início vivo (resumo do dia + calendário)
-- [ ] 5. Feed dos amigos + reações (regras RTDB novas: feed, days, chal)
-- [ ] 6. Dupla de estudo
-- [ ] 7. Desafio assíncrono
+- [x] 5. Feed dos amigos + reações (regras RTDB novas: feed, days, chal)
+- [x] 6. Dupla de estudo
+- [x] 7. Desafio assíncrono (e71c9a7; online e2e 9/9, regras 74/74; regras RTDB novas AINDA NÃO publicadas no console)
 - [ ] 8. Fala rápida
 - [ ] 9. Avisos do robô
 - [ ] 10. Certificado

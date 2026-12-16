@@ -7,8 +7,8 @@
 // config/vapid (privada, inacessível ao app) e config/vapidpub (pública, lida pelo app).
 //   node send.mjs [--dry | --test]     (GOOGLE_TOKEN = token de acesso do Google)
 import webpush from 'web-push';
-import { rollover, assign, weekId } from './league.mjs';
-import { reminderText } from './messages.mjs';
+import { rollover, assign, weekId, zones, xpIn } from './league.mjs';
+import { reminderText, ALERT_TEXT, alertUrl, weeklyText, dangerZone, leagueText } from './messages.mjs';
 
 const PROJECT = 'fluente-2027';
 const APP = 'https://muriloreiss.github.io/fluentespeak/';
@@ -100,15 +100,7 @@ async function reminders(push) {
   console.log(`lembretes enviados: ${sent} · fora do horário: ${skipped}`);
 }
 
-// 2) Avisos de amigos
-const ALERT_TEXT = {
-  friend: n => [`${n} adicionou você`, 'Vocês agora são amigos no Fluente Speak.'],
-  req: n => [`${n} mandou um pedido de amizade`, 'Abra Amigos para aceitar.'],
-  ok: n => [`${n} aceitou seu pedido`, 'Agora vocês disputam o ranking da semana.'],
-  duel: (n, x) => [`${n} desafiou você`, x ? `${x} pontos para bater em 5 perguntas.` : '5 perguntas valendo pontos. Topa?'],
-  duelr: n => [`${n} respondeu seu desafio`, 'Abra o app para ver quem ganhou.'],
-  pass: n => [`${n} passou você no ranking`, 'Uma lição rápida já pode te colocar na frente de novo.']
-};
+// 2) Avisos de amigos (textos em messages.mjs)
 async function alerts(push) {
   const docs = await listAll('alerts');
   if (!docs.length) { console.log('avisos de amigos: 0'); return; }
@@ -125,7 +117,7 @@ async function alerts(push) {
     const f = push[a.to], txt = ALERT_TEXT[a.kind];
     if (txt && f && f.fr !== false && hasSubs(f) && Date.now() - (a.at || 0) < ALERT_MAX_AGE) {
       const [title, body] = txt(names[a.from] || 'Um amigo', a.x);
-      const r = await sendAll(a.to, f, JSON.stringify({ title, body, url: APP + '#/friends', tag: 'amigos-' + a.kind }));
+      const r = await sendAll(a.to, f, JSON.stringify({ title, body, url: APP + alertUrl(a.kind), tag: 'amigos-' + a.kind + '-' + (a.from || '').slice(0, 6) }));
       sent += r.sent;
       await dropDead(a.to, f, r.dead);
     }
@@ -154,13 +146,41 @@ async function leagues() {
   console.log(`ligas: semana ${cur} · fechados ${Object.keys(closed).length} · colocados ${Object.keys(placed).length}`);
 }
 
+// 4) Domingo: aviso de zona de queda na liga (à tarde) e resumo da semana (à noite), uma vez por semana.
+async function sunday(push) {
+  const cur = weekId(local('America/Sao_Paulo').day);
+  const [pd, ld] = await Promise.all([listAll('profiles'), listAll('league')]);
+  const profiles = {}, league = {};
+  for (const d of pd) profiles[idOf(d)] = fields(d);
+  for (const d of ld) league[idOf(d)] = fields(d);
+  const danger = dangerZone(league, u => xpIn(profiles[u], cur), cur, zones);
+  let sent = 0;
+  for (const [uid, f] of Object.entries(push)) {
+    if (!hasSubs(f)) continue;
+    let tz = f.tz || 'America/Sao_Paulo';
+    try { new Intl.DateTimeFormat('en', { timeZone: tz }); } catch { tz = 'America/Sao_Paulo'; }
+    const L = local(tz);
+    if (new Date(L.day * 86400000).getUTCDay() !== 0) continue;
+    const wk = weekId(L.day), mark = {};
+    let payload = null;
+    if (danger[uid] && f.fr !== false && f.lw !== wk && L.minutes >= 14 * 60 && L.minutes < 20 * 60) { payload = leagueText(danger[uid]); mark.lw = wk; }
+    else if (f.rem !== false && f.ws !== wk && L.minutes >= 19 * 60 && L.minutes < 22 * 60) { payload = weeklyText(f, profiles[uid], wk); mark.ws = wk; }
+    if (!payload) continue;
+    const r = await sendAll(uid, f, JSON.stringify({ ...payload, url: APP, tag: 'semana' }));
+    sent += r.sent;
+    await dropDead(uid, f, r.dead);
+    if (!DRY) await fetch(`${DOCS}/push/${uid}?${Object.keys(mark).map(k => 'updateMask.fieldPaths=' + k).join('&')}`, { method: 'PATCH', headers: H, body: JSON.stringify({ fields: Object.fromEntries(Object.entries(mark).map(([k, v]) => [k, enc(v)])) }) });
+  }
+  console.log(`domingo: avisos enviados ${sent}`);
+}
+
 async function main() {
   const V = await vapidKeys();
   webpush.setVapidDetails(APP, V.pub, V.priv);
   const push = {};
   for (const d of await listAll('push')) push[idOf(d)] = fields(d);
   let failed = false;
-  const parts = [['lembrete', () => reminders(push)], ['avisos', () => alerts(push)], ['ligas', () => leagues()]];
+  const parts = [['lembrete', () => reminders(push)], ['avisos', () => alerts(push)], ['ligas', () => leagues()], ['domingo', () => sunday(push)]];
   for (const [name, fn] of TEST ? parts.slice(0, 1) : parts) {
     try { await fn(); } catch (e) { failed = true; console.error(`erro em ${name}:`, e.message || e); }
   }

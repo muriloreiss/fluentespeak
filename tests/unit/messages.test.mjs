@@ -22,3 +22,31 @@ test('lembrete: sempre diz algo concreto (sequência, revisão ou lição)', () 
     assert.doesNotMatch(t.title + t.body, /Vamos te avisar|tutorial/i);
   }
 });
+
+import { ALERT_TEXT, alertUrl, weeklyText, dangerZone, leagueText } from '../../tools/push/messages.mjs';
+import { zones } from '../../tools/push/league.mjs';
+import { ALERT_KINDS } from '../../js/alerts.js';
+
+test('todo tipo de aviso de amigo tem texto no robô', () => {
+  for (const k of ALERT_KINDS) { const [t, b] = ALERT_TEXT[k]('Ana', 'x'); assert.ok(t && b, k); }
+  assert.deepEqual(ALERT_TEXT.msg('Ana', 'Wanna play? (Bora jogar?)'), ['Ana', 'Wanna play? (Bora jogar?)']);
+  assert.equal(alertUrl('chal'), '#/social');
+  assert.equal(alertUrl('req'), '#/friends');
+});
+
+test('resumo da semana', () => {
+  assert.match(weeklyText({ streak: 5 }, { week: 'w1', weekXP: 340 }, 'w1').title, /340 XP/);
+  assert.match(weeklyText({ streak: 5 }, { week: 'w1', weekXP: 340 }, 'w1').body, /5 dias/);
+  assert.match(weeklyText({}, { week: 'w0', weekXP: 340 }, 'w1').body, /Semana nova/);
+});
+
+test('zona de queda da liga: só quem pode cair, com o XP que falta', () => {
+  const league = {}; const xp = {};
+  for (let i = 0; i < 10; i++) { league['u' + i] = { grp: 'g', week: 'w1', tier: 1 }; xp['u' + i] = 100 - i * 10; }
+  league.u9.tier = 0; // na primeira liga ninguém cai
+  league.x = { grp: 'h', week: 'w0', tier: 2 }; // semana velha
+  const d = dangerZone(league, u => xp[u] || 0, 'w1', zones);
+  assert.deepEqual(Object.keys(d), ['u8']);
+  assert.equal(d.u8.need, 11); // 30 XP do 8º (a salvo) - 20 + 1
+  assert.match(leagueText(d.u8).body, /9º de 10/);
+});

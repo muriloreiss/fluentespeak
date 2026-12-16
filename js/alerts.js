@@ -5,7 +5,8 @@
 //   duelr: respondeu seu desafio · pass: passou você no ranking da semana
 import { myUid, fsSet, fsQuery, fsDelete } from './cloud.js';
 
-export const ALERT_KINDS = ['friend', 'req', 'ok', 'duel', 'duelr', 'pass'];
+//   inv: chamou para jogar · msg: mensagem pronta · chal: desafio com minijogo · chalr: respondeu o desafio
+export const ALERT_KINDS = ['friend', 'req', 'ok', 'duel', 'duelr', 'pass', 'inv', 'msg', 'chal', 'chalr'];
 
 export async function sendAlert(to, kind, x = '') {
   const me = myUid();

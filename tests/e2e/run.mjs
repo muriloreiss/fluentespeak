@@ -112,6 +112,13 @@ async function playGame(page, id, n, maxMs = 150000, url = '') {
       }
       continue;
     }
+    if (id === 'speak') {
+      const mic = page.locator('.fr-speak [data-k="mic"]:not([disabled])');
+      if (await mic.count()) { await mic.click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(700); }
+      for (const sel of ['.fr-speak .selfcheck [data-v="2"]', '.fr-speak [data-k="cont"]', '.fr-speak [data-k="did"]']) { const b = page.locator(sel); if (await b.count()) await b.click({ timeout: 1000 }).catch(() => {}); }
+      await page.waitForTimeout(200);
+      continue;
+    }
     if (id === 'spell' && await page.locator('.sp-in:not([disabled])').count()) {
       const len = await page.locator('.sp-s').count();
       await page.fill('.sp-in', 'q'.repeat(len)); await page.waitForTimeout(400); continue;
@@ -388,7 +395,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   await step(`${label}: jogos`, async () => {
     await go(page, '#/games');
     await page.waitForSelector('.gh-card');
-    expect(await page.locator('.gh-card').count() === 10, 'a lista não mostra os 10 jogos');
+    expect(await page.locator('.gh-card').count() === 11, 'a lista não mostra os 11 jogos');
     await noOverflow(page, 'jogos');
     await shot('09-games');
     await go(page, '#/games/rain');
@@ -532,7 +539,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.pl-modes');
     await noOverflow(page, 'jogar');
     expect(await page.locator('.pl-mode').count() === 4, 'Jogar sem os 4 modos');
-    expect(await page.locator('.pl-g').count() === 10, 'Jogar sem os 10 minijogos');
+    expect(await page.locator('.pl-g').count() === 11, 'Jogar sem os 11 minijogos');
     // Perfil: grade com tudo o que é "sobre você"
     await go(page, '#/me');
     await page.waitForSelector('.me-head');
@@ -729,11 +736,12 @@ async function micDenied() {
 async function gamesTest() {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(FAKE_SR);
   const page = await ctx.newPage();
   page.setDefaultTimeout(15000);
   diagPage = page;
   const errs = watch(page, 'jogos');
-  const ids = ['rain', 'flash', 'pairs', 'gap', 'build', 'dictation', 'errors', 'ear', 'spell', 'survival'];
+  const ids = ['rain', 'flash', 'pairs', 'gap', 'build', 'dictation', 'errors', 'ear', 'spell', 'speak', 'survival'];
   await step('jogos: preparar', async () => { await onboard(page); await page.waitForSelector('.hero'); });
   for (const id of ids) {
     await step(`jogos: ${id} fase 1 até o fim`, async () => {
