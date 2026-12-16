@@ -21,6 +21,13 @@ const SV = { '.sv': 'timestamp' };
 const [A, B, C, D] = await Promise.all(['ana', 'bia', 'caio', 'davi'].map(user));
 const now = Date.now();
 
+// lista de amigos no servidor (só o dono grava e lê)
+ok((await req(A, 'PUT', `friends/${A.uid}`, { [B.uid]: true })).s === 200, 'grava a própria lista de amigos');
+ok((await req(B, 'PUT', `friends/${B.uid}`, { [A.uid]: true })).s === 200, 'lista de amigos da Bia');
+ok((await req(C, 'PUT', `friends/${A.uid}`, { [C.uid]: true })).s !== 200, 'não mexe na lista dos outros');
+ok((await req(C, 'GET', `friends/${A.uid}`)).s !== 200, 'lista de amigos é privada');
+ok((await req(C, 'PATCH', `friends/${C.uid}`, { 'x y': 'sim' })).s !== 200, 'lista com lixo recusada');
+
 // presença e relógio
 ok((await req(A, 'PUT', `presence/${A.uid}`, { t: SV, st: 'idle' })).s === 200, 'presença própria');
 ok((await req(B, 'PUT', `presence/${A.uid}`, { t: SV })).s !== 200, 'presença de outro bloqueada');
@@ -101,7 +108,7 @@ ok((await req(B, 'PUT', `feed/${A.uid}/${fid}/r/${B.uid}`, 'xingamento')).s !== 
 ok((await req(B, 'PUT', `feed/${A.uid}/${fid}/r/${C.uid}`, 'fire')).s !== 200, 'não reage pelo outro');
 ok((await req(B, 'PUT', `feed/${A.uid}/naoexiste/r/${B.uid}`, 'fire')).s !== 200, 'não reage a novidade que não existe');
 ok((await req(B, 'DELETE', `feed/${A.uid}/${fid}/r/${B.uid}`)).s === 200, 'tira a reação');
-const q = await req(B, 'GET', `feed/${A.uid}?orderBy=${encodeURIComponent('"t"')}&limitToLast=5`.replace('?', '&'));
+const q = await (async () => { const r = await fetch(`http://127.0.0.1:9000/feed/${A.uid}.json?ns=fluente-2027-default-rtdb&auth=${B.tok}&orderBy=${encodeURIComponent('"t"')}&limitToLast=5`); return { s: r.status }; })();
 ok(q.s === 200, 'consulta ordenada do feed: ' + q.s);
 // XP de cada dia (dupla de estudo)
 ok((await req(A, 'PUT', `days/${A.uid}/20438`, 55)).s === 200, 'grava XP do dia');
@@ -121,6 +128,19 @@ ok((await req(B, 'PATCH', `chal/${ch}`, { sa: 0 })).s !== 200, 'desafiado não m
 ok((await req(B, 'PATCH', `chal/${ch}`, { sb: 130, tb: SV })).s === 200, 'desafiado grava o placar');
 ok((await req(B, 'PATCH', `chal/${ch}`, { sb: 999, tb: SV })).s !== 200, 'placar só uma vez');
 ok((await req(A, 'POST', `chats/${cid}/m`, { u: A.uid, k: 'chal', a: ch, t: SV })).s === 200, 'desafio vai na conversa');
+
+// quem NÃO é amigo não vê nem manda nada
+ok((await req(C, 'PUT', `presence/${C.uid}`, { t: SV })).s === 200, 'Caio marca presença');
+ok((await req(C, 'GET', `presence/${A.uid}`)).s !== 200, 'estranho não vê se você está online');
+ok((await req(C, 'GET', `feed/${A.uid}`)).s !== 200, 'estranho não lê suas novidades');
+ok((await req(C, 'GET', `days/${A.uid}`)).s !== 200, 'estranho não vê seu XP do dia');
+const fp2 = await req(A, 'POST', `feed/${A.uid}`, { k: 'goal', t: SV });
+ok((await req(C, 'PUT', `feed/${A.uid}/${fp2.j && fp2.j.name}/r/${C.uid}`, 'fire')).s !== 200, 'estranho não reage');
+ok((await req(C, 'PUT', `inbox/${A.uid}/${C.uid}`, { k: 'play', t: SV })).s !== 200, 'estranho não manda aviso');
+const cid2 = [A.uid, C.uid].sort().join('_');
+ok((await req(C, 'POST', `chats/${cid2}/m`, { u: C.uid, k: 'hi', t: SV })).s !== 200, 'estranho não puxa conversa');
+ok((await req(C, 'PUT', `chal/z${now.toString(36)}`, { a: C.uid, b: A.uid, g: 'rain', seed: 1, lv: 0, sa: 5, t: SV })).s !== 200, 'estranho não desafia');
+ok((await req(B, 'GET', `presence/${A.uid}`)).s === 200, 'amiga vê a presença');
 
 console.log(`${oks} ok, ${fails} falhas`);
 process.exit(fails ? 1 : 0);

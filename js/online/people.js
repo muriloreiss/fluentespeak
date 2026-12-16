@@ -24,11 +24,12 @@ export async function friends({ force = false, live = true } = {}) {
 }
 export const friendById = uid => cache.list.find(f => f.uid === uid) || null;
 
+export const safePhoto = p => typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p) && p.length < 200000;
 const COLORS = ['#7B88FF', '#FF7A59', '#22C55E', '#F5B523', '#EC4899', '#0EA5B7', '#A96BFF'];
 const hue = uid => COLORS[[...String(uid)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 // Foto (ou inicial) com o anel de "online" (como as fotos de perfil das redes sociais).
 export function face(f, cls = '') {
-  const inner = f.photo ? `<img src="${esc(f.photo)}" alt="">` : `<span>${esc((f.first || f.name || '?')[0].toUpperCase())}</span>`;
+  const inner = safePhoto(f.photo) ? `<img src="${esc(f.photo)}" alt="">` : `<span>${esc((f.first || f.name || '?')[0].toUpperCase())}</span>`;
   return `<span class="pf ${cls}${f.on ? ' on' : ''}" style="--pc:${hue(f.uid)}">${inner}${f.on ? '<i class="pf-dot" aria-label="online"></i>' : ''}</span>`;
 }
 export const statusText = f => (f.on ? (f.st === 'match' ? 'Jogando agora' : f.st === 'queue' ? 'Procurando partida' : 'Online') : f.seen ? `Visto ${ago(f.seen)}` : '');

@@ -20,6 +20,20 @@ export const myLv = () => Math.max(0, LEVELS.indexOf(currentLevel(app.s)));
 const uid36 = p => p + serverNow().toString(36) + Math.random().toString(36).slice(2, 7);
 export const BOT_NAMES = ['Robô Byte', 'Robô Pixel', 'Robô Chip', 'Robô Bit'];
 
+// ---------- amigos no servidor ----------
+// A lista de amigos vai para o banco (só o dono grava): as regras usam para liberar presença,
+// novidades, conversa, avisos e desafios SÓ entre amigos.
+let friendsKey = null;
+export async function syncFriends(force = false) {
+  if (!online()) return;
+  const ids = [...new Set(((app.s.social && app.s.social.friends) || []).filter(u => typeof u === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(u) && u !== me()))].sort();
+  const key = ids.join(',');
+  if (!force && key === friendsKey) return;
+  friendsKey = key;
+  try { await rtSet(`friends/${me()}`, ids.length ? Object.fromEntries(ids.map(u => [u, true])) : null); }
+  catch { friendsKey = null; }
+}
+
 // ---------- presença ----------
 let presT = null, presSt = 'idle';
 export function presence(st = presSt) {
@@ -156,7 +170,7 @@ export function followLeader(leader, onMatch) {
 // ---------- dupla com amigo ----------
 export async function partyCreate(friend) {
   await rtSet(`parties/${me()}`, { u: { [me()]: true, [friend.uid]: false }, n: { [me()]: myName(), [friend.uid]: String(friend.name || 'Amigo').slice(0, 40) }, t: SV });
-  await notify(friend.uid, { k: 'duo', m: me() });
+  await notify(friend.uid, { k: 'duo', m: me() }).catch(() => {});
   sendAlert(friend.uid, 'inv');
 }
 export const partyWatch = (leader, cb) => rtStream(`parties/${leader}`, cb);
@@ -175,7 +189,7 @@ export async function invite(friends, { bots = false, game = '' } = {}) {
   const m = { q: bots ? 'bots2' : 'casual', rk: false, seed, t0: SV, lv: myLv(), host: me(), opts, inv, tm, pl: { [me()]: { n: myName(), lv: myLv() } } };
   if (bots) m.bots = { b1: { n: BOT_NAMES[0], tm: 1, k: 1 }, b2: { n: BOT_NAMES[1], tm: 1, k: 2 } };
   await rtSet(`matches/${id}`, m);
-  await Promise.all(friends.map(f => notify(f.uid, { k: 'inv', m: id, a: bots ? 'bots2' : 'casual' })));
+  await Promise.all(friends.map(f => notify(f.uid, { k: 'inv', m: id, a: bots ? 'bots2' : 'casual' }).catch(() => {})));
   friends.forEach(f => sendAlert(f.uid, 'inv'));
   return id;
 }

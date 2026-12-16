@@ -389,7 +389,7 @@ function registerSW() {
 // ---------- online: convites e mensagens chegando ----------
 function startOnline() {
   if (!cloudUser()) return;
-  import('./online/net.js').then(m => { if (!m.online()) return; m.startInbox(); m.presence('idle'); import('./online/feed.js').then(m => m.pruneFeed()).catch(() => {}); import('./online/feed.js').then(m => m.pushDayXP(true)).catch(() => {}); }).catch(e => report(e));
+  import('./online/net.js').then(m => { if (!m.online()) return; m.startInbox(); m.presence('idle'); m.syncFriends(true); import('./online/feed.js').then(m => m.pruneFeed()).catch(() => {}); import('./online/feed.js').then(m => m.pushDayXP(true)).catch(() => {}); }).catch(e => report(e));
 }
 let ibSeen = null;
 async function handleInbox(ib) {
@@ -468,6 +468,7 @@ function bindEvents() {
   on('saved', () => {
     diskSave(false); cloudSoon();
     if (cloudUser()) import('./online/feed.js').then(m => m.pushDayXP()).catch(() => {});
+    if (cloudUser()) import('./online/net.js').then(m => m.syncFriends()).catch(() => {});
     const s = app.s;
     if (s.social.on && cloudUser()) import('./views/friends.js').then(m => m.publishSoon()).catch(() => {});
     const k = `${s.settings.notify}|${s.settings.remind}|${s.streak.lastDay}|${cloudUser() ? cloudUser().uid : ''}`;

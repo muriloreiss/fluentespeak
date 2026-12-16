@@ -34,10 +34,10 @@ export async function render(el, [sub, arg]) {
 async function hub(el) {
   const s = app.s, on = online(), dy = daily(s, app.today);
   el.innerHTML = `<div class="pl-head">${fafa({ mood: 'wave', size: 64 })}<div class="grow"><h1>Jogar</h1>${on ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} dias</span>` : ''}</div></div>
-    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver ranking"><span class="pl-rk" data-q="solo">${emblem(1000, 0, 'sk')}<span><small>Solo</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(1000, 0, 'sk')}<span><small>Dupla</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
+    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver ranking"><span class="pl-rk" data-q="solo">${emblem(1000, 0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(1000, 0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
     <div class="pl-modes">
-      <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><b>Ranqueada</b><small>1 contra 1</small></a>
-      <a class="pl-mode m2${on ? '' : ' off'}" href="${on ? '#/play/duo' : '#/play'}"><span class="pl-mi">${icon('users')}</span><b>Dupla</b><small>2 contra 2</small></a>
+      <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><span class="pl-tag">Ranqueada</span><b>1v1</b><small>Sozinho, contra alguém do seu nível</small></a>
+      <a class="pl-mode m2${on ? '' : ' off'}" href="${on ? '#/play/duo' : '#/play'}"><span class="pl-mi">${icon('users')}</span><span class="pl-tag">Ranqueada</span><b>2v2</b><small>Em dupla com amigo ou parceiro</small></a>
       <a class="pl-mode m3${on ? '' : ' off'}" href="${on ? '#/play/friends' : '#/play'}"><span class="pl-mi">${icon('heart')}</span><b>Com amigos</b><small>Sala privada</small></a>
       <a class="pl-mode m4" href="#/match/bot"><span class="pl-mi">${icon('tool')}</span><b>Contra robô</b><small>Agora</small></a>
     </div>
@@ -51,7 +51,7 @@ async function hub(el) {
     rating(q).then(r => {
       const box = el.querySelector(`.pl-rk[data-q="${q}"]`);
       if (!box) return;
-      box.innerHTML = `${emblem(r.r, r.n)}<span><small>${q === 'solo' ? 'Solo' : 'Dupla'}</small><b>${r.n < PLACEMENT ? 'Colocação' : esc(division(r.r).label)}</b></span>`;
+      box.innerHTML = `${emblem(r.r, r.n)}<span><small>${q === 'solo' ? '1v1' : '2v2'}</small><b>${r.n < PLACEMENT ? 'Colocação' : esc(division(r.r).label)}</b></span>`;
     }).catch(() => {});
   }
   friends().then(list => {
@@ -120,10 +120,10 @@ async function duo(el, leader) {
     return () => { if (close) close(); if (closeF) closeF(); if (leaving) partyLeave(leader).catch(() => {}); };
   }
   // Eu lidero (ou procuro parceiro)
-  el.innerHTML = `${back()}<div class="pl-duo-page"><h1>Dupla</h1>
+  el.innerHTML = `${back()}<div class="pl-duo-page"><h1>Ranqueada 2v2</h1><p class="muted pl-sub">Só dupla formada entra na fila: chame um amigo ou forme dupla com alguém do seu nível.</p>
     <div class="pl-duo"><span class="pl-slot on">${face({ uid: me, first: app.s.profile.name || 'Você', photo: app.s.profile.photo, on: true }, 'xl')}<b>Você</b></span><span class="pl-plus">+</span><span class="pl-slot" id="slot2"><span class="pf xl empty">${icon('plus')}</span><b>Parceiro</b></span></div>
     <div id="duo-body"><div class="sec-title"><h2>Chamar amigo</h2></div><div id="duo-fr" class="pl-flist"><p class="muted small">Carregando…</p></div>
-    <button class="btn block" type="button" data-random>${icon('search', 'sm')} Procurar parceiro aleatório</button></div></div>`;
+    <button class="btn block" type="button" data-random>${icon('search', 'sm')} Formar dupla com alguém aleatório</button></div></div>`;
   let partner = null;
   const list = await friends({ force: true }).catch(() => []);
   const box = el.querySelector('#duo-fr');
@@ -156,7 +156,7 @@ async function duo(el, leader) {
       return;
     }
     if (e.target.closest('[data-random]')) {
-      const ui = searching(el, { title: 'Procurando parceiro', sub: 'Você entra na próxima dupla que precisar de gente.', onCancel: () => { if (ctl) ctl.cancel(); } });
+      const ui = searching(el, { title: 'Procurando parceiro de dupla', sub: 'Você e outra pessoa viram dupla contra uma dupla de amigos.', onCancel: () => { if (ctl) ctl.cancel(); } });
       ctl = queue('duo', {}, { tick: i => ui.info(i), match: id => { ui.stop(); ctl = null; go(`#/match/${id}`); }, error: err => report(err) });
     }
   });
@@ -199,7 +199,7 @@ async function withFriends(el, pre) {
 // ---------- ranking ----------
 async function ranking(el, q) {
   el.innerHTML = `${back()}<div class="rk-top"><h1>Ranking</h1><span class="pl-season">${icon('trophy', 'sm')} Temporada · ${online() ? daysLeft() : '—'} dias</span></div>
-    <div class="seg" role="group"><a class="${q === 'solo' ? 'on' : ''}" href="#/play/rank">${icon('user', 'sm')} Solo</a><a class="${q === 'duo' ? 'on' : ''}" href="#/play/rank/duo">${icon('users', 'sm')} Dupla</a></div>
+    <div class="seg" role="group"><a class="${q === 'solo' ? 'on' : ''}" href="#/play/rank">${icon('user', 'sm')} Ranqueada 1v1</a><a class="${q === 'duo' ? 'on' : ''}" href="#/play/rank/duo">${icon('users', 'sm')} Ranqueada 2v2</a></div>
     <div id="rk-me"></div><ol class="rk-list" id="rk-list"><li class="muted small">Carregando…</li></ol>
     <div class="rk-divs">${['Bronze', 'Prata', 'Ouro', 'Platina', 'Diamante', 'Mestre'].map((n, i) => `<span style="--dc:${['#C9844E', '#AEB9C7', '#F5B523', '#35CFC4', '#6A9BFF', '#C06BFF'][i]}">${icon(i >= 4 ? 'crown' : 'shield', 'sm')}${n}</span>`).join('')}</div>`;
   if (!online()) { el.querySelector('#rk-list').innerHTML = '<li class="muted">Sem internet.</li>'; return; }

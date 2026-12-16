@@ -56,7 +56,7 @@ export function dropInviteCode() { try { localStorage.removeItem(INVITE_KEY); } 
 
 // ---------- busca pelo nome ----------
 export const normName = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-// Começos de cada palavra do nome ("Murilo Reis" → mu, mur, …, murilo, re, rei, reis): a busca acha por qualquer palavra.
+// Começos de cada palavra do nome ("Maria Souza" → ma, mar, …, maria, so, sou, souza): a busca acha por qualquer palavra.
 export function nameTokens(name) {
   const out = new Set();
   for (const w of normName(name).split(' ').filter(Boolean).slice(0, 5)) for (let i = 2; i <= Math.min(w.length, 12); i++) out.add(w.slice(0, i));
@@ -67,7 +67,7 @@ export function searchKey(q) {
   const ws = normName(q).split(' ').filter(w => w.length >= 2).sort((a, b) => b.length - a.length);
   return ws.length ? ws[0].slice(0, 12) : '';
 }
-// O nome bate com tudo o que foi digitado? ("mur re" acha "Murilo Reis")
+// O nome bate com tudo o que foi digitado? ("mar so" acha "Maria Souza")
 export const nameMatches = (name, q) => {
   const n = normName(name).split(' ');
   return normName(q).split(' ').filter(Boolean).every(w => n.some(x => x.startsWith(w)));

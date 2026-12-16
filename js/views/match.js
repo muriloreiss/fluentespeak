@@ -16,7 +16,7 @@ import { MSG, QUICK_MATCH, render as renderMsg } from '../online/phrases.js';
 import { go, report } from '../app.js';
 
 export const meta = { full: true };
-const TITLES = { solo: 'Ranqueada', duo: 'Ranqueada em dupla', casual: 'Partida com amigos', bot: 'Contra robô', bots2: 'Amigos x robôs' };
+const TITLES = { solo: 'Ranqueada 1v1', duo: 'Ranqueada 2v2', casual: 'Partida com amigos', bot: 'Contra robô', bots2: 'Amigos x robôs' };
 const COLORS = ['#7B88FF', '#FF7A59'];
 const initial = n => esc(String(n || '?').trim()[0] || '?').toUpperCase();
 

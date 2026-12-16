@@ -13,7 +13,7 @@ const weekday = d => new Date(d * 86400000).getUTCDay();
 // Foto de perfil (ou a inicial do nome, se não houver foto).
 export function avatar(profile, cls = '') {
   const name = String((profile && profile.name) || '').trim();
-  if (profile && profile.photo) return `<span class="avatar ${cls}"><img src="${esc(profile.photo)}" alt="Foto de perfil"></span>`;
+  if (profile && typeof profile.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(profile.photo)) return `<span class="avatar ${cls}"><img src="${esc(profile.photo)}" alt="Foto de perfil"></span>`;
   return `<span class="avatar ${cls} initial" aria-hidden="true">${name ? esc(name[0].toUpperCase()) : icon('user')}</span>`;
 }
 

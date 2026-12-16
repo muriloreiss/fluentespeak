@@ -153,7 +153,7 @@ await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', a
 
 await step('amigos: chat só com mensagens prontas, aviso chega na hora', async () => {
   for (const [p, f] of [[A, B], [B, A], [C, D], [D, C]]) {
-    await p.page.evaluate(u => { const s = window.__fluente.app.s; s.social.on = true; s.social.friends = [u]; }, f.uid);
+    await p.page.evaluate(async u => { const s = window.__fluente.app.s; s.social.on = true; s.social.friends = [u]; await (await import('/js/online/net.js')).syncFriends(true); }, f.uid);
   }
   await go(A, `#/chat/${B.uid}`);
   await A.page.waitForSelector('.ch-chip');

@@ -112,8 +112,8 @@ async function newChal(el, friend, gid, setStop) {
         <h2>Desafio enviado!</h2><p class="muted">Quando ${esc(nm)} jogar, você fica sabendo.</p>
         <div class="mp-acts"><a class="btn primary lg block" href="#/chat/${esc(friend)}">${icon('chat', 'sm')} Voltar à conversa</a><a class="btn ghost block" href="#/play">Jogar outra coisa</a></div>`);
     } catch (e) {
-      report(e);
-      el.innerHTML = shell(`${fafa({ mood: 'sad', size: 100 })}<h2>Não deu para enviar</h2><p class="muted">Confira a internet e tente de novo.</p><a class="btn primary" href="#/chal/new/${esc(friend)}/${esc(gid)}">Tentar de novo</a>`);
+      if (!e || e.code !== 'FORBIDDEN') report(e);
+      el.innerHTML = shell(`${fafa({ mood: 'sad', size: 100 })}<h2>Não deu para enviar</h2><p class="muted">${e && e.code === 'FORBIDDEN' ? `${esc(nm)} precisa abrir o app atualizado para receber desafios.` : 'Confira a internet e tente de novo.'}</p><a class="btn primary" href="#/chal/new/${esc(friend)}/${esc(gid)}">Tentar de novo</a>`);
     }
   });
 }

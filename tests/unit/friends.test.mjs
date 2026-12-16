@@ -58,13 +58,13 @@ test('pedido cancelado não volta ao juntar aparelhos, e pedir de novo vale', ()
 
 test('busca pelo nome: sem acento, por qualquer palavra, começo da palavra', () => {
   assert.equal(normName('  João   Conceição '), 'joao conceicao');
-  const t = nameTokens('Murilo Reis');
-  for (const x of ['mu', 'mur', 'murilo', 're', 'reis']) assert.ok(t.includes(x), x);
+  const t = nameTokens('Maria Souza');
+  for (const x of ['ma', 'mar', 'maria', 'so', 'souza']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('m'));
   assert.equal(searchKey('mu reis'), 'reis');
   assert.equal(searchKey('a'), '');
-  assert.ok(nameMatches('Murilo Reis', 'mur re'));
+  assert.ok(nameMatches('Maria Souza', 'mar so'));
   assert.ok(nameMatches('Conceição Silva', 'conceicao'));
-  assert.ok(!nameMatches('Murilo Reis', 'ana'));
+  assert.ok(!nameMatches('Maria Souza', 'ana'));
   assert.ok(looksLikeCode('k7p2qx') && looksLikeCode('BIA222') && !looksLikeCode('ana souza') && !looksLikeCode('abc'));
 });

@@ -82,7 +82,7 @@ export async function render(el, [uid]) {
       title: `Jogar com ${f.first}`, body: `<div class="ch-pm">
       <button type="button" data-pm="vs">${icon('swords')}<b>Um contra o outro</b></button>
       <button type="button" data-pm="bots">${icon('tool')}<b>Juntos contra robôs</b></button>
-      <button type="button" data-pm="duo">${icon('users')}<b>Dupla ranqueada</b></button>
+      <button type="button" data-pm="duo">${icon('users')}<b>Ranqueada 2v2 juntos</b></button>
       <button type="button" data-pm="chal">${icon('clock')}<b>Desafio: você agora, ${esc(f.first)} depois</b></button></div>`,
       actions: [{ label: 'Fechar', kind: 'ghost', value: '' }],
       onMount: (w, close) => w.addEventListener('click', e => { const b = e.target.closest('[data-pm]'); if (b) close(b.dataset.pm); })
@@ -104,7 +104,7 @@ export async function render(el, [uid]) {
       let a = '';
       if (s.dataset.send.endsWith('_g')) { a = await pickGame(); if (!a) return; }
       s.classList.add('sent');
-      try { await sendMsg(uid, s.dataset.send, a); } catch (err) { report(err); toast('Mensagem não enviada. Tente de novo.', { kind: 'bad' }); }
+      try { await sendMsg(uid, s.dataset.send, a); } catch (err) { if (err && err.code === 'FORBIDDEN') toast(`Mensagem não enviada: ${f.first} precisa abrir o app atualizado (e vocês dois precisam estar na lista de amigos um do outro).`, { kind: 'bad', ms: 6000 }); else { report(err); toast('Mensagem não enviada. Confira a internet e tente de novo.', { kind: 'bad' }); } }
       setTimeout(() => s.classList.remove('sent'), 500);
       return;
     }

@@ -3,7 +3,6 @@
     ".read": false,
     ".write": false,
     "presence": {
-      ".read": "auth != null",
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['t'])",
@@ -15,7 +14,8 @@
         },
         "$other": {
           ".validate": false
-        }
+        },
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).exists())"
       }
     },
     "ratings": {
@@ -281,7 +281,7 @@
             "t"
           ],
           "$m": {
-            ".write": "auth != null && !data.exists() && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
+            ".write": "auth != null && !data.exists() && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('friends').child($cid.replace(auth.uid, '').replace('_', '')).child(auth.uid).exists()",
             ".validate": "newData.hasChildren(['u', 'k', 't']) && newData.child('u').val() === auth.uid",
             "u": {
               ".validate": "newData.isString()"
@@ -315,7 +315,7 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$from": {
-          ".write": "auth != null && (auth.uid === $from || auth.uid === $uid)",
+          ".write": "auth != null && ((auth.uid === $from && root.child('friends').child($uid).child(auth.uid).exists()) || auth.uid === $uid)",
           ".validate": "newData.hasChildren(['k', 't'])",
           "k": {
             ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{1,24}$/)"
@@ -337,7 +337,7 @@
     },
     "feed": {
       "$uid": {
-        ".read": "auth != null",
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).exists())",
         ".indexOn": [
           "t"
         ],
@@ -358,7 +358,7 @@
           },
           "r": {
             "$who": {
-              ".write": "auth != null && auth.uid === $who && data.parent().parent().exists()",
+              ".write": "auth != null && auth.uid === $who && data.parent().parent().exists() && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).exists())",
               ".validate": "newData.isString() && newData.val().matches(/^(clap|fire|strong|heart|wow)$/)"
             }
           },
@@ -370,7 +370,7 @@
     },
     "days": {
       "$uid": {
-        ".read": "auth != null",
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).exists())",
         "$d": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "$d.matches(/^[0-9]{5}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
@@ -380,7 +380,7 @@
     "chal": {
       "$id": {
         ".read": "auth != null && (data.child('a').val() === auth.uid || data.child('b').val() === auth.uid)",
-        ".write": "auth != null && !data.exists() && newData.child('a').val() === auth.uid",
+        ".write": "auth != null && !data.exists() && newData.child('a').val() === auth.uid && root.child('friends').child(newData.child('b').val()).child(auth.uid).exists()",
         ".validate": "$id.length <= 40 && newData.hasChildren(['a', 'b', 'g', 'seed', 'lv', 'sa', 't'])",
         "a": {
           ".validate": "newData.isString() && newData.val().length <= 40"
@@ -416,6 +416,15 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$f": {
+          ".validate": "newData.isBoolean() && $f.length <= 128 && $f !== $uid"
         }
       }
     },
