@@ -419,3 +419,21 @@ button.cal-d:active { transform: scale(.88); }
 .mp-clock { position: absolute; right: 16px; top: calc(env(safe-area-inset-top) + 14px); display: inline-flex; align-items: center; gap: 4px; font-weight: 850; font-size: 14px; font-variant-numeric: tabular-nums; }
 .mp-live { position: sticky; }
 .mp-live .mp-scores { padding-right: 64px; }
+/* ---------- barra de abas limpa (celular, tablet e computador) ----------
+   Sem botão saltado, sem brilho, sem sombra, sem transparência e sem deslocamento (translate):
+   fundo sólido, uma linha fina em cima e as 5 abas iguais. */
+.tabs { left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; transform: none !important; -webkit-transform: none !important;
+  border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important; background: var(--bg) !important; filter: none !important; }
+.tabs::before, .tabs::after { content: none !important; }
+.tab.big .tab-ic, .tab.big.on .tab-ic { width: auto; height: auto; margin: 0; border-radius: 0; color: inherit; background: none; box-shadow: none; transform: none; transition: none; }
+.tab.big .tab-ic .ic { width: 22px; height: 22px; }
+.tab.big span:last-child { color: inherit; }
+.tab .tab-ic, .tab:active .tab-ic { transform: none; }
+.tab.on { box-shadow: none; }
+@media (min-width: 900px) {
+  .tabs { justify-content: center; gap: 6px; padding: 8px 16px !important; }
+  .tab { flex: 0 1 150px; }
+  .tab.big .tab-ic .ic { width: 20px; height: 20px; }
+}
+.tab.on .ic, .tab .ic { transform: none !important; }
+@media (min-width: 900px) { .tab.on, .tab:hover { background: none !important; } }
