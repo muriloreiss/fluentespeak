@@ -390,3 +390,8 @@ button.cal-d:active { transform: scale(.88); }
 .pl-mode .pl-tag { align-self: flex-start; margin-top: auto; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .22); }
 .pl-mode .pl-tag + b { margin-top: 2px; font-size: 26px; }
 .pl-sub { margin: -6px 0 12px; font-size: 14px; }
+/* Área do relógio/bateria do iPhone sempre sólida: o conteúdo que rola por baixo dela não aparece
+   (com a barra do iPhone transparente, o texto passando por trás parecia borrado). */
+@media (max-width: 899px) {
+  body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 60; pointer-events: none; }
+}

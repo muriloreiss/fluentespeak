@@ -362,8 +362,10 @@ function walk(dir) {
 }
 const assets = ['index.html', 'manifest.webmanifest', 'privacidade.html', 'termos.html', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')]
   .filter(a => fs.existsSync(P(a)) && !a.endsWith('.map'));
-const version = hash(assets.map(a => a + ':' + hash(fs.readFileSync(P(a)).toString('latin1'))).join('|'));
+// (a linha da versão no index.html não entra na conta, senão cada build mudaria a versão)
+const version = hash(assets.map(a => a + ':' + hash(fs.readFileSync(P(a)).toString('latin1').replace(/<meta name="app-version" content="[^"]*">/, ''))).join('|'));
 const tpl = fs.readFileSync(P('tools', 'sw-template.js'), 'utf8');
+fs.writeFileSync(P('index.html'), fs.readFileSync(P('index.html'), 'utf8').replace(/<meta name="app-version" content="[^"]*">/, `<meta name="app-version" content="${version}">`));
 fs.writeFileSync(P('sw.js'), tpl.replace('__VERSION__', version).replace('__ASSETS__', JSON.stringify(['./', ...assets])));
 
 console.log(`Módulos ${seenMod.size} · Lições ${nLessons} · Frases ${nItems} · Conversas ${dialogs.length} · Leituras ${readings.length} · Escuta ${listening.length} · Escrita ${writing.length} · Pronúncia ${pron.length} · Caça ao erro ${errorsGame.length} · Diário ${diary.length} · Pacotes ${packs.length} · Dicionário ${Object.keys(dict).length} · Frequência ${freq.length} · versão ${version}`);

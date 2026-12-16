@@ -55,7 +55,7 @@ export function notifySupport() {
   return 'ok';
 }
 export async function showTestNotice(body) {
-  const opts = { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'teste' };
+  const opts = { body, icon: 'icons/fafa-192.png', badge: 'icons/fafa-192.png', tag: 'teste' };
   const reg = 'serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null;
   if (reg && reg.showNotification) { await reg.showNotification('Fluente Speak', opts); return true; }
   try { new Notification('Fluente Speak', opts); return true; } catch { return false; }

@@ -48,4 +48,5 @@ sizes.forEach((s, i) => {
   off += pngs[i].length;
 });
 fs.writeFileSync(path.join(ROOT, 'icons', 'fluente.ico'), Buffer.concat([head, ...pngs]));
+for (const [a, b] of [['icon.svg', 'fafa.svg'], ['icon-192.png', 'fafa-192.png'], ['icon-512.png', 'fafa-512.png'], ['maskable-512.png', 'fafa-mask-512.png'], ['apple-touch-icon.png', 'fafa-180.png'], ['fluente.ico', 'fafa.ico']]) fs.copyFileSync(path.join(ROOT, 'icons', a), path.join(ROOT, 'icons', b));
 console.log('Ícones gerados.');

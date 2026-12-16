@@ -17,7 +17,7 @@ export function render(el) {
   let step = 0;
   const dots = () => `<div class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;
   const bodies = [
-    () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;border-radius:24px"><img src="icons/icon.svg" alt=""></div>
+    () => `<div class="center stack" style="align-items:center"><div class="boot-logo" style="width:84px;height:84px;border-radius:24px"><img src="icons/fafa.svg" alt=""></div>
       <h1>Fluente Speak</h1><p class="muted" style="font-size:17px">Inglês para quem quer falar de verdade. Uns 10 minutos por dia, do primeiro "hello" até conversar sem travar.</p></div>
       <div class="list">
         <div class="li"><span class="emo">${icon('mic')}</span><div><b>Você fala desde a primeira lição</b><div class="sub">O app escuta e mostra, palavra por palavra, o que saiu bem.</div></div></div>

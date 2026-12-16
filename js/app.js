@@ -81,7 +81,7 @@ export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
-  top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
+  top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/fafa.svg" alt=""></span>Fluente Speak</a>
     <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
   if (document.getElementById('tabs').children.length) renderTabs();
@@ -486,7 +486,7 @@ async function boot() {
   try { await initContent(); }
   catch (e) {
     report(e);
-    document.getElementById('boot').innerHTML = '<div class="boot-logo"><img src="icons/icon.svg" alt=""></div><p>Não foi possível carregar o conteúdo do app.<br>Verifique a conexão e tente novamente.</p><button class="btn primary" onclick="location.reload()">Tentar novamente</button>';
+    document.getElementById('boot').innerHTML = '<div class="boot-logo"><img src="icons/fafa.svg" alt=""></div><p>Não foi possível carregar o conteúdo do app.<br>Verifique a conexão e tente novamente.</p><button class="btn primary" onclick="location.reload()">Tentar novamente</button>';
     return;
   }
   if (pulling) await Promise.race([pulling, new Promise(r => setTimeout(r, 4000))]);
