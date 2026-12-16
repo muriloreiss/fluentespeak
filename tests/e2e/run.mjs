@@ -677,7 +677,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.evaluate(() => { const s = window.__fluente.app.s; for (const id in s.cards) { s.cards[id][0] -= 40; s.cards[id][5] -= 40; } s.streak.lastDay -= 40; s.stats.lastSeen -= 40; s.active = null; window.__fluente.app.store.save(s); });
     await page.reload(); await page.waitForSelector('.hero');
     expect((await page.locator('#top .stat.fire').textContent()).trim() === '0', 'ofensiva deveria zerar');
-    await page.click('.hero [data-act]');
+    await page.click('.hero .btn[data-act]');
     await page.waitForSelector('.run');
     await playRun(page);
     await page.click('[data-home]');
