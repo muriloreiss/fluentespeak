@@ -81,9 +81,11 @@ export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
-  top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/fafa.svg" alt=""></span>Fluente Speak</a>
-    <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
+  const chips = `<button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
+  top.innerHTML = '';
+  const hs = document.getElementById('hstats');
+  if (hs) hs.innerHTML = chips;
   if (document.getElementById('tabs').children.length) renderTabs();
 }
 let curTab = 'home';
@@ -132,6 +134,7 @@ async function route() {
   { const m = document.querySelector('.main'); if (m) m.scrollTop = 0; }
   try {
     const c = await mod.render(el, args);
+    refreshTop();
     if (token === navToken) cleanup = typeof c === 'function' ? c : null;
     else if (typeof c === 'function') c();
   } catch (e) { report(e); if (token === navToken) showError(); }
@@ -509,8 +512,8 @@ async function boot() {
     if (sb) { e.preventDefault(); playSay(sb); return; }
     const w = t.closest('.sent .w');
     if (w && !w.closest('[data-notap]')) { showGloss(w); return; }
-    if (t.closest('#top [data-act="streak"]')) { sfx.tap(); openStreak(app.s, today()); return; }
-    if (t.closest('#top [data-act="level"]')) { sfx.tap(); openLevel(app.s, today()).then(v => { if (v === 'ach') go('#/progress/conquistas'); }); }
+    if (t.closest('.stat[data-act="streak"]')) { sfx.tap(); openStreak(app.s, today()); return; }
+    if (t.closest('.stat[data-act="level"]')) { sfx.tap(); openLevel(app.s, today()).then(v => { if (v === 'ach') go('#/progress/conquistas'); }); }
   });
   document.addEventListener('pointerdown', () => {
     unlockAudio();

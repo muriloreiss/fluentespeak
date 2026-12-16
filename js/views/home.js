@@ -63,7 +63,7 @@ export async function render(el) {
   el.innerHTML = `
     ${notices.join('')}
     ${resume}
-    <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1></div></div>
+    <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1></div><div class="h-stats" id="hstats"></div></div>
     <div class="stories home-st" id="home-st">
       ${story('', 'review', 'refresh', 'Revisar', due ? 'hot' : '', due ? String(Math.min(99, due)) : '')}
       ${lessonId ? `<button type="button" class="story" data-act="lesson" data-id="${lessonId}"><span class="st-ring"><span class="st-ic">${icon('book')}</span></span><span>Lição</span></button>` : ''}

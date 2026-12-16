@@ -232,15 +232,17 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     expect(await page.evaluate(() => document.documentElement.dataset.theme) === after, 'tema não ficou salvo');
     await page.click('[data-seg="theme"] [data-v="system"]');
     expect(await page.evaluate(() => document.documentElement.dataset.theme) === before, 'tema automático não voltou');
-    // Fogo e estrela do topo abrem os painéis de sequência e de nível
-    await page.click('#top [data-act="streak"]');
+    // Fogo e estrela (na tela Início) abrem os painéis de sequência e de nível
+    await go(page, '#/home'); await page.waitForSelector('.hero');
+    await page.click('#hstats [data-act="streak"]');
     await page.waitForSelector('.modal .sk-hero');
     await page.click('.modal [data-mi="0"]');
     await page.waitForSelector('.modal-wrap', { state: 'detached' });
-    await page.click('#top [data-act="level"]');
+    await page.click('#hstats [data-act="level"]');
     await page.waitForSelector('.modal .lv-hero');
     await page.click('.modal [data-mi="1"]');
     await page.waitForSelector('.modal-wrap', { state: 'detached' });
+    await go(page, '#/settings'); await page.waitForSelector('[data-seg="theme"]');
     // Foto de perfil
     await page.setInputFiles('input[data-act="photo"]', { name: 'foto.png', mimeType: 'image/png', buffer: fs.readFileSync(path.join(ROOT, 'icons', 'icon-192.png')) });
     await page.waitForFunction(() => /^data:image\/jpeg/.test(window.__fluente.app.s.profile.photo));
@@ -676,7 +678,7 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await go(page, '#/home');
     await page.evaluate(() => { const s = window.__fluente.app.s; for (const id in s.cards) { s.cards[id][0] -= 40; s.cards[id][5] -= 40; } s.streak.lastDay -= 40; s.stats.lastSeen -= 40; s.active = null; window.__fluente.app.store.save(s); });
     await page.reload(); await page.waitForSelector('.hero');
-    expect((await page.locator('#top .stat.fire').textContent()).trim() === '0', 'ofensiva deveria zerar');
+    expect((await page.locator('#hstats .stat.fire').textContent()).trim() === '0', 'ofensiva deveria zerar');
     await page.click('.hero .btn[data-act]');
     await page.waitForSelector('.run');
     await playRun(page);
