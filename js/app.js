@@ -11,6 +11,7 @@ import { lookup, lookupPhrase, words } from './core/text.js';
 import { sanitize, mergeStates, isBlank, studyAmount } from './core/store.js';
 import { voice } from './media/voice.js';
 import { openStreak, openLevel } from './ui/panels.js';
+import { fafa } from './ui/fafa.js';
 import { cloudEnabled, cloudUser, pull, push, signOut, knowsCloud } from './cloud.js';
 import { keepInvite, readInvite } from './core/social.js';
 
@@ -42,6 +43,7 @@ const VIEWS = {
   chat: () => import('./views/chat.js'),
   social: () => import('./views/social.js'),
   chal: () => import('./views/chal.js'),
+  cert: () => import('./views/cert.js'),
   friends: () => import('./views/friends.js'),
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
@@ -55,7 +57,7 @@ const TABS = [
   { k: 'play', label: 'Jogar', ic: 'gamepad', big: true },
   { k: 'social', label: 'Amigos', ic: 'users' }, { k: 'me', label: 'Perfil', ic: 'user' }
 ];
-const TAB_OF = { home: 'home', path: 'path', practice: 'path', games: 'play', game: '', play: 'play', match: '', chat: '', chal: '', social: 'social', friends: 'social', duel: 'social', me: 'me', words: 'me', progress: 'me', settings: 'me', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
+const TAB_OF = { home: 'home', path: 'path', practice: 'path', games: 'play', game: '', play: 'play', match: '', chat: '', chal: '', cert: 'me', social: 'social', friends: 'social', duel: 'social', me: 'me', words: 'me', progress: 'me', settings: 'me', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -419,10 +421,26 @@ async function handleInbox(ib) {
   } catch (e) { report(e); }
 }
 
+// Comemoração com a Fafá (nível novo, marca de sequência). Durante uma lição fica só o aviso.
+function celebrate(title, sub) {
+  if (document.body.classList.contains('full') || document.querySelector('.celebrate')) return false;
+  const w = document.createElement('div');
+  w.className = 'celebrate';
+  w.setAttribute('role', 'dialog');
+  w.innerHTML = `<div class="cel-card">${fafa({ mood: 'party', size: 150 })}<h2>${esc(title)}</h2><p>${esc(sub)}</p><button class="btn primary lg block" type="button">Continuar</button></div>`;
+  document.body.appendChild(w);
+  requestAnimationFrame(() => w.classList.add('in'));
+  const close = () => { w.classList.remove('in'); setTimeout(() => w.remove(), 250); };
+  w.addEventListener('click', e => { if (e.target === w || e.target.closest('button')) close(); });
+  setTimeout(() => { if (w.isConnected) close(); }, 4500);
+  try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch { /* ok */ }
+  return true;
+}
+
 // ---------- eventos de gamificação ----------
 function bindEvents() {
   on('inbox', handleInbox);
-  on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); import('./online/feed.js').then(m => m.postFeed('level', '', L)).catch(() => {}); });
+  on('levelup', L => { sfx.level(); confetti(90); if (!celebrate(`Nível ${L}!`, 'Você subiu de nível de XP. Continue assim!')) toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); import('./online/feed.js').then(m => m.postFeed('level', '', L)).catch(() => {}); });
   // Conquistas: junta as que chegam juntas num aviso só; no resumo da lição elas já aparecem na tela.
   let achQ = [], achT = null;
   on('achievement', a => {
@@ -442,7 +460,7 @@ function bindEvents() {
   on('streak', r => {
     refreshTop();
     if (r.used) toast(`Sua proteção manteve a sequência: ${r.count} dias.`, { emoji: '🛡️' });
-    else if (r.count > 1) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
+    else if (r.count > 1 && !([3, 7, 14, 30, 50, 100, 150, 200, 365, 500, 1000].includes(r.count) && celebrate(`${r.count} dias seguidos!`, 'Sua sequência de estudo está pegando fogo.'))) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
     if (!r.used) import('./online/feed.js').then(m => m.isMilestone(r.count) && m.postFeed('streak', '', r.count)).catch(() => {});
   });
   on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Configurações.', { kind: 'bad', ms: 6000 }));

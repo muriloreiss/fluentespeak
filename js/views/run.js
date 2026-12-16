@@ -283,6 +283,7 @@ function onResult(res) {
     R.ok++; R.combo++; R.best = Math.max(R.best, R.combo);
     gain = XP.correct + (R.combo % XP.comboEvery === 0 ? XP.comboBonus : 0);
     if (R.combo % 5 === 0) sfx.combo(); else sfx.ok();
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch { /* ok */ }
     maxDaily('combo', R.combo);
     if (R.combo > (app.s.stats.bestCombo || 0)) app.s.stats.bestCombo = R.combo;
   } else {

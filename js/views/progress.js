@@ -144,7 +144,7 @@ function drawExams(box, s, d) {
   box.innerHTML = `<div class="card stack">
     <div class="row between"><div><div class="tiny muted">Última prova · ${esc(fmtDay(last.day))}</div><div class="lv-badge sm">${esc(last.level)}</div></div><div class="small muted" style="text-align:right">${due > 0 ? `Próxima em ${due} ${due === 1 ? 'dia' : 'dias'}` : '<b>Hora da próxima prova!</b>'}</div></div>
     ${ex.length > 1 ? `<svg class="ex-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do nível">${LV.map(L => `<line x1="${PL - 6}" x2="${W - P}" y1="${y(L)}" y2="${y(L)}" class="gl"/><text x="2" y="${y(L) + 4}">${L}</text>`).join('')}<polyline points="${pts}" class="ln"/>${ex.map((e, i) => `<circle cx="${x(i)}" cy="${y(e.level)}" r="4" class="pt"/>`).join('')}</svg>` : ''}
-    <div class="list">${ex.slice().reverse().slice(0, 5).map(e => `<div class="li"><b style="width:34px">${esc(e.level)}</b><div class="grow small">${esc(fmtDay(e.day))}</div><span class="tiny muted">${e.pct}% de acertos</span></div>`).join('')}</div>
+    <div class="list">${ex.slice().reverse().slice(0, 5).map(e => `<a class="li click" href="#/cert/${e.at}"><b style="width:34px">${esc(e.level)}</b><div class="grow small">${esc(fmtDay(e.day))}</div><span class="tiny muted">${e.pct}% · certificado</span>${icon('right', 'sm')}</a>`).join('')}</div>
     ${due <= 0 ? `<a class="btn primary" href="#/exam">${icon('grad', 'sm')} Fazer a prova agora</a>` : ''}</div>`;
 }
 

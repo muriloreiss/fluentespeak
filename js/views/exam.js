@@ -76,6 +76,7 @@ export async function render(el) {
     const prev = s.exams[s.exams.length - 1] || null;
     s.exams.push(rec);
     addXP(50); addTime((Date.now() - t0) / 1000); achievements(); save(true);
+    import('../online/feed.js').then(m => m.postFeed('exam', level)).catch(() => {});
     const up = prev && LEVELS.indexOf(level) > LEVELS.indexOf(prev.level);
     const msg = !prev ? 'Este é o seu ponto de partida. Refaça a prova todo mês para acompanhar a evolução.'
       : up ? `Você subiu de ${prev.level} para ${level}. Bela evolução.`
@@ -90,7 +91,8 @@ export async function render(el) {
         <p class="tiny muted">Acertos: ${rec.pct}% · +50 XP. Próxima prova recomendada em ${EXAM_EVERY} dias.</p></div>
       </div><div class="run-foot stack">
         ${canSkip ? `<button class="btn primary lg block" type="button" data-skip>Liberar as lições até o ${level}</button>` : ''}
-        <a class="btn ${canSkip ? '' : 'primary lg'} block" href="#/progress/provas">Ver minha evolução</a>
+        <a class="btn ${canSkip ? '' : 'primary lg'} block" href="#/cert/${rec.at}">${icon('award', 'sm')} Ver meu certificado</a>
+        <a class="btn block" href="#/progress/provas">Ver minha evolução</a>
         <a class="btn ghost block" href="#/home">Voltar ao início</a></div></div>`;
     sfx.done(); if (up || !prev) confetti();
     el.querySelector('[data-skip]')?.addEventListener('click', () => { s.profile.placed = level; s.profile.placedAt = today(); save(true); location.hash = '#/path'; });

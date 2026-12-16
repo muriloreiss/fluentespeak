@@ -28,8 +28,8 @@ Fora (precisa do dono): planos de assinatura (conta de pagamento), login com Goo
 - [x] 5. Feed dos amigos + reações (regras RTDB novas: feed, days, chal)
 - [x] 6. Dupla de estudo
 - [x] 7. Desafio assíncrono (e71c9a7; online e2e 9/9, regras 74/74; regras RTDB novas AINDA NÃO publicadas no console)
-- [ ] 8. Fala rápida
-- [ ] 9. Avisos do robô
+- [x] 8. Fala rápida (b640d80; teste --games rodando)
+- [x] 9. Avisos do robô (b640d80; testado com Firestore simulado; FALTA publicar tools/firestore.rules no console por causa dos tipos novos de aviso)
 - [ ] 10. Certificado
 - [ ] 11. Polimento
 - [ ] 12. Testes (unit, e2e completo, online Chrome e Safari, regras) e publicar regras RTDB + app
