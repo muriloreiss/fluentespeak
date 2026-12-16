@@ -1,5 +1,5 @@
 // Player: lições, sessão do dia, revisão, treinos e chefão.
-import { app, save, today, addXP, answer, grade, addTime, bump, maxDaily, achievements, activity, speakScore } from '../state.js';
+import { app, save, today, addXP, answer, grade, addTime, bump, maxDaily, achievements, activity, speakScore, noteMiss, hist, missIds } from '../state.js';
 import { C, loadModule, loadDict, ensureItems, glossFocus, nextStep, extra } from '../content.js';
 import { lessonQueue, reviewSpec, planSession, pickType, dueList, weakList } from '../core/session.js';
 import { XP } from '../core/gamify.js';
@@ -123,6 +123,16 @@ export async function startDrill(type, title) {
   const q = ids.map(id => ({ t: type, id, lvl: 3 }));
   begin(newRun({ kind: 'practice', title, q }));
 }
+
+// Meus erros: só as frases que a pessoa errou e ainda não acertou 2 vezes seguidas.
+export async function startErrors() {
+  const s = app.s;
+  try { await ensureItems(Object.keys(s.cards)); await prepare(); } catch { return fail(); }
+  const ids = missIds(s).filter(id => s.cards[id] && C.items[id]);
+  if (!ids.length) return toast('Nenhum erro guardado agora. Continue assim!', { emoji: '🎯', kind: 'ok' });
+  return startReview(ids.slice(0, 20), 'Meus erros');
+}
+export const errorCount = () => missIds(app.s).filter(id => app.s.cards[id]).length;
 
 export async function startBoss(mid) {
   const m = C.mods[mid];
@@ -280,6 +290,7 @@ function onResult(res) {
     sfx.bad();
     try { if (navigator.vibrate) navigator.vibrate(35); } catch { /* ok */ }
   }
+  if (it && spec.id && spec.t !== 'match' && !isSpeak) noteMiss(spec.id, !!res.ok);
   if (spec.rev && !r.g && it) {
     r.g = 1;
     grade(spec.id, res.ok ? (res.typo || res.partial ? 2 : 3) : isSpeak ? 2 : 1);
@@ -353,7 +364,7 @@ function finish(bossEnd = null) {
     const learned = l.items.filter(i => s.cards[i.id]).length;
     const p = s.progress.lessons[l.id] || (s.progress.lessons[l.id] = { n: 0, done: 0 });
     p.n = learned;
-    if (learned >= l.items.length && !p.done) { p.done = today(); s.stats.lessons++; bonus += XP.lesson; lessonFinished = true; }
+    if (learned >= l.items.length && !p.done) { p.done = today(); s.stats.lessons++; hist('lessons'); bonus += XP.lesson; lessonFinished = true; }
   }
   const perfect = run.bad === 0 && run.ok >= 5 && run.kind !== 'boss';
   if (perfect) { s.stats.perfect++; bonus += XP.perfect; }

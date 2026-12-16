@@ -101,7 +101,21 @@ export function addXP(n) {
   }
   checkMissions();
 }
-export function bump(key, n = 1) { today(); app.s.daily[key] = (app.s.daily[key] || 0) + n; checkMissions(); }
+export function bump(key, n = 1) { today(); app.s.daily[key] = (app.s.daily[key] || 0) + n; hist(key, n); checkMissions(); }
+// Diário do que foi feito em cada dia (tocar num dia do calendário mostra isto).
+export function hist(key, n = 1) {
+  if (!/^[a-z]{1,12}$/.test(key) || !(n > 0)) return;
+  const d = today(), h = app.s.hist[d] || (app.s.hist[d] = {});
+  h[key] = (h[key] || 0) + n;
+}
+// Meus erros: errou → entra na lista; 2 acertos seguidos depois → resolvido.
+export function noteMiss(id, ok) {
+  if (!id || typeof id !== 'string') return;
+  const s = app.s, m = s.miss[id], now = Date.now();
+  if (!ok) { s.miss[id] = { n: (m ? m.n : 0) + 1, d: now, ok: 0, fx: m ? m.fx || 0 : 0 }; return; }
+  if (m && !(m.fx >= m.d)) { m.ok = (m.ok || 0) + 1; if (m.ok >= 2) m.fx = now; }
+}
+export const missIds = s => Object.entries(s.miss || {}).filter(([, m]) => !(m.fx >= m.d)).sort((a, b) => b[1].d - a[1].d).map(([id]) => id);
 export function maxDaily(key, v) { today(); if (v > (app.s.daily[key] || 0)) { app.s.daily[key] = v; checkMissions(); } }
 
 function checkMissions() {

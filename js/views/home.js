@@ -7,7 +7,7 @@ import { streakNow, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf } from '../core/util.js';
 import { icon, glyph } from '../ui/icons.js';
 import { ring, bar } from '../ui/dom.js';
-import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun } from './run.js';
+import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startErrors, errorCount } from './run.js';
 import { avatar } from '../ui/panels.js';
 import { getNotice } from '../news.js';
 import { fafa } from '../ui/fafa.js';
@@ -57,7 +57,7 @@ export async function render(el) {
     nextCard = `<div class="sec-title"><h2>Próxima lição</h2><a class="link small" href="#/path">Ver todas</a></div>
       <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${glyph(m.icon, 'book')}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
   }
-  const done = secs >= goal;
+  const done = secs >= goal, nErr = errorCount();
   const story = (href, act, ic, label, cls = '', badge = '') => `<${act ? `button type="button" data-act="${act}"` : `a href="${href}"`} class="story ${cls}"><span class="st-ring"><span class="st-ic">${icon(ic)}</span>${badge ? `<i class="st-n">${badge}</i>` : ''}</span><span>${label}</span></${act ? 'button' : 'a'}>`;
   const lessonId = step && step.type === 'lesson' ? step.lesson.id : '';
   el.innerHTML = `
@@ -67,6 +67,7 @@ export async function render(el) {
     <div class="stories home-st" id="home-st">
       ${story('', 'review', 'refresh', 'Revisar', due ? 'hot' : '', due ? String(Math.min(99, due)) : '')}
       ${lessonId ? `<button type="button" class="story" data-act="lesson" data-id="${lessonId}"><span class="st-ring"><span class="st-ic">${icon('book')}</span></span><span>Lição</span></button>` : ''}
+      ${nErr ? story('', 'errors', 'target', 'Erros', 'hot', String(Math.min(99, nErr))) : ''}
       ${story('#/play', '', 'gamepad', 'Jogar', 'hot2')}
       ${story('#/game/daily', '', 'calendar', 'Desafio')}
       ${story('#/practice/conversa', '', 'chat', 'Conversar')}
@@ -121,6 +122,7 @@ export async function render(el) {
     if (act === 'session') return startSession();
     if (act === 'boss') return startBoss(step.mod.id);
     if (act === 'review') return startReview();
+    if (act === 'errors') return startErrors();
     if (act === 'lesson') return startLesson(a.dataset.id);
     if (act === 'resume') return resumeRun();
     if (act === 'discard') { discardRun(); const c = a.closest('.card'); if (c) c.remove(); }

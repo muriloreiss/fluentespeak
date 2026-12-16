@@ -1,5 +1,5 @@
 // Fluente Speak — inicialização, rotas, layout e proteção contra erros.
-import { app, initState, save, on, emit, today, replaceState } from './state.js';
+import { app, initState, save, on, emit, today, replaceState, grade, hist } from './state.js';
 import { initContent, loadDict, userItems, C } from './content.js';
 import { initTTS, say, stopSpeech, loadAudioIndex, unlockPlayer } from './media/tts.js';
 import { setSfx, unlockAudio, sfx } from './media/sfx.js';
@@ -170,9 +170,24 @@ async function showGloss(w) {
   else pt = /^\p{Lu}/u.test(ws[i]) && i > 0 ? 'Nome próprio' : 'Sem tradução no dicionário offline';
   const spans = sentEl.querySelectorAll('.w');
   const a = ph ? ph.start : i, b = ph ? ph.end : i;
-  const el = popover(w, `<div class="pw">${esc(head)}</div><div class="pp">${esc(pt)}</div>${sub ? `<div class="tiny muted">${esc(sub)}</div>` : ''}<div class="row"><button class="btn sm" type="button" data-say="${esc(head)}">${icon('vol', 'sm')} Ouvir</button></div>`);
+  const canSave = (ph || one) && pt && head.length <= 80;
+  const saved = canSave && (app.s.saved || []).some(x => x.id === savedId(head));
+  const el = popover(w, `<div class="pw">${esc(head)}</div><div class="pp">${esc(pt)}</div>${sub ? `<div class="tiny muted">${esc(sub)}</div>` : ''}<div class="row"><button class="btn sm" type="button" data-say="${esc(head)}">${icon('vol', 'sm')} Ouvir</button>${canSave ? (saved ? `<span class="chip ok">${icon('check', 'sm')} Salva</span>` : `<button class="btn sm primary" type="button" data-savew="${esc(head)}" data-pt="${esc(pt)}">${icon('save', 'sm')} Salvar</button>`) : ''}</div>`);
   for (let k = a; k <= b; k++) if (spans[k]) spans[k].classList.add('hl');
   if (el) say(head, { rate: app.s.settings.rate, accent: app.s.settings.accent });
+}
+// Palavras salvas: viram frases de revisão (aparecem em Minhas frases e nas revisões).
+const fnv = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+export const savedId = en => 'sv:' + fnv(String(en).toLowerCase().replace(/\s+/g, ' ').trim());
+export function saveWord(en, pt) {
+  const s = app.s, id = savedId(en);
+  if (s.saved.some(x => x.id === id)) return false;
+  s.saved.push({ id, en: String(en).trim().slice(0, 200), pt: String(pt).trim().slice(0, 200), t: Date.now() });
+  userItems(s);
+  if (!s.cards[id]) grade(id, 2);
+  hist('words');
+  save(true);
+  return true;
 }
 function playSay(btn) {
   btn.classList.add('playing');
@@ -457,6 +472,8 @@ async function boot() {
   startOnline();
   document.addEventListener('click', e => {
     const t = e.target;
+    const svw = t.closest('[data-savew]');
+    if (svw) { e.preventDefault(); if (saveWord(svw.dataset.savew, svw.dataset.pt)) { sfx.ok(); toast('Palavra salva! Ela vai aparecer nas suas revisões.', { emoji: '💾', kind: 'ok' }); } svw.outerHTML = `<span class="chip ok">${icon('check', 'sm')} Salva</span>`; return; }
     const sb = t.closest('[data-say]');
     if (sb) { e.preventDefault(); playSay(sb); return; }
     const w = t.closest('.sent .w');

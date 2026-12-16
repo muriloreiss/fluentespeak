@@ -22,6 +22,7 @@ function sourceOf(id, it) {
     const [name, label, ic, base] = KIND[k[1]], list = C.extra[name] || [], x = list.find(e => k[2].startsWith(e.id + '.'));
     return { key: k[1] + ':' + (x ? x.id : ''), title: x ? x.title : label, sub: `${label}${x && x.level ? ' · ' + x.level : ''}`, ic, href: x && base ? base + x.id : '#/practice', order: 1e6 };
   }
+  if (id.startsWith('sv:')) return { key: 'sv', title: 'Palavras salvas', sub: 'Tocando numa palavra', ic: 'save', href: '#/words', order: 1.9e6 };
   if (id.startsWith('yt:')) {
     const p = (app.s.yt || []).find(v => id.startsWith('yt:' + v.id + '.'));
     return { key: 'yt:' + (p ? p.id : ''), title: p ? p.title : 'Música ou vídeo', sub: 'YouTube', ic: 'youtube', href: '#/yt', order: 2e6 };

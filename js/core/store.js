@@ -31,11 +31,19 @@ export function defaultState(now = Date.now()) {
       diary: 0, yt: 0, shadow: 0, reviews: 0, answers: 0, correct: 0, bestCombo: 0, secs: {}, skills: {}, gameBest: {},
       // Jogos: estrelas por fase ("jogo:fase" -> 0 a 3) e desafio do dia feito (dia -> estrelas).
       gameStars: {}, gameDays: {},
+      // Partidas online já recompensadas (id → 'w' | 'l' | 'd').
+      mpDone: {},
       night: false, early: false, comeback: false, lastSeen: null
     },
     achievements: {},
     active: null,
     yt: [],
+    // Palavras salvas ao tocar numa palavra: [{ id: 'sv:…', en, pt, t }]
+    saved: [],
+    // Meus erros: { [frase]: { n: vezes que errou, d: quando errou por último, ok: acertos seguidos depois, fx: quando ficou resolvido } }
+    miss: {},
+    // O que foi feito em cada dia: { [dia]: { lessons, reviews, games, mp, new, words, speak, listen, session } }
+    hist: {},
     writings: [],
     done: { reads: {}, talks: {}, listens: {}, writes: {}, pron: {} },
     ui: { dismissed: {}, lastBackup: null, micOffUntil: 0 },
@@ -111,6 +119,26 @@ export function sanitize(raw) {
   for (const [u, t] of Object.entries(s.social.sent)) if ((s.social.rm[u] || 0) >= t) delete s.social.sent[u];
   for (const [w, v] of Object.entries(s.social.claimed)) if (!Array.isArray(v)) delete s.social.claimed[w];
   s.exams = s.exams.filter(x => x && Number.isFinite(x.day) && typeof x.level === 'string').slice(-40);
+  const mp = {};
+  for (const [k, v] of Object.entries(s.stats.mpDone || {}).slice(-80)) if (typeof k === 'string' && k.length <= 40 && ['w', 'l', 'd'].includes(v)) mp[k] = v;
+  s.stats.mpDone = mp;
+  const sv = new Map();
+  for (const w of s.saved) if (w && typeof w.id === 'string' && /^sv:[a-z0-9]{1,24}$/.test(w.id) && typeof w.en === 'string' && w.en.trim() && w.en.length <= 200 && typeof w.pt === 'string' && w.pt.length <= 200) sv.set(w.id, { id: w.id, en: w.en.trim(), pt: w.pt.trim(), t: Number.isFinite(w.t) ? w.t : 0 });
+  s.saved = [...sv.values()].slice(-1000);
+  const miss = {};
+  for (const [id, m] of Object.entries(s.miss || {}).filter(([, m]) => m && typeof m === 'object' && Number.isFinite(m.d)).sort((a, b) => a[1].d - b[1].d).slice(-400)) {
+    if (typeof id !== 'string' || id.length > 120) continue;
+    miss[id] = { n: Math.max(1, Math.floor(num(m.n)) || 1), d: m.d, ok: Math.max(0, Math.floor(num(m.ok))), fx: Math.max(0, num(m.fx)) };
+  }
+  s.miss = miss;
+  const hist = {};
+  for (const [d, h] of Object.entries(s.hist || {}).sort((a, b) => +a[0] - +b[0]).slice(-400)) {
+    if (!/^\d+$/.test(d) || !h || typeof h !== 'object' || Array.isArray(h)) continue;
+    const o = {};
+    for (const [k, v] of Object.entries(h)) if (/^[a-z]{1,12}$/.test(k) && Number.isFinite(v) && v > 0) o[k] = Math.min(1e6, v);
+    hist[d] = o;
+  }
+  s.hist = hist;
   return s;
 }
 
@@ -195,6 +223,18 @@ export function mergeStates(localRaw, remoteRaw) {
   const ex = new Set(s.exams.map(x => x.day + ':' + x.at));
   for (const x of older.exams) if (!ex.has(x.day + ':' + x.at)) s.exams.push(clone(x));
   s.exams.sort((x, y) => x.day - y.day || (x.at || 0) - (y.at || 0));
+  // Partidas online, palavras salvas, erros e o que foi feito em cada dia
+  s.stats.mpDone = { ...older.stats.mpDone, ...s.stats.mpDone };
+  const svIds = new Set(s.saved.map(w => w.id));
+  for (const w of older.saved) if (!svIds.has(w.id)) s.saved.push(clone(w));
+  s.saved.sort((x, y) => num(x.t) - num(y.t));
+  for (const [id, m] of Object.entries(older.miss)) {
+    const x = s.miss[id];
+    if (!x) { s.miss[id] = clone(m); continue; }
+    const last = num(m.d) > num(x.d) || (m.d === x.d && num(m.ok) > num(x.ok)) ? m : x;
+    s.miss[id] = { n: Math.max(num(x.n), num(m.n)), d: last.d, ok: last.ok, fx: Math.max(num(x.fx), num(m.fx)) };
+  }
+  for (const [d, h] of Object.entries(older.hist)) s.hist[d] = maxMap(s.hist[d], h);
   // Vídeos e textos escritos
   const ids = new Set(s.yt.map(p => p.id));
   for (const p of older.yt) if (!ids.has(p.id)) s.yt.push(clone(p));

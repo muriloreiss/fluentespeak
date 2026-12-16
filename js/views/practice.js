@@ -4,7 +4,7 @@ import { app, today } from '../state.js';
 import { dueList } from '../core/session.js';
 import { icon, glyph } from '../ui/icons.js';
 import { esc } from '../core/util.js';
-import { startReview, startDrill, startPack } from './run.js';
+import { startReview, startDrill, startPack, startErrors, errorCount } from './run.js';
 import { aiPossible } from '../media/ai.js';
 import { cloudAIPossible } from '../media/cloudai.js';
 import { extra } from '../content.js';
@@ -42,6 +42,7 @@ export function areas() {
     ] },
     { id: 'vocabulario', name: 'Palavras', ic: 'layers', c: 'c2', items: [
       ['act:review', 'refresh', 'Revisão'],
+      ['act:errors', 'target', 'Meus erros'],
       ['#/themes', 'sparkles', 'Temas'],
       ['#/words', 'book', 'Minhas frases']
     ] }
@@ -75,13 +76,13 @@ function showProgress(el, s) {
 }
 
 export function render(el, [id] = []) {
-  const s = app.s, due = dueList(s.cards, today()).length;
+  const s = app.s, due = dueList(s.cards, today()).length, nErr = errorCount();
   const all = areas(), area = all.find(a => a.id === id);
   el.innerHTML = `${learnSeg('practice')}
     <nav class="area-tabs" aria-label="Habilidades">${all.map(a => `<a href="#/practice/${a.id}" class="chip ${a === area ? 'on' : ''}" data-jump="${a.id}"${a === area ? ' aria-current="true"' : ''}>${icon(a.ic, 'sm')} ${a.name}</a>`).join('')}</nav>
     ${all.map(a => `<section class="tr-sec${a === area ? ' flash' : ''}" id="tr-${a.id}" data-area="${a.id}">
       <h2 class="tr-h">${a.name}</h2>
-      <div class="tr-grid">${a.items.map(it => tile(it, a.c, it[0] === 'act:review' && due ? String(due) : '')).join('')}</div>
+      <div class="tr-grid">${a.items.map(it => tile(it, a.c, it[0] === 'act:review' && due ? String(due) : it[0] === 'act:errors' && nErr ? String(nErr) : '')).join('')}</div>
     </section>`).join('')}
     <div id="foryou"></div>`;
   showProgress(el, s);
@@ -114,6 +115,7 @@ export function render(el, [id] = []) {
     if (!a) return;
     const k = a.dataset.act;
     if (k === 'review') startReview();
+    if (k === 'errors') startErrors();
     if (k === 'speak') startDrill('speak', 'Ler em voz alta');
     if (k === 'type') startDrill('type', 'Traduzir digitando');
     if (k === 'pack') startPack(a.dataset.id);

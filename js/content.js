@@ -62,7 +62,8 @@ function indexExtra(name) {
 }
 // Frases do modo YouTube (conteúdo do próprio aluno) viram itens de revisão.
 export function userItems(s) {
-  for (const id of Object.keys(C.items)) if (id.startsWith('yt:')) delete C.items[id];
+  for (const id of Object.keys(C.items)) if (id.startsWith('yt:') || id.startsWith('sv:')) delete C.items[id];
+  for (const w of s.saved || []) if (w.en && w.pt) prep({ id: w.id, en: w.en, pt: w.pt }, { lv: 'A2', src: 'sv' });
   for (const p of s.yt || []) p.lines.forEach((ln, i) => {
     if (ln.en && ln.pt) prep({ id: `yt:${p.id}.${i}`, en: ln.en, pt: ln.pt }, { lv: 'B1', src: 'yt' });
   });

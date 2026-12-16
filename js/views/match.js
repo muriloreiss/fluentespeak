@@ -1,6 +1,6 @@
 // Partida online: espera → votação do modo → contagem → jogo ao vivo → resultado.
 // #/match/<id> (partida no servidor) · #/match/bot (contra 1 robô, funciona sem internet).
-import { app, save, addXP, bump, activity, achievements } from '../state.js';
+import { app, save, addXP, bump, activity, achievements, hist } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { fafa } from '../ui/fafa.js';
@@ -153,7 +153,7 @@ export async function render(el, [id]) {
     if (!app.s.stats.mpDone[ses.id]) {
       app.s.stats.mpDone[ses.id] = res === 1 ? 'w' : res === 0.5 ? 'd' : 'l';
       const ids = Object.keys(app.s.stats.mpDone); if (ids.length > 60) delete app.s.stats.mpDone[ids[0]];
-      addXP(res === 1 ? 25 : res === 0.5 ? 15 : 10); bump('games'); activity(); achievements(); save(true);
+      addXP(res === 1 ? 25 : res === 0.5 ? 15 : 10); bump('games'); hist('mp'); activity(); achievements(); save(true);
     }
     const walkover = !played;
     root().innerHTML = `<div class="mp-stage mp-end ${res === 1 ? 'win' : res === 0 ? 'lose' : 'tie'}">
