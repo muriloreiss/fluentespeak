@@ -90,5 +90,5 @@ Estimativa: 1 → ~6 h · 2 → ~5 h · 3 → ~6 h · 4 → ~3 h (total ~20 h).
   - (a) **Grátis:** o robô do GitHub (o mesmo dos lembretes) confere e aplica os pontos; a divisão atualiza em até ~15 min ("pontos pendentes" aparece na hora).
   - (b) **Na hora e mais seguro:** Cloud Functions do Firebase, exige o plano Blaze (pago por uso; com poucos usuários costuma ficar em centavos, mas precisa de cartão cadastrado).
 - **Nomes das divisões** (identidade do app).
-- **Mascote (arara-azul):** qual dos 3 rascunhos e qual nome. O mascote aparece na tela de confronto e no resultado.
+- **Mascote:** arara-azul chamada **Fafá** (nome decidido). Falta escolher qual dos 3 rascunhos. A Fafá aparece na tela de confronto e no resultado.
 - Duração da temporada (sugestão: 2 meses).
