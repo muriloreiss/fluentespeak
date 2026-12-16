@@ -178,6 +178,64 @@ await step('amigos: chat só com mensagens prontas, aviso chega na hora', async 
   await A.page.waitForFunction(() => /Chuva de palavras/.test(document.querySelector('.ch-list').innerText), null, { timeout: 10000 });
 });
 
+// Toca em botões do jogo até aparecer o seletor (fim da rodada).
+async function tapUntil(p, sel, ms) {
+  const stop = Date.now() + ms;
+  while (Date.now() < stop && !(await p.page.locator(sel).count())) {
+    try {
+      const bs = p.page.locator('.gm-body button:visible, .gm-body [data-a]:visible');
+      const n = await bs.count();
+      if (n) await bs.nth(Math.floor(Math.random() * n)).click({ timeout: 500, force: true });
+    } catch { /* a tela mudou */ }
+    await p.page.waitForTimeout(250);
+  }
+  await p.page.waitForSelector(sel, { timeout: 30000 });
+}
+
+await step('novidades dos amigos com reação (e o aviso chega)', async () => {
+  await A.page.evaluate(async () => { const m = await import('/js/online/feed.js'); await m.postFeed('level', '', 7); });
+  await go(A, '#/home');
+  await go(B, '#/home'); await go(B, '#/social');
+  await B.page.waitForSelector('.fd:not(.own) [data-react="fire"]', { timeout: 15000 });
+  ok(/nível 7/.test(await B.page.locator('.fd:not(.own)').first().innerText()), 'novidade da Ana não apareceu');
+  await B.page.click('.fd:not(.own) [data-react="fire"]');
+  await B.page.waitForSelector('.fd:not(.own) [data-react="fire"].on', { timeout: 10000 });
+  await A.page.locator('.toast', { hasText: 'reagiu' }).waitFor({ timeout: 15000 });
+  await go(A, '#/social');
+  await A.page.waitForSelector('.fd.own .fd-c', { timeout: 15000 });
+});
+
+await step('dupla de estudo e desafio com qualquer jogo (eu agora, amigo depois)', async () => {
+  for (const p of [A, B]) await p.page.evaluate(async () => { const s = await import('/js/state.js'); s.addXP(30); const f = await import('/js/online/feed.js'); f.pushDayXP(true); });
+  await A.page.waitForTimeout(1500);
+  await go(A, `#/chat/${B.uid}`);
+  await A.page.waitForSelector('#ch-duo:not([hidden]) .ch-ds', { timeout: 15000 });
+  ok(/1\s*dia juntos/.test(await A.page.locator('.ch-ds').innerText()), 'sequência em dupla: ' + await A.page.locator('.ch-ds').innerText());
+  await go(B, '#/home');
+  await A.page.click('.ch-head [data-play]');
+  await A.page.click('.modal [data-pm="chal"]');
+  await A.page.waitForSelector('.modal [data-g="flash"]');
+  await A.page.click('.modal [data-g="flash"]');
+  await waitHash(A, /^#\/chal\/new\//, 10000);
+  await A.page.click('[data-go]');
+  await A.page.waitForSelector('.mp-live', { timeout: 15000 });
+  await tapUntil(A, 'text=Desafio enviado', 75000 / SPEED + 20000);
+  const tb = B.page.locator('.toast', { hasText: 'te desafiou' }).locator('.t-act');
+  await tb.waitFor({ timeout: 15000 });
+  await tb.click();
+  await waitHash(B, /^#\/chal\/h/, 10000);
+  await B.page.waitForSelector('.ch-target', { timeout: 15000 });
+  await B.page.click('[data-go]');
+  await B.page.waitForSelector('.mp-live', { timeout: 15000 });
+  await tapUntil(B, '.mp-end h1', 75000 / SPEED + 20000);
+  const tB = await B.page.locator('.mp-end h1').innerText();
+  ok(/Vitória|Derrota|Empate/.test(tB), 'resultado do desafio: ' + tB);
+  await A.page.locator('.toast', { hasText: 'respondeu seu desafio' }).locator('.t-act').click({ timeout: 15000 });
+  await A.page.waitForSelector('.mp-end h1', { timeout: 15000 });
+  const tA = await A.page.locator('.mp-end h1').innerText();
+  ok((/Vitória/.test(tA) && /Derrota/.test(tB)) || (/Derrota/.test(tA) && /Vitória/.test(tB)) || (/Empate/.test(tA) && /Empate/.test(tB)), `resultados batem: ${tA} / ${tB}`);
+});
+
 await step('convite: sala com amigo, quem convidou começa, revanche', async () => {
   await go(A, `#/chat/${B.uid}`);
   await A.page.waitForSelector('.ch-head [data-play]');

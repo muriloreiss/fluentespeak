@@ -75,7 +75,12 @@ export async function chargeStart(m, id) {
 export async function settle(m, id, s) {
   if (!m.rk || !online()) return null;
   const path = `ratings/${season()}/${me()}/${m.q}`;
-  const cur = await rtGet(path).catch(() => null);
+  let cur = null;
+  for (let i = 0; i < 6; i++) {
+    cur = await rtGet(path).catch(() => null);
+    if (cur && cur.last === id) break;
+    await new Promise(r => setTimeout(r, 1000));
+  }
   if (!cur || cur.last !== id) return null;
   const { oppR, opts } = sides(m);
   const d = R.delta(cur.rb, oppR, s, cur.n - 1, opts);

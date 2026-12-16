@@ -337,3 +337,30 @@ button.cal-d:active { transform: scale(.88); }
 .det-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 6px 0 10px; }
 .det-mod li.no .ic { color: var(--muted); }
 .det-kv span .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; color: var(--brand); }
+/* ---------- novidades dos amigos, dupla de estudo e desafios ---------- */
+.fd-list { display: flex; flex-direction: column; gap: 8px; }
+.fd { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.fd.sk { height: 74px; animation: skel 1.2s ease-in-out infinite; }
+.fd p { margin: 0; font-size: 14.5px; line-height: 1.35; }
+.fd small { font-size: 12px; color: var(--muted); }
+.fd-ic { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+.fd .grow { padding-right: 26px; }
+.fd-r { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fd-r button, .fd-c { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); font-size: 15px; transition: transform .12s; }
+.fd-r button.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 18%, var(--card)); transform: scale(1.06); }
+.fd-r button:active { transform: scale(.88); }
+.fd-r i, .fd-c i { font-style: normal; font-size: 12px; font-weight: 800; color: var(--text2); }
+.fd-none { display: flex; align-items: center; gap: 6px; }
+.so-duo { display: inline-flex; align-items: center; gap: 2px; font-size: 12.5px; font-weight: 850; color: var(--fire); }
+.so-duo .ic { width: 14px; height: 14px; }
+.ch-duo { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+.ch-ds { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--fire); white-space: nowrap; }
+.ch-dg small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+.ch-b.ch-chal { display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding-bottom: 10px; border: 2px solid color-mix(in srgb, #FF7A59 60%, var(--line)); }
+.ch-b.ch-chal.them { color: var(--text); }
+.ch-b.ch-chal .ic { color: #FF7A59; }
+.ch-b.ch-chal.me .ic { color: #fff; }
+.ch-target { display: flex; flex-direction: column; align-items: center; padding: 12px 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.ch-target span { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.ch-target b { font-size: 40px; font-weight: 950; line-height: 1.1; }
+.ch-target small { color: var(--muted); }

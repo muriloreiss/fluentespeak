@@ -27,7 +27,7 @@ export async function render(el, [id]) {
   }
   const ses = id === 'bot' ? Session.bot(1) : new Session(id);
   const meU = ses.me;
-  let cur = '', joined = false, charged = false, settled = null, played = false, x = null, realRandom = null, ended = false, lastCh = Date.now() - 2000;
+  let cur = '', joined = false, charged = null, settleP = null, settled = null, played = false, x = null, realRandom = null, ended = false, lastCh = Date.now() - 2000;
   const seen = new Set();
   el.innerHTML = '<div class="mp"><div class="mp-center">' + fafa({ mood: 'think', size: 110 }) + '<p class="muted">Conectando…</p></div></div>';
   const root = () => el.querySelector('.mp');
@@ -169,14 +169,20 @@ export async function render(el, [id]) {
     if (res === 1) { sfx.level(); setTimeout(() => confetti(), 300); if (g && !ses.local) import('../online/feed.js').then(f => f.postFeed('win', g.id)).catch(() => {}); } else if (res === 0) sfx.bad(); else sfx.done();
     presence('idle');
     if (m.rk) {
-      const box = el.querySelector('.mp-rank-box');
-      box.innerHTML = `<p class="muted small">Calculando pontos…</p>`;
+      const boxNow = () => el.querySelector('.mp-rank-box');
+      if (boxNow()) boxNow().innerHTML = `<p class="muted small">Calculando pontos…</p>`;
       try {
-        settled = settled || await settle(m, ses.id, res);
-        if (settled && box.isConnected) rankBox(box, settled);
-        if (settled && settled.after > settled.before && division(settled.after).label !== division(settled.before).label) { const dv = division(settled.after); import('../online/feed.js').then(f => f.postFeed('div', dv.id + (dv.sub ? '-' + dv.sub.toLowerCase() : ''))).catch(() => {}); }
-        else if (box.isConnected) box.innerHTML = '';
-      } catch (e) { report(e); if (box.isConnected) box.innerHTML = '<p class="small muted">Não deu para salvar os pontos agora.</p>'; }
+        // Espera a fase 1 (derrota pré-descontada) terminar antes do resultado; uma conta só por partida.
+        if (charged) await charged;
+        settleP = settleP || settle(m, ses.id, res);
+        settled = await settleP;
+        const box = boxNow();
+        if (box) { if (settled) rankBox(box, settled); else box.innerHTML = ''; }
+        if (settled && settled.after > settled.before && division(settled.after).label !== division(settled.before).label) {
+          const dv = division(settled.after);
+          import('../online/feed.js').then(f => f.postFeed('div', dv.id + (dv.sub ? '-' + dv.sub.toLowerCase() : ''))).catch(() => {});
+        }
+      } catch (e) { report(e); const box = boxNow(); if (box) box.innerHTML = '<p class="small muted">Não deu para salvar os pontos agora.</p>'; }
     }
     updRematch(m);
   }
@@ -268,7 +274,7 @@ export async function render(el, [id]) {
         if (!ses.local && m.host && m.host !== meU) clearInbox(m.host).catch(() => {});
       } catch (e) { report(e); }
     }
-    if (m.rk && !charged) { charged = true; chargeStart(m, ses.id).catch(e => report(e)); }
+    if (m.rk && !charged) { charged = chargeStart(m, ses.id).catch(e => { report(e); return null; }); }
     tick();
   };
   ses.on(onData);

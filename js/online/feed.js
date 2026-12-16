@@ -95,9 +95,9 @@ export function pushDayXP(force = false) {
   rtSet(`days/${me()}/${d}`, xp).catch(() => {});
 }
 const dayCache = new Map();
-export async function friendDays(uid) {
+export async function friendDays(uid, fresh = false) {
   const c = dayCache.get(uid);
-  if (c && Date.now() - c.at < 60000) return c.days;
+  if (!fresh && c && Date.now() - c.at < 60000) return c.days;
   let days = {};
   try { days = (await rtGet(`days/${uid}`, { orderBy: '$key', limitToLast: 40 })) || {}; } catch { days = {}; }
   dayCache.set(uid, { at: Date.now(), days });
@@ -118,8 +118,8 @@ export function duoGoal(mine, theirs, d) {
   const mineGoal = (challenges(app.s, d).find(c => c.id === 'xp') || { n: 250 }).n;
   return { sum, goal: mineGoal * 2, wk: weekId(d) };
 }
-export async function duoInfo(uid) {
-  const d = today(), theirs = await friendDays(uid), mine = app.s.xp.days;
+export async function duoInfo(uid, fresh = false) {
+  const d = today(), theirs = await friendDays(uid, fresh), mine = app.s.xp.days;
   const g = duoGoal(mine, theirs, d);
   return { streak: duoStreak(mine, theirs, d), ...g, claimed: (app.s.social.claimed[g.wk] || []).includes('duo:' + uid) };
 }

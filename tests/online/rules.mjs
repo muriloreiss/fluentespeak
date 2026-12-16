@@ -88,5 +88,39 @@ ok((await req(A, 'PUT', `inbox/${B.uid}/${A.uid}`, { k: 'play', t: SV })).s === 
 ok((await req(C, 'GET', `inbox/${B.uid}`)).s !== 200, 'caixa dos outros é privada');
 ok((await req(B, 'DELETE', `inbox/${B.uid}/${A.uid}`)).s === 200, 'dono apaga o aviso');
 
+// novidades (feed) e reações
+const fp = await req(A, 'POST', `feed/${A.uid}`, { k: 'lesson', a: 'a1m01l1', t: SV });
+ok(fp.s === 200 && fp.j && fp.j.name, 'publica novidade');
+const fid = fp.j && fp.j.name;
+ok((await req(A, 'POST', `feed/${A.uid}`, { k: 'lesson', a: 'Texto Livre <b>!', t: SV })).s !== 200, 'novidade com texto livre recusada');
+ok((await req(B, 'POST', `feed/${A.uid}`, { k: 'level', n: 5, t: SV })).s !== 200, 'não publica no feed dos outros');
+ok((await req(B, 'GET', `feed/${A.uid}`)).s === 200, 'amigo lê as novidades');
+ok((await req(null, 'GET', `feed/${A.uid}`)).s !== 200, 'sem conta não lê');
+ok((await req(B, 'PUT', `feed/${A.uid}/${fid}/r/${B.uid}`, 'fire')).s === 200, 'reage');
+ok((await req(B, 'PUT', `feed/${A.uid}/${fid}/r/${B.uid}`, 'xingamento')).s !== 200, 'reação inválida recusada');
+ok((await req(B, 'PUT', `feed/${A.uid}/${fid}/r/${C.uid}`, 'fire')).s !== 200, 'não reage pelo outro');
+ok((await req(B, 'PUT', `feed/${A.uid}/naoexiste/r/${B.uid}`, 'fire')).s !== 200, 'não reage a novidade que não existe');
+ok((await req(B, 'DELETE', `feed/${A.uid}/${fid}/r/${B.uid}`)).s === 200, 'tira a reação');
+const q = await req(B, 'GET', `feed/${A.uid}?orderBy=${encodeURIComponent('"t"')}&limitToLast=5`.replace('?', '&'));
+ok(q.s === 200, 'consulta ordenada do feed: ' + q.s);
+// XP de cada dia (dupla de estudo)
+ok((await req(A, 'PUT', `days/${A.uid}/20438`, 55)).s === 200, 'grava XP do dia');
+ok((await req(A, 'PUT', `days/${A.uid}/abc`, 55)).s !== 200, 'dia inválido recusado');
+ok((await req(B, 'PUT', `days/${A.uid}/20438`, 999)).s !== 200, 'não grava o dia dos outros');
+ok((await req(B, 'GET', `days/${A.uid}`)).s === 200, 'amigo lê os dias');
+// desafio com qualquer jogo
+const ch = 'h' + now.toString(36);
+const chal = { a: A.uid, b: B.uid, g: 'rain', seed: 7, lv: 1, sa: 120, t: SV, na: 'Ana' };
+ok((await req(B, 'PUT', `chal/${ch}x`, chal)).s !== 200, 'não cria desafio em nome do outro');
+ok((await req(A, 'PUT', `chal/${ch}`, { ...chal, b: A.uid })).s !== 200, 'não desafia a si mesmo');
+ok((await req(A, 'PUT', `chal/${ch}`, chal)).s === 200, 'cria desafio');
+ok((await req(C, 'GET', `chal/${ch}`)).s !== 200, 'outro não vê o desafio');
+ok((await req(B, 'GET', `chal/${ch}`)).s === 200, 'desafiado vê');
+ok((await req(A, 'PATCH', `chal/${ch}`, { sb: 0, tb: SV })).s !== 200, 'quem desafiou não grava o placar do outro');
+ok((await req(B, 'PATCH', `chal/${ch}`, { sa: 0 })).s !== 200, 'desafiado não muda o placar de quem desafiou');
+ok((await req(B, 'PATCH', `chal/${ch}`, { sb: 130, tb: SV })).s === 200, 'desafiado grava o placar');
+ok((await req(B, 'PATCH', `chal/${ch}`, { sb: 999, tb: SV })).s !== 200, 'placar só uma vez');
+ok((await req(A, 'POST', `chats/${cid}/m`, { u: A.uid, k: 'chal', a: ch, t: SV })).s === 200, 'desafio vai na conversa');
+
 console.log(`${oks} ok, ${fails} falhas`);
 process.exit(fails ? 1 : 0);
