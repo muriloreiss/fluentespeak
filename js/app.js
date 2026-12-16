@@ -358,7 +358,7 @@ function registerSW() {
   // Antes, quem perdia o aviso ficava preso na versão velha até fechar o app de vez.
   const busy = () => document.body.classList.contains('full');
   const apply = w => { save(true); w.postMessage('skip'); };
-  let offered = null, hiddenAt = 0, quietUntil = 15000;
+  let offered = null, hiddenAt = 0, quietUntil = 15000, lastCheck = Date.now();
   const offer = (reg, quiet) => {
     const w = reg.waiting;
     if (!w || !navigator.serviceWorker.controller) return;
@@ -378,10 +378,12 @@ function registerSW() {
     });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
-      const away = hiddenAt && Date.now() - hiddenAt > 10 * 60000;
+      // App da tela de início (iPhone) quase nunca é fechado de verdade: toda vez que volta para a frente
+      // procura versão nova, e se ficou fora 30 s ou mais já troca sozinho (fora do meio de uma lição).
+      const away = hiddenAt && Date.now() - hiddenAt > 30000;
       if (away) quietUntil = performance.now() + 15000;
       if (reg.waiting) offer(reg, away);
-      else if (away) reg.update().catch(() => {});
+      else if (Date.now() - lastCheck > 20000) { lastCheck = Date.now(); reg.update().catch(() => {}); }
     });
   }).catch(() => {});
   let reloading = false;
