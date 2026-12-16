@@ -1,3 +1,5 @@
+# CONCLUÍDO (16/12/2026): publicado na versão 77e3e59c, conferido no ar.
+
 # Entrega grande em andamento (pedido do dono em 16/12/2026)
 
 > Arquivo de passagem de trabalho. Se uma sessão parar (créditos/limite), a próxima lê ISTO e continua do primeiro item não marcado.
@@ -30,7 +32,7 @@
 - [x] 7. Fafá: js/ui/fafa.js (expressões + animações) e lugares no app
 - [x] 8. Nova navegação e visual (Início feed/stories, Aprender, Jogar, Amigos, Perfil), sem textos de tutorial
 - [x] 9. Testes: unitários + e2e completo + e2e com 2 e 4 navegadores online
-- [ ] 10. Publicar uma vez, conferir no ar, avisar o dono com o resumo
+- [x] 10. Publicar uma vez, conferir no ar, avisar o dono com o resumo
 
 ## Registro
 - 16/12: online completo e testado no simulador (tests/online/e2e.mjs: 7/7 ok; tests/online/rules.mjs: regras ok). Nova navegação, Praticar, Início, Perfil, Jogar, Amigos, chat e Fafá escritos. Falta: atualizar tests/e2e/run.mjs para a navegação nova, tirar textos de tutorial restantes, Fafá no fim da lição, publicar regras do RTDB, publicar o app.
