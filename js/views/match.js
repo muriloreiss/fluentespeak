@@ -114,13 +114,18 @@ export async function render(el, [id]) {
   function myDone(score) {
     if (finalSent) return;
     finalSent = true;
-    ses.final(score).catch(() => {});
     restoreRandom();
-    const ov = document.createElement('div');
-    ov.className = 'mp-wait';
-    ov.innerHTML = `<div class="mp-card">${fafa({ mood: 'think', size: 90 })}<b>${score} pontos</b><p class="muted">Esperando os outros terminarem…</p></div>`;
+    // O aviso de espera entra ANTES de mandar o placar: contra robô (ou quando eu sou o último) o
+    // resultado sai na hora e a tela de vitória substitui o jogo junto com este aviso.
+    // (Antes o aviso era posto depois e ficava por cima da tela de Vitória.)
     const gm = el.querySelector('.mp-game .gm');
-    (gm || root()).appendChild(ov);
+    if (gm && !ended) {
+      const ov = document.createElement('div');
+      ov.className = 'mp-wait';
+      ov.innerHTML = `<div class="mp-card">${fafa({ mood: 'think', size: 90 })}<b>${score} pontos</b><p class="muted">Esperando os outros terminarem…</p></div>`;
+      gm.appendChild(ov);
+    }
+    ses.final(score).catch(() => {});
   }
   function restoreRandom() { if (realRandom) { Math.random = realRandom; realRandom = null; } }
   function stopGame() {
@@ -143,6 +148,7 @@ export async function render(el, [id]) {
   async function showEnd(m) {
     stopGame();
     ended = true;
+    el.querySelectorAll('.mp-wait').forEach(w => w.remove());
     const sc = finalScores(m), tr = teams(m, sc), mt = myTeam(m);
     const res = tr.win === -1 ? 0.5 : tr.win === mt ? 1 : 0;
     const title = res === 1 ? 'Vitória!' : res === 0.5 ? 'Empate' : 'Derrota';

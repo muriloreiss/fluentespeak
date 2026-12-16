@@ -127,6 +127,8 @@ await step('contra robô (sem servidor): votação, jogo, resultado', async () =
   const [title] = await playMatch([A]);
   ok(/Vitória|Derrota|Empate/.test(title), 'resultado: ' + title);
   ok(await A.page.locator('.mp-board li').count() === 2, 'placar com 2');
+  await A.page.waitForTimeout(800);
+  ok(await A.page.locator('.mp-wait').count() === 0, 'nenhum aviso de espera por cima do resultado');
 });
 
 await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', async () => {
