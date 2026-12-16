@@ -38,7 +38,7 @@ export function creditDay(st, today) {
 
 export const MISSIONS = [
   { id: 'xp', ic: 'zap', key: 'xp', base: [40, 80, 120], txt: n => `Ganhe ${n} XP` },
-  { id: 'session', ic: 'target', key: 'session', base: [1, 1, 1], txt: () => 'Conclua a sessão do dia' },
+  { id: 'session', ic: 'target', key: 'session', base: [1, 1, 1], txt: () => 'Conclua o estudo do dia' },
   { id: 'speak', ic: 'mic', key: 'speak', base: [4, 8, 12], txt: n => `Pronuncie bem ${n} frases` },
   { id: 'combo', ic: 'flame', key: 'combo', base: [6, 10, 15], txt: n => `Acerte ${n} respostas seguidas` },
   { id: 'reviews', ic: 'refresh', key: 'reviews', base: [10, 20, 30], txt: n => `Revise ${n} frases` },
@@ -92,8 +92,8 @@ export const ACH = [
   { id: 'read5', ic: '📖', t: 'Leitor', d: 'Leia 5 textos', f: s => n(s.stats.reads) >= 5 },
   { id: 'write5', ic: '✍️', t: 'Escritor', d: 'Faça 5 escritas', f: s => n(s.stats.writes) >= 5 },
   { id: 'games10', ic: '🎮', t: 'Jogador', d: 'Conclua 10 jogos', f: s => n(s.stats.games) >= 10 },
-  { id: 'diary7', ic: '🎙️', t: 'Diário de fala', d: 'Grave 7 diários de fala', f: s => n(s.stats.diary) >= 7 },
-  { id: 'shadow50', ic: '🪞', t: 'Repetição guiada', d: 'Repita 50 frases junto com o áudio', f: s => n(s.stats.shadow) >= 50 },
+  { id: 'diary7', ic: '🎙️', t: 'Minha voz', d: 'Grave sua voz em 7 dias', f: s => n(s.stats.diary) >= 7 },
+  { id: 'shadow50', ic: '🪞', t: 'Ouvir e repetir', d: 'Repita 50 frases junto com o áudio', f: s => n(s.stats.shadow) >= 50 },
   { id: 'yt1', ic: '▶️', t: 'Conteúdo real', d: 'Conclua um vídeo no modo Música e vídeos', f: s => n(s.stats.yt) >= 1 },
   { id: 'pron1', ic: '👅', t: 'Ouvido treinado', d: 'Complete uma unidade de pronúncia', f: s => Object.keys(s.done.pron || {}).length >= 1 },
   { id: 'night', ic: '🦉', t: 'Estudo noturno', d: 'Estude depois das 23h', f: s => !!s.stats.night },

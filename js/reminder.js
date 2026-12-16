@@ -23,7 +23,7 @@ export function icsText(hhmm, now = new Date()) {
   const utc = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fluente Speak//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:lembrete-diario-${utc}@fluentespeak`, `DTSTAMP:${utc}`, `DTSTART:${stamp(st)}`, `DTEND:${stamp(en)}`, 'RRULE:FREQ=DAILY',
-    `SUMMARY:${TITLE}`, `DESCRIPTION:Mantenha sua sequência: faça a sessão do dia.\\n${APP_URL()}`, `URL:${APP_URL()}`,
+    `SUMMARY:${TITLE}`, `DESCRIPTION:Mantenha sua sequência: faça o estudo do dia.\\n${APP_URL()}`, `URL:${APP_URL()}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Hora de estudar inglês!', 'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
@@ -37,7 +37,7 @@ export function calendarFile(hhmm) {
 }
 export function googleCalUrl(hhmm) {
   const st = nextStart(hhmm), en = new Date(st.getTime() + 15 * 60000);
-  const q = new URLSearchParams({ action: 'TEMPLATE', text: TITLE, details: `Mantenha sua sequência: faça a sessão do dia.\n${APP_URL()}`, recur: 'RRULE:FREQ=DAILY', dates: `${stamp(st)}/${stamp(en)}` });
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: TITLE, details: `Mantenha sua sequência: faça o estudo do dia.\n${APP_URL()}`, recur: 'RRULE:FREQ=DAILY', dates: `${stamp(st)}/${stamp(en)}` });
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
 

@@ -82,7 +82,7 @@ export async function startSession() {
     return toast('Suas atividades de hoje estão em dia. Você pode praticar com um jogo ou uma conversa.', { kind: 'ok', ms: 4000 });
   }
   if (plan.backlog) toast(`Você tem ${plan.due} revisões acumuladas. Hoje o foco é recuperar a memória.`, { emoji: '🧠', ms: 5000 });
-  begin(newRun({ kind: 'session', title: 'Sessão do dia', lesson: newIds.length ? lesson.id : null, mod: lesson ? lesson.mod : null, q, learn: newIds }));
+  begin(newRun({ kind: 'session', title: 'Estudo do dia', lesson: newIds.length ? lesson.id : null, mod: lesson ? lesson.mod : null, q, learn: newIds }));
 }
 
 export async function startReview(ids = null, title = 'Revisão') {
@@ -377,7 +377,7 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   const acc = run.ok + run.bad ? Math.round(run.ok * 100 / (run.ok + run.bad)) : 100;
   const lose = bossEnd === 'lose';
   const emoji = icon(lose ? 'refresh' : bossEnd === 'win' ? 'trophy' : perfect ? 'award' : acc >= 80 ? 'check' : 'trend');
-  const title = lose ? 'Avaliação não concluída' : bossEnd === 'win' ? 'Avaliação concluída!' : run.kind === 'session' ? 'Sessão concluída!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
+  const title = lose ? 'Avaliação não concluída' : bossEnd === 'win' ? 'Avaliação concluída!' : run.kind === 'session' ? 'Estudo do dia concluído!' : run.kind === 'lesson' ? (lessonFinished ? 'Lição concluída!' : 'Treino concluído!') : 'Treino concluído!';
   const tot = run.ok + run.bad;
   const sub = lose ? 'Revise o módulo com calma e tente de novo quando quiser.' : bossEnd === 'win' ? 'Módulo concluído. O próximo já está liberado.'
     : !tot ? 'Pronto por hoje nesta atividade.'

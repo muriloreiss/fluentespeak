@@ -104,7 +104,7 @@ Also:
 
   function setup() {
     el.innerHTML = `${backTo('conversa')}
-      <div class="page-head"><h1>Conversa com IA</h1><p>Converse em inglês falando ou escrevendo. A IA responde no seu nível e mostra como dizer melhor o que você errou.</p></div>
+      <div class="page-head"><h1>Conversar com a IA</h1><p>Converse em inglês falando ou escrevendo. A IA responde no seu nível e mostra como dizer melhor o que você errou.</p></div>
       <div class="sec-title"><h2>Sobre o que vamos conversar?</h2>${levelSelect(lv)}</div>
       <div class="scene-grid">${SCENES.map(x => `<button type="button" class="scene ${x === scene && !custom ? 'on' : ''}" data-sc="${x[0]}">${icon(x[2], 'sm')}<span>${x[1]}</span></button>`).join('')}</div>
       <div class="field" style="margin-top:12px"><label for="cust">Ou escolha o seu assunto</label><input class="input" id="cust" maxlength="100" value="${esc(custom)}" placeholder="Ex.: meu time de futebol, minha viagem dos sonhos…"></div>
@@ -241,7 +241,7 @@ function fixer(el) {
   const s = app.s;
   let lv = currentLevel(s), busy = false;
   el.innerHTML = `${backTo('escrita')}
-    <div class="page-head"><h1>Correção com IA</h1><p>Cole ou escreva um texto em inglês. A IA corrige mantendo o seu estilo e explica as principais mudanças.</p></div>
+    <div class="page-head"><h1>Corrigir meu texto</h1><p>Cole ou escreva um texto em inglês. A IA corrige mantendo o seu estilo e explica as principais mudanças.</p></div>
     <div class="row between" style="margin-bottom:8px"><span class="small muted">Seu nível</span>${levelSelect(lv)}</div>
     <textarea class="input" id="fx" lang="en" spellcheck="true" style="min-height:160px" placeholder="Ex.: Yesterday I go to the beach with my friends and we eat a lot of food…"></textarea>
     <button class="btn primary lg block" type="button" data-fix style="margin-top:10px">${icon('check', 'sm')} Corrigir meu texto</button>
@@ -274,7 +274,7 @@ function texts(el, tKind) {
   const mine = INTERESTS.filter(i => s.profile.interests.includes(i[0]));
   const opts = (mine.length ? mine : INTERESTS).slice(0, 8);
   el.innerHTML = `${backTo(isRead ? 'leitura' : 'escuta')}
-    <div class="page-head"><h1>${isRead ? 'Textos com IA' : 'Áudios com IA'}</h1><p>${isRead ? 'Um texto novo do seu nível sobre o assunto que você escolher, com perguntas e vocabulário.' : 'Um áudio novo do seu nível sobre o assunto que você escolher. Ouça, responda às perguntas e só depois veja o texto.'}</p></div>
+    <div class="page-head"><h1>${isRead ? 'Textos novos com IA' : 'Áudios novos com IA'}</h1><p>${isRead ? 'Um texto novo do seu nível sobre o assunto que você escolher, com perguntas e vocabulário.' : 'Um áudio novo do seu nível sobre o assunto que você escolher. Ouça, responda às perguntas e só depois veja o texto.'}</p></div>
     <div class="card stack">
       <div class="row between"><label for="tp" class="small" style="font-weight:650">Sobre o quê?</label>${levelSelect(lv)}</div>
       <input class="input" id="tp" maxlength="120" placeholder="Ex.: a história do futebol, viagem ao Japão, carreira em tecnologia">

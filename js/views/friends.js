@@ -193,14 +193,14 @@ export async function render(el, [sub, arg]) {
   const s = app.s, d = today();
   const user = cloudUser();
   if (!user) {
-    el.innerHTML = `<div class="fr-head"><div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div></div>
+    el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a><div class="fr-head"><div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div></div>
       <div class="fr-empty"><div class="big-ic">${icon('users')}</div><b>Entre na sua conta para usar os amigos</b><p class="small muted">O ranking e a lista de amigos ficam guardados na sua conta.</p><a class="btn primary" href="#/login">Entrar na conta</a></div>`;
     return;
   }
   if (sub === 'add' && arg) keepInvite(arg);
   if (s.ui.pendingFriend) { keepInvite(s.ui.pendingFriend); delete s.ui.pendingFriend; save(); }
 
-  el.innerHTML = `
+  el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a>
     <div class="fr-head">
       <div><h1>Amigos</h1><p class="muted">Estude junto e veja quem ganha mais XP na semana.</p></div>
       ${s.social.on ? `<button class="icon-btn" type="button" data-prefs aria-label="Privacidade e ranking" title="Privacidade e ranking">${icon('gear')}</button>` : ''}

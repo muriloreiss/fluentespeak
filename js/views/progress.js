@@ -26,7 +26,7 @@ export function render(el, [focus] = []) {
   const unlocked = ACH.filter(a => s.achievements[a.id]).length;
   const TABS = [['resumo', 'Resumo'], ['metas', 'Metas'], ['provas', 'Provas'], ['conquistas', 'Conquistas']];
   const tab = TABS.some(([k]) => k === focus) ? focus : 'resumo';
-  const head = `<div class="page-head"><h1>Progresso</h1><p>Nível de XP ${lv.level} · ${nf(s.xp.total)} XP</p></div>
+  const head = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a><div class="page-head"><h1>Meu progresso</h1><p>Nível de XP ${lv.level} · ${nf(s.xp.total)} XP</p></div>
     <div class="seg ptabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   if (tab === 'resumo') body = `
@@ -79,7 +79,7 @@ export function render(el, [focus] = []) {
     const box = el.querySelector('#voc');
     if (!box) return;
     box.innerHTML = `<div class="row"><div class="big-num">${Math.round(k.coverage * 100)}%</div><div class="grow small muted">de uma conversa do dia a dia você já reconhece, com ${nf(k.words)} palavras estudadas.</div></div><div style="margin-top:10px">${bar(k.coverage)}</div>
-      <p class="tiny muted" style="margin-top:8px">Com ~1.000 palavras certas você entende cerca de 80% de uma conversa; com ~3.000, uns 90%. A jornada vai das mais usadas para as avançadas.</p>`;
+      <p class="tiny muted" style="margin-top:8px">Com ~1.000 palavras certas você entende cerca de 80% de uma conversa; com ~3.000, uns 90%. As lições vão das mais usadas para as avançadas.</p>`;
   }).catch(() => { const box = el.querySelector('#voc'); if (box) box.innerHTML = '<p class="small muted">Não foi possível calcular agora.</p>'; });
 }
 

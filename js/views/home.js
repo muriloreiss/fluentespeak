@@ -1,5 +1,5 @@
-// Início: só o estudo de hoje (sessão do dia, próxima lição da Jornada e metas do dia).
-// Os treinos ficam em Praticar e os números em Progresso.
+// Início: só o estudo de hoje (sessão do dia, próxima lição e metas do dia).
+// Os treinos ficam em Treinar e os números em Perfil.
 import { app, today, save } from '../state.js';
 import { nextStep, lessonLearned } from '../content.js';
 import { dueList } from '../core/session.js';
@@ -36,12 +36,12 @@ export async function render(el) {
     heroBtn = 'Iniciar avaliação'; heroAct = 'boss';
     heroBtn2 = due ? `<button class="btn ghost" type="button" data-act="review" style="color:#fff;border-color:rgba(255,255,255,.35)">Revisar antes</button>` : '';
   } else {
-    heroTitle = 'Sessão do dia';
+    heroTitle = 'Estudo do dia';
     const parts = [];
     parts.push(due ? `${nf(due)} ${due === 1 ? 'frase para revisar' : 'frases para revisar'}` : nCards ? 'Revisão em dia' : 'Suas primeiras frases');
     if (step) parts.push(`novidades de “${esc(step.lesson.title)}”`);
     heroSub = parts.join(' · ');
-    heroBtn = s.daily.session ? 'Mais uma sessão' : 'Começar'; heroAct = 'session';
+    heroBtn = s.daily.session ? 'Estudar mais' : 'Começar'; heroAct = 'session';
   }
   const resume = s.active ? `<div class="card row" style="margin-bottom:14px"><span class="mod-icon sm">${icon('pause')}</span><div class="grow"><b>Atividade em andamento</b><div class="small muted">${esc(s.active.title || 'Lição')}</div></div><button class="btn sm" type="button" data-act="discard">Descartar</button><button class="btn sm primary" type="button" data-act="resume">Continuar</button></div>` : '';
   const missions = s.missions.list.map(m => {
@@ -52,13 +52,13 @@ export async function render(el) {
   let nextCard = '';
   if (step && step.type === 'lesson') {
     const l = step.lesson, m = step.mod, learned = lessonLearned(s, l);
-    nextCard = `<div class="sec-title"><h2>Continuar a jornada</h2><a class="link small" href="#/path">Ver jornada</a></div>
+    nextCard = `<div class="sec-title"><h2>Próxima lição</h2><a class="link small" href="#/path">Ver todas</a></div>
       <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${glyph(m.icon, 'book')}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
   }
   el.innerHTML = `
     ${notices.join('')}
     ${resume}
-    <div class="greet"><a href="#/settings" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
+    <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
     <div class="home-cols">
       <div class="col">
         <div class="card hero stack o1">

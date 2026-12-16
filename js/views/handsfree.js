@@ -15,7 +15,7 @@ export function render(el) {
   const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(cfg[k]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const setup = () => {
     el.innerHTML = `${backTo('escuta')}
-      <div class="page-head"><h1>Mãos livres</h1><p>O app fala em português, dá um tempo para você dizer em inglês e depois fala a resposta para você repetir. Ótimo para caminhada, ônibus ou academia.</p></div>
+      <div class="page-head"><h1>Ouvir sem olhar</h1><p>O app fala em português, dá um tempo para você dizer em inglês e depois fala a resposta para você repetir. Ótimo para caminhada, ônibus ou academia.</p></div>
       <div class="card stack">
         <div class="field"><label>Frases</label>${seg('src', [['rev', 'Minhas revisões'], ['new', 'Lição atual']])}</div>
         <div class="field"><label>Quantidade</label>${seg('n', [[10, '10'], [20, '20'], [30, '30']])}</div>
@@ -127,7 +127,7 @@ export function render(el) {
     });
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Mãos livres', artist: 'Fluente Speak', album: 'Treino de inglês' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Ouvir sem olhar', artist: 'Fluente Speak', album: 'Treino de inglês' });
         navigator.mediaSession.setActionHandler('play', () => a.play());
         navigator.mediaSession.setActionHandler('pause', () => a.pause());
       } catch { /* ok */ }

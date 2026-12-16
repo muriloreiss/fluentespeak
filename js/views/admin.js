@@ -100,7 +100,7 @@ export async function render(el, [sub]) {
     box.innerHTML = `<div class="card stack">
         <div><b>Aviso para todos os alunos</b><p class="small muted" style="margin-top:4px">Aparece no topo do Início de quem estiver com a conta conectada, até a pessoa fechar. Use para novidades, manutenção ou recados.</p></div>
         ${cur ? `<div class="notice info">${icon('info', 'sm')}<div class="grow"><div class="tiny muted">No ar agora</div><div style="white-space:pre-line">${esc(cur.text)}</div></div></div>` : '<p class="small muted">Nenhum aviso no ar.</p>'}
-        <textarea class="input" id="adm-msg" maxlength="400" rows="4" placeholder="Ex.: Nova área de conversa com IA! Teste em Praticar › Conversação.">${esc(cur ? cur.text : '')}</textarea>
+        <textarea class="input" id="adm-msg" maxlength="400" rows="4" placeholder="Ex.: Nova área de conversa com IA! Teste em Treinar › Conversar.">${esc(cur ? cur.text : '')}</textarea>
         <div class="row between wrap"><span class="tiny muted" id="adm-len">${(cur ? cur.text : '').length}/400</span>
           <div class="row" style="gap:8px">${cur ? `<button class="btn sm ghost" type="button" data-unpub>${icon('trash', 'sm')} Tirar do ar</button>` : ''}<button class="btn sm primary" type="button" data-pub>${icon('share', 'sm')} Publicar aviso</button></div></div>
       </div>`;

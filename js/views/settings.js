@@ -50,7 +50,7 @@ export function render(el, [sec] = []) {
   const syncTxt = () => sync.state === 'fail' ? 'Não consegui salvar na nuvem agora (sem internet?). Tento de novo sozinho.'
     : sync.last ? `Progresso salvo na nuvem às ${new Date(sync.last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : 'O progresso é salvo na sua conta automaticamente.';
   const G = title => `<h2 class="set-group-title">${title}</h2>`;
-  el.innerHTML = `<div class="page-head"><h1>Configurações</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
+  el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a><div class="page-head"><h1>Configurações</h1><p>${user ? 'Seu progresso fica salvo na sua conta.' : 'Tudo fica salvo só neste aparelho.'}</p></div>
   <div class="set-cols">
     ${G('Você')}
     <section class="card stack" id="set-perfil"><h3>Perfil</h3>
@@ -75,7 +75,7 @@ export function render(el, [sec] = []) {
     <section class="card stack" id="set-meta"><h3>Meta diária e interesses</h3>
       <div class="field"><label>Meta diária</label>${seg('goal', s.profile.goal, GOALS.map(([m]) => [m, m + ' min']))}</div>
       <div class="field"><label>Interesses</label><div class="chips">${INTERESTS.map(([k, e, tt]) => `<button type="button" class="chip ${s.profile.interests.includes(k) ? 'on' : ''}" data-int="${k}">${icon(emoName(e), 'sm')} ${tt}</button>`).join('')}</div></div>
-      <div class="kv" style="border:0;padding-bottom:0"><span>Ponto de partida na Jornada<div class="tiny muted">${esc(s.profile.placed ? 'a partir do ' + s.profile.placed : 'do início (A1)')}</div></span><a class="btn sm" href="#/placement">Teste de nivelamento</a></div>
+      <div class="kv" style="border:0;padding-bottom:0"><span>Ponto de partida nas lições<div class="tiny muted">${esc(s.profile.placed ? 'a partir do ' + s.profile.placed : 'do início (A1)')}</div></span><a class="btn sm" href="#/placement">Teste de nivelamento</a></div>
     </section>
     <section class="card stack" id="set-lembrete"><h3>Lembrete diário</h3>
       <div class="kv" style="border:0;padding-bottom:0"><span>Horário do lembrete</span><input class="input" type="time" id="rtime" value="${esc(st.remind)}" style="width:auto;min-height:40px;font-size:16px"></div>
@@ -115,7 +115,7 @@ export function render(el, [sec] = []) {
     <section class="card" id="set-apagar"><h3>Apagar progresso</h3><p class="small muted" style="margin-bottom:10px">${user ? 'Apaga todo o progresso, neste aparelho e na sua conta (em todos os aparelhos).' : 'Apaga todo o progresso deste aparelho.'} Faça um backup antes.</p><button class="btn sm danger" type="button" data-act="reset">${icon('trash', 'sm')} Apagar todo o progresso</button></section>
     ${G('Sobre o app')}
     <section class="card" id="set-instalar"><h3>Instalar o app</h3>${installHelp}</section>
-    <section class="card stack" id="set-sobre"><h3>Sobre</h3><p class="small muted">Fluente Speak ${C.course ? `· ${C.course.stats.lessons} lições e ${nfmt(C.course.stats.items)} frases na jornada` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. O progresso fica no aparelho e, se você entrar, na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p>
+    <section class="card stack" id="set-sobre"><h3>Sobre</h3><p class="small muted">Fluente Speak ${C.course ? `· ${C.course.stats.lessons} lições e ${nfmt(C.course.stats.items)} frases nas lições` : ''}. ${cloudEnabled() ? 'Funciona offline e sem custo. O progresso fica no aparelho e, se você entrar, na sua conta.' : 'Funciona offline, sem login e sem custo. Seu progresso nunca sai do seu aparelho.'}</p>
       <div class="row wrap"><a class="btn sm ghost" href="#/legal/privacidade">${icon('shield', 'sm')} Privacidade</a><a class="btn sm ghost" href="#/legal/termos">${icon('book', 'sm')} Termos de uso</a></div>
       <p class="tiny muted">Versão ${esc(APP_VERSION)}</p></section>
   </div>`;

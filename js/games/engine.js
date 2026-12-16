@@ -118,7 +118,7 @@ export function mount(el, g, n, { isDaily = false } = {}) {
       }
     },
     shake(t = root) { t.classList.remove('gm-shake'); void t.offsetWidth; t.classList.add('gm-shake'); },
-    empty(msg) { body.innerHTML = `<div class="gm-empty">${icon('book')}<p>${esc(msg || 'Aprenda mais algumas frases na Jornada para liberar este jogo.')}</p><a class="btn primary" href="#/path">Ir para a Jornada</a></div>`; },
+    empty(msg) { body.innerHTML = `<div class="gm-empty">${icon('book')}<p>${esc(msg || 'Aprenda mais algumas frases nas Lições para liberar este jogo.')}</p><a class="btn primary" href="#/path">Ir para as Lições</a></div>`; },
     // Fim da partida: res = { score, stars (0 a 3), label }.
     done(res) {
       if (ended) return; ended = true;

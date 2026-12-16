@@ -89,7 +89,7 @@ export async function render(el) {
       <div class="card stack" style="margin-top:16px">${LEVELS.filter(L => parts[L]).map(L => `<div class="row"><b style="width:30px">${L}</b><div class="grow">${bar(parts[L][0] / parts[L][1], parts[L][0] >= 4 ? 'ok thin' : 'thin')}</div><span class="tiny muted">${parts[L][0]}/${parts[L][1]}</span></div>`).join('')}
         <p class="tiny muted">Acertos: ${rec.pct}% · +50 XP. Próxima prova recomendada em ${EXAM_EVERY} dias.</p></div>
       </div><div class="run-foot stack">
-        ${canSkip ? `<button class="btn primary lg block" type="button" data-skip>Liberar a jornada até o ${level}</button>` : ''}
+        ${canSkip ? `<button class="btn primary lg block" type="button" data-skip>Liberar as lições até o ${level}</button>` : ''}
         <a class="btn ${canSkip ? '' : 'primary lg'} block" href="#/progress/provas">Ver minha evolução</a>
         <a class="btn ghost block" href="#/home">Voltar ao início</a></div></div>`;
     sfx.done(); if (up || !prev) confetti();

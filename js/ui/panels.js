@@ -65,7 +65,7 @@ export function openLevel(s, today) {
   const week = days.reduce((a, x) => a + x[1], 0);
   const ways = [
     ['check', 'Resposta certa', XP.correct], ['flame', `A cada ${XP.comboEvery} acertos seguidos`, XP.comboBonus], ['book', 'Lição concluída', XP.lesson],
-    ['award', 'Lição sem nenhum erro', XP.perfect], ['target', 'Sessão do dia', XP.session], ['trophy', 'Meta do dia cumprida', XP.mission], ['crown', 'Avaliação do módulo', XP.boss]
+    ['award', 'Lição sem nenhum erro', XP.perfect], ['target', 'Estudo do dia', XP.session], ['trophy', 'Meta do dia cumprida', XP.mission], ['crown', 'Avaliação do módulo', XP.boss]
   ];
   return modal({
     title: '',
@@ -74,7 +74,7 @@ export function openLevel(s, today) {
       <div class="xp-chart">${days.map(([d, x]) => `<div class="xp-col${d === today ? ' today' : ''}"><i style="height:${Math.max(4, Math.round(x / top * 100))}%" title="${x} XP"></i><span>${WEEK[weekday(d)]}</span></div>`).join('')}</div>
       <div class="sec-title"><h3>Como ganhar XP</h3></div>
       <div class="list xp-ways">${ways.map(([ic, t, n]) => `<div class="li"><span class="emo">${icon(ic, 'sm')}</span><div class="grow">${esc(t)}</div><b class="gold-text">+${n}</b></div>`).join('')}</div>
-      <p class="tiny muted">O XP mede o quanto você praticou. A cada nível novo fica um pouco mais difícil subir. Ele é diferente do seu nível de inglês (A1 a C2), que aparece na Jornada e na Prova de nível.</p>`,
+      <p class="tiny muted">O XP mede o quanto você praticou. A cada nível novo fica um pouco mais difícil subir. Ele é diferente do seu nível de inglês (A1 a C2), que aparece nas Lições e na Prova de nível.</p>`,
     actions: [{ label: 'Ver conquistas', value: 'ach' }, { label: 'Fechar', kind: 'primary', value: true }]
   });
 }

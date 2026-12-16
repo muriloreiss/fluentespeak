@@ -1,5 +1,4 @@
 // Jogos: lista com o desafio do dia e o mapa de fases de cada jogo. A partida em si fica em game.js.
-import { backTo } from './practice.js';
 import { app } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
@@ -13,8 +12,7 @@ export async function render(el, [id]) {
   if (g && g.lv > 1) return levels(el, g);
   if (g) { location.replace(`#/game/${g.id}/1`); return; }
   const s = app.s, dy = daily(s, app.today);
-  el.innerHTML = `${backTo('vocabulario')}
-    <div class="page-head gh-head"><div><h1>Jogos</h1><p>Partidas rápidas com o que você já aprendeu. Cada fase vale até 3 estrelas.</p></div>
+  el.innerHTML = `<div class="page-head gh-head"><div><h1>Jogos</h1><p>Partidas rápidas com o que você já aprendeu. Cada fase vale até 3 estrelas.</p></div>
       <span class="gh-total" title="Estrelas conquistadas">${icon('star', 'sm')}<b>${allStars(s)}</b><small>/${maxStars()}</small></span></div>
     <a class="gh-daily gc-${dy.g.c}${dy.done ? ' done' : ''}" href="${dy.done ? `#/games/${dy.g.id}` : '#/game/daily'}">
       <span class="gh-dic">${icon(dy.g.ic)}</span>

@@ -504,31 +504,70 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.waitForSelector('.hero');
     expect((await state(page)).xp.total === data.state.xp.total, 'restauração não trouxe o XP');
   });
-  await step(`${label}: áreas de Praticar, cada uma com o seu assunto`, async () => {
+  await step(`${label}: abas, Treinar numa tela só, busca e Perfil`, async () => {
     await go(page, '#/home');
     await page.waitForSelector('.hero');
     expect(!(await page.locator('#view .tile, #view a[href="#/buscar"]').count()), 'o Início ainda mistura atalhos de outras áreas');
-    expect(!(await page.locator('#top a[href="#/buscar"]').count()), 'a lupa de busca ainda está no topo');
-    await page.click('#tabs a[href="#/practice"]');
-    await page.waitForSelector('.area-card');
-    const areas = await page.$$eval('.area-card', as => as.map(a => a.getAttribute('href')));
-    expect(areas.length === 6, 'deveriam ser 6 áreas: ' + areas.join(' '));
-    await noOverflow(page, 'praticar');
-    for (const ar of areas) {
-      await go(page, ar);
-      await page.waitForSelector('.area-list .fn');
-      expect(await page.locator('.area-tabs .chip.on').count() === 1, 'área sem destaque: ' + ar);
-      await noOverflow(page, 'área ' + ar);
-      const hrefs = await page.$$eval('.area-list a.fn', as => as.map(a => a.getAttribute('href')));
-      for (const h of hrefs) {
-        await go(page, h);
-        await page.waitForTimeout(150);
-        expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
-        // O "voltar" leva de volta para a área certa
-        const back = await page.locator('#view a.back').first().getAttribute('href').catch(() => null);
-        if (back && back.startsWith('#/practice')) expect(back === ar, `voltar de ${h} vai para ${back}, não ${ar}`);
-      }
+    // As 5 abas, com nomes curtos
+    const tabs = await page.$$eval('#tabs a', as => as.map(a => a.textContent.trim() + '=' + a.getAttribute('href')));
+    expect(tabs.join(' ') === 'Início=#/home Lições=#/path Treinar=#/practice Jogos=#/games Perfil=#/me', 'abas erradas: ' + tabs.join(' '));
+    // Cada aba abre e fica destacada (e as telas internas destacam a aba certa)
+    for (const [h, tab] of [['#/path', '#/path'], ['#/games', '#/games'], ['#/me', '#/me'], ['#/progress', '#/me'], ['#/settings', '#/me'], ['#/friends', '#/me'], ['#/listen', '#/practice'], ['#/home', '#/home']]) {
+      await go(page, h);
+      await page.waitForTimeout(150);
+      const on = await page.getAttribute('#tabs a.on', 'href');
+      expect(on === tab, `${h} destaca a aba ${on}, não ${tab}`);
     }
+    // Perfil leva para progresso, metas, provas, conquistas, amigos e configurações
+    await go(page, '#/me');
+    await page.waitForSelector('.me-head');
+    await noOverflow(page, 'perfil');
+    const me = await page.$$eval('.me-list a', as => as.map(a => a.getAttribute('href')));
+    for (const h of ['#/progress', '#/progress/metas', '#/progress/provas', '#/progress/conquistas', '#/friends', '#/settings']) expect(me.includes(h), 'Perfil sem link para ' + h);
+    for (const h of ['#/progress', '#/settings']) {
+      await go(page, h);
+      await page.waitForTimeout(150);
+      expect(await page.getAttribute('#view a.back', 'href') === '#/me', h + ' sem "voltar" para o Perfil');
+    }
+    // Treinar: todos os treinos numa tela, separados por habilidade
+    await page.click('#tabs a[href="#/practice"]');
+    await page.waitForSelector('.tr-sec');
+    const secs = await page.$$eval('.tr-sec:not(#tr-else)', ss => ss.map(s => s.dataset.area));
+    expect(secs.length === 6, 'deveriam ser 6 habilidades: ' + secs.join(' '));
+    await noOverflow(page, 'treinar');
+    expect(await page.locator('.tr-sec a[href="#/games"]').count() === 1, 'Treinar sem o atalho dos Jogos');
+    const hrefs = await page.$$eval('.tr-sec:not(#tr-else) a.tr-tile', as => as.map(a => [a.getAttribute('href'), a.closest('.tr-sec').dataset.area]));
+    expect(hrefs.length >= 10, 'poucos treinos: ' + hrefs.length);
+    for (const [h, ar] of hrefs) {
+      await go(page, h);
+      await page.waitForTimeout(150);
+      expect(!(await page.locator('text=Algo deu errado nesta tela').count()), 'tela com erro: ' + h);
+      // O "voltar" leva de volta para Treinar, na área certa
+      const back = await page.locator('#view a.back').first().getAttribute('href').catch(() => null);
+      if (back && back.startsWith('#/practice')) expect(back === '#/practice/' + ar, `voltar de ${h} vai para ${back}, não para a área ${ar}`);
+    }
+    // Abrir direto numa área rola até ela
+    await go(page, '#/practice/vocabulario');
+    await page.waitForSelector('#tr-vocabulario');
+    await page.waitForTimeout(400);
+    // (é a última área: a página pode não ter como rolar até o topo, mas ela tem que estar na tela)
+    const [top, vh] = await page.evaluate(() => [document.querySelector('#tr-vocabulario').getBoundingClientRect().top, innerHeight]);
+    expect(top >= 0 && top < vh - 200, `a área pedida não ficou à vista: ${top} de ${vh}`);
+    expect(await page.locator('.area-tabs .chip.on').count() === 1, 'área pedida sem destaque');
+    // Busca: acha treinos (sem acento) e outros lugares do app
+    await page.fill('#tr-q', 'musica');
+    await page.waitForTimeout(100);
+    expect(await page.locator('.tr-tile[href="#/yt"]:visible').count() === 1, 'busca "musica" não achou Músicas e vídeos');
+    expect(await page.locator('.tr-tile[href="#/read"]:visible').count() === 0, 'busca "musica" mostrou treino sem relação');
+    await page.fill('#tr-q', 'lembrete');
+    await page.waitForTimeout(100);
+    expect(await page.locator('#tr-else:visible .tr-tile:visible').count() >= 1, 'busca "lembrete" não achou a configuração');
+    await page.fill('#tr-q', 'zzzz');
+    await page.waitForTimeout(100);
+    expect(await page.locator('#tr-none:visible').count() === 1, 'busca sem resultado não avisou');
+    await page.fill('#tr-q', '');
+    await page.waitForTimeout(100);
+    expect(await page.locator('.tr-tile:visible').count() === hrefs.length + (await page.locator('.tr-sec button.tr-tile').count()), 'limpar a busca não mostrou tudo de volta');
     await go(page, '#/home');
     await page.waitForSelector('.hero');
   });

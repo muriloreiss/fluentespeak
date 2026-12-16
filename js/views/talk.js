@@ -26,7 +26,7 @@ function list(el, dialogs) {
   const s = app.s, cur = currentLevel(s);
   el.innerHTML = '';
   areaList(el, {
-    head: `${backTo('conversa')}<div class="page-head"><h1>Diálogos guiados</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>`,
+    head: `${backTo('conversa')}<div class="page-head"><h1>Diálogos do dia a dia</h1><p>Responda falando (ou tocando). Cada resposta leva a um caminho diferente. Seu nível: ${cur}.</p></div>`,
     cur, noun: ['diálogo', 'diálogos'],
     // Terminou bem = 3 estrelas; terminou num final alternativo = 2.
     items: dialogs.map(d => { const done = s.done.talks[d.id]; return { id: d.id, level: d.level, title: d.title, href: `#/talk/${d.id}`, ic: glyph(d.icon, 'chat'), sub: esc(d.scene), stars: done ? (done.e === 'good' ? 3 : 2) : 0 }; })
@@ -38,7 +38,7 @@ function chat(el, d) {
   let key = d.start, fails = 0, busy = false, handle = null, t0 = Date.now(), turns = 0, said = [];
   let showPt = LEVELS.indexOf(d.level) <= 1;
   const canSpeak = voice.understands && (s.ui.micOffUntil || 0) < Date.now();
-  el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Diálogos guiados</a>
+  el.innerHTML = `<a class="back" href="#/talk">${icon('left', 'sm')} Diálogos do dia a dia</a>
     <div class="row between" style="margin-bottom:10px"><h1 style="font-size:22px">${esc(d.title)}</h1><button class="chip ${showPt ? 'on' : ''}" type="button" data-pt>PT</button></div>
     <div class="scene">${esc(d.scene)}</div>
     <div class="chat" id="chat" style="margin-top:14px"></div>

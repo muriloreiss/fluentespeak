@@ -128,7 +128,7 @@ async function shadow(el) {
     if (sp) sp.cancel();
     const x = list[k];
     el.innerHTML = `${backTo('pronuncia')}
-      <div class="page-head"><h1>Repetição guiada</h1><p>Ouça cada frase e repita logo em seguida, imitando o ritmo e a entonação do áudio. Comece em velocidade reduzida e aumente aos poucos.</p></div>
+      <div class="page-head"><h1>Ouvir e repetir</h1><p>Ouça cada frase e repita logo em seguida, imitando o ritmo e a entonação do áudio. Comece em velocidade reduzida e aumente aos poucos.</p></div>
       <div class="seg" data-src style="margin-bottom:14px">${[['mine', 'Minhas frases'], ['pron', 'Pronúncia'], ['talk', 'Diálogos']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === src ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="card stack"><div class="tiny muted">Frase ${k + 1} de ${list.length}</div>
         <div class="big-en" style="font-size:23px">${sent(x.en)}</div><div class="ex-pt">${esc(x.pt)}</div>
@@ -208,7 +208,7 @@ async function diary(el) {
     try { entries = (await idbAll('diary')).sort((a, b) => a.ts - b.ts); } catch { entries = []; }
     const chart = entries.length >= 2 ? chartSVG(entries.map(x => x.wpm || 0).some(v => v > 0) ? entries.map(x => x.wpm || 0) : entries.map(x => x.secs), entries.some(x => x.wpm) ? 'palavras por minuto' : 'segundos falando') : '';
     el.innerHTML = `${backTo('pronuncia')}
-      <div class="page-head"><h1>Diário de fala</h1><p>Fale até 1 minuto por dia. Daqui a alguns meses, ouça como você falava no começo.</p></div>
+      <div class="page-head"><h1>Gravar minha voz</h1><p>Fale até 1 minuto por dia. Daqui a alguns meses, ouça como você falava no começo.</p></div>
       <div class="card stack"><div class="row between"><span class="chip">${esc(p.level)}</span><button class="link small" type="button" data-other>Outra proposta</button></div>
         <h3>${esc(p.prompt)}</h3><div class="chips">${p.help.map(h => `<span class="chip">${esc(h)}</span>`).join('')}</div>
         <div class="center stack" style="align-items:center;margin-top:6px"><button class="mic" type="button" data-rec aria-label="Gravar">${icon('mic')}</button><div class="mic-status" id="dst">Toque para gravar (até 60 segundos)</div><div class="live" id="dlive"></div></div></div>

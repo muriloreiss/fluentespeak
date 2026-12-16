@@ -23,7 +23,7 @@ function list(el, all) {
   const s = app.s, cur = currentLevel(s);
   el.innerHTML = '';
   areaList(el, {
-    head: `${backTo('escrita')}<div class="page-head"><h1>Redação</h1><p>Escreva, receba correções de erros comuns e compare com uma resposta modelo. Seu nível: ${cur}.</p></div>`,
+    head: `${backTo('escrita')}<div class="page-head"><h1>Escrever um texto</h1><p>Escreva, receba correções de erros comuns e compare com uma resposta modelo. Seu nível: ${cur}.</p></div>`,
     cur, noun: ['redação', 'redações'],
     // A própria pessoa avalia o texto: precisa treinar = 1 estrela, ficou bom = 2, ficou ótimo = 3.
     items: all.map(w => { const done = s.done.writes[w.id]; return { id: w.id, level: w.level, title: w.title, href: `#/write/${w.id}`, ic: icon('pen'), sub: esc(w.prompt), stars: done ? Math.max(1, Math.min(3, (Number(done.self) || 0) + 1)) : 0 }; })

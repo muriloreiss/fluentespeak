@@ -35,17 +35,20 @@ const VIEWS = {
   themes: () => import('./views/themes.js'),
   progress: () => import('./views/progress.js'),
   settings: () => import('./views/settings.js'),
+  me: () => import('./views/me.js'),
   friends: () => import('./views/friends.js'),
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
   legal: () => import('./views/legal.js'),
   admin: () => import('./views/admin.js')
 };
+// Abas: nomes curtos e diretos. Tudo o que é "sobre você" (progresso, amigos, provas,
+// configurações) fica em Perfil; os jogos têm aba própria.
 const TABS = [
-  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Jornada', ic: 'compass' }, { k: 'practice', label: 'Praticar', ic: 'zap' },
-  { k: 'progress', label: 'Progresso', ic: 'chart' }, { k: 'settings', label: 'Configurações', ic: 'gear' }
+  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Lições', ic: 'book' }, { k: 'practice', label: 'Treinar', ic: 'zap' },
+  { k: 'games', label: 'Jogos', ic: 'gamepad' }, { k: 'me', label: 'Perfil', ic: 'user' }
 ];
-const TAB_OF = { home: 'home', path: 'path', progress: 'progress', settings: 'settings', friends: '', duel: '', game: '', admin: 'settings', exam: 'progress', legal: 'settings', placement: 'settings' };
+const TAB_OF = { home: 'home', path: 'path', games: 'games', game: '', me: 'me', progress: 'me', settings: 'me', friends: 'me', duel: '', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -76,7 +79,7 @@ export function refreshTop() {
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
 }
 function renderShell(key) {
-  const tab = key in TAB_OF ? TAB_OF[key] : (['talk', 'listen', 'read', 'write', 'games', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
+  const tab = key in TAB_OF ? TAB_OF[key] : (['talk', 'listen', 'read', 'write', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
   document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
   refreshTop();
 }
