@@ -379,3 +379,11 @@ button.cal-d:active { transform: scale(.88); }
 .celebrate.in .cel-card { transform: none; }
 .cel-card h2 { font-size: 30px; font-weight: 950; background: linear-gradient(135deg, #FFD24A, #FF8A3D); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cel-card p { color: var(--text2); margin-bottom: 8px; }
+/* ---------- barra de cima nítida no iPhone ----------
+   No iPhone, a barra "grudada" no topo (sticky) é desenhada numa camada à parte e pode borrar o texto
+   enquanto a página rola. No celular ela passa a rolar junto com a página (sem camada à parte), com
+   fundo sólido; a barra de abas de baixo fica com fundo sólido e camada própria. */
+@media (max-width: 899px) {
+  .top { position: relative; background: var(--bg); }
+  .tabs { background: var(--bg); -webkit-transform: translateZ(0); transform: translateZ(0); }
+}
