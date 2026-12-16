@@ -341,7 +341,7 @@ Then: 4 multiple-choice comprehension questions in English (4 options each; "ans
     if (tp) { const i = el.querySelector('#tp'); if (i) i.value = tp.dataset.tp; return; }
     if (t.closest('[data-gen]')) return generate();
     if (t.closest('[data-show]')) { const at = el.querySelector('#atx'); if (at) at.classList.remove('hidden'); t.closest('[data-show]').remove(); return; }
-    if (t.closest('[data-again]')) { el.querySelector('#tout').innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); return generate(); }
+    if (t.closest('[data-again]')) { el.querySelector('#tout').innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); { const m = document.querySelector('.main'); if (m && m.scrollTo) m.scrollTo({ top: 0, behavior: 'smooth' }); } return generate(); }
   });
   return () => stopSpeech();
 }

@@ -129,6 +129,7 @@ async function route() {
   const el = old.cloneNode(false);
   old.replaceWith(el);
   window.scrollTo(0, 0);
+  { const m = document.querySelector('.main'); if (m) m.scrollTop = 0; }
   try {
     const c = await mod.render(el, args);
     if (token === navToken) cleanup = typeof c === 'function' ? c : null;

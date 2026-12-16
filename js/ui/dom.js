@@ -109,7 +109,7 @@ export function popover(anchor, html) {
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('pointerdown', e => { if (pop && !pop.contains(e.target) && !e.target.closest('.w')) closePop(); }, true);
-  window.addEventListener('scroll', () => closePop(), { passive: true });
+  window.addEventListener('scroll', () => closePop(), { passive: true, capture: true });
   window.addEventListener('resize', () => closePop());
 }
 

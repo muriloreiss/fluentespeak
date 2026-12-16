@@ -195,7 +195,7 @@ async function playRun(page, { speak = 'skip', max = 260 } = {}) {
 
 async function suite(browserType, label, { mobile = false, theme = 'dark', full = true, args = [] } = {}) {
   const browser = await browserType.launch({ args });
-  const ctxOpts = mobile ? { viewport: { width: 390, height: 844 }, isMobile: browserType !== chromium ? false : true, hasTouch: true, deviceScaleFactor: 2, colorScheme: theme, acceptDownloads: true }
+  const ctxOpts = mobile ? { viewport: { width: 390, height: 844 }, isMobile: browserType !== chromium ? false : true, hasTouch: true, deviceScaleFactor: 2, colorScheme: theme, acceptDownloads: true, ...(browserType === webkit ? { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' } : {}) }
     : { viewport: { width: 1366, height: 820 }, colorScheme: theme, acceptDownloads: true };
   const ctx = await browser.newContext(ctxOpts);
   await ctx.addInitScript(FAKE_SR);
