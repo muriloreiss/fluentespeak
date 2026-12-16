@@ -445,3 +445,9 @@ button.cal-d:active { transform: scale(.88); }
 .top, .chat-head, .ch-head, .mp-live, .tabs { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .run-foot { background: var(--bg) !important; border-top: 1px solid var(--line); margin-top: 8px; }
 .gm-ov { background: var(--bg) !important; }
+/* ---------- barra de cima nítida no iOS 26 ----------
+   O iOS 26 desfoca o que fica na borda de cima da tela quando aquilo é "conteúdo da página".
+   Uma barra fixa no topo com fundo 100% sólido é reconhecida pelo Safari como barra do app:
+   ele pinta a cor dela em vez de desfocar. Por isso a barra de cima volta a ficar presa no topo. */
+.top { position: -webkit-sticky !important; position: sticky !important; top: 0 !important; z-index: 40 !important; background: var(--bg) !important; transform: none !important; filter: none !important; box-shadow: none !important; }
+.brand, .top .stat { text-shadow: none !important; filter: none !important; }
