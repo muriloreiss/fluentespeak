@@ -11,7 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEV = process.argv[2] || process.env.FL_DEV;
 const SPEED = 4;
-const { chromium } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
+const { chromium, webkit } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
+// --webkit: o mesmo teste no motor do Safari (iPhone).
+const ENGINE = process.argv.includes('--webkit') ? webkit : chromium;
 const OUT = path.join(ROOT, 'tests', 'e2e', 'out', 'online');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -58,11 +60,14 @@ async function account(name) {
   const j = await r.json();
   return { uid: j.localId, email: j.email, idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + 3500 * 1000 };
 }
-const browser = await chromium.launch();
+const browser = await ENGINE.launch();
 const players = [];
 async function player(name) {
   const acc = await account(name);
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+  // No WebKit, abas de contextos diferentes dividem o limite de conexões por servidor; cada jogador
+  // ganha o próprio navegador (como celulares diferentes na vida real).
+  const br = ENGINE === webkit ? await ENGINE.launch() : browser;
+  const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark' });
   await ctx.addInitScript(([a, speed]) => {
     if (!localStorage.getItem('fluente2027.auth')) localStorage.setItem('fluente2027.auth', JSON.stringify(a));
     window.__MP_FAST = speed;
@@ -70,6 +75,7 @@ async function player(name) {
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
+  page.on('requestfailed', r => { const why = (r.failure() || {}).errorText || ''; if (!/favicon|\.mp3/.test(r.url()) && !/cancel|abort/i.test(why)) errs.push('pedido falhou: ' + r.method() + ' ' + r.url().replace(/auth=[^&]+/, 'auth=…').slice(0, 110) + ' ' + ((r.failure() || {}).errorText || '')); });
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource|ERR_|net::/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
   await page.goto(BASE);
   await page.waitForSelector('.onb', { timeout: 20000 });

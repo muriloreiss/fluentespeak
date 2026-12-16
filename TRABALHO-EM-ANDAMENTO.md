@@ -29,7 +29,7 @@
 - [x] 6. Chat de mensagens prontas + convites + presença na lista de amigos
 - [x] 7. Fafá: js/ui/fafa.js (expressões + animações) e lugares no app
 - [x] 8. Nova navegação e visual (Início feed/stories, Aprender, Jogar, Amigos, Perfil), sem textos de tutorial
-- [ ] 9. Testes: unitários + e2e completo + e2e com 2 e 4 navegadores online
+- [x] 9. Testes: unitários + e2e completo + e2e com 2 e 4 navegadores online
 - [ ] 10. Publicar uma vez, conferir no ar, avisar o dono com o resumo
 
 ## Registro

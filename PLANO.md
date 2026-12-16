@@ -114,6 +114,9 @@ Extras por nível: conversas (restaurante, aeroporto, hotel, direções, médico
 - [x] Parceiro de conversa e corretor de redação (no PC; explica como ativar quando o Ollama não está ligado)
 - [ ] Revisão final, LEIA-ME atualizado, commit
 
-### Multijogador online ranqueado — aprovado, não iniciado
-- [ ] Especificação completa em MULTIJOGADOR.md (Ranqueada Solo, Ranqueada Dupla, amistosos, robôs, temporadas, adaptação do app)
-- [ ] Mascote arara-azul **Fafá**: nome e desenho aprovados pelo dono em 16/12/2026 (de lado, no galho, com capelo; ele prefere sobre fundo escuro). Arquivos em `marca/` (fafa.svg + PNGs). Falta aprovar a produção no app (expressões e onde aparece)
+### Multijogador online ranqueado ✅
+- [x] Feito conforme MULTIJOGADOR.md (Ranqueada Solo, Ranqueada Dupla, amistosos, robôs, temporadas, adaptação do app)
+- [x] Mascote arara-azul **Fafá**: nome e desenho aprovados pelo dono em 16/12/2026 (de lado, no galho, com capelo; ele prefere sobre fundo escuro). Arquivos em `marca/` (fafa.svg + PNGs). No app com expressões (Início, Jogar, partida, fim de lição, amigos); ícone do app não mudou
+
+### Visual estilo rede social ✅
+- [x] Abas Início · Aprender (Trilha | Praticar) · Jogar · Amigos · Perfil; bolinhas de atalho; Praticar em cartões; Perfil em grade; chat só com mensagens prontas; textos de tutorial removidos

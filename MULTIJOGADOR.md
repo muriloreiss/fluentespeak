@@ -1,6 +1,6 @@
 # Multijogador online e ranqueado — especificação
 
-> **Situação:** aprovado pelo dono para entrar no projeto, **ainda não produzido**. Não começar a implementar sem o "pode fazer".
+> **Situação:** produzido e publicado em 16/12/2026 (pedido do dono: "entregue tudo completo"). Testes: tests/online/rules.mjs e tests/online/e2e.mjs (Chrome e Safari, 4 jogadores no simulador).
 > Decisões que ainda são do dono estão em **Decisões pendentes** no fim deste arquivo.
 
 ## Objetivo

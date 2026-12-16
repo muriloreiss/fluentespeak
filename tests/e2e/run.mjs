@@ -1186,8 +1186,10 @@ async function cloudTest() {
   });
   await step('conta: ranking de amigos por código', async () => {
     await go(a, '#/home');
-    await a.click('#top .stat.friends');
-    await a.waitForFunction(() => location.hash === '#/friends' && document.querySelector('#top .stat.friends.on'));
+    await a.click('#tabs a[href="#/social"]');
+    await a.waitForFunction(() => location.hash === '#/social' && document.querySelector('#tabs a.on[href="#/social"]'));
+    await a.click('.so-empty a[href="#/friends"]');
+    await a.waitForFunction(() => location.hash === '#/friends' && document.querySelector('#tabs a.on[href="#/social"]'));
     await a.click('[data-join]');
     await a.waitForSelector('.code-big');
     const code = (await a.locator('.code-big').textContent()).trim();
@@ -1212,7 +1214,6 @@ async function cloudTest() {
     expect(/Bia/.test(await a.locator('.rank .li').first().textContent()), 'amiga com mais XP deveria liderar');
     expect(/2º/.test(await a.locator('.lg-pos').textContent()) && /passar Bia/.test(await a.locator('.lg-txt').textContent()), 'o destaque do ranking não mostra a posição e quanto falta');
     expect((await state(a)).social.friends.includes('u9'), 'amigo não salvo');
-    expect(/1/.test(await a.locator('#top .stat.friends .n').textContent()), 'contador de amigos no topo não atualizou');
     // A outra pessoa fica sabendo: convite "code" com o código verdadeiro dela.
     const inv = pub['invites/u9_u1'];
     expect(inv && inv.kind.stringValue === 'code' && inv.code.stringValue === 'BIA222' && inv.from.stringValue === 'u1', 'Bia não foi avisada da amizade');
@@ -1240,14 +1241,14 @@ async function cloudTest() {
     await go(a, '#/home');
     await go(a, '#/friends');
     await a.waitForSelector('#reqs [data-acc="u6"]');
-    expect(await a.locator('#top .stat.friends .req-dot').count() === 1, 'sem aviso de pedido no botão Amigos');
+    expect(await a.locator('#tabs a[href="#/social"] .tab-n').count() === 1, 'sem aviso de pedido na aba Amigos');
     await a.click('#reqs [data-acc="u6"]');
     await a.waitForFunction(() => document.querySelectorAll('.rank .li').length === 4);
     expect(pub['invites/u6_u1'] && pub['invites/u6_u1'].kind.stringValue === 'ok' && !pub['invites/u1_u6'], 'aceitar não avisou o Davi');
     await a.click('#reqs [data-dec="u5"]');
     await a.waitForFunction(() => !document.querySelector('#reqs [data-dec]'));
     expect(!pub['invites/u1_u5'] && !(await state(a)).social.friends.includes('u5'), 'recusar não funcionou');
-    expect(!(await a.locator('#top .stat.friends .req-dot').count()), 'aviso de pedido não sumiu');
+    expect(!(await a.locator('#tabs a[href="#/social"] .tab-n').count()), 'aviso de pedido não sumiu');
     // 3) Busca pelo nome: acha, pede amizade; o pedido fica em "Pedidos enviados" até a resposta.
     const person = (uid, name, lv) => { pub['people/' + uid] = { name: S(name), photo: S(''), level: I(lv), find: { arrayValue: { values: name.toLowerCase().split(' ').flatMap(w => [...Array(w.length - 1)].map((_, i) => w.slice(0, i + 2))).map(S) } } }; };
     person('u7', 'Carlos Lima', 4); pub['profiles/u7'] = prof('Carlos Lima', 70);
@@ -1408,7 +1409,7 @@ async function cloudTest() {
     await go(a, '#/home');
     await go(a, '#/friends');
     await a.waitForSelector('#duels >> text=desafiou você');
-    expect(await a.locator('#top .stat.friends .req-dot').count() === 1, 'sem aviso de desafio no botão Amigos');
+    expect(await a.locator('#tabs a[href="#/social"] .tab-n').count() === 1, 'sem aviso de desafio na aba Amigos');
     await a.screenshot({ path: path.join(OUT, 'desafio-card.png') });
     await a.click(`#duels a[href="${href2}"]`);
     await a.waitForSelector('text=Faça mais de');
