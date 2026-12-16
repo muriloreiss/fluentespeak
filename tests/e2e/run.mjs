@@ -568,6 +568,33 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.fill('#tr-q', '');
     await page.waitForTimeout(100);
     expect(await page.locator('.tr-tile:visible').count() === hrefs.length + (await page.locator('.tr-sec button.tr-tile').count()), 'limpar a busca não mostrou tudo de volta');
+    // Cada número do Progresso abre um detalhe
+    await go(page, '#/progress');
+    await page.waitForSelector('[data-det="time"]');
+    for (const k of ['xp', 'time', 'acc', 'streak', 'lessons', 'bosses', 'speak']) {
+      await page.click(`[data-det="${k}"]`);
+      await page.waitForSelector('.modal-wrap.in', { timeout: 4000 }).catch(() => { throw new Error('o número "' + k + '" não abriu detalhe'); });
+      await noOverflow(page, 'detalhe ' + k);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('.modal-wrap'));
+    }
+    expect(await page.locator('#view a.skill').count() === 6, 'habilidades não são clicáveis');
+    // Frases aprendidas → lista com origem, áudio, filtros e busca
+    await page.click('[data-det="phrases"]');
+    await page.waitForSelector('.wd-row');
+    await noOverflow(page, 'minhas frases');
+    const nCards = Object.keys((await state(page)).cards).length;
+    expect(await page.locator('.wd-row').count() === nCards, `Minhas frases mostra ${await page.locator('.wd-row').count()} de ${nCards}`);
+    expect(await page.locator('.wd-gh').count() >= 1, 'frases sem o lugar onde foram aprendidas');
+    const first = (await page.locator('.wd-row b').first().textContent()).trim();
+    await page.fill('#wd-q', first.split(' ').slice(0, 2).join(' '));
+    expect(await page.locator('.wd-row:visible').count() >= 1, 'busca de frase não achou');
+    await page.fill('#wd-q', 'zzzzqq');
+    expect(await page.locator('#wd-none:visible').count() === 1, 'busca de frase sem aviso de vazio');
+    await page.fill('#wd-q', '');
+    await page.click('.wd-f[data-f="weak"]');
+    await page.click('.wd-f[data-f="all"]');
+    await page.locator('.wd-row').first().click();
     await go(page, '#/home');
     await page.waitForSelector('.hero');
   });
@@ -610,10 +637,11 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
       if (ios) await page.waitForSelector('text=só funcionam com o app instalado', { timeout: 6000 });
       else {
         await page.waitForSelector('[data-act="testnotify"]', { timeout: 6000 });
-        expect((await page.evaluate(() => window.__shown.length)) >= 1, 'aviso de teste não apareceu ao ligar');
+        // Ligar os avisos não manda notificação de "tutorial" (a tela já confirma)
+        expect((await page.evaluate(() => window.__shown.length)) === 0, 'ligar os avisos mandou uma notificação desnecessária');
         await page.click('[data-act="testnotify"]');
         await page.waitForTimeout(600);
-        expect((await page.evaluate(() => window.__shown.length)) >= 2, 'botão de aviso de teste não funcionou');
+        expect((await page.evaluate(() => window.__shown.length)) === 1, 'botão de aviso de teste não funcionou');
       }
     }
     await go(page, '#/friends');

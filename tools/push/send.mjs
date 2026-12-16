@@ -8,6 +8,7 @@
 //   node send.mjs [--dry | --test]     (GOOGLE_TOKEN = token de acesso do Google)
 import webpush from 'web-push';
 import { rollover, assign, weekId } from './league.mjs';
+import { reminderText } from './messages.mjs';
 
 const PROJECT = 'fluente-2027';
 const APP = 'https://muriloreiss.github.io/fluentespeak/';
@@ -88,10 +89,9 @@ async function reminders(push) {
     const lastDay = f.lastDay || 0, streak = f.streak || 0;
     const due = TEST || (lastDay !== L.day && f.sent !== L.day && L.minutes >= at && L.minutes - at <= LATE_MAX);
     if (!due) { skipped++; continue; }
-    const keep = streak > 1 && lastDay === L.day - 1;
     const payload = JSON.stringify(TEST
       ? { title: 'Fluente Speak', body: 'Teste do lembrete: os avisos no horário estão funcionando!', url: APP }
-      : { title: keep ? `Sua sequência de ${streak} dias termina hoje` : 'Hora de estudar inglês', body: keep ? 'Faça a sessão do dia para não perder a sequência. Leva só alguns minutos.' : 'A sessão do dia leva só alguns minutos.', url: APP });
+      : { ...reminderText(f, L.day), url: APP });
     const r = await sendAll(uid, f, payload);
     sent += r.sent;
     await dropDead(uid, f, r.dead);

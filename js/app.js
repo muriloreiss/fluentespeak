@@ -36,6 +36,7 @@ const VIEWS = {
   progress: () => import('./views/progress.js'),
   settings: () => import('./views/settings.js'),
   me: () => import('./views/me.js'),
+  words: () => import('./views/words.js'),
   friends: () => import('./views/friends.js'),
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
@@ -48,7 +49,7 @@ const TABS = [
   { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Lições', ic: 'book' }, { k: 'practice', label: 'Treinar', ic: 'zap' },
   { k: 'games', label: 'Jogos', ic: 'gamepad' }, { k: 'me', label: 'Perfil', ic: 'user' }
 ];
-const TAB_OF = { home: 'home', path: 'path', games: 'games', game: '', me: 'me', progress: 'me', settings: 'me', friends: 'me', duel: '', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
+const TAB_OF = { home: 'home', path: 'path', games: 'games', game: '', me: 'me', words: 'me', progress: 'me', settings: 'me', friends: 'me', duel: '', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };

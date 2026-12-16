@@ -10,6 +10,7 @@ import { bar } from '../ui/dom.js';
 import { avatar } from '../ui/panels.js';
 import { allStars } from '../games/list.js';
 import { cloudUser } from '../cloud.js';
+import { openDetail } from '../ui/details.js';
 
 const row = (href, ic, t, d, extra = '') => `<a class="li click me-row" href="${href}"><span class="fn-ic">${icon(ic, 'sm')}</span><div class="grow"><b>${t}${extra}</b><div class="sub">${d}</div></div>${icon('right', 'sm')}</a>`;
 
@@ -24,14 +25,15 @@ export function render(el) {
       <div class="grow"><h1>${esc(s.profile.name || 'Você')}</h1>
         <p class="muted small">Inglês: <b>${eng}</b>${LEVEL_NAMES && LEVEL_NAMES[eng] ? ` · ${esc(LEVEL_NAMES[eng])}` : ''}${user ? ' · conta conectada' : ''}</p></div>
     </div>
-    <div class="card stack me-xp"><div class="row between"><b>${icon('star', 'sm')} Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
+    <button type="button" class="card stack me-xp click" data-det="xp"><div class="row between"><b>${icon('star', 'sm')} Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</button>
     <div class="me-stats">
-      <div><b>${icon('flame', 'sm')}${st}</b><small>${st === 1 ? 'dia seguido' : 'dias seguidos'}</small></div>
-      <div><b>${icon('book', 'sm')}${nf(Object.keys(s.cards).length)}</b><small>frases aprendidas</small></div>
-      <div><b>${icon('star', 'sm')}${allStars(s)}</b><small>estrelas nos jogos</small></div>
+      <button type="button" data-det="streak"><b>${icon('flame', 'sm')}${st}</b><small>${st === 1 ? 'dia seguido' : 'dias seguidos'}</small></button>
+      <a href="#/words"><b>${icon('book', 'sm')}${nf(Object.keys(s.cards).length)}</b><small>frases aprendidas</small></a>
+      <a href="#/games"><b>${icon('star', 'sm')}${allStars(s)}</b><small>estrelas nos jogos</small></a>
     </div>
     <h2 class="me-sec">Seu progresso</h2>
     <div class="list me-list">
+      ${row('#/words', 'book', 'Minhas frases', 'Todas as frases que você aprendeu, com áudio')}
       ${row('#/progress', 'chart', 'Meu progresso', 'Tempo de estudo, habilidades e previsão de fluência')}
       ${row('#/progress/metas', 'target', 'Metas e histórico', 'Metas do dia e dias em que você estudou')}
       ${row('#/progress/provas', 'grad', 'Provas de nível', 'Faça a prova e descubra seu nível de inglês')}
@@ -47,4 +49,5 @@ export function render(el) {
       ${row('#/settings/backup', 'download', 'Backup do progresso', 'Guarde ou passe seu progresso para outro aparelho')}
       ${row('#/placement', 'compass', 'Teste de nivelamento', 'Descubra por onde começar as lições')}
     </div>`;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-det]'); if (b) openDetail(b.dataset.det); });
 }

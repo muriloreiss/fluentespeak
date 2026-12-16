@@ -10,6 +10,7 @@ import { challenges, weekId } from '../core/social.js';
 import { sfx } from '../media/sfx.js';
 import { EXAM_EVERY } from './exam.js';
 import { go } from '../app.js';
+import { openDetail, SKILL_GO } from '../ui/details.js';
 
 export function render(el, [focus] = []) {
   const s = app.s, d = today();
@@ -19,7 +20,7 @@ export function render(el, [focus] = []) {
   const pron = s.stats.speakN ? Math.round(s.stats.speakSum / s.stats.speakN) : null;
   const skills = SKILLS.map(k => {
     const v = s.stats.skills[k.id] || { n: 0, ok: 0, pts: 0 }, L = skillLevel(v.pts);
-    return `<div class="skill"><span class="sk-ic">${icon(k.ic, 'sm')}</span><div class="grow"><div class="row between"><b>${k.name}</b><span class="tiny muted">${v.n ? Math.round(v.ok * 100 / v.n) + '% de acertos' : 'sem dados ainda'}</span></div>${bar(L.pct, 'thin')}</div><span class="lv">${L.label}</span></div>`;
+    return `<a class="skill click" href="${SKILL_GO[k.id]}" title="Treinar ${k.name}"><span class="sk-ic">${icon(k.ic, 'sm')}</span><div class="grow"><div class="row between"><b>${k.name}</b><span class="tiny muted">${v.n ? Math.round(v.ok * 100 / v.n) + '% de acertos' : 'sem dados ainda'}</span></div>${bar(L.pct, 'thin')}</div><span class="lv">${L.label}</span></a>`;
   }).join('');
   const heat = [];
   for (let k = 111; k >= 0; k--) { const m = (s.stats.secs[d - k] || 0) / 60; heat.push(`<i class="${m <= 0 ? '' : m < 5 ? 'l1' : m < 10 ? 'l2' : m < 20 ? 'l3' : 'l4'}" title="${fmtDay(d - k, { day: 'numeric', month: 'short' })}: ${Math.round(m)} min"></i>`); }
@@ -30,21 +31,21 @@ export function render(el, [focus] = []) {
     <div class="seg ptabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   if (tab === 'resumo') body = `
-    <div class="card stack" style="margin-top:10px"><div class="row between"><b>Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</div>
+    <button type="button" class="card stack click xp-card" data-det="xp" style="margin-top:10px"><div class="row between"><b>Nível de XP ${lv.level}</b><span class="small muted">${nf(lv.cur)} / ${nf(lv.need)} XP</span></div>${bar(lv.pct, 'gold')}</button>
     <div class="stat-grid" style="margin-top:12px">
-      <div class="stat-card"><small>${icon('clock', 'sm')}Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div></div>
-      <div class="stat-card"><small>${icon('book', 'sm')}Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div></div>
-      <div class="stat-card"><small>${icon('target', 'sm')}Acertos</small><div class="big-num">${acc}%</div></div>
-      <div class="stat-card"><small>${icon('flame', 'sm')}Maior sequência</small><div class="big-num">${s.streak.best} ${s.streak.best === 1 ? 'dia' : 'dias'}</div></div>
-      <div class="stat-card"><small>${icon('check', 'sm')}Lições concluídas</small><div class="big-num">${s.stats.lessons}</div></div>
-      <div class="stat-card"><small>${icon('trophy', 'sm')}Avaliações concluídas</small><div class="big-num">${s.stats.bosses}</div></div>
-      <div class="stat-card"><small>${icon('mic', 'sm')}Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div></div>
-      <div class="stat-card"><small>${icon('wave', 'sm')}Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div></div>
+<button type="button" class="stat-card click" data-det="time"><small>${icon('clock', 'sm')}Tempo de estudo</small><div class="big-num">${fmtDuration(totalSec)}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="phrases"><small>${icon('book', 'sm')}Frases aprendidas</small><div class="big-num">${nf(Object.keys(s.cards).length)}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="acc"><small>${icon('target', 'sm')}Acertos</small><div class="big-num">${acc}%</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="streak"><small>${icon('flame', 'sm')}Maior sequência</small><div class="big-num">${s.streak.best} ${s.streak.best === 1 ? 'dia' : 'dias'}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="lessons"><small>${icon('check', 'sm')}Lições concluídas</small><div class="big-num">${s.stats.lessons}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="bosses"><small>${icon('trophy', 'sm')}Avaliações concluídas</small><div class="big-num">${s.stats.bosses}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="speak"><small>${icon('mic', 'sm')}Frases faladas bem</small><div class="big-num">${s.stats.speakOk}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
+<button type="button" class="stat-card click" data-det="speak"><small>${icon('wave', 'sm')}Pronúncia média</small><div class="big-num">${pron == null ? '–' : pron + '%'}</div><span class="sc-go">${icon('right', 'sm')}</span></button>
     </div>
     <div class="prog-cols">
       <div><div class="sec-title"><h2>Habilidades</h2></div><div class="card">${skills}<p class="tiny muted" style="margin-top:6px">Estimativa pelo nível das frases que você acerta em cada habilidade.</p></div>
         <div class="sec-title"><h2>Atividade</h2><span class="tiny muted">últimas 16 semanas</span></div><div class="card"><div class="heat">${heat.join('')}</div></div></div>
-      <div><div class="sec-title"><h2>Vocabulário e compreensão</h2></div><div class="card" id="voc"><p class="small muted">Calculando…</p></div>
+      <div><div class="sec-title"><h2>Vocabulário e compreensão</h2></div><a class="card click voc-card" id="voc" href="#/words"><p class="small muted">Calculando…</p></a>
         <div class="sec-title"><h2>Cronograma até a fluência</h2></div><div class="card stack" id="plan"></div></div>
     </div>`;
   if (tab === 'metas') body = `
@@ -54,6 +55,7 @@ export function render(el, [focus] = []) {
   if (tab === 'conquistas') body = `<div class="sec-title"><h2>Conquistas</h2><span class="small muted">${unlocked} de ${ACH.length} desbloqueadas</span></div>
     <div class="ach">${ACH.map(a => `<div class="ach-it ${s.achievements[a.id] ? '' : 'locked'}"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>`;
   el.innerHTML = head + body;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-det]'); if (b) openDetail(b.dataset.det); });
   el.querySelector('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) go(`#/progress/${b.dataset.tab}`); });
 
   const planBox = el.querySelector('#plan');
@@ -78,7 +80,7 @@ export function render(el, [focus] = []) {
   knownStats(s).then(k => {
     const box = el.querySelector('#voc');
     if (!box) return;
-    box.innerHTML = `<div class="row"><div class="big-num">${Math.round(k.coverage * 100)}%</div><div class="grow small muted">de uma conversa do dia a dia você já reconhece, com ${nf(k.words)} palavras estudadas.</div></div><div style="margin-top:10px">${bar(k.coverage)}</div>
+    box.innerHTML = `<div class="row"><div class="big-num">${Math.round(k.coverage * 100)}%</div><div class="grow small muted">de uma conversa do dia a dia você já reconhece, com ${nf(k.words)} palavras estudadas.</div>${icon('right', 'sm')}</div><div style="margin-top:10px">${bar(k.coverage)}</div>
       <p class="tiny muted" style="margin-top:8px">Com ~1.000 palavras certas você entende cerca de 80% de uma conversa; com ~3.000, uns 90%. As lições vão das mais usadas para as avançadas.</p>`;
   }).catch(() => { const box = el.querySelector('#voc'); if (box) box.innerHTML = '<p class="small muted">Não foi possível calcular agora.</p>'; });
 }

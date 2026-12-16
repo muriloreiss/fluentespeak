@@ -26,7 +26,7 @@ async function remind() {
   if (!m.on || m.lastDay === today || m.notified === today) return;
   if (now.getHours() * 60 + now.getMinutes() < m.h * 60 + m.m) return;
   await self.registration.showNotification('Fluente Speak', {
-    body: m.streak > 1 ? `Sua sequência de ${m.streak} dias termina hoje. Faça a sessão do dia!` : 'Hora de estudar inglês! A sessão do dia leva só alguns minutos.',
+    body: m.streak > 1 ? `Sua sequência de ${m.streak} dias termina hoje. Faça o estudo do dia!` : 'Hora de estudar inglês! O estudo do dia leva só alguns minutos.',
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lembrete', renotify: false
   });
   m.notified = today;
@@ -39,7 +39,7 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title || 'Fluente Speak', {
-      body: d.body || 'Hora de estudar inglês! A sessão do dia leva só alguns minutos.',
+      body: d.body || 'Hora de estudar inglês! O estudo do dia leva só alguns minutos.',
       icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'lembrete', data: { url: d.url || './' }
     });
     if (d.tag && d.tag !== 'lembrete') return; // aviso de amigo: não conta como lembrete do dia

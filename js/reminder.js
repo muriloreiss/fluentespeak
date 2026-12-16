@@ -4,6 +4,8 @@ import { app } from './state.js';
 import { streakNow } from './core/gamify.js';
 import { dayNum } from './core/util.js';
 import { myUid, fsPatch, fsGet } from './cloud.js';
+import { dueList } from './core/session.js';
+import { nextStep } from './content.js';
 
 const APP_URL = () => location.origin + location.pathname;
 const TITLE = 'Estudar inglês no Fluente Speak';
@@ -64,7 +66,8 @@ export async function enableNotify() {
   try {
     const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
     if (p !== 'granted') return { ok: false, why: p === 'denied' ? 'denied' : 'dismissed' };
-    const shown = await showTestNotice(`Pronto! Vamos te avisar às ${app.s.settings.remind} nos dias em que você ainda não tiver estudado.`).catch(() => false);
+    // Sem notificação de confirmação: a tela já mostra o aviso. Notificação só para o que importa.
+    const shown = false;
     const reg = 'serviceWorker' in navigator ? await withTimeout(navigator.serviceWorker.getRegistration(), 3000) : null;
     if (reg && 'periodicSync' in reg) {
       try { await reg.periodicSync.register('lembrete', { minInterval: 3 * 3600 * 1000 }); } catch { /* o navegador decide */ }
@@ -135,13 +138,21 @@ export async function syncPush(sub, force = false) {
     if (!sub) return;
     const j = sub.toJSON(), key = 's_' + FNV(j.endpoint);
     const [h, m] = s.settings.remind.split(':').map(Number);
-    const data = { h, m, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo', lastDay: s.streak.lastDay || 0, streak: streakNow(s.streak, dayNum()), rem, fr };
+    const data = { h, m, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo', lastDay: s.streak.lastDay || 0, streak: streakNow(s.streak, dayNum()), rem, fr, ...studyHints(s) };
     if (on) data[key] = JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
     const sig = JSON.stringify([uid, data, on]);
     if (!force && sig === lastSync) return;
     await fsPatch('push/' + uid, data, on ? [] : [key]);
     lastSync = sig;
   } catch { /* tenta de novo na próxima mudança */ }
+}
+
+// O que o robô usa para escrever um aviso útil: frases para revisar e a próxima lição.
+function studyHints(s) {
+  let due = 0, nx = '';
+  try { due = dueList(s.cards, dayNum()).length; } catch { /* ok */ }
+  try { const st = nextStep(s); nx = st ? (st.type === 'boss' ? 'Avaliação: ' + st.mod.title : st.lesson.title) : ''; } catch { /* ok */ }
+  return { due, nx: String(nx).slice(0, 60), nc: Object.keys(s.cards || {}).length };
 }
 
 // Resumo que o service worker lê (ele não acessa o progresso diretamente).
