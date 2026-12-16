@@ -113,3 +113,7 @@ Extras por nível: conversas (restaurante, aeroporto, hotel, direções, médico
 - [x] Ollama + gemma3:4b (cabe nos 6 GB da GTX 1660 Super) — tools/instalar-ollama.ps1
 - [x] Parceiro de conversa e corretor de redação (no PC; explica como ativar quando o Ollama não está ligado)
 - [ ] Revisão final, LEIA-ME atualizado, commit
+
+### Multijogador online ranqueado — aprovado, não iniciado
+- [ ] Especificação completa em MULTIJOGADOR.md (Ranqueada Solo, Ranqueada Dupla, amistosos, robôs, temporadas, adaptação do app)
+- [ ] Mascote arara-azul: falta o dono escolher o rascunho (1, 2 ou 3) e o nome
