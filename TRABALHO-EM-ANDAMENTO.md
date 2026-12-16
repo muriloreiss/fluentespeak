@@ -21,16 +21,17 @@
 - Abas novas: Início (feed + "stories") · Aprender (Trilha | Praticar) · Jogar (botão central) · Amigos (conversas, ranking, amigos) · Perfil.
 
 ## Etapas (marcar [x] ao concluir, com o hash do commit)
-- [ ] 1. Banco em tempo real ativado no console + regras publicadas (tools/database.rules.json)
-- [ ] 2. js/rt.js: cliente RTDB (get/set/patch/stream com token, presença)
-- [ ] 3. Fila e partidas: js/online/* (matchmaking solo/dupla, lobby, votação, sincronização de placar, robôs, abandono/queda)
-- [ ] 4. Motor dos jogos com modo online (pool compartilhado, semente, tempo, placar ao vivo)
-- [ ] 5. Ranking: nota, colocação, divisões, temporada, histórico, tela de ranking
-- [ ] 6. Chat de mensagens prontas + convites + presença na lista de amigos
+- [ ] 1. Banco em tempo real ativado no console (FEITO: fluente-2027-default-rtdb, us-central1) + regras publicadas (FALTA publicar tools/database.rules.json em Realtime Database > Regras)
+- [x] 2. js/rt.js: cliente RTDB (get/set/patch/stream com token, presença)
+- [x] 3. Fila e partidas: js/online/* (matchmaking solo/dupla, lobby, votação, sincronização de placar, robôs, abandono/queda)
+- [x] 4. Motor dos jogos com modo online (pool compartilhado, semente, tempo, placar ao vivo)
+- [x] 5. Ranking: nota, colocação, divisões, temporada, histórico, tela de ranking
+- [x] 6. Chat de mensagens prontas + convites + presença na lista de amigos
 - [ ] 7. Fafá: js/ui/fafa.js (expressões + animações) e lugares no app
 - [ ] 8. Nova navegação e visual (Início feed/stories, Aprender, Jogar, Amigos, Perfil), sem textos de tutorial
 - [ ] 9. Testes: unitários + e2e completo + e2e com 2 e 4 navegadores online
 - [ ] 10. Publicar uma vez, conferir no ar, avisar o dono com o resumo
 
 ## Registro
+- 16/12: online completo e testado no simulador (tests/online/e2e.mjs: 7/7 ok; tests/online/rules.mjs: regras ok). Nova navegação, Praticar, Início, Perfil, Jogar, Amigos, chat e Fafá escritos. Falta: atualizar tests/e2e/run.mjs para a navegação nova, tirar textos de tutorial restantes, Fafá no fim da lição, publicar regras do RTDB, publicar o app.
 - 16/12: início. Previsão dada ao dono: ~30 h de trabalho.

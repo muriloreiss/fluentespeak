@@ -1,0 +1,232 @@
+// Teste de ponta a ponta do modo online com vários jogadores ao mesmo tempo, no simulador local
+// do Firebase (contas, banco em tempo real e Firestore de mentira; nada vai para o servidor real).
+// Uso: node tests/online/e2e.mjs <pasta-com-node_modules-do-playwright-e-firebase-tools>
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import net from 'node:net';
+import { spawn } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEV = process.argv[2] || process.env.FL_DEV;
+const SPEED = 4;
+const { chromium } = await import(pathToFileURL(path.join(DEV, 'node_modules', 'playwright', 'index.mjs')).href);
+const OUT = path.join(ROOT, 'tests', 'e2e', 'out', 'online');
+fs.mkdirSync(OUT, { recursive: true });
+
+// ---------- simulador do Firebase ----------
+const open = port => new Promise(r => { const s = net.connect(port, '127.0.0.1'); s.on('connect', () => { s.destroy(); r(true); }); s.on('error', () => r(false)); });
+let emu = null;
+const EMU = path.join(ROOT, 'tests', 'emu');
+fs.copyFileSync(path.join(ROOT, 'tools', 'database.rules.json'), path.join(EMU, 'database.rules.json'));
+fs.copyFileSync(path.join(ROOT, 'tools', 'firestore.rules'), path.join(EMU, 'firestore.rules'));
+if (!(await open(9000))) {
+  emu = spawn(path.join(DEV, 'node_modules', '.bin', process.platform === 'win32' ? 'firebase.cmd' : 'firebase'), ['emulators:start', '--project', 'fluente-2027', '--only', 'auth,database,firestore'], { cwd: EMU, shell: true, stdio: 'ignore' });
+  for (let i = 0; i < 90 && !((await open(9000)) && (await open(9099)) && (await open(8080))); i++) await new Promise(r => setTimeout(r, 1000));
+} else {
+  // Simulador já ligado: recarrega as regras atuais.
+  await fetch('http://127.0.0.1:9000/.settings/rules.json?ns=fluente-2027-default-rtdb', { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: fs.readFileSync(path.join(ROOT, 'tools', 'database.rules.json'), 'utf8') });
+}
+
+// ---------- servidor do app ----------
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.startsWith('/__api/')) { res.writeHead(204); return res.end(); }
+  if (p === '/') p = '/index.html';
+  if (p === '/js/config.js') { res.writeHead(200, { 'Content-Type': MIME['.js'] }); return res.end("export const FIREBASE = { apiKey: 'fake-key', projectId: 'fluente-2027', appId: '', emu: '127.0.0.1' };\nexport const APP_CHECK = {};"); }
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(5897, r));
+const BASE = 'http://localhost:5897/?nosw=1';
+
+const results = [];
+let fails = 0;
+async function step(name, fn) {
+  const t = Date.now();
+  try { await fn(); results.push(`ok   ${name} (${((Date.now() - t) / 1000).toFixed(1)}s)`); }
+  catch (e) { fails++; results.push(`FAIL ${name}: ${String(e && e.message || e).split('\n')[0]}`); for (const p of players) { try { await p.page.screenshot({ path: path.join(OUT, `FAIL-${fails}-${p.name}.png`) }); } catch { /* ok */ } } }
+}
+const ok = (c, m) => { if (!c) throw new Error(m); };
+
+async function account(name) {
+  const r = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `${name.toLowerCase()}${Date.now()}@teste.local`, password: 'teste123', returnSecureToken: true }) });
+  const j = await r.json();
+  return { uid: j.localId, email: j.email, idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + 3500 * 1000 };
+}
+const browser = await chromium.launch();
+const players = [];
+async function player(name) {
+  const acc = await account(name);
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+  await ctx.addInitScript(([a, speed]) => {
+    if (!localStorage.getItem('fluente2027.auth')) localStorage.setItem('fluente2027.auth', JSON.stringify(a));
+    window.__MP_FAST = speed;
+  }, [acc, SPEED]);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource|ERR_|net::/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+  await page.goto(BASE);
+  await page.waitForSelector('.onb', { timeout: 20000 });
+  await page.click('[data-next]'); await page.fill('#nm', name); await page.click('[data-next]');
+  await page.click('[data-goal="10"]'); await page.click('[data-next]'); await page.click('[data-int="music"]'); await page.click('[data-next]');
+  await page.click('[data-lv="zero"]');
+  await page.waitForSelector('.hero', { timeout: 20000 });
+  const p = { name, page, ctx, uid: acc.uid, errs };
+  players.push(p);
+  return p;
+}
+const go = (p, h) => p.page.evaluate(x => { location.hash = x; }, h);
+const hash = p => p.page.evaluate(() => location.hash);
+async function waitHash(p, re, ms = 30000) { await p.page.waitForFunction(r => new RegExp(r).test(location.hash), re.source, { timeout: ms }); return hash(p); }
+// Joga uma partida até o fim: vota no primeiro modo, toca em botões do jogo e espera o resultado.
+async function playMatch(ps, { vote = 0 } = {}) {
+  await Promise.all(ps.map(p => p.page.waitForSelector('.mp-opt', { timeout: 40000 })));
+  for (const p of ps) await p.page.locator('.mp-opt').nth(vote).click();
+  await Promise.all(ps.map(p => p.page.waitForSelector('.mp-live', { timeout: 30000 })));
+  const stop = Date.now() + 75000 / SPEED + 10000;
+  const tap = async p => {
+    while (Date.now() < stop && !(await p.page.locator('.mp-end').count())) {
+      try {
+        const bs = p.page.locator('.gm-body button:visible, .gm-body [data-a]:visible');
+        const n = await bs.count();
+        if (n) await bs.nth(Math.floor(Math.random() * n)).click({ timeout: 500, force: true });
+      } catch { /* a tela mudou */ }
+      await p.page.waitForTimeout(250);
+    }
+  };
+  await Promise.all(ps.map(tap));
+  await Promise.all(ps.map(p => p.page.waitForSelector('.mp-end', { timeout: 60000 })));
+  return Promise.all(ps.map(p => p.page.locator('.mp-end h1').innerText()));
+}
+const dbGet = async (p, pathx) => p.page.evaluate(async x => { const m = await import('/js/rt.js'); return m.rtGet(x); }, pathx);
+
+let A, B, C, D;
+await step('quatro jogadores entram (contas no simulador)', async () => {
+  [A, B, C, D] = await Promise.all(['Ana', 'Bia', 'Caio', 'Davi'].map(player));
+  ok(A.uid && B.uid && C.uid && D.uid, 'contas');
+  const tabs = await A.page.locator('#tabs .tab span:last-child').allInnerTexts();
+  ok(tabs.join('|') === 'Início|Aprender|Jogar|Amigos|Perfil', 'abas: ' + tabs.join('|'));
+});
+
+await step('contra robô (sem servidor): votação, jogo, resultado', async () => {
+  await go(A, '#/match/bot');
+  await A.page.waitForSelector('.mp-opt');
+  ok(await A.page.locator('.mp-tag.bot').count() >= 1, 'robô identificado como robô');
+  const [title] = await playMatch([A]);
+  ok(/Vitória|Derrota|Empate/.test(title), 'resultado: ' + title);
+  ok(await A.page.locator('.mp-board li').count() === 2, 'placar com 2');
+});
+
+await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', async () => {
+  await go(A, '#/play'); await go(B, '#/play');
+  await A.page.waitForSelector('.pl-mode.m1:not(.off)', { timeout: 15000 });
+  await go(A, '#/play/solo');
+  await A.page.waitForSelector('.radar');
+  await go(B, '#/play/solo');
+  const [ha, hb] = await Promise.all([waitHash(A, /^#\/match\/m/, 40000), waitHash(B, /^#\/match\/m/, 40000)]);
+  ok(ha === hb, `mesma partida: ${ha} ${hb}`);
+  const titles = await playMatch([A, B]);
+  ok(titles.every(t => /Vitória|Derrota|Empate/.test(t)), 'resultados: ' + titles.join(','));
+  ok(titles.some(t => /Empate/.test(t)) ? titles.every(t => /Empate/.test(t)) : titles.some(t => /Vitória/.test(t)) && titles.some(t => /Derrota/.test(t)), 'um ganha e outro perde: ' + titles.join(','));
+  await Promise.all([A, B].map(p => p.page.waitForSelector('.mp-rank', { timeout: 45000 })));
+  const id = ha.split('/')[2];
+  const season = await A.page.evaluate(async () => (await import('/js/online/net.js')).season());
+  const ra = await dbGet(A, `ratings/${season}/${A.uid}/solo`), rb = await dbGet(B, `ratings/${season}/${B.uid}/solo`);
+  ok(ra && rb && ra.last === id && rb.last === id && !ra.pend && !rb.pend, 'notas salvas: ' + JSON.stringify([ra, rb]));
+  ok(ra.n === 1 && rb.n === 1, 'uma partida contada');
+  await go(A, '#/play/rank');
+  await A.page.waitForSelector('.rk-list li .rk-pos', { timeout: 15000 });
+  ok(await A.page.locator('.rk-list li').count() >= 2, 'ranking com os dois');
+});
+
+await step('amigos: chat só com mensagens prontas, aviso chega na hora', async () => {
+  for (const [p, f] of [[A, B], [B, A], [C, D], [D, C]]) {
+    await p.page.evaluate(u => { const s = window.__fluente.app.s; s.social.on = true; s.social.friends = [u]; }, f.uid);
+  }
+  await go(A, `#/chat/${B.uid}`);
+  await A.page.waitForSelector('.ch-chip');
+  ok(!(await A.page.locator('.ch input, .ch textarea').count()), 'sem campo de texto livre');
+  await go(B, '#/home');
+  await A.page.click('[data-cat="convite"]');
+  await A.page.click('[data-send="play"]');
+  await A.page.waitForSelector('.ch-b.me', { timeout: 10000 });
+  await B.page.waitForSelector('#tabs .tab-n', { timeout: 15000 });
+  await go(B, '#/social');
+  await B.page.waitForSelector('.so-row.new', { timeout: 15000 });
+  await go(B, `#/chat/${A.uid}`);
+  await B.page.waitForSelector('.ch-b.them', { timeout: 10000 });
+  ok(/Wanna play\?/.test(await B.page.locator('.ch-b.them').first().innerText()), 'mensagem chegou');
+  await B.page.click('[data-cat="reacao"]');
+  await B.page.click('[data-send="e_fire"]');
+  await A.page.waitForSelector('.ch-b.them.emo', { timeout: 10000 });
+  await B.page.click('[data-cat="convite"]');
+  await B.page.click('[data-send="play_g"]');
+  await B.page.waitForSelector('.modal [data-g="rain"]');
+  await B.page.click('.modal [data-g="rain"]');
+  await A.page.waitForFunction(() => /Chuva de palavras/.test(document.querySelector('.ch-list').innerText), null, { timeout: 10000 });
+});
+
+await step('convite: sala com amigo, quem convidou começa, revanche', async () => {
+  await go(A, `#/chat/${B.uid}`);
+  await A.page.waitForSelector('.ch-head [data-play]');
+  await go(B, '#/home');
+  await A.page.click('.ch-head [data-play]');
+  await A.page.click('.modal [data-pm="vs"]');
+  const ha = await waitHash(A, /^#\/match\/c/, 15000);
+  const tb = B.page.locator('.toast', { hasText: 'te chamou para jogar' }).locator('.t-act');
+  await tb.waitFor({ timeout: 15000 });
+  await tb.click();
+  const hb = await waitHash(B, /^#\/match\/c/, 15000);
+  ok(ha === hb, 'mesma sala');
+  await A.page.waitForSelector('[data-start]:not([disabled])', { timeout: 15000 });
+  await A.page.click('[data-start]');
+  const t = await playMatch([A, B]);
+  ok(t.every(x => /Vitória|Derrota|Empate/.test(x)), 'fim');
+  await A.page.click('[data-rematch]');
+  await B.page.waitForSelector('[data-accept]', { timeout: 15000 });
+  await B.page.click('[data-accept]');
+  const [r1, r2] = [await waitHash(A, /^#\/match\/c/, 10000), await waitHash(B, /^#\/match\/c/, 10000)];
+  ok(r1 === r2 && r1 !== ha, 'revanche numa sala nova');
+  await A.page.waitForSelector('[data-start]', { timeout: 15000 });
+});
+
+await step('dupla ranqueada: dupla formada contra 2 pessoas aleatórias', async () => {
+  await go(A, '#/play/duo');
+  await A.page.waitForSelector(`[data-pick="${B.uid}"]`, { timeout: 15000 });
+  await go(B, '#/home');
+  await A.page.click(`[data-pick="${B.uid}"]`);
+  const td = B.page.locator('.toast', { hasText: 'dupla' }).locator('.t-act');
+  await td.waitFor({ timeout: 15000 });
+  await td.click();
+  await waitHash(B, /^#\/play\/duo\//, 10000);
+  await A.page.waitForSelector('[data-go]', { timeout: 15000 });
+  await A.page.click('[data-go]');
+  await go(C, '#/play/duo'); await go(D, '#/play/duo');
+  await C.page.click('[data-random]'); await D.page.click('[data-random]');
+  const hs = await Promise.all([A, B, C, D].map(p => waitHash(p, /^#\/match\/m/, 60000)));
+  ok(new Set(hs).size === 1, 'os quatro na mesma partida: ' + hs.join(' '));
+  const m = await dbGet(A, `matches/${hs[0].split('/')[2]}`);
+  ok(Object.keys(m.pl).length === 4 && m.tm[A.uid] === m.tm[B.uid] && m.tm[C.uid] === m.tm[D.uid] && m.tm[A.uid] !== m.tm[C.uid], 'times certos');
+  ok(m.pre[0] === true && m.pre[1] === false, 'dupla formada x aleatória');
+  const t = await playMatch([A, B, C, D]);
+  ok(t[0] === t[1] && t[2] === t[3], 'mesmo resultado no time: ' + t.join(','));
+});
+
+await step('sem erros nas páginas', async () => {
+  const all = players.flatMap(p => p.errs.map(e => `${p.name}: ${e}`));
+  ok(!all.length, all.slice(0, 5).join(' | '));
+});
+
+for (const p of players) await p.ctx.close();
+await browser.close();
+server.close();
+if (emu) emu.kill();
+console.log(results.join('\n'));
+console.log(fails ? `\n❌ ${fails} falha(s)` : '\n✅ tudo certo no modo online');
+process.exit(fails ? 1 : 0);
