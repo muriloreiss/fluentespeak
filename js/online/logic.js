@@ -91,7 +91,8 @@ export function phase(m, now) {
   if (now < t.P) return 'count';
   const people = Object.keys(m.pl || {});
   const done = people.every(u => (m.f || {})[u] !== undefined || !t.here.includes(u));
-  if (now < t.E && !done) return 'play';
+  // Tempo fixo para todos: a partida só acaba quando o tempo acaba; aí vence quem tiver mais pontos.
+  if (now < t.E) return 'play';
   if (now < t.E + GRACE_MS && !done) return 'wait';
   return 'end';
 }
@@ -133,6 +134,24 @@ export function botVotes(m) {
   }
   return out;
 }
+// Ritmo de cada jogo para o robô: [pontos por acerto, segundos por resposta].
+export const BOT_PACE = { rain: [11, 2.6], flash: [1.6, 1.4], pairs: [10, 5], gap: [10, 5], build: [13, 9], dictation: [13, 10], errors: [13, 6], ear: [13, 4], spell: [8, 8], survival: [1.3, 1.9], speak: [12, 7] };
+// Placar do robô no instante "now": responde uma pergunta por vez (sorteado pela semente, igual em
+// todos os aparelhos); quanto mais habilidoso (factor 0.75 a 1.2), mais rápido e mais certeiro.
+export function botPlay(seed, k, gid, factor, P, now, E = Infinity) {
+  const [pts, sec] = BOT_PACE[gid] || [10, 5];
+  const r = rng(seed + k * 7907 + 3);
+  const acc = Math.min(0.95, 0.55 + factor * 0.3);
+  let t = P + 1200, s = 0;
+  const end = Math.min(now, E);
+  for (let i = 0; i < 500; i++) {
+    t += (sec * 1000 * (0.7 + r() * 0.6)) / factor;
+    const hit = r() < acc, var_ = 0.85 + r() * 0.3;
+    if (t > end) break;
+    if (hit) s += pts * var_;
+  }
+  return Math.max(0, Math.round(s));
+}
 // Partida com os robôs "jogando": votos e placar calculados igual em todos os aparelhos.
 export function withBots(m, now) {
   if (!m || !m.bots) return m;
@@ -140,12 +159,13 @@ export function withBots(m, now) {
   const humansNow = {}, humansEnd = {};
   for (const u of Object.keys(m.pl || {})) { humansNow[u] = (m.f || {})[u] ?? (m.s || {})[u] ?? 0; humansEnd[u] = humansNow[u]; }
   const ended = phase(m, now) === 'end';
-  const frac = Math.max(0, Math.min(1, (now - t.P) / PLAY_MS));
+  const votes = { ...(m.v || {}), ...botVotes(m) };
+  const gid = tally(votes, m.opts, m.seed).g;
   const bots = {};
   for (const [b, x] of Object.entries(m.bots)) {
     const f = botFactor(m.seed, x.k);
-    bots[b] = { ...x, s: now < t.P ? 0 : botScore(humansNow, f, frac) };
-    if (ended) bots[b].f = botScore(humansEnd, f, 1);
+    bots[b] = { ...x, s: now < t.P ? 0 : botPlay(m.seed, x.k, gid, f, t.P, now, t.E) };
+    if (ended) bots[b].f = botPlay(m.seed, x.k, gid, f, t.P, t.E, t.E);
   }
-  return { ...m, bots, v: { ...(m.v || {}), ...botVotes(m) } };
+  return { ...m, bots, v: votes };
 }

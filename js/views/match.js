@@ -85,32 +85,55 @@ export async function render(el, [id]) {
     const t = timeline(m), gid = tally(m.v, m.opts, m.seed).g, g = gameOf(gid);
     if (!g) return;
     played = true;
-    root().innerHTML = `<div class="mp-live" aria-label="Placar ao vivo"><div class="mp-bar"><i></i></div><div class="mp-scores"></div></div><div class="mp-game"></div><div class="mp-float" aria-live="polite"></div>`;
+    root().innerHTML = `<div class="mp-live" aria-label="Placar ao vivo"><div class="mp-bar"><i></i></div><span class="mp-clock" data-until="${t.E}"></span><div class="mp-scores"></div></div><div class="mp-game"></div><div class="mp-float" aria-live="polite"></div>`;
     let items = [];
     try { items = await matchItems(m); } catch (e) { report(e); }
     if (!el.isConnected) return;
-    let lastSent = 0, pending = null;
-    const send = v => {
+    let lastSent = 0, pending = null, base = 0, round = 0;
+    const send0 = v => {
       const now = Date.now();
       if (now - lastSent > 450) { lastSent = now; ses.score(v).catch(() => {}); }
       else { clearTimeout(pending); pending = setTimeout(() => { lastSent = Date.now(); ses.score(v).catch(() => {}); }, 460); }
     };
+    // Só o jogo da rodada atual conta (o da rodada que acabou não soma mais nada).
+    const send = v => { if (x) send0(base + v); };
+    const startRound = async () => {
+      Math.random = rng(m.seed + gid.length * 977 + round * 7919);
+      const n = Math.min(12, 4 + (m.lv || 0));
+      x = mount(el.querySelector('.mp-game'), g, n);
+      x.root.classList.add('mp-on');
+      try { const mod = await import(`../games/${g.id}.js`); Promise.resolve(mod.default(x)).catch(e => report(e)); }
+      catch (e) { report(e); }
+    };
+    total = () => base + (x ? x.score : 0);
     MP.cur = {
       items,
       score: send,
-      done: res => { clearTimeout(pending); myDone(res.score || 0); },
+      done: res => {
+        clearTimeout(pending);
+        base += res.score || 0;
+        const old = x; x = null; // esta rodada já está somada em base
+        if (old && old.root) old.root.style.pointerEvents = 'none';
+        if (!ended && !finalSent && ses.now() < t.E - 2500) {
+          // Ainda tem tempo: outra rodada do mesmo jogo, somando os pontos.
+          round++;
+          send0(base);
+          floatMsg(`Mais uma rodada! Você tem ${base} pontos`);
+          setTimeout(() => { try { old && old.cleanup(true); } catch { /* ok */ } if (!ended && !finalSent && el.isConnected) startRound(); }, 900);
+        } else myDone(base);
+      },
       quit: () => { if (confirm(m.rk ? 'Sair da partida? Conta como derrota.' : 'Sair da partida?')) { stopGame(); go('#/play'); } }
     };
     realRandom = Math.random;
-    Math.random = rng(m.seed + gid.length * 977);
-    const n = Math.min(12, 4 + (m.lv || 0));
-    x = mount(el.querySelector('.mp-game'), g, n);
-    x.root.classList.add('mp-on');
-    try { const mod = await import(`../games/${g.id}.js`); Promise.resolve(mod.default(x)).catch(e => report(e)); }
-    catch (e) { report(e); }
+    await startRound();
     updLive(m);
   }
-  let finalSent = false;
+  let finalSent = false, total = () => (x ? x.score : 0);
+  function floatMsg(text) {
+    const box = el.querySelector('.mp-float'); if (!box) return;
+    const b = document.createElement('div'); b.className = 'mp-bubble me'; b.innerHTML = `<span><b>${esc(text)}</b></span>`;
+    box.appendChild(b); setTimeout(() => b.remove(), 2200);
+  }
   function myDone(score) {
     if (finalSent) return;
     finalSent = true;
@@ -122,7 +145,7 @@ export async function render(el, [id]) {
     if (gm && !ended) {
       const ov = document.createElement('div');
       ov.className = 'mp-wait';
-      ov.innerHTML = `<div class="mp-card">${fafa({ mood: 'think', size: 90 })}<b>${score} pontos</b><p class="muted">Esperando os outros terminarem…</p></div>`;
+      ov.innerHTML = `<div class="mp-card">${fafa({ mood: 'think', size: 90 })}<b>${score} pontos</b><p class="muted">Tempo esgotado! Vendo quem ganhou…</p></div>`;
       gm.appendChild(ov);
     }
     ses.final(score).catch(() => {});
@@ -253,7 +276,7 @@ export async function render(el, [id]) {
       if (cur !== 'play') { cur = 'play'; startPlay(m); }
       else updLive(m);
       const t = timeline(m);
-      if (now >= t.E && !finalSent && x) { try { x.done({ score: x.score }); } catch { myDone(x.score); } }
+      if (now >= t.E && !finalSent) { if (x) { try { x.done({ score: x.score }); } catch { myDone(total()); } } if (!finalSent) myDone(total()); }
     } else if (ph !== cur) {
       if (cur === 'play') stopGame();
       cur = ph;

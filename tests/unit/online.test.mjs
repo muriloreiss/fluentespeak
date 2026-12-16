@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { division, delta, expected, seasonOf, seasonEnds, seasonStart, START, PLACEMENT } from '../../js/online/rank.js';
-import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
+import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, botPlay, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
 import { MSGS, MSG, CATS, render, QUICK_MATCH } from '../../js/online/phrases.js';
 
 test('divisões e subdivisões', () => {
@@ -83,7 +83,9 @@ test('linha do tempo da partida', () => {
   assert.equal(phase(m, 5500), 'vote');
   assert.equal(phase(m, 7000), 'count');
   assert.equal(phase(m, t.P + 100), 'play');
-  assert.equal(phase({ ...m, f: { a: 3, b: 4 } }, t.P + 100), 'end');
+  // tempo fixo: terminar antes não encerra; acaba quando o tempo acaba
+  assert.equal(phase({ ...m, f: { a: 3, b: 4 } }, t.P + 100), 'play');
+  assert.equal(phase({ ...m, f: { a: 3, b: 4 } }, t.E + 10), 'end');
   assert.equal(phase(m, t.E + 60000), 'end');
 });
 
@@ -105,4 +107,15 @@ test('mensagens prontas: completas, únicas e sem texto livre', () => {
   for (const c of CATS) assert.ok(MSGS.filter(m => m.c === c.id).length >= 8, c.id);
   assert.deepEqual(render('play_g', 'rain', () => 'Chuva de palavras'), { en: "Let's play Chuva de palavras!", pt: 'Vamos jogar Chuva de palavras!', emoji: false, m: MSG.play_g });
   for (const k of QUICK_MATCH) assert.ok(MSG[k], k);
+});
+
+test('robô joga sozinho: pontos sobem com o tempo, param no fim e são iguais em todo aparelho', () => {
+  const P = 1000, E = P + PLAY_MS;
+  assert.equal(botPlay(7, 1, 'pairs', 1, P, P), 0);
+  const mid = botPlay(7, 1, 'pairs', 1, P, P + PLAY_MS / 2, E), end = botPlay(7, 1, 'pairs', 1, P, E, E);
+  assert.ok(mid > 0 && end > mid, `subiu: ${mid} -> ${end}`);
+  assert.equal(botPlay(7, 1, 'pairs', 1, P, E + 60000, E), end);
+  assert.equal(botPlay(7, 1, 'pairs', 1, P, E, E), end);
+  assert.ok(botPlay(7, 1, 'pairs', 1.2, P, E, E) >= botPlay(7, 1, 'pairs', 0.75, P, E, E));
+  for (const g of ['rain', 'flash', 'gap', 'build', 'errors', 'ear', 'spell', 'survival']) assert.ok(botPlay(3, 1, g, 1, P, E, E) > 0, g);
 });

@@ -369,6 +369,8 @@ function registerSW() {
   };
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     offer(reg, true);
+    // O navegador às vezes só informa a versão que ficou esperando um pouco depois de abrir: confere de novo.
+    [800, 2500, 6000].forEach(ms => setTimeout(() => offer(reg, performance.now() < quietUntil), ms));
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       if (!nw) return;

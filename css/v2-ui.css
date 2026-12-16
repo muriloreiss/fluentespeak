@@ -414,3 +414,8 @@ button.cal-d:active { transform: scale(.88); }
 @media (max-width: 899px) {
   input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: max(16px, 1em) !important; }
 }
+/* Relógio da partida (tempo igual para todos) e placar ao vivo sólido */
+.mp-live { background: var(--bg) !important; }
+.mp-clock { position: absolute; right: 16px; top: calc(env(safe-area-inset-top) + 14px); display: inline-flex; align-items: center; gap: 4px; font-weight: 850; font-size: 14px; font-variant-numeric: tabular-nums; }
+.mp-live { position: sticky; }
+.mp-live .mp-scores { padding-right: 64px; }

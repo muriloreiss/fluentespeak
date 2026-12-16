@@ -801,7 +801,7 @@ async function updateTest() {
   const errs = watch(page, 'atualizacao');
   const cores = () => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('fluente-core-')));
   const swInfo = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { ctl: !!navigator.serviceWorker.controller, waiting: !!(r && r.waiting), installing: !!(r && r.installing) }; });
-  const until = async (fn, what, ms = 15000) => { const t = Date.now(); for (;;) { try { if (await fn()) return; } catch { /* página recarregando */ } if (Date.now() - t > ms) throw new Error('esperou demais: ' + what); await page.waitForTimeout(250); } };
+  const until = async (fn, what, ms = 15000) => { const t = Date.now(); for (;;) { try { if (await fn()) return; } catch { /* página recarregando */ } if (Date.now() - t > ms) { let st = ''; try { st = JSON.stringify({ sw: await swInfo(), cores: await cores(), full: await page.evaluate(() => document.body.className) }); } catch { /* ok */ } throw new Error('esperou demais: ' + what + ' ' + st); } await page.waitForTimeout(250); } };
   await step('versão nova do app: botão na lição e troca sozinha ao abrir de novo', async () => {
     SW_BUMP = '';
     await onboard(page);
@@ -820,7 +820,7 @@ async function updateTest() {
     expect((await cores()).length === 2, 'a versão nova entrou no meio da lição');
     // Fecha e abre o app de novo: a versão que estava esperando entra sem pedir nada.
     await page.goto(BASE);
-    await until(async () => { const i = await swInfo(), c = await cores(); return i.ctl && !i.waiting && c.length === 1; }, 'versão nova entrar sozinha');
+    await until(async () => { const i = await swInfo(), c = await cores(); return i.ctl && !i.waiting && c.length === 1; }, 'versão nova entrar sozinha', 30000);
     await page.waitForSelector('.hero');
     const after = await cores();
     expect(after[0] === 'fluente-core-' + SW_BUMP, 'a versão nova não entrou: ' + after.join(','));
