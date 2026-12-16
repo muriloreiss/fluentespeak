@@ -3,8 +3,11 @@
 import { FIREBASE } from './config.js';
 
 const KEY = 'fluente2027.auth';
-const AUTH = 'https://identitytoolkit.googleapis.com/v1/accounts:';
-const TOKEN = 'https://securetoken.googleapis.com/v1/token';
+// FIREBASE.emu = '127.0.0.1' usa o simulador local do Firebase (testes automáticos com vários jogadores).
+const EMU = FIREBASE.emu ? `http://${FIREBASE.emu}` : '';
+const AUTH = EMU ? `${EMU}:9099/identitytoolkit.googleapis.com/v1/accounts:` : 'https://identitytoolkit.googleapis.com/v1/accounts:';
+const TOKEN = EMU ? `${EMU}:9099/securetoken.googleapis.com/v1/token` : 'https://securetoken.googleapis.com/v1/token';
+const FS = EMU ? `${EMU}:8080/v1` : 'https://firestore.googleapis.com/v1';
 
 export const cloudEnabled = () => !!(FIREBASE.apiKey && FIREBASE.projectId);
 
@@ -82,7 +85,7 @@ export async function deleteAccount(password) {
   keep(null);
 }
 
-async function idToken() {
+export async function idToken() {
   if (!session) throw new CloudError('TOKEN_EXPIRED');
   if (session.exp - 60000 > Date.now()) return session.idToken;
   try {
@@ -97,8 +100,8 @@ async function idToken() {
     throw e;
   }
 }
-const docUrl = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/users/${session.uid}`;
-const DOCS = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents`;
+const docUrl = () => `${FS}/projects/${FIREBASE.projectId}/databases/(default)/documents/users/${session.uid}`;
+const DOCS = () => `${FS}/projects/${FIREBASE.projectId}/databases/(default)/documents`;
 
 // ---------- documentos públicos (amigos e ranking) ----------
 const enc = v => (Array.isArray(v) ? { arrayValue: { values: v.map(enc) } } : typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v ?? '') });

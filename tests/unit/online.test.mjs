@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { division, delta, expected, seasonOf, seasonEnds, seasonStart, START, PLACEMENT } from '../../js/online/rank.js';
+import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
+import { MSGS, MSG, CATS, render, QUICK_MATCH } from '../../js/online/phrases.js';
+
+test('divisões e subdivisões', () => {
+  assert.equal(division(700).label, 'Bronze III');
+  assert.equal(division(999).label, 'Bronze I');
+  assert.equal(division(1000).label, 'Prata III');
+  assert.equal(division(1199).id, 'prata');
+  assert.equal(division(1450).id, 'platina');
+  assert.equal(division(2100).label, 'Mestre');
+  for (const r of [500, 800, 1066, 1333, 1700]) { const d = division(r); assert.ok(d.pts >= 0 && d.pts <= 99, `${r} → ${d.pts}`); }
+});
+
+test('nota: vitória sobe, derrota desce, limites e colocação', () => {
+  assert.ok(Math.abs(expected(1000, 1000) - 0.5) < 1e-9);
+  assert.equal(delta(1000, 1000, 1, 10), 12);
+  assert.equal(delta(1000, 1000, 0, 10), -12);
+  assert.equal(delta(1000, 1000, 1, 0), 20); // colocação vale mais
+  assert.ok(delta(1000, 1400, 1, 10) > delta(1000, 1000, 1, 10)); // ganhar de alguém mais forte vale mais
+  assert.ok(Math.abs(delta(800, 3000, 1, 0)) <= 60);
+  const pw = delta(1000, 1000, 1, 10, { premade: true, vsRandom: true }), pl = delta(1000, 1000, 0, 10, { premade: true, vsRandom: true });
+  assert.ok(pw < 12 && pl < -12, 'dupla de amigos contra aleatórios ganha menos e perde mais');
+  assert.equal(PLACEMENT, 5);
+});
+
+test('temporadas', () => {
+  assert.equal(seasonOf(new Date(2026, 11, 16)), 's6');
+  assert.equal(seasonOf(new Date(2027, 0, 2)), 's7');
+  assert.equal(seasonEnds(new Date(2026, 11, 16)).getMonth(), 0);
+  assert.equal(seasonStart(0, 2), START[2]);
+  assert.equal(seasonStart(1400), 1200);
+  assert.equal(seasonStart(3000), 1600);
+});
+
+test('semente: mesmos sorteios em todos os aparelhos', () => {
+  const a = rng(42), b = rng(42);
+  for (let i = 0; i < 5; i++) assert.equal(a(), b());
+  assert.deepEqual(seededShuffle([1, 2, 3, 4, 5], 9), seededShuffle([1, 2, 3, 4, 5], 9));
+});
+
+test('fila solo: mais próximo dentro da faixa, faixa abre com a espera', () => {
+  const now = 1e6;
+  const q = { me: { u: ['me'], r: 1000, t: now - 1000 }, a: { u: ['a'], r: 1090, t: now - 1000 }, b: { u: ['b'], r: 1050, t: now - 1000 }, c: { u: ['c'], r: 1300, t: now - 1000 }, d: { u: ['d'], r: 1001, t: now - 1000, m: 'x' }, e: { u: ['e'], r: 1000, t: now - 90000 } };
+  assert.equal(pickSolo('me', q, now), 'b');
+  assert.equal(range(5000), 100); assert.equal(range(15000), 200); assert.equal(range(40000), 400);
+  const far = { me: { u: ['me'], r: 1000, t: now - 1000, t0: now - 30000 }, c: { u: ['c'], r: 1300, t: now - 1000 } };
+  assert.equal(pickSolo('me', far, now), 'c');
+  assert.equal(pickSolo('me', { me: { u: ['me'], r: 1000, t: now, m: 'x' } }, now), null);
+});
+
+test('fila dupla: só dupla formada puxa; contra dupla formada ou duas pessoas aleatórias', () => {
+  const now = 1e6, t = now - 1000;
+  const q = { p: { u: ['p', 'p2'], pre: true, r: 1000, t }, s1: { u: ['s1'], r: 980, t }, s2: { u: ['s2'], r: 1030, t }, s3: { u: ['s3'], r: 1500, t } };
+  assert.deepEqual(pickDuo('p', q, now), { other: ['s1', 's2'], random: true });
+  assert.equal(pickDuo('s1', q, now), null, 'sozinho não puxa');
+  q.p3 = { u: ['p3', 'p4'], pre: true, r: 1040, t };
+  assert.deepEqual(pickDuo('p', q, now), { other: ['p3'], random: false });
+  assert.equal(pickDuo('p', { p: q.p, s1: q.s1 }, now), null, 'uma pessoa só não forma dupla');
+});
+
+test('votação: maioria, empate pela semente', () => {
+  const opts = ['flash', 'rain', 'pairs', 'gap'];
+  assert.equal(tally({ a: { g: 'rain' }, b: { g: 'rain' }, c: { g: 'flash' } }, opts, 1).g, 'rain');
+  const t1 = tally({ a: { g: 'rain' }, b: { g: 'flash' } }, opts, 5).g, t2 = tally({ b: { g: 'flash' }, a: { g: 'rain' } }, opts, 5).g;
+  assert.equal(t1, t2); assert.ok(['rain', 'flash'].includes(t1));
+  assert.ok(opts.includes(tally({}, opts, 3).g));
+  assert.equal(tally({ a: { g: 'hack' } }, opts, 3).count.hack, undefined);
+});
+
+test('linha do tempo da partida', () => {
+  const m = { t0: 1000, pl: { a: {}, b: {} }, j: { a: 1500, b: 2500 } };
+  let t = timeline(m);
+  assert.equal(t.L, 2500); assert.equal(t.V, 2500 + VOTE_MS); assert.equal(t.P, t.V + COUNT_MS); assert.equal(t.E, t.P + PLAY_MS);
+  m.v = { a: { g: 'x', t: 4000 }, b: { g: 'x', t: 5000 } };
+  t = timeline(m);
+  assert.equal(t.V, 6000, 'todos votaram: termina antes');
+  const late = { t0: 1000, pl: { a: {}, b: {} }, j: { a: 1500 } };
+  assert.equal(timeline(late).L, 1000 + JOIN_MS, 'quem não entrou não segura a partida');
+  assert.equal(phase(late, 1200), 'join');
+  assert.equal(phase(m, 5500), 'vote');
+  assert.equal(phase(m, 7000), 'count');
+  assert.equal(phase(m, t.P + 100), 'play');
+  assert.equal(phase({ ...m, f: { a: 3, b: 4 } }, t.P + 100), 'end');
+  assert.equal(phase(m, t.E + 60000), 'end');
+});
+
+test('placar dos times e robôs', () => {
+  const m = { pl: { a: {}, b: {} }, tm: { a: 0, b: 1 }, s: { a: 10, b: 30 }, f: { a: 50 } };
+  assert.deepEqual(finalScores(m), { a: 50, b: 30 });
+  assert.equal(teams(m).win, 0);
+  const d = { pl: { a: {}, b: {} }, tm: { a: 0, b: 0 }, f: { a: 20, b: 20 }, bots: { x: { tm: 1, f: 15, n: 'R', k: 1 }, y: { tm: 1, f: 30, n: 'R', k: 2 } } };
+  assert.deepEqual(teams(d).tot, [40, 45]); assert.equal(teams(d).win, 1);
+  const f = botFactor(7, 1); assert.ok(f >= 0.75 && f <= 1.2);
+  assert.equal(botScore({ a: 100 }, 1, 1), 100);
+  assert.ok(botScore({ a: 100 }, 1, 0.1) < 100);
+});
+
+test('mensagens prontas: completas, únicas e sem texto livre', () => {
+  assert.ok(MSGS.length >= 60);
+  assert.equal(new Set(MSGS.map(m => m.k)).size, MSGS.length);
+  for (const m of MSGS) { assert.match(m.k, /^[a-z0-9_]{1,24}$/); assert.ok(CATS.some(c => c.id === m.c), m.k); assert.ok(m.en && m.pt); }
+  for (const c of CATS) assert.ok(MSGS.filter(m => m.c === c.id).length >= 8, c.id);
+  assert.deepEqual(render('play_g', 'rain', () => 'Chuva de palavras'), { en: "Let's play Chuva de palavras!", pt: 'Vamos jogar Chuva de palavras!', emoji: false, m: MSG.play_g });
+  for (const k of QUICK_MATCH) assert.ok(MSG[k], k);
+});

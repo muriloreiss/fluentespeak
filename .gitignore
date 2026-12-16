@@ -4,3 +4,7 @@ dados/
 *.tmp
 .claude/settings.local.json
 tests/e2e/out/
+.heartbeat
+tests/emu/*.rules
+tests/emu/database.rules.json
+tests/emu/*.log

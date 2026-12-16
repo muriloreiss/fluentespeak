@@ -1,0 +1,121 @@
+// Regras do modo online que não dependem de rede (testadas em tests/unit/online.test.mjs):
+// busca de adversário, votação do modo, linha do tempo da partida, placar dos times e robôs.
+
+// Gerador de números com semente: todos os aparelhos da partida tiram os mesmos "sorteios".
+export function rng(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+export const newSeed = () => (Math.random() * 2 ** 31) >>> 0;
+export function seededShuffle(list, seed) {
+  const r = rng(seed), a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ---------- busca de adversário ----------
+export const FRESH = 45000;   // entrada da fila sem sinal de vida há mais que isso é ignorada
+export const BOT_AFTER = 30000; // depois disso o app oferece jogar contra robô enquanto procura
+// Diferença de nota aceita cresce com a espera: ±100, depois ±200, depois ±400.
+export const range = waitMs => (waitMs < 10000 ? 100 : waitMs < 25000 ? 200 : 400);
+const free = (e, now) => e && !e.m && Array.isArray(e.u) && e.u.length && now - (e.t || 0) < FRESH;
+const fits = (a, b, now) => Math.abs(a.r - b.r) <= Math.max(range(now - (a.t0 || a.t)), range(now - (b.t0 || b.t)));
+
+// Solo: o adversário livre com a nota mais próxima dentro da faixa.
+export function pickSolo(meKey, queue, now) {
+  const me = queue && queue[meKey];
+  if (!free(me, now)) return null;
+  let best = null;
+  for (const [k, e] of Object.entries(queue)) {
+    if (k === meKey || !free(e, now) || e.u.length !== 1 || !fits(me, e, now)) continue;
+    if (!best || Math.abs(e.r - me.r) < Math.abs(queue[best].r - me.r)) best = k;
+  }
+  return best;
+}
+
+// Dupla: só uma dupla formada (pre) puxa a partida. Adversário: outra dupla formada ou duas
+// pessoas sozinhas que viram uma dupla. Devolve { other: [chaves da fila] } ou null.
+export function pickDuo(meKey, queue, now) {
+  const me = queue && queue[meKey];
+  if (!free(me, now) || !me.pre || me.u.length !== 2) return null;
+  let best = null;
+  for (const [k, e] of Object.entries(queue)) {
+    if (k === meKey || !free(e, now) || !e.pre || e.u.length !== 2 || !fits(me, e, now)) continue;
+    if (!best || Math.abs(e.r - me.r) < Math.abs(queue[best].r - me.r)) best = k;
+  }
+  if (best) return { other: [best], random: false };
+  const solos = Object.entries(queue).filter(([k, e]) => k !== meKey && free(e, now) && e.u.length === 1 && fits(me, e, now))
+    .sort((a, b) => Math.abs(a[1].r - me.r) - Math.abs(b[1].r - me.r));
+  return solos.length >= 2 ? { other: [solos[0][0], solos[1][0]], random: true } : null;
+}
+
+// ---------- votação do modo ----------
+// Maioria vence; empate (ou ninguém votou) é decidido pela semente, igual em todos os aparelhos.
+export function tally(votes, opts, seed) {
+  const count = Object.fromEntries(opts.map(g => [g, 0]));
+  for (const v of Object.values(votes || {})) if (v && v.g in count) count[v.g]++;
+  const max = Math.max(...Object.values(count));
+  const top = opts.filter(g => count[g] === max);
+  return { g: top.length === 1 ? top[0] : seededShuffle(top, seed + 7)[0], count };
+}
+
+// ---------- linha do tempo ----------
+export const JOIN_MS = 20000, VOTE_MS = 12000, COUNT_MS = 3500, PLAY_MS = 75000, GRACE_MS = 5000;
+// L = começo da votação, V = fim da votação, P = começo do jogo, E = fim do jogo (hora do servidor).
+export function timeline(m) {
+  const people = Object.keys(m.pl || {});
+  const j = m.j || {};
+  const all = people.length && people.every(u => j[u]);
+  const L = all ? Math.max(m.t0, ...people.map(u => j[u])) : m.t0 + JOIN_MS;
+  const here = people.filter(u => j[u] && j[u] <= L);
+  const v = m.v || {};
+  const voted = here.length && here.every(u => v[u]);
+  const V = voted ? Math.min(L + VOTE_MS, Math.max(...here.map(u => v[u].t)) + 1000) : L + VOTE_MS;
+  const P = V + COUNT_MS, E = P + PLAY_MS;
+  return { L, V, P, E, all: !!all, here };
+}
+export function phase(m, now) {
+  const t = timeline(m);
+  if (!t.all && now < t.L) return 'join';
+  if (now < t.V) return 'vote';
+  if (now < t.P) return 'count';
+  const people = Object.keys(m.pl || {});
+  const done = people.every(u => (m.f || {})[u] !== undefined || !t.here.includes(u));
+  if (now < t.E && !done) return 'play';
+  if (now < t.E + GRACE_MS && !done) return 'wait';
+  return 'end';
+}
+
+// ---------- placar ----------
+// Pontos finais de cada um (quem não terminou fica com o último placar enviado).
+export function finalScores(m) {
+  const out = {};
+  for (const u of Object.keys(m.pl || {})) out[u] = (m.f || {})[u] ?? (m.s || {})[u] ?? 0;
+  for (const [b, x] of Object.entries(m.bots || {})) out[b] = x.f ?? x.s ?? 0;
+  return out;
+}
+// Times: tm[uid] = 0 ou 1 (no 1 contra 1, cada um é um time). Devolve totais e o time vencedor (-1 = empate).
+export function teams(m, scores = finalScores(m)) {
+  const tm = { ...(m.tm || {}) };
+  for (const [b, x] of Object.entries(m.bots || {})) tm[b] = x.tm;
+  const tot = [0, 0];
+  for (const [u, t] of Object.entries(tm)) tot[t] += scores[u] || 0;
+  return { tot, win: tot[0] > tot[1] ? 0 : tot[1] > tot[0] ? 1 : -1, tm };
+}
+
+// ---------- robôs ----------
+// O robô acompanha o ritmo dos humanos da partida (cada jogo pontua numa escala diferente):
+// placar = média dos humanos × fator (0.75 a 1.2, sorteado pela semente) com um pouco de atraso.
+export function botFactor(seed, k) { const r = rng(seed + k * 101); return 0.75 + r() * 0.45; }
+export function botScore(humans, factor, frac) {
+  const v = Object.values(humans || {});
+  const avg = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+  const lag = Math.max(0, Math.min(1, frac * 1.15 - 0.05));
+  return Math.max(0, Math.round(avg * factor * (0.85 + 0.15 * lag)));
+}
