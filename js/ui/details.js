@@ -7,6 +7,8 @@ import { esc, nf, fmtDay, fmtDuration, sum } from '../core/util.js';
 import { icon } from './icons.js';
 import { modal, bar } from './dom.js';
 import { openStreak, openLevel } from './panels.js';
+import { fafa } from './fafa.js';
+import { missionDef, STREAK_MIN_XP } from '../core/gamify.js';
 import { go } from '../app.js';
 
 // Para onde cada habilidade leva quando a pessoa quer treinar.
@@ -74,7 +76,36 @@ function speaking() {
     <a class="li click" href="#/pron/shadow"><span class="fn-ic">${icon('repeat', 'sm')}</span><div class="grow"><b>Ouvir e repetir</b><div class="tiny muted">Imite o ritmo e a entonação</div></div>${icon('right', 'sm')}</a></div>`);
 }
 
+// O que foi feito num dia: minutos, XP, lições, revisões, jogos, partidas, metas.
+const DAY_ITEMS = [
+  ['lessons', 'book', n => `${n} ${n === 1 ? 'lição concluída' : 'lições concluídas'}`],
+  ['session', 'target', n => `${n} ${n === 1 ? 'estudo do dia' : 'estudos do dia'}`],
+  ['new', 'sparkles', n => `${n} ${n === 1 ? 'frase nova' : 'frases novas'}`],
+  ['reviews', 'refresh', n => `${n} ${n === 1 ? 'frase revisada' : 'frases revisadas'}`],
+  ['speak', 'mic', n => `${n} ${n === 1 ? 'frase falada bem' : 'frases faladas bem'}`],
+  ['listen', 'headphones', n => `${n} ${n === 1 ? 'acerto de escuta' : 'acertos de escuta'}`],
+  ['games', 'gamepad', n => `${n} ${n === 1 ? 'jogo' : 'jogos'}`],
+  ['mp', 'swords', n => `${n} ${n === 1 ? 'partida online' : 'partidas online'}`],
+  ['words', 'save', n => `${n} ${n === 1 ? 'palavra salva' : 'palavras salvas'}`]
+];
+export function openDay(d) {
+  const s = app.s, t = today(), goal = s.profile.goal;
+  const mins = Math.round((s.stats.secs[d] || 0) / 60), xp = s.xp.days[d] || 0, h = s.hist[d] || {};
+  const done = C.modList.flatMap(m => m.lessons.filter(l => s.progress.lessons[l.id] && s.progress.lessons[l.id].done === d).map(l => l.title));
+  const rows = DAY_ITEMS.filter(([k]) => h[k] > 0).map(([k, ic, f]) => `<div class="det-kv"><span>${icon(ic, 'sm')} ${f(h[k])}</span></div>`);
+  const g = s.goals[d];
+  const title = d === t ? 'Hoje' : d === t - 1 ? 'Ontem' : fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' });
+  const nothing = !mins && !xp && !rows.length && !done.length;
+  return panel(title, nothing ? `<div class="det-empty">${fafa({ mood: d === t ? 'wave' : 'sleep', size: 96 })}<p class="muted">${d === t ? 'Ainda não estudou hoje.' : 'Nenhum estudo neste dia.'}</p></div>${d === t ? cta('#/home', 'play', 'Estudar agora') : ''}`
+    : `<div class="det-two"><div><b>${mins} min</b><small>de ${goal} min${mins >= goal ? ' ✓' : ''}</small></div><div><b>${nf(xp)} XP</b><small>${xp >= STREAK_MIN_XP ? 'contou na sequência' : 'não contou na sequência'}</small></div></div>
+      ${done.length ? `<div class="det-mod"><b>Lições</b><ul>${done.map(x => `<li>${icon('check', 'sm')}${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${rows.join('')}
+      ${g && g.list.length ? `<div class="det-mod"><b>Metas do dia${g.all ? ' · todas cumpridas' : ''}</b><ul>${g.list.map(m => { const def = missionDef(m.id); return def ? `<li class="${g.done.includes(m.id) ? '' : 'no'}">${icon(g.done.includes(m.id) ? 'check' : 'x', 'sm')}${esc(def.txt(m.n))}</li>` : ''; }).join('')}</ul></div>` : ''}
+      ${d === t ? cta('#/home', 'play', 'Estudar mais') : ''}`);
+}
+
 export function openDetail(kind) {
+  if (kind === 'today') return openDay(today());
   if (kind === 'xp') return openLevel(app.s, today());
   if (kind === 'streak') return openStreak(app.s, today());
   if (kind === 'phrases') return go('#/words');

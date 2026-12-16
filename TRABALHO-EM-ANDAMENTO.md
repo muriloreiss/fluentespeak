@@ -21,10 +21,10 @@
 Fora (precisa do dono): planos de assinatura (conta de pagamento), login com Google (só dá para testar com a conta real dele no celular), página de apresentação.
 
 ## Etapas (marcar [x] com o hash do commit)
-- [ ] 1. Ícone
-- [ ] 2. Salvar palavras
-- [ ] 3. Meus erros
-- [ ] 4. Início vivo (resumo do dia + calendário)
+- [x] 1. Ícone
+- [x] 2. Salvar palavras
+- [x] 3. Meus erros
+- [x] 4. Início vivo (resumo do dia + calendário)
 - [ ] 5. Feed dos amigos + reações (regras RTDB novas: feed, days, chal)
 - [ ] 6. Dupla de estudo
 - [ ] 7. Desafio assíncrono
@@ -36,3 +36,4 @@ Fora (precisa do dono): planos de assinatura (conta de pagamento), login com Goo
 
 ## Registro
 - 16/12: início da entrega 2.
+- 16/12 (limite de uso atingido): 1–4 feitos (0543be7 + commit seguinte). 5–7 EM ANDAMENTO: já escritos js/online/feed.js (feed, reações, dupla, desafio), js/views/chal.js, regras novas feed/days/chal em tools/database.rules.json (AINDA NÃO testadas nem publicadas), ganchos em app.js/run.js/match.js. FALTA: telas em social.js (seção Novidades com reações + 🔥 dupla nas linhas), chat.js (faixa da dupla, cartões chal/chalr, opção Desafio no menu Jogar), CSS (.ch-target, .ch-duo, feed), testes em tests/online/rules.mjs e e2e.mjs para feed/days/chal; depois etapas 8–12.

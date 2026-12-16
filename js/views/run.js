@@ -364,7 +364,7 @@ function finish(bossEnd = null) {
     const learned = l.items.filter(i => s.cards[i.id]).length;
     const p = s.progress.lessons[l.id] || (s.progress.lessons[l.id] = { n: 0, done: 0 });
     p.n = learned;
-    if (learned >= l.items.length && !p.done) { p.done = today(); s.stats.lessons++; hist('lessons'); bonus += XP.lesson; lessonFinished = true; }
+    if (learned >= l.items.length && !p.done) { p.done = today(); s.stats.lessons++; hist('lessons'); bonus += XP.lesson; lessonFinished = true; import('../online/feed.js').then(m => m.postFeed('lesson', l.id)).catch(() => {}); }
   }
   const perfect = run.bad === 0 && run.ok >= 5 && run.kind !== 'boss';
   if (perfect) { s.stats.perfect++; bonus += XP.perfect; }

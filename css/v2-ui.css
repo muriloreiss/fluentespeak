@@ -329,3 +329,11 @@ a.back { text-decoration: none; }
 .res-fafa { display: grid; place-items: center; }
 .res-fafa .fafa { width: 120px; height: auto; }
 @media (min-width: 760px) { .me-tile { aspect-ratio: auto; min-height: 112px; } }
+/* ---------- resumo do dia ---------- */
+button.cal-d { border: 0; padding: 0; width: 100%; cursor: pointer; font: inherit; transition: transform .12s; }
+button.cal-d:active { transform: scale(.88); }
+.ring-btn { padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform .15s; }
+.ring-btn:active { transform: scale(.92); }
+.det-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 6px 0 10px; }
+.det-mod li.no .ic { color: var(--muted); }
+.det-kv span .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; color: var(--brand); }

@@ -41,6 +41,7 @@ const VIEWS = {
   match: () => import('./views/match.js'),
   chat: () => import('./views/chat.js'),
   social: () => import('./views/social.js'),
+  chal: () => import('./views/chal.js'),
   friends: () => import('./views/friends.js'),
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
@@ -54,7 +55,7 @@ const TABS = [
   { k: 'play', label: 'Jogar', ic: 'gamepad', big: true },
   { k: 'social', label: 'Amigos', ic: 'users' }, { k: 'me', label: 'Perfil', ic: 'user' }
 ];
-const TAB_OF = { home: 'home', path: 'path', practice: 'path', games: 'play', game: '', play: 'play', match: '', chat: '', social: 'social', friends: 'social', duel: 'social', me: 'me', words: 'me', progress: 'me', settings: 'me', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
+const TAB_OF = { home: 'home', path: 'path', practice: 'path', games: 'play', game: '', play: 'play', match: '', chat: '', chal: '', social: 'social', friends: 'social', duel: 'social', me: 'me', words: 'me', progress: 'me', settings: 'me', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -386,7 +387,7 @@ function registerSW() {
 // ---------- online: convites e mensagens chegando ----------
 function startOnline() {
   if (!cloudUser()) return;
-  import('./online/net.js').then(m => { if (!m.online()) return; m.startInbox(); m.presence('idle'); }).catch(e => report(e));
+  import('./online/net.js').then(m => { if (!m.online()) return; m.startInbox(); m.presence('idle'); import('./online/feed.js').then(m => m.pruneFeed()).catch(() => {}); import('./online/feed.js').then(m => m.pushDayXP(true)).catch(() => {}); }).catch(e => report(e));
 }
 let ibSeen = null;
 async function handleInbox(ib) {
@@ -409,6 +410,9 @@ async function handleInbox(ib) {
       const nm = (friendById(from) || {}).first || 'Seu amigo';
       if (x.k === 'inv' && x.m) toast(`${nm} te chamou para jogar!`, { emoji: '🎮', action: 'Entrar', ms: 15000, onAction: () => go(`#/match/${x.m}`) });
       else if (x.k === 'duo' && x.m) toast(`${nm} te chamou para fazer dupla!`, { emoji: '🤝', action: 'Entrar', ms: 15000, onAction: () => go(`#/play/duo/${x.m}`) });
+      else if (x.k === 'chal' && x.a) toast(`${nm} te desafiou!`, { emoji: '⚔️', action: 'Jogar', ms: 15000, onAction: () => go(`#/chal/${x.a}`) });
+      else if (x.k === 'chalr' && x.a) toast(`${nm} respondeu seu desafio!`, { emoji: '⚔️', action: 'Ver', ms: 10000, onAction: () => go(`#/chal/${x.a}`) });
+      else if (x.k === 'react' && x.a) { const { REACT } = await import('./online/feed.js'); toast(`${nm} reagiu ${REACT[x.a] || '👏'} à sua novidade`, { emoji: '💬', ms: 5000, action: 'Ver', onAction: () => go('#/social') }); }
       else { const r = renderMsg(x.k, x.a, gameName); if (r) toast(`${nm}: ${r.en}`, { emoji: '💬', action: 'Ver', ms: 6000, onAction: () => go(`#/chat/${from}`) }); }
     }
     sfx.tap();
@@ -418,10 +422,11 @@ async function handleInbox(ib) {
 // ---------- eventos de gamificação ----------
 function bindEvents() {
   on('inbox', handleInbox);
-  on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
+  on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); import('./online/feed.js').then(m => m.postFeed('level', '', L)).catch(() => {}); });
   // Conquistas: junta as que chegam juntas num aviso só; no resumo da lição elas já aparecem na tela.
   let achQ = [], achT = null;
   on('achievement', a => {
+    import('./online/feed.js').then(m => m.postFeed('ach', a.id)).catch(() => {});
     achQ.push(a);
     clearTimeout(achT);
     achT = setTimeout(() => {
@@ -433,16 +438,18 @@ function bindEvents() {
     }, 300);
   });
   on('mission', m => { const d = missionDef(m.id); toast(`Meta cumprida: ${d ? d.txt(m.n) : ''} (+20 XP)`, { emoji: '🎯', kind: 'ok' }); });
-  on('allmissions', () => toast('Todas as metas de hoje foram cumpridas. Você ganhou uma proteção de sequência.', { emoji: '🛡️', kind: 'ok', ms: 4500 }));
+  on('allmissions', () => { toast('Todas as metas de hoje foram cumpridas. Você ganhou uma proteção de sequência.', { emoji: '🛡️', kind: 'ok', ms: 4500 }); import('./online/feed.js').then(m => m.postFeed('goal')).catch(() => {}); });
   on('streak', r => {
     refreshTop();
     if (r.used) toast(`Sua proteção manteve a sequência: ${r.count} dias.`, { emoji: '🛡️' });
     else if (r.count > 1) toast(`Sequência de ${r.count} dias de estudo!`, { emoji: '🔥' });
+    if (!r.used) import('./online/feed.js').then(m => m.isMilestone(r.count) && m.postFeed('streak', '', r.count)).catch(() => {});
   });
   on('savefail', () => toast('Não consegui salvar no aparelho (memória cheia?). Faça um backup em Configurações.', { kind: 'bad', ms: 6000 }));
   let remindKey = '';
   on('saved', () => {
     diskSave(false); cloudSoon();
+    if (cloudUser()) import('./online/feed.js').then(m => m.pushDayXP()).catch(() => {});
     const s = app.s;
     if (s.social.on && cloudUser()) import('./views/friends.js').then(m => m.publishSoon()).catch(() => {});
     const k = `${s.settings.notify}|${s.settings.remind}|${s.streak.lastDay}|${cloudUser() ? cloudUser().uid : ''}`;

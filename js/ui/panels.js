@@ -25,7 +25,7 @@ function calendar(s, today) {
     const xp = s.xp.days[d] || 0;
     const cls = d > today ? 'future' : xp >= STREAK_MIN_XP ? 'lit' : xp > 0 ? 'some' : '';
     const dt = dateOf(d), label = `${WEEK[dt.getUTCDay()]}, ${dt.getUTCDate()} de ${MONTHS[dt.getUTCMonth()]}`;
-    cells.push(`<span class="cal-d ${cls}${d === today ? ' today' : ''}" title="${label}: ${xp ? xp + ' XP' : 'sem estudo'}"><b>${dt.getUTCDate()}</b>${d === today ? '<small>hoje</small>' : ''}</span>`);
+    cells.push(d > today ? `<span class="cal-d ${cls}" aria-hidden="true"><b>${dt.getUTCDate()}</b></span>` : `<button type="button" class="cal-d ${cls}${d === today ? ' today' : ''}" data-day="${d}" title="${label}: ${xp ? xp + ' XP' : 'sem estudo'}" aria-label="${label}: ver o que foi feito"><b>${dt.getUTCDate()}</b>${d === today ? '<small>hoje</small>' : ''}</button>`);
   }
   return `<div class="cal"><div class="cal-h">${WEEK.map(w => `<span>${w}</span>`).join('')}</div><div class="cal-g">${cells.join('')}</div></div>`;
 }
@@ -52,8 +52,14 @@ export function openStreak(s, today) {
         <div class="stat-card"><small>Dias de estudo</small><div class="big-num">${studied}</div></div>
         <div class="stat-card"><small>Proteções</small><div class="shields">${shields}</div></div>
       </div>
-      <p class="tiny muted">A sequência conta os dias em que você ganha pelo menos ${STREAK_MIN_XP} XP. Cumprindo as 3 metas do dia você ganha uma proteção (até ${MAX_FREEZES}): ela mantém a sequência se você ficar um dia sem estudar.</p>`,
-    actions: [{ label: 'Fechar', kind: 'primary', value: true }]
+      <p class="tiny muted">Toque num dia para ver o que você fez.</p>`,
+    actions: [{ label: 'Fechar', kind: 'primary', value: true }],
+    onMount: (w, close) => w.addEventListener('click', e => {
+      const b = e.target.closest('[data-day]');
+      if (!b) return;
+      close(null);
+      import('./details.js').then(m => m.openDay(+b.dataset.day));
+    })
   });
 }
 

@@ -76,7 +76,7 @@ export async function render(el) {
     <div class="home-cols">
       <div class="col">
         <div class="card hero home-hero stack o1">
-          <div class="row"><div class="hero-fafa">${fafa({ mood: done ? 'party' : 'wave', size: 84 })}</div><div class="grow"><h2>${heroTitle}</h2><p class="muted">${heroSub}</p></div>${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 64, w: 7 })}</div>
+          <div class="row"><div class="hero-fafa">${fafa({ mood: done ? 'party' : 'wave', size: 84 })}</div><div class="grow"><h2>${heroTitle}</h2><p class="muted">${heroSub}</p></div><button type="button" class="ring-btn" data-act="today" aria-label="Ver o que você fez hoje">${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 64, w: 7 })}</button></div>
           <div class="row"><button class="btn white lg grow" type="button" data-act="${heroAct}">${heroBtn} ${icon('arrow', 'sm')}</button>${heroBtn2}</div>
         </div>
         <div class="o3">${nextCard}</div>
@@ -123,6 +123,7 @@ export async function render(el) {
     if (act === 'boss') return startBoss(step.mod.id);
     if (act === 'review') return startReview();
     if (act === 'errors') return startErrors();
+    if (act === 'today') return import('../ui/details.js').then(m => m.openDay(today()));
     if (act === 'lesson') return startLesson(a.dataset.id);
     if (act === 'resume') return resumeRun();
     if (act === 'discard') { discardRun(); const c = a.closest('.card'); if (c) c.remove(); }

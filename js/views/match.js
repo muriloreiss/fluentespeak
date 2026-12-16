@@ -166,7 +166,7 @@ export async function render(el, [id]) {
         ${m.q === 'bot' ? '<button class="btn primary lg block" type="button" data-again>' + icon('repeat', 'sm') + ' Jogar de novo</button>' : m.rk ? `<a class="btn primary lg block" href="#/play/${m.q}">${icon('repeat', 'sm')} Jogar de novo</a>` : `<button class="btn primary lg block" type="button" data-rematch>${icon('repeat', 'sm')} Revanche</button><div class="mp-re"></div>`}
         <a class="btn ghost block" href="#/play">Sair</a>
       </div></div>${chatBar()}<div class="mp-float" aria-live="polite"></div>`;
-    if (res === 1) { sfx.level(); setTimeout(() => confetti(), 300); } else if (res === 0) sfx.bad(); else sfx.done();
+    if (res === 1) { sfx.level(); setTimeout(() => confetti(), 300); if (g && !ses.local) import('../online/feed.js').then(f => f.postFeed('win', g.id)).catch(() => {}); } else if (res === 0) sfx.bad(); else sfx.done();
     presence('idle');
     if (m.rk) {
       const box = el.querySelector('.mp-rank-box');
@@ -174,6 +174,7 @@ export async function render(el, [id]) {
       try {
         settled = settled || await settle(m, ses.id, res);
         if (settled && box.isConnected) rankBox(box, settled);
+        if (settled && settled.after > settled.before && division(settled.after).label !== division(settled.before).label) { const dv = division(settled.after); import('../online/feed.js').then(f => f.postFeed('div', dv.id + (dv.sub ? '-' + dv.sub.toLowerCase() : ''))).catch(() => {}); }
         else if (box.isConnected) box.innerHTML = '';
       } catch (e) { report(e); if (box.isConnected) box.innerHTML = '<p class="small muted">Não deu para salvar os pontos agora.</p>'; }
     }
