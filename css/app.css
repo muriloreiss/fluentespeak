@@ -1151,7 +1151,7 @@ a.lm-n:active { transform: translateY(2px); box-shadow: none; }
 .rn-sky { position: relative; height: min(50vh, 440px); min-height: 240px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); border-bottom: 6px solid color-mix(in srgb, var(--gc) 55%, var(--line));
   background: linear-gradient(180deg, color-mix(in srgb, var(--gc) 22%, var(--card)), var(--card) 85%); }
 .rn-ground { display: none; }
-.rn-w { position: absolute; top: 0; padding: 8px 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); font-weight: 850; font-size: 17px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); will-change: transform; }
+.rn-w { position: absolute; top: 0; padding: 8px 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); font-weight: 850; font-size: 17px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
 .rn-w.tg { border-color: var(--gc); z-index: 2; box-shadow: 0 0 0 4px color-mix(in srgb, var(--gc) 28%, transparent), 0 4px 12px rgba(0, 0, 0, .12); }
 .rn-w.fast { border-color: var(--bad); }
 .rn-w.splash { opacity: 0; transition: opacity .4s; border-color: var(--bad); }

@@ -385,7 +385,7 @@ button.cal-d:active { transform: scale(.88); }
    fundo sólido; a barra de abas de baixo fica com fundo sólido e camada própria. */
 @media (max-width: 899px) {
   .top { position: relative; background: var(--bg); }
-  .tabs { background: var(--bg); -webkit-transform: translateZ(0); transform: translateZ(0); }
+  .tabs { background: var(--bg); }
 }
 .pl-mode .pl-tag { align-self: flex-start; margin-top: auto; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .22); }
 .pl-mode .pl-tag + b { margin-top: 2px; font-size: 26px; }
@@ -394,4 +394,23 @@ button.cal-d:active { transform: scale(.88); }
    (com a barra do iPhone transparente, o texto passando por trás parecia borrado). */
 @media (max-width: 899px) {
   body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 60; pointer-events: none; }
+}
+/* ---------- nada borrado em nenhuma plataforma ----------
+   1) Telas de começo/fim dos jogos: sem desfoque atrás (fundo sólido).
+   2) Botão Jogar: sem inclinar o ícone.
+   3) Fafá parada no dia a dia (só pisca, acena e comemora); nada de balançar em meio pixel.
+   4) Modos online sem internet: cor normal com aviso, sem cinza desbotado. */
+.gm-ov { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.tab.big.on .tab-ic { transform: translateY(-2px); }
+.fafa .fafa-body { animation: none; }
+.fafa-party .fafa-body { animation: fafa-hop .9s steps(6) infinite; }
+.pl-mode.off { filter: none; opacity: 1; pointer-events: none; }
+.pl-mode.off::before { content: 'Sem internet'; position: absolute; top: 12px; right: 12px; z-index: 1; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(0, 0, 0, .35); }
+.gm-lives .hl.lost { filter: none; }
+.ach-it.locked .e { filter: none; }
+
+/* iPhone: campo de texto com letra menor que 16px faz o Safari dar zoom e a tela fica ampliada
+   (parece borrada) depois de digitar. Com 16px ou mais o zoom não acontece. */
+@media (max-width: 899px) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: max(16px, 1em) !important; }
 }
