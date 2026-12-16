@@ -198,6 +198,7 @@ export async function render(el, [sub, arg]) {
     return;
   }
   if (sub === 'add' && arg) keepInvite(arg);
+  if (['rank', 'list', 'add'].includes(sub)) tab = sub;
   if (s.ui.pendingFriend) { keepInvite(s.ui.pendingFriend); delete s.ui.pendingFriend; save(); }
 
   el.innerHTML = `<a class="back" href="#/me">${icon('left', 'sm')} Perfil</a>

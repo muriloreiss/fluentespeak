@@ -1,0 +1,3 @@
+// Topo da aba Aprender: Trilha (lições) e Praticar (treinos por habilidade).
+import { icon } from './icons.js';
+export const learnSeg = k => `<div class="seg learn-seg" role="tablist" aria-label="Aprender"><a role="tab" href="#/path" class="${k === 'path' ? 'on' : ''}"${k === 'path' ? ' aria-selected="true"' : ''}>${icon('map', 'sm')} Trilha</a><a role="tab" href="#/practice" class="${k === 'practice' ? 'on' : ''}"${k === 'practice' ? ' aria-selected="true"' : ''}>${icon('zap', 'sm')} Praticar</a></div>`;

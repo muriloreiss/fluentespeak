@@ -10,6 +10,8 @@ import { ring, bar } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun } from './run.js';
 import { avatar } from '../ui/panels.js';
 import { getNotice } from '../news.js';
+import { fafa } from '../ui/fafa.js';
+import { cloudUser } from '../cloud.js';
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -26,13 +28,13 @@ export async function render(el) {
   const nCards = Object.keys(s.cards).length;
   const notices = [];
   if (app.memoryOnly) notices.push(`<div class="notice">${icon('alert', 'sm')}<div>Este navegador está bloqueando o armazenamento (modo anônimo?). Seu progresso não ficará salvo.</div></div>`);
-  if (isIOS() && !standalone() && !s.ui.dismissed.ios) notices.push(`<div class="notice info">${icon('phone', 'sm')}<div class="grow">No iPhone, instale o app: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Assim ele funciona offline e o progresso fica guardado.</div><button class="icon-btn" type="button" data-dismiss="ios" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
-  if (nCards >= 30 && (!s.ui.lastBackup || d - s.ui.lastBackup > 7) && s.ui.dismissed.backup !== d) notices.push(`<div class="notice info">${icon('download', 'sm')}<div class="grow">Faça um backup do seu progresso (leva 5 segundos). <a href="#/settings/backup" class="link">Fazer agora</a></div><button class="icon-btn" type="button" data-dismiss="backup" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
+  if (isIOS() && !standalone() && !s.ui.dismissed.ios) notices.push(`<div class="notice info">${icon('phone', 'sm')}<div class="grow">Instale no iPhone: <b>Compartilhar</b> › <b>Adicionar à Tela de Início</b></div><button class="icon-btn" type="button" data-dismiss="ios" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
+  if (nCards >= 30 && (!s.ui.lastBackup || d - s.ui.lastBackup > 7) && s.ui.dismissed.backup !== d) notices.push(`<div class="notice info">${icon('download', 'sm')}<div class="grow"><a href="#/settings/backup" class="link">Fazer backup do progresso</a></div><button class="icon-btn" type="button" data-dismiss="backup" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
 
   let heroTitle, heroSub, heroBtn, heroAct, heroBtn2 = '';
   if (step && step.type === 'boss') {
     heroTitle = 'Avaliação do módulo';
-    heroSub = `Você concluiu as lições de “${esc(step.mod.title)}”. Faça a avaliação para liberar o próximo módulo.`;
+    heroSub = esc(step.mod.title);
     heroBtn = 'Iniciar avaliação'; heroAct = 'boss';
     heroBtn2 = due ? `<button class="btn ghost" type="button" data-act="review" style="color:#fff;border-color:rgba(255,255,255,.35)">Revisar antes</button>` : '';
   } else {
@@ -55,26 +57,53 @@ export async function render(el) {
     nextCard = `<div class="sec-title"><h2>Próxima lição</h2><a class="link small" href="#/path">Ver todas</a></div>
       <button class="card click row" type="button" data-act="lesson" data-id="${l.id}"><span class="mod-icon">${glyph(m.icon, 'book')}</span><div class="grow"><div class="tiny muted">${m.level} · ${esc(m.title)} · Lição ${l.idx + 1}</div><b>${esc(l.title)}</b><div class="small muted">${esc(l.goal)}</div>${learned ? `<div style="margin-top:8px">${bar(learned / l.n, 'thin')}</div>` : ''}</div>${icon('right')}</button>`;
   }
+  const done = secs >= goal;
+  const story = (href, act, ic, label, cls = '', badge = '') => `<${act ? `button type="button" data-act="${act}"` : `a href="${href}"`} class="story ${cls}"><span class="st-ring"><span class="st-ic">${icon(ic)}</span>${badge ? `<i class="st-n">${badge}</i>` : ''}</span><span>${label}</span></${act ? 'button' : 'a'}>`;
+  const lessonId = step && step.type === 'lesson' ? step.lesson.id : '';
   el.innerHTML = `
     ${notices.join('')}
     ${resume}
-    <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1><p class="muted">${st ? `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} de estudo${s.streak.freezes ? ` · ${s.streak.freezes} ${s.streak.freezes === 1 ? 'proteção' : 'proteções'}` : ''}` : 'Estude hoje para iniciar sua sequência de dias.'}</p></div></div>
+    <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1></div></div>
+    <div class="stories home-st" id="home-st">
+      ${story('', 'review', 'refresh', 'Revisar', due ? 'hot' : '', due ? String(Math.min(99, due)) : '')}
+      ${lessonId ? `<button type="button" class="story" data-act="lesson" data-id="${lessonId}"><span class="st-ring"><span class="st-ic">${icon('book')}</span></span><span>Lição</span></button>` : ''}
+      ${story('#/play', '', 'gamepad', 'Jogar', 'hot2')}
+      ${story('#/game/daily', '', 'calendar', 'Desafio')}
+      ${story('#/practice/conversa', '', 'chat', 'Conversar')}
+      ${story('#/practice/escuta', '', 'headphones', 'Ouvir')}
+    </div>
     <div class="home-cols">
       <div class="col">
-        <div class="card hero stack o1">
-          <div class="row"><div class="grow"><h2 style="font-size:24px">${heroTitle}</h2><p class="muted" style="margin-top:4px">${heroSub}</p></div>${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 70, w: 7 })}</div>
-          <div class="small muted">${Math.floor(secs / 60)} de ${s.profile.goal} min hoje</div>
+        <div class="card hero home-hero stack o1">
+          <div class="row"><div class="hero-fafa">${fafa({ mood: done ? 'party' : 'wave', size: 84 })}</div><div class="grow"><h2>${heroTitle}</h2><p class="muted">${heroSub}</p></div>${ring(secs / goal, `${Math.min(99, Math.floor(secs / 60))}′`, { size: 64, w: 7 })}</div>
           <div class="row"><button class="btn white lg grow" type="button" data-act="${heroAct}">${heroBtn} ${icon('arrow', 'sm')}</button>${heroBtn2}</div>
         </div>
         <div class="o3">${nextCard}</div>
+        <div id="home-inv"></div>
       </div>
       <div class="col">
         <div class="o2">
-          <div class="sec-title"><h2>Metas do dia</h2><div class="row" style="gap:10px"><span class="chip" title="Proteções mantêm sua sequência em um dia sem estudo">${icon('shield', 'sm')} ${s.streak.freezes}</span><a class="link small" href="#/progress/metas">Histórico</a></div></div>
-          <div class="card tight">${missions}<p class="tiny muted" style="margin-top:4px">Cumpra as 3 metas para ganhar uma proteção de sequência.</p></div>
+          <div class="sec-title"><h2>Metas do dia</h2><a class="chip" href="#/progress/metas" title="Proteções de sequência">${icon('shield', 'sm')} ${s.streak.freezes}</a></div>
+          <div class="card tight">${missions}</div>
         </div>
       </div>
     </div>`;
+  // Amigos online e convites (como numa rede social).
+  if (cloudUser()) {
+    import('../online/people.js').then(({ friends, face }) => friends().then(list => {
+      const st = el.querySelector('#home-st');
+      if (!st || !list.length) return;
+      st.insertAdjacentHTML('beforeend', list.filter(f => f.on).slice(0, 8).map(f => `<a class="story fr" href="#/chat/${esc(f.uid)}">${face(f, 'lg')}<span>${esc(f.first)}</span></a>`).join(''));
+    })).catch(() => {});
+    const inv = Object.entries(app.inbox || {}).filter(([, x]) => (x.k === 'inv' || x.k === 'duo') && x.m && Date.now() - (x.t || 0) < 3600000);
+    if (inv.length) {
+      import('../online/people.js').then(({ friends, friendById, face }) => friends().then(() => {
+        const box = el.querySelector('#home-inv');
+        if (!box) return;
+        box.innerHTML = '<div class="sec-title"><h2>Convites</h2></div>' + inv.map(([u, x]) => { const f = friendById(u) || { uid: u, first: 'Amigo' }; return `<a class="card click row inv-card" href="${x.k === 'duo' ? `#/play/duo/${esc(x.m)}` : `#/match/${esc(x.m)}`}">${face(f)}<div class="grow"><b>${esc(f.first)}</b><div class="small muted">${x.k === 'duo' ? 'Te chamou para fazer dupla' : 'Te chamou para jogar'}</div></div><span class="btn sm primary">Entrar</span></a>`; }).join('');
+      })).catch(() => {});
+    }
+  }
 
   // Aviso do administrador para todos (some quando a pessoa fecha).
   getNotice().then(n => {

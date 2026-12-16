@@ -10,9 +10,15 @@ import { say, stopSpeech } from '../media/tts.js';
 import { GAMES, N_LV, gameOf, starsAt, unlocked, daily, DAILY_XP } from './list.js';
 import { go } from '../app.js';
 
+// Partida online: a tela da partida coloca aqui { items, score(v), done(res, x), quit() }.
+// Com ela ligada, todos jogam com as mesmas frases, o placar vai ao vivo para os outros e o fim
+// da partida é decidido pela tela da partida (sem estrelas nem fases).
+export const MP = { cur: null };
+
 // ---------- frases para os jogos ----------
 let poolCache = null;
 export async function pool() {
+  if (MP.cur && MP.cur.items) return MP.cur.items;
   const s = app.s;
   const key = Object.keys(s.cards).length;
   if (poolCache && poolCache.key === key) return poolCache.items;
@@ -77,7 +83,7 @@ export function mount(el, g, n, { isDaily = false } = {}) {
       id = requestAnimationFrame(loop); frames.add(id);
     },
     get score() { return score; },
-    set score(v) { score = Math.max(0, Math.round(v)); const b = root.querySelector('.gm-score b'); b.textContent = score; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); },
+    set score(v) { score = Math.max(0, Math.round(v)); const b = root.querySelector('.gm-score b'); b.textContent = score; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); if (MP.cur) MP.cur.score(score); },
     // Pontos com o número voando do lugar do acerto.
     add(pts, at) { x.score = score + pts; if (at && pts) x.pop(`+${pts}`, at, 'up'); },
     lives(nl) {
@@ -123,6 +129,7 @@ export function mount(el, g, n, { isDaily = false } = {}) {
     done(res) {
       if (ended) return; ended = true;
       x.cleanup(false);
+      if (MP.cur) return MP.cur.done(res, x);
       finish(x, res);
     },
     cleanup(all = true) {
@@ -134,6 +141,7 @@ export function mount(el, g, n, { isDaily = false } = {}) {
     }
   };
   root.querySelector('[data-quit]').addEventListener('click', () => {
+    if (MP.cur) return MP.cur.quit();
     if (!ended && score > 0 && !confirm('Sair do jogo? A partida não será salva.')) return;
     location.hash = isDaily || g.lv === 1 ? '#/games' : `#/games/${g.id}`;
   });
@@ -143,6 +151,7 @@ export function mount(el, g, n, { isDaily = false } = {}) {
 
 // Tela de começo: explica o jogo e espera o toque (o toque também libera o áudio no celular).
 export function intro(x, { goal = '' } = {}) {
+  if (MP.cur) return Promise.resolve();
   return new Promise(resolve => {
     const g = x.g;
     const ov = document.createElement('div');

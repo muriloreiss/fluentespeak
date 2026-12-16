@@ -66,14 +66,18 @@ export function tally(votes, opts, seed) {
 }
 
 // ---------- linha do tempo ----------
-export const JOIN_MS = 20000, VOTE_MS = 12000, COUNT_MS = 3500, PLAY_MS = 75000, GRACE_MS = 5000;
+// __MP_FAST (só nos testes automáticos) acelera a partida inteira.
+const SPEED = (typeof globalThis !== 'undefined' && +globalThis.__MP_FAST) || 1;
+export const JOIN_MS = 20000 / SPEED, VOTE_MS = 12000 / SPEED, COUNT_MS = 3500 / SPEED, PLAY_MS = 75000 / SPEED, GRACE_MS = 5000 / SPEED;
 // L = começo da votação, V = fim da votação, P = começo do jogo, E = fim do jogo (hora do servidor).
 export function timeline(m) {
   const people = Object.keys(m.pl || {});
   const j = m.j || {};
   const all = people.length && people.every(u => j[u]);
-  const L = all ? Math.max(m.t0, ...people.map(u => j[u])) : m.t0 + JOIN_MS;
-  const here = people.filter(u => j[u] && j[u] <= L);
+  // Partida por convite: começa quando quem convidou toca em "Começar" (go).
+  const invited = m.inv && Object.keys(m.inv).length;
+  const L = invited ? (m.go || Infinity) : all ? Math.max(m.t0, ...people.map(u => j[u])) : m.t0 + JOIN_MS;
+  const here = people.filter(u => j[u] && j[u] <= L + 1500);
   const v = m.v || {};
   const voted = here.length && here.every(u => v[u]);
   const V = voted ? Math.min(L + VOTE_MS, Math.max(...here.map(u => v[u].t)) + 1000) : L + VOTE_MS;
@@ -82,7 +86,7 @@ export function timeline(m) {
 }
 export function phase(m, now) {
   const t = timeline(m);
-  if (!t.all && now < t.L) return 'join';
+  if (t.L === Infinity || (!t.all && now < t.L)) return 'join';
   if (now < t.V) return 'vote';
   if (now < t.P) return 'count';
   const people = Object.keys(m.pl || {});
@@ -118,4 +122,30 @@ export function botScore(humans, factor, frac) {
   const avg = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
   const lag = Math.max(0, Math.min(1, frac * 1.15 - 0.05));
   return Math.max(0, Math.round(avg * factor * (0.85 + 0.15 * lag)));
+}
+
+// Votos dos robôs (sorteados pela semente, um pouco depois do começo da votação).
+export function botVotes(m) {
+  const t = timeline(m), out = {};
+  for (const [b, x] of Object.entries(m.bots || {})) {
+    const at = t.L + 2500 + x.k * 1500;
+    if (at < t.V) out[b] = { g: seededShuffle(m.opts, m.seed + x.k * 13)[0], t: at };
+  }
+  return out;
+}
+// Partida com os robôs "jogando": votos e placar calculados igual em todos os aparelhos.
+export function withBots(m, now) {
+  if (!m || !m.bots) return m;
+  const t = timeline(m);
+  const humansNow = {}, humansEnd = {};
+  for (const u of Object.keys(m.pl || {})) { humansNow[u] = (m.f || {})[u] ?? (m.s || {})[u] ?? 0; humansEnd[u] = humansNow[u]; }
+  const ended = phase(m, now) === 'end';
+  const frac = Math.max(0, Math.min(1, (now - t.P) / PLAY_MS));
+  const bots = {};
+  for (const [b, x] of Object.entries(m.bots)) {
+    const f = botFactor(m.seed, x.k);
+    bots[b] = { ...x, s: now < t.P ? 0 : botScore(humansNow, f, frac) };
+    if (ended) bots[b].f = botScore(humansEnd, f, 1);
+  }
+  return { ...m, bots, v: { ...(m.v || {}), ...botVotes(m) } };
 }

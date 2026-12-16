@@ -6,6 +6,7 @@ import { esc } from '../core/util.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { modal, toast, bar } from '../ui/dom.js';
 import { startLesson, startBoss } from './run.js';
+import { learnSeg } from '../ui/nav.js';
 
 export function render(el) {
   const s = app.s;
@@ -20,7 +21,7 @@ export function render(el) {
     const st = bossStatus(s, m);
     return `<div class="node boss ${st}"${'boss-' + m.id === cur ? ' id="cur"' : ''}><button class="node-btn" type="button" data-boss="${m.id}" aria-label="Avaliação do módulo">${st === 'locked' ? icon('lock', 'lg') : st === 'done' ? icon('check', 'lg') : icon('award', 'lg')}</button><div class="node-label">Avaliação<br>do módulo</div></div>`;
   };
-  let html = `<div class="page-head"><h1>Lições</h1><p>O curso completo, do básico (A1) ao avançado (C2). Cada módulo termina com uma avaliação.</p></div>`;
+  let html = learnSeg('path');
   for (const L of C.levels) {
     const done = L.modules.filter(m => bossWon(s, m)).length;
     html += `<div class="level-head"><div class="level-badge">${L.id}</div><div class="grow"><h2>${LEVEL_NAMES[L.id]}</h2><div class="small muted">${done} de ${L.modules.length} ${L.modules.length === 1 ? 'módulo concluído' : 'módulos concluídos'}</div></div></div>`;

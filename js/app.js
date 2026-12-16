@@ -37,19 +37,24 @@ const VIEWS = {
   settings: () => import('./views/settings.js'),
   me: () => import('./views/me.js'),
   words: () => import('./views/words.js'),
+  play: () => import('./views/play.js'),
+  match: () => import('./views/match.js'),
+  chat: () => import('./views/chat.js'),
+  social: () => import('./views/social.js'),
   friends: () => import('./views/friends.js'),
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
   legal: () => import('./views/legal.js'),
   admin: () => import('./views/admin.js')
 };
-// Abas: nomes curtos e diretos. Tudo o que é "sobre você" (progresso, amigos, provas,
-// configurações) fica em Perfil; os jogos têm aba própria.
+// Abas como numa rede social: Início, Aprender (trilha e prática), Jogar (botão do meio),
+// Amigos (conversas e rankings) e Perfil.
 const TABS = [
-  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Lições', ic: 'book' }, { k: 'practice', label: 'Treinar', ic: 'zap' },
-  { k: 'games', label: 'Jogos', ic: 'gamepad' }, { k: 'me', label: 'Perfil', ic: 'user' }
+  { k: 'home', label: 'Início', ic: 'home' }, { k: 'path', label: 'Aprender', ic: 'book' },
+  { k: 'play', label: 'Jogar', ic: 'gamepad', big: true },
+  { k: 'social', label: 'Amigos', ic: 'users' }, { k: 'me', label: 'Perfil', ic: 'user' }
 ];
-const TAB_OF = { home: 'home', path: 'path', games: 'games', game: '', me: 'me', words: 'me', progress: 'me', settings: 'me', friends: 'me', duel: '', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
+const TAB_OF = { home: 'home', path: 'path', practice: 'path', games: 'play', game: '', play: 'play', match: '', chat: '', social: 'social', friends: 'social', duel: 'social', me: 'me', words: 'me', progress: 'me', settings: 'me', admin: 'me', exam: 'me', legal: 'me', placement: 'me' };
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 export const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -73,15 +78,21 @@ export function refreshTop() {
   const s = app.s, top = document.getElementById('top');
   if (!top || !s) return;
   const st = streakNow(s.streak, today()), lv = levelInfo(s.xp.total);
-  const onFr = /^#\/friends/.test(location.hash), nFr = (s.social && s.social.friends || []).length, nReq = app.friendReqs || 0;
   top.innerHTML = `<a class="brand" href="#/home"><span class="logo"><img src="icons/icon.svg" alt=""></span>Fluente Speak</a>
-    <a class="stat friends${onFr ? ' on' : ''}" href="#/friends"${onFr ? ' aria-current="page"' : ''} aria-label="Amigos${nFr ? `: ${nFr} ${nFr === 1 ? 'amigo' : 'amigos'}` : ''}${nReq ? `, ${nReq} ${nReq === 1 ? 'pedido de amizade' : 'pedidos de amizade'}` : ''}. Ver ranking da semana" title="Amigos">${icon('users')}<span class="lbl">Amigos</span>${nFr ? `<span class="n">${nFr}</span>` : ''}${nReq ? '<span class="req-dot" aria-hidden="true"></span>' : ''}</a>
     <button class="stat fire ${st ? '' : 'off'}${s.streak.lastDay === app.today ? ' today' : ''}" type="button" data-act="streak" aria-label="Sequência: ${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'}. Ver detalhes">${icon('flame')}${st}</button>
     <button class="stat xp" type="button" data-act="level" aria-label="Nível de XP ${lv.level}, ${s.xp.total} XP. Ver detalhes">${icon('star')}${lv.level}</button>`;
+  if (document.getElementById('tabs').children.length) renderTabs();
+}
+let curTab = 'home';
+export const socialBadge = () => Object.keys(app.inbox || {}).length + (app.friendReqs || 0);
+export function renderTabs() {
+  const tab = curTab, nb = socialBadge();
+  document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab${t.big ? ' big' : ''} ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>`
+    + `<span class="tab-ic">${icon(t.ic)}${t.k === 'social' && nb ? `<i class="tab-n" aria-label="${nb} novidades">${nb > 9 ? '9+' : nb}</i>` : ''}</span><span>${t.label}</span></a>`).join('');
 }
 function renderShell(key) {
-  const tab = key in TAB_OF ? TAB_OF[key] : (['talk', 'listen', 'read', 'write', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'practice' : 'home');
-  document.getElementById('tabs').innerHTML = TABS.map(t => `<a class="tab ${t.k === tab ? 'on' : ''}" href="#/${t.k}"${t.k === tab ? ' aria-current="page"' : ''}>${icon(t.ic)}<span>${t.label}</span></a>`).join('');
+  curTab = key in TAB_OF ? TAB_OF[key] : (['talk', 'listen', 'read', 'write', 'yt', 'free', 'pron', 'practice', 'themes', 'ai'].includes(key) ? 'path' : 'home');
+  renderTabs();
   refreshTop();
 }
 
@@ -279,6 +290,7 @@ export async function afterLogin(isNew) {
   userItems(app.s);
   applySettings();
   await cloudPush();
+  startOnline();
   toast(isNew ? 'Conta criada! Seu progresso fica salvo nela.' : 'Bem-vindo de volta!', { emoji: '👋', kind: 'ok' });
   go(app.s.profile.onboarded ? '#/home' : '#/onboarding');
 }
@@ -356,8 +368,41 @@ function registerSW() {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloading) return; reloading = true; save(true); location.reload(); });
 }
 
+// ---------- online: convites e mensagens chegando ----------
+function startOnline() {
+  if (!cloudUser()) return;
+  import('./online/net.js').then(m => { if (!m.online()) return; m.startInbox(); m.presence('idle'); }).catch(e => report(e));
+}
+let ibSeen = null;
+async function handleInbox(ib) {
+  renderTabs();
+  const first = ibSeen === null;
+  ibSeen = ibSeen || {};
+  const fresh = [];
+  for (const [from, x] of Object.entries(ib || {})) {
+    if (ibSeen[from] === x.t) continue;
+    ibSeen[from] = x.t;
+    if (first && Date.now() - (x.t || 0) > 120000) continue;
+    fresh.push([from, x]);
+  }
+  if (!fresh.length) return;
+  try {
+    const [{ friends, friendById }, { render: renderMsg }, { gameName }] = await Promise.all([import('./online/people.js'), import('./online/phrases.js'), import('./online/net.js')]);
+    if (fresh.some(([u]) => !friendById(u))) await friends().catch(() => []);
+    for (const [from, x] of fresh) {
+      if (location.hash === `#/chat/${from}` || location.hash.startsWith('#/match')) continue;
+      const nm = (friendById(from) || {}).first || 'Seu amigo';
+      if (x.k === 'inv' && x.m) toast(`${nm} te chamou para jogar!`, { emoji: '🎮', action: 'Entrar', ms: 15000, onAction: () => go(`#/match/${x.m}`) });
+      else if (x.k === 'duo' && x.m) toast(`${nm} te chamou para fazer dupla!`, { emoji: '🤝', action: 'Entrar', ms: 15000, onAction: () => go(`#/play/duo/${x.m}`) });
+      else { const r = renderMsg(x.k, x.a, gameName); if (r) toast(`${nm}: ${r.en}`, { emoji: '💬', action: 'Ver', ms: 6000, onAction: () => go(`#/chat/${from}`) }); }
+    }
+    sfx.tap();
+  } catch (e) { report(e); }
+}
+
 // ---------- eventos de gamificação ----------
 function bindEvents() {
+  on('inbox', handleInbox);
   on('levelup', L => { sfx.level(); confetti(90); toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); });
   // Conquistas: junta as que chegam juntas num aviso só; no resumo da lição elas já aparecem na tela.
   let achQ = [], achT = null;
@@ -409,6 +454,7 @@ async function boot() {
   window.__fluenteBooted = true;
   window.__fluente = { app, C, go };
   bindEvents();
+  startOnline();
   document.addEventListener('click', e => {
     const t = e.target;
     const sb = t.closest('[data-say]');
