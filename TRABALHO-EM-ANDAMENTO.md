@@ -1,3 +1,5 @@
+# CONCLUÍDO (16/12/2026): entrega 2 publicada na versão 0c957e02, conferida no ar; regras do Firestore e do banco em tempo real publicadas.
+
 # Entrega 2 em andamento (pedido do dono em 16/12/2026: "APROVADO A TUDO", sem erros)
 
 > Arquivo de passagem de trabalho. Se uma sessão parar (créditos/limite), a próxima lê ISTO e continua do primeiro item não marcado.
