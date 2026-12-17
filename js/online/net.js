@@ -10,12 +10,15 @@ import * as L from './logic.js';
 import * as R from './rank.js';
 import { sendAlert } from '../alerts.js';
 import { render as renderMsg } from './phrases.js';
+import { safeName } from '../core/names.js';
 
 export const online = () => rtReady();
 const me = () => myUid();
 export const MODES = GAMES.filter(g => !g.mic).map(g => g.id);
 export const gameName = id => (GAMES.find(g => g.id === id) || {}).t || id;
-export const myName = () => String((app.s && app.s.profile.name) || 'Estudante').trim().split(/\s+/)[0].slice(0, 20) || 'Estudante';
+export const myName = () => safeName(app.s && app.s.profile.name, 'Estudante').split(/\s+/)[0].slice(0, 20) || 'Estudante';
+// Nomes dos jogadores de uma partida (quem usa um app antigo pode ter um nome ofensivo).
+const cleanPl = d => { if (d && d.pl) for (const p of Object.values(d.pl)) if (p && typeof p.n === 'string') p.n = safeName(p.n); return d; };
 export const myLv = () => Math.max(0, LEVELS.indexOf(currentLevel(app.s)));
 const uid36 = p => p + serverNow().toString(36) + Math.random().toString(36).slice(2, 7);
 export const BOT_NAMES = ['Robô Byte', 'Robô Pixel', 'Robô Chip', 'Robô Bit'];
@@ -69,7 +72,7 @@ export async function rating(q, uid = me()) {
 }
 export async function leaderboard(q, limit = 50) {
   const j = await rtGet(`ratings/${season()}`, { orderBy: `${q}/t`, limitToLast: limit });
-  return Object.entries(j || {}).filter(([, v]) => v && v[q]).map(([uid, v]) => ({ uid, ...v[q], t: Number.isFinite(v[q].t) ? v[q].t : 0 }))
+  return Object.entries(j || {}).filter(([, v]) => v && v[q]).map(([uid, v]) => ({ uid, ...v[q], nm: safeName(v[q].nm), t: Number.isFinite(v[q].t) ? v[q].t : 0 }))
     .sort((a, b) => b.t - a.t || b.r - a.r);
 }
 function sides(m) {
@@ -181,9 +184,9 @@ export function followLeader(leader, onMatch) {
 export async function partyCreate(friend) {
   await rtSet(`parties/${me()}`, { u: { [me()]: true, [friend.uid]: false }, n: { [me()]: myName(), [friend.uid]: String(friend.name || 'Amigo').slice(0, 40) }, t: SV });
   await notify(friend.uid, { k: 'duo', m: me() }).catch(() => {});
-  sendAlert(friend.uid, 'inv');
+  sendAlert(friend.uid, 'inv', `d:${me()}`);
 }
-export const partyWatch = (leader, cb) => rtStream(`parties/${leader}`, cb);
+export const partyWatch = (leader, cb) => rtStream(`parties/${leader}`, p => { if (p && p.n) for (const k of Object.keys(p.n)) p.n[k] = safeName(p.n[k], 'Seu amigo'); cb(p); });
 export const partyAccept = leader => rtSet(`parties/${leader}/u/${me()}`, true);
 export const partyLeave = leader => (leader === me() ? rtDel(`parties/${me()}`) : rtSet(`parties/${leader}/u/${me()}`, false).catch(() => {}));
 
@@ -200,7 +203,7 @@ export async function invite(friends, { bots = false, game = '' } = {}) {
   if (bots) m.bots = { b1: { n: BOT_NAMES[0], tm: 1, k: 1 }, b2: { n: BOT_NAMES[1], tm: 1, k: 2 } };
   await rtSet(`matches/${id}`, m);
   await Promise.all(friends.map(f => notify(f.uid, { k: 'inv', m: id, a: bots ? 'bots2' : 'casual' }).catch(() => {})));
-  friends.forEach(f => sendAlert(f.uid, 'inv'));
+  friends.forEach(f => sendAlert(f.uid, 'inv', `m:${id}`));
   return id;
 }
 export async function acceptInvite(id) {
@@ -215,7 +218,7 @@ export const startInvite = id => rtSet(`matches/${id}/go`, SV);
 export class Session {
   constructor(id, local = null) {
     this.id = id; this.local = local; this.subs = new Set(); this.close = null; this.raw = local || null;
-    if (!local) this.close = rtStream(`matches/${id}`, d => { this.raw = d; this.fire(); }, { onError: e => { this.err = e; this.fire(); } });
+    if (!local) this.close = rtStream(`matches/${id}`, d => { this.raw = cleanPl(d); this.fire(); }, { onError: e => { this.err = e; this.fire(); } });
   }
   static bot(n = 1) {
     const seed = L.newSeed(), now = Date.now(), u = me() || 'eu';

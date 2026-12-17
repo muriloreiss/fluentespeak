@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import webpush from 'web-push';
 import { rollover, assign, weekId, zones, xpIn } from './league.mjs';
 import { reminderText, ALERT_TEXT, alertUrl, weeklyText, dangerZone, leagueText } from './messages.mjs';
+import { safeName } from '../../js/core/names.js';
 
 const PROJECT = 'fluente-2027';
 const APP = 'https://muriloreiss.github.io/fluentespeak/';
@@ -101,30 +102,52 @@ async function reminders(push) {
   console.log(`lembretes enviados: ${sent} · fora do horário: ${skipped}`);
 }
 
-// 2) Avisos de amigos (textos em messages.mjs)
-async function alerts(push) {
+// Vários documentos de uma vez (até 100 por pedido): { id: campos }.
+async function getMany(col, ids) {
+  const out = {};
+  for (let i = 0; i < ids.length; i += 100) {
+    const r = await fetch(`${DOCS}:batchGet`, { method: 'POST', headers: H, body: JSON.stringify({ documents: ids.slice(i, i + 100).map(u => `projects/${PROJECT}/databases/(default)/documents/${col}/${u}`) }) });
+    const j = await r.json().catch(() => []);
+    for (const x of Array.isArray(j) ? j : []) if (x.found) out[idOf(x.found)] = fields(x.found);
+  }
+  return out;
+}
+
+// 2) Avisos de amigos (textos em messages.mjs). Roda em toda execução e lê só as inscrições de quem
+// tem aviso para receber (barato). push = inscrições já lidas nesta execução (se houver).
+async function alerts(push = null) {
   const docs = await listAll('alerts');
-  if (!docs.length) { console.log('avisos de amigos: 0'); return; }
+  if (!docs.length) return 0;
   const list = docs.map(d => ({ id: idOf(d), ...fields(d) }));
   const froms = [...new Set(list.map(a => a.from).filter(Boolean))];
-  const names = {};
-  for (let i = 0; i < froms.length; i += 100) {
-    const r = await fetch(`${DOCS}:batchGet`, { method: 'POST', headers: H, body: JSON.stringify({ documents: froms.slice(i, i + 100).map(u => `projects/${PROJECT}/databases/(default)/documents/profiles/${u}`) }) });
-    const j = await r.json().catch(() => []);
-    for (const x of Array.isArray(j) ? j : []) if (x.found) names[idOf(x.found)] = String(val(x.found.fields && x.found.fields.name) || '').trim().split(/\s+/)[0];
-  }
+  const tos = [...new Set(list.map(a => a.to).filter(Boolean))];
+  const [profs, subs] = await Promise.all([getMany('profiles', froms), push ? Promise.resolve(push) : getMany('push', tos)]);
+  // Primeiro nome de quem mandou; nome ofensivo (ou vazio) vira "Um amigo".
+  const names = Object.fromEntries(Object.entries(profs).map(([u, p]) => { const n = safeName(p.name, ''); return [u, n ? n.split(/\s+/)[0] : 'Um amigo']; }));
   let sent = 0;
   for (const a of list) {
-    const f = push[a.to], txt = ALERT_TEXT[a.kind];
-    if (txt && f && f.fr !== false && hasSubs(f) && Date.now() - (a.at || 0) < ALERT_MAX_AGE) {
-      const [title, body] = txt(names[a.from] || 'Um amigo', a.x);
-      const r = await sendAll(a.to, f, JSON.stringify({ title, body, url: APP + alertUrl(a.kind), tag: 'amigos-' + a.kind + '-' + (a.from || '').slice(0, 6) }));
+    const f = subs[a.to], txt = ALERT_TEXT[a.kind], age = Math.max(0, (Date.now() - (a.at || 0)) / 60000);
+    if (txt && f && f.fr !== false && hasSubs(f) && age * 60000 < ALERT_MAX_AGE) {
+      const [title, body] = txt(names[a.from] || 'Um amigo', a.x, age);
+      const r = await sendAll(a.to, f, JSON.stringify({ title, body, url: APP + alertUrl(a.kind, a.x, a.from, age), tag: 'amigos-' + a.kind + '-' + (a.from || '').slice(0, 6) }));
       sent += r.sent;
       await dropDead(a.to, f, r.dead);
     }
     await del(`alerts/${a.id}`);
   }
   console.log(`avisos de amigos: ${list.length} · enviados: ${sent}`);
+  return list.length;
+}
+
+// Tarefas pesadas (lembrete, ligas, domingo, novidades) leem todos os perfis: no máximo a cada ~14 min,
+// mesmo que o GitHub rode o robô mais vezes (o limite grátis do banco é de 50 mil leituras por dia).
+const HEAVY_EVERY = 14 * 60000;
+async function heavyDue() {
+  const r = await fetch(`${DOCS}/config/robot`, { headers: H });
+  const at = r.ok ? +(((await r.json()).fields || {}).at || {}).integerValue || 0 : 0;
+  if (Date.now() - at < HEAVY_EVERY) { console.log(`tarefas pesadas: última há ${Math.round((Date.now() - at) / 60000)} min, pula`); return false; }
+  if (!DRY) await fetch(`${DOCS}/config/robot?updateMask.fieldPaths=at`, { method: 'PATCH', headers: H, body: JSON.stringify({ fields: { at: { integerValue: String(Date.now()) } } }) });
+  return true;
 }
 
 // 3) Ligas semanais
@@ -149,6 +172,9 @@ async function leagues() {
 
 // 4) Domingo: aviso de zona de queda na liga (à tarde) e resumo da semana (à noite), uma vez por semana.
 async function sunday(push) {
+  // Fora do domingo à tarde/noite de todo mundo: nem lê os perfis.
+  const tzOf = f => { try { new Intl.DateTimeFormat('en', { timeZone: f.tz }); return f.tz; } catch { return 'America/Sao_Paulo'; } };
+  if (!Object.values(push).some(f => { if (!hasSubs(f)) return false; const L = local(tzOf(f)); return new Date(L.day * 86400000).getUTCDay() === 0 && L.minutes >= 14 * 60 && L.minutes < 22 * 60; })) { console.log('domingo: fora do horário'); return; }
   const cur = weekId(local('America/Sao_Paulo').day);
   const [pd, ld] = await Promise.all([listAll('profiles'), listAll('league')]);
   const profiles = {}, league = {};
@@ -199,12 +225,20 @@ async function news(push) {
 async function main() {
   const V = await vapidKeys();
   webpush.setVapidDetails(APP, V.pub, V.priv);
-  const push = {};
-  for (const d of await listAll('push')) push[idOf(d)] = fields(d);
   let failed = false;
-  const parts = [['lembrete', () => reminders(push)], ['avisos', () => alerts(push)], ['ligas', () => leagues()], ['domingo', () => sunday(push)], ['novidades', () => news(push)]];
-  for (const [name, fn] of TEST ? parts.slice(0, 1) : parts) {
-    try { await fn(); } catch (e) { failed = true; console.error(`erro em ${name}:`, e.message || e); }
+  const run = async (name, fn) => { try { return await fn(); } catch (e) { failed = true; console.error(`erro em ${name}:`, e.message || e); return 0; } };
+  const loadPush = async () => { const push = {}; for (const d of await listAll('push')) push[idOf(d)] = fields(d); return push; };
+  if (TEST) { const push = await loadPush(); await run('lembrete', () => reminders(push)); if (failed) process.exit(1); return; }
+  // Avisos de amigos primeiro (mensagem e convite para jogar não podem esperar).
+  let n = await run('avisos', () => alerts());
+  if (await run('pesadas', heavyDue)) {
+    const push = await loadPush();
+    for (const [name, fn] of [['lembrete', () => reminders(push)], ['ligas', () => leagues()], ['domingo', () => sunday(push)], ['novidades', () => news(push)]]) await run(name, fn);
+  }
+  // Conversa acontecendo agora: confere de novo por uns 2 minutos (só quando houve aviso nesta execução).
+  for (let k = 0; n && k < 4 && !DRY; k++) {
+    await new Promise(r => setTimeout(r, 30000));
+    n = await run('avisos', () => alerts()) || (k < 2 ? 1 : 0);
   }
   if (failed) process.exit(1);
 }

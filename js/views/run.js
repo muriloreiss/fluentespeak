@@ -13,7 +13,8 @@ import { sent, sayBtn, scoredWords, grammarCard } from '../ui/widgets.js';
 import { sfx } from '../media/sfx.js';
 import { say, stopSpeech } from '../media/tts.js';
 import { voice } from '../media/voice.js';
-import { buildExercise, matchPairsCount, playItem } from './exercises.js';
+import { buildExercise, matchPairsCount, playItem, buildOrder } from './exercises.js';
+import { whyWrong } from '../core/twins.js';
 import { go } from '../app.js';
 
 export const meta = { full: true };
@@ -151,7 +152,25 @@ export function resumeRun() { if (app.s.active) { R = app.s.active; go('#/run');
 export function discardRun() { app.s.active = null; R = null; save(true); }
 
 // ---------- tela do player ----------
-let root = null, current = null, locked = false, exStart = 0;
+let root = null, current = null, locked = false, exStart = 0, hintsUsed = 0;
+
+// Dificuldade que acompanha a pessoa: errou 2 das últimas 3 → os próximos exercícios ficam um nível mais
+// fáceis até ela acertar de novo; acertando muito em sequência na revisão → pula o reconhecimento fácil.
+function adapt(spec) {
+  if (!R || R.kind === 'boss' || spec.adj || !spec.id || ['intro', 'grammar', 'match'].includes(spec.t)) return;
+  const it = C.items[spec.id];
+  if (!it) return;
+  const last = (R.recent || []).slice(-3);
+  const struggling = last.length >= 2 && last.filter(x => !x).length >= 2;
+  let lvl = spec.lvl || 2;
+  if (struggling && lvl >= 2) lvl--;
+  else if (!struggling && spec.rev && lvl === 1 && R.combo >= 6) lvl = 2;
+  else return;
+  spec.adj = 1; spec.lvl = lvl;
+  spec.t = pickType(lvl, it, O(), Math.random, spec.t);
+  delete spec.o; delete spec.why; delete spec.ch;
+  if (struggling && !R.eased) { R.eased = 1; toast('Vamos com calma: os próximos exercícios ficam um pouco mais fáceis até você pegar o jeito.', { emoji: '🧩', ms: 4500 }); }
+}
 const $ = s => root.querySelector(s);
 const persist = () => { app.s.active = R; save(); };
 
@@ -212,7 +231,7 @@ function solveCurrent() {
   if (sp.t === 'listen_pick' || sp.t === 'read_pick') return { t: sp.t, opt: sp.o.indexOf(it.pt) };
   if (sp.t === 'pt_pick') return { t: sp.t, opt: sp.o.indexOf(it.en) };
   if (sp.t === 'gap') return { t: sp.t, opt: sp.o.indexOf(findFocus(it.en, it.f).text) };
-  if (sp.t === 'build' || sp.t === 'listen_build') { const used = new Set(); return { t: sp.t, tiles: words(it.en).map(w => { let k = sp.o.findIndex((x, j) => x === w && !used.has(j)); if (k < 0) k = sp.o.findIndex((x, j) => x.toLowerCase() === w.toLowerCase() && !used.has(j)); used.add(k); return k; }) }; }
+  if (sp.t === 'build' || sp.t === 'listen_build') return { t: sp.t, tiles: buildOrder(sp, it) };
   if (sp.t === 'type' || sp.t === 'dictation') return { t: sp.t, text: it.en };
   if (sp.t === 'speak' || sp.t === 'speak_pt') return { t: sp.t, speak: true };
   return { t: sp.t, match: true };
@@ -235,8 +254,10 @@ function show() {
   if (R.i >= R.q.length || (R.kind === 'boss' && R.hp <= 0)) return finish();
   const spec = R.q[R.i];
   if ((spec.t === 'speak' || spec.t === 'speak_pt') && !speakOK()) { spec.t = pickType(2, C.items[spec.id], { speak: false, audio: !app.s.settings.noAudio }); delete spec.o; }
+  adapt(spec);
   updateTop();
   exStart = Date.now();
+  hintsUsed = 0;
   if (current && current.destroy) current.destroy();
   current = buildExercise(spec, { boss: R.kind === 'boss', speak: speakOK() });
   const body = $('#rbody');
@@ -246,13 +267,17 @@ function show() {
   // "Não sei": em todo exercício com resposta. Conta como erro e mostra a resposta certa (melhor que chutar).
   const canDunno = !['intro', 'grammar', 'match'].includes(spec.t);
   const dunno = canDunno ? '<button class="btn ghost lg" type="button" id="rdunno">Não sei</button>' : '';
-  if (current.foot === 'check') foot.innerHTML = `<div class="foot-row">${dunno}<button class="btn primary lg grow" type="button" id="rcheck" disabled>Verificar</button></div>`;
+  // Dica: ajuda a chegar na resposta (molde com as primeiras letras, 50/50, próxima peça), mas o acerto
+  // com dica vale menos. Na avaliação do módulo não tem dica: lá é para mostrar o que já sabe.
+  const hint = current.hint && R.kind !== 'boss' ? `<button class="btn ghost lg hint-btn" type="button" id="rhint" aria-label="Dica">${icon('bulb', 'sm')}<span>Dica</span></button>` : '';
+  if (current.foot === 'check') foot.innerHTML = `<div class="foot-row">${dunno}${hint}<button class="btn primary lg grow" type="button" id="rcheck" disabled>Verificar</button></div>`;
   else if (current.foot === 'continue') foot.innerHTML = `<button class="btn primary lg block" type="button" id="rcont">${esc(current.contLabel || 'Continuar')}</button>`;
-  else foot.innerHTML = canDunno ? `<div class="foot-row">${dunno}</div>` : '';
+  else foot.innerHTML = canDunno ? `<div class="foot-row">${dunno}${hint}</div>` : '';
+  const withHint = res => (hintsUsed && res && !res.neutral ? { ...res, hinted: true } : res);
   const api = {
     ready: on => { const b = $('#rcheck'); if (b) b.disabled = !on; },
-    submit: res => onResult(res),
-    check: () => { const r = current.check && current.check(); if (r) onResult(r); },
+    submit: res => onResult(withHint(res)),
+    check: () => { const r = current.check && current.check(); if (r) onResult(withHint(r)); },
     skipSpeak: () => {
       app.s.ui.micOffUntil = Date.now() + 15 * 60000; save();
       spec.t = pickType(2, C.items[spec.id], { speak: false, audio: !app.s.settings.noAudio }); delete spec.o;
@@ -264,6 +289,14 @@ function show() {
   if (ck) ck.addEventListener('click', () => api.check());
   const ct = $('#rcont');
   if (ct) ct.addEventListener('click', () => onResult({ neutral: true }));
+  const hb = $('#rhint');
+  if (hb) hb.addEventListener('click', () => {
+    if (locked) return;
+    const more = current.hint();
+    hintsUsed++;
+    sfx.tap();
+    if (!more) hb.disabled = true;
+  });
   const dn = $('#rdunno');
   if (dn) dn.addEventListener('click', () => {
     if (current && current.destroy) current.destroy();
@@ -288,7 +321,14 @@ function onResult(res) {
   const key = spec.id || 'm' + R.i;
   const r = R.res[key] || (R.res[key] = { miss: 0 });
   let gain = 0;
-  if (res.ok) {
+  R.recent = [...(R.recent || []), !!res.ok].slice(-6);
+  if (res.ok && res.hinted) {
+    // Acertou com dica: conta como acerto, mas vale metade do XP, não aumenta a sequência e a frase
+    // volta mais cedo na revisão (a memória ainda não está firme).
+    R.ok++; r.hint = 1;
+    gain = Math.ceil(XP.correct / 2);
+    sfx.ok();
+  } else if (res.ok) {
     R.ok++; R.combo++; R.best = Math.max(R.best, R.combo);
     gain = XP.correct + (R.combo % XP.comboEvery === 0 ? XP.comboBonus : 0);
     if (R.combo % 5 === 0) sfx.combo(); else sfx.ok();
@@ -300,10 +340,10 @@ function onResult(res) {
     sfx.bad();
     try { if (navigator.vibrate) navigator.vibrate(35); } catch { /* ok */ }
   }
-  if (it && spec.id && spec.t !== 'match' && !isSpeak) noteMiss(spec.id, !!res.ok);
+  if (it && spec.id && spec.t !== 'match' && !isSpeak && !(res.ok && res.hinted)) noteMiss(spec.id, !!res.ok);
   if (spec.rev && !r.g && it) {
     r.g = 1;
-    grade(spec.id, res.ok ? (res.typo || res.partial ? 2 : 3) : isSpeak ? 2 : 1);
+    grade(spec.id, res.ok ? (res.typo || res.partial || res.hinted ? 2 : 3) : isSpeak ? 2 : 1);
     app.s.stats.reviews++;
     bump('reviews');
   }
@@ -312,7 +352,10 @@ function onResult(res) {
     const lvl = Math.max(1, (spec.lvl || 2) - 1);
     const t = pickType(lvl, it, O(), Math.random, spec.t);
     const pos = Math.min(R.q.length, R.i + 3 + Math.floor(Math.random() * 3));
-    R.q.splice(pos, 0, { t, id: spec.id, lvl });
+    // Errou a mesma frase pela 2ª vez: antes de tentar de novo, ela é ensinada outra vez (com as partes).
+    const again = r.miss >= 2 && !r.re ? [{ t: 'intro', id: spec.id, again: 1 }] : [];
+    if (again.length) r.re = 1;
+    R.q.splice(pos, 0, ...again, { t, id: spec.id, lvl });
   }
   let bossEnd = null;
   if (R.kind === 'boss') {
@@ -342,14 +385,17 @@ function feedback(res, spec, it, bossEnd) {
     if (res.words) mark = scoredWords(res.words);
     else if (!ok && res.given) mark = diffMark(res.given, en).map(t => (t.w ? `<span class="${t.ok ? '' : 'miss'}">${esc(t.t)}</span>` : esc(t.t))).join('');
     else mark = sent(en);
+    // Errou de um jeito "clássico" (concordância, preposição, tempo verbal…): explica a regra na hora.
+    const why = !ok && (res.why || (res.given ? whyWrong(res.given, it.en, it.alt || []) : ''));
     body = `${res.typo && res.fixes ? `<div class="typo">Atenção à escrita: ${res.fixes.map(([a, b]) => `<s>${esc(a)}</s> → <b>${esc(b)}</b>`).join(', ')}</div>` : ''}
       <div class="ans">${sayBtn(en, { sm: true })}<span>${mark}</span></div><div class="ans-pt">${esc(it.pt)}</div>
-      ${!ok && res.given && !res.words ? `<div class="small muted" style="margin:-6px 0 10px">Você respondeu: ${esc(res.given)}</div>` : ''}`;
+      ${!ok && res.given && !res.words ? `<div class="small muted" style="margin:-6px 0 10px">Você respondeu: ${esc(res.given)}</div>` : ''}
+      ${why ? `<div class="fb-why">${icon('bulb', 'sm')}<span><b>Por quê:</b> ${esc(why)}</span></div>` : ''}`;
     // Errou: oferece a explicação da lição dessa frase (entender o erro, não só ver a resposta).
     const g = !ok && it.lesson && C.lessons[it.lesson] && C.lessons[it.lesson].g;
     if (g) body += `<button class="link small fb-rule" type="button" data-rule>${icon('bulb', 'sm')} Ver a regra: ${esc(g.t)}</button>`;
   }
-  const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : res.dunno ? 'Tudo bem, a resposta é:' : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
+  const title = ok ? (res.hinted ? 'Certo, com dica! Na próxima, tente sem.' : res.typo ? 'Quase perfeito!' : pick(PRAISE)) : res.dunno ? 'Tudo bem, a resposta é:' : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
   foot.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${icon(ok ? 'check' : 'x')} ${esc(title)}</h3>${body}<button class="btn ${ok ? 'ok' : 'bad'} lg block" type="button" id="rnext">Continuar</button></div>`;
   $('#rnext').addEventListener('click', () => { if (bossEnd) return finish(bossEnd); R.i++; persist(); show(); });
   const rule = foot.querySelector('[data-rule]');
@@ -375,7 +421,7 @@ function finish(bossEnd = null) {
   const s = app.s, run = R;
   if (run.kind === 'boss' && !bossEnd) bossEnd = run.hp <= 0 ? 'win' : 'lose';
   let bonus = 0;
-  for (const id of run.learn) { if (s.cards[id]) continue; const miss = (run.res[id] && run.res[id].miss) || 0; grade(id, miss === 0 ? 3 : miss === 1 ? 2 : 1); }
+  for (const id of run.learn) { if (s.cards[id]) continue; const rr = run.res[id] || {}, miss = rr.miss || 0; grade(id, miss === 0 && !rr.hint ? 3 : miss <= 1 ? 2 : 1); }
   let lessonFinished = false;
   if (run.lesson && C.lessons[run.lesson] && C.lessons[run.lesson].items) {
     const l = C.lessons[run.lesson];

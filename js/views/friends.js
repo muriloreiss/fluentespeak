@@ -22,6 +22,7 @@ import { enableFriendAlerts, syncPush, NOTIFY_HELP } from '../reminder.js';
 import { go, refreshTop } from '../app.js';
 import { loadDuels, duelStats, outcome, duelState, forbidden } from '../duels.js';
 import { sendAlert, clearMyAlerts } from '../alerts.js';
+import { safeName } from '../core/names.js';
 
 const shareUrl = code => `${location.origin}${location.pathname}#/friends/add/${code}`;
 const inviteText = code => `Bora estudar inglês juntos no Fluente Speak? Toque no link para virarmos amigos no app (ou use o meu código ${code})`;
@@ -45,7 +46,7 @@ export async function publishProfile() {
   if (!uid || !s.social.on) return false;
   const d = today();
   if (thumbCache.at !== s.profile.photoAt) thumbCache = { at: s.profile.photoAt, data: await thumb(s.profile.photo) };
-  const name = (s.profile.name || 'Estudante').slice(0, 30), level = levelInfo(s.xp.total).level;
+  const name = safeName(s.profile.name, 'Estudante').slice(0, 30), level = levelInfo(s.xp.total).level;
   const wk = weekId(d), xp = weekXP(s, d);
   await alertPassed(uid, wk, xp);
   await fsSet(`profiles/${uid}`, { name, photo: thumbCache.data, level, streak: streakNow(s.streak, d), week: wk, weekXP: xp, pweek: weekId(d - 7), pweekXP: weekXP(s, d - 7), lg: s.social.league ? 1 : 0, updated: Date.now() });
@@ -617,7 +618,7 @@ export async function render(el, [sub, arg]) {
   async function prefs() {
     const v = await modal({
       title: 'Privacidade e avisos',
-      body: `<label class="switch-row"><span class="grow"><b>Avisos no celular</b><span class="tiny muted">Quando alguém pedir amizade, desafiar você ou passar você no ranking.</span></span><span class="switch"><input type="checkbox" data-alerts${s.social.alerts !== false && typeof Notification !== 'undefined' && Notification.permission === 'granted' ? ' checked' : ''}><span></span></span></label>
+      body: `<label class="switch-row"><span class="grow"><b>Avisos no celular</b><span class="tiny muted">Quando um amigo mandar mensagem, te chamar para jogar, pedir amizade, desafiar você ou passar você no ranking.</span></span><span class="switch"><input type="checkbox" data-alerts${s.social.alerts !== false && typeof Notification !== 'undefined' && Notification.permission === 'granted' ? ' checked' : ''}><span></span></span></label>
         <p class="tiny muted" id="al-help" hidden></p>
         <label class="switch-row"><span class="grow"><b>Participar das ligas</b><span class="tiny muted">Grupos semanais de até 20 pessoas do app.</span></span><span class="switch"><input type="checkbox" data-lgtoggle${s.social.league ? ' checked' : ''}><span></span></span></label>
         <label class="switch-row"><span class="grow"><b>Aparecer na busca por nome</b><span class="tiny muted">Outras pessoas podem achar você pelo nome e pedir amizade.</span></span><span class="switch"><input type="checkbox" data-findable${s.social.findable !== false ? ' checked' : ''}><span></span></span></label>

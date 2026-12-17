@@ -425,18 +425,41 @@ async function handleInbox(ib) {
   try {
     const [{ friends, friendById }, { render: renderMsg }, { gameName }] = await Promise.all([import('./online/people.js'), import('./online/phrases.js'), import('./online/net.js')]);
     if (fresh.some(([u]) => !friendById(u))) await friends().catch(() => []);
+    let shown = 0;
     for (const [from, x] of fresh) {
-      if (location.hash === `#/chat/${from}` || location.hash.startsWith('#/match')) continue;
       const nm = (friendById(from) || {}).first || 'Seu amigo';
-      if (x.k === 'inv' && x.m) toast(`${nm} te chamou para jogar!`, { emoji: '🎮', action: 'Entrar', ms: 15000, onAction: () => go(`#/match/${x.m}`) });
-      else if (x.k === 'duo' && x.m) toast(`${nm} te chamou para fazer dupla!`, { emoji: '🤝', action: 'Entrar', ms: 15000, onAction: () => go(`#/play/duo/${x.m}`) });
-      else if (x.k === 'chal' && x.a) toast(`${nm} te desafiou!`, { emoji: '⚔️', action: 'Jogar', ms: 15000, onAction: () => go(`#/chal/${x.a}`) });
-      else if (x.k === 'chalr' && x.a) toast(`${nm} respondeu seu desafio!`, { emoji: '⚔️', action: 'Ver', ms: 10000, onAction: () => go(`#/chal/${x.a}`) });
-      else if (x.k === 'react' && x.a) { const { REACT } = await import('./online/feed.js'); toast(`${nm} reagiu ${REACT[x.a] || '👏'} à sua novidade`, { emoji: '💬', ms: 5000, action: 'Ver', onAction: () => go('#/social') }); }
-      else { const r = renderMsg(x.k, x.a, gameName); if (r) toast(`${nm}: ${r.en}`, { emoji: '💬', action: 'Ver', ms: 6000, onAction: () => go(`#/chat/${from}`) }); }
+      // { texto, botão, para onde vai, tipo do aviso no celular (alerts/) }
+      let a = null;
+      if (x.k === 'inv' && x.m) a = { t: `${nm} te chamou para jogar!`, e: '🎮', act: 'Entrar', ms: 15000, to: `#/match/${x.m}`, kind: 'inv' };
+      else if (x.k === 'duo' && x.m) a = { t: `${nm} te chamou para fazer dupla!`, e: '🤝', act: 'Entrar', ms: 15000, to: `#/play/duo/${x.m}`, kind: 'inv' };
+      else if (x.k === 'chal' && x.a) a = { t: `${nm} te desafiou!`, e: '⚔️', act: 'Jogar', ms: 15000, to: `#/chal/${x.a}`, kind: 'chal' };
+      else if (x.k === 'chalr' && x.a) a = { t: `${nm} respondeu seu desafio!`, e: '⚔️', act: 'Ver', ms: 10000, to: `#/chal/${x.a}`, kind: 'chalr' };
+      else if (x.k === 'react' && x.a) { const { REACT } = await import('./online/feed.js'); a = { t: `${nm} reagiu ${REACT[x.a] || '👏'} à sua novidade`, e: '💬', act: 'Ver', ms: 5000, to: '#/social' }; }
+      else { const r = renderMsg(x.k, x.a, gameName); if (r) a = { t: `${nm}: ${r.en}`, e: '💬', act: 'Ver', ms: 6000, to: `#/chat/${from}`, kind: 'msg' }; }
+      if (!a) continue;
+      // App aberto mas em segundo plano (outra aba, outro app): aviso do sistema na hora.
+      if (document.visibilityState === 'hidden') { if (await osNotify(a, from)) dropAlert(from, a.kind); continue; }
+      if (location.hash === `#/chat/${from}` || location.hash.startsWith('#/match')) continue;
+      toast(a.t, { emoji: a.e, action: a.act, ms: a.ms, onAction: () => go(a.to) });
+      dropAlert(from, a.kind); shown++;
     }
-    sfx.tap();
+    if (shown) sfx.tap();
   } catch (e) { report(e); }
+}
+// Notificação do sistema com o app em segundo plano (precisa da permissão de avisos).
+async function osNotify(a, from) {
+  try {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return false;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg || !reg.showNotification) return false;
+    await reg.showNotification('Fluente Speak', { body: a.t, icon: 'icons/fafa-192.png', badge: 'icons/fafa-192.png', tag: `amigos-${a.kind || 'x'}-${from.slice(0, 6)}`, data: { url: location.pathname + a.to } });
+    return true;
+  } catch { return false; }
+}
+// A pessoa já viu na hora: o robô não precisa mandar o mesmo aviso depois.
+function dropAlert(from, kind) {
+  if (!kind) return;
+  setTimeout(() => import('./alerts.js').then(m => m.dropAlert(from, kind)).catch(() => {}), 6000);
 }
 
 // Comemoração com a Fafá (nível novo, marca de sequência). Durante uma lição fica só o aviso.

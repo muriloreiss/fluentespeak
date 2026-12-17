@@ -5,6 +5,7 @@ import { userItems } from '../content.js';
 import { esc } from '../core/util.js';
 import { icon, glyph, noEmoji, emoName } from '../ui/icons.js';
 import { toast } from '../ui/dom.js';
+import { badName } from '../core/names.js';
 
 export const meta = { full: true };
 export const GOALS = [[5, 'Leve', '5 minutos por dia'], [10, 'Regular', '10 minutos por dia'], [15, 'Sério', '15 minutos por dia'], [20, 'Intenso', '20 minutos por dia'], [30, 'Máximo', '30 minutos ou mais']];
@@ -41,10 +42,16 @@ export function render(el) {
     if (step === 4) return `<button class="btn ghost block" type="button" data-back>Voltar</button>`;
     return `<div class="row"><button class="btn ghost" type="button" data-back>Voltar</button><button class="btn primary lg grow" type="button" data-next>Continuar</button></div>`;
   };
+  // Nome com xingamento não passa (ele aparece para amigos e no ranking).
+  const nameBlocked = () => {
+    if (step !== 1 || !badName(draft.name)) return false;
+    toast('Esse nome tem palavra ofensiva. Escolha outro nome ou apelido.', { kind: 'bad', ms: 5000 });
+    return true;
+  };
   const draw = () => {
     el.innerHTML = `<div class="onb">${dots()}<div class="grow">${bodies[step]()}</div>${footer()}</div>`;
     const nm = el.querySelector('#nm');
-    if (nm) { nm.addEventListener('input', () => { draft.name = nm.value; }); nm.addEventListener('keydown', e => { if (e.key === 'Enter') { step++; draw(); } }); setTimeout(() => nm.focus(), 50); }
+    if (nm) { nm.addEventListener('input', () => { draft.name = nm.value; }); nm.addEventListener('keydown', e => { if (e.key === 'Enter') { if (nameBlocked()) return; step++; draw(); } }); setTimeout(() => nm.focus(), 50); }
     const rf = el.querySelector('#rf');
     if (rf) rf.addEventListener('change', async () => {
       const f = rf.files && rf.files[0];
@@ -58,7 +65,7 @@ export function render(el) {
     });
   };
   const finish = test => {
-    p.name = draft.name.trim().slice(0, 30);
+    p.name = badName(draft.name) ? '' : draft.name.trim().slice(0, 30);
     p.goal = draft.goal;
     p.interests = draft.interests;
     p.onboarded = true;
@@ -68,7 +75,7 @@ export function render(el) {
   };
   el.addEventListener('click', e => {
     const t = e.target;
-    if (t.closest('[data-next]')) { step = Math.min(4, step + 1); return draw(); }
+    if (t.closest('[data-next]')) { if (nameBlocked()) return; step = Math.min(4, step + 1); return draw(); }
     if (t.closest('[data-back]')) { step = Math.max(0, step - 1); return draw(); }
     const g = t.closest('[data-goal]');
     if (g) { draft.goal = +g.dataset.goal; return draw(); }

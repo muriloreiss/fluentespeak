@@ -14,7 +14,9 @@ export function reminderText(f, day) {
   return { title: 'Seu inglês de hoje', body: nc ? `Você já sabe ${nc} frases. 5 minutos hoje e amanhã você lembra de todas.` : '5 minutos hoje já fazem diferença. Comece pela primeira lição.' };
 }
 
-// Avisos de amigos (alerts/). n = primeiro nome de quem mandou; x = detalhe curto.
+// Avisos de amigos (alerts/). n = primeiro nome de quem mandou; x = detalhe curto; age = minutos desde o envio.
+// Convite (inv): x = "m:<partida>" (sala com amigo) ou "d:<líder>" (dupla ranqueada).
+const FRESH_INV = 10;
 export const ALERT_TEXT = {
   friend: n => [`${n} adicionou você`, 'Vocês agora são amigos no Fluente Speak.'],
   req: n => [`${n} mandou um pedido de amizade`, 'Abra Amigos para aceitar.'],
@@ -22,13 +24,22 @@ export const ALERT_TEXT = {
   duel: (n, x) => [`${n} desafiou você`, x ? `${x} pontos para bater em 5 perguntas.` : '5 perguntas valendo pontos. Topa?'],
   duelr: n => [`${n} respondeu seu desafio`, 'Abra o app para ver quem ganhou.'],
   pass: n => [`${n} passou você no ranking`, 'Uma lição rápida já pode te colocar na frente de novo.'],
-  inv: n => [`${n} te chamou para jogar`, 'A sala está aberta. Entre agora!'],
+  inv: (n, x, age = 0) => (age > FRESH_INV ? [`${n} te chamou para jogar`, 'Toque para chamar de volta e jogar agora.']
+    : String(x || '').startsWith('d:') ? [`${n} te chamou para fazer dupla`, 'Toque para entrar na dupla da ranqueada.']
+      : [`${n} te chamou para jogar`, 'A sala está aberta. Toque para entrar!']),
   msg: (n, x) => [n, x || 'Mandou uma mensagem para você.'],
   chal: (n, x) => [`${n} te desafiou`, x ? `${x}: tente bater o placar!` : 'Tente bater o placar!'],
   chalr: n => [`${n} respondeu seu desafio`, 'Veja quem ganhou.']
 };
-// Onde o aviso abre no app.
-export const alertUrl = kind => (['inv', 'msg', 'chal', 'chalr'].includes(kind) ? '#/social' : '#/friends');
+// Onde o aviso abre no app: convite recente abre a sala/dupla; mensagem abre a conversa com a pessoa.
+const okId = s => /^[A-Za-z0-9_-]{1,128}$/.test(String(s || ''));
+export function alertUrl(kind, x = '', from = '', age = 0) {
+  x = String(x || '');
+  if (kind === 'inv' && age <= FRESH_INV && x.startsWith('m:') && okId(x.slice(2))) return `#/match/${x.slice(2)}`;
+  if (kind === 'inv' && age <= FRESH_INV && x.startsWith('d:') && okId(x.slice(2))) return `#/play/duo/${x.slice(2)}`;
+  if ((kind === 'inv' || kind === 'msg') && okId(from)) return `#/chat/${from}`;
+  return ['inv', 'msg', 'chal', 'chalr'].includes(kind) ? '#/social' : '#/friends';
+}
 
 // Resumo da semana (domingo à noite): p = perfil público (weekXP/week), f = push/{uid}.
 export function weeklyText(f, p, wk) {

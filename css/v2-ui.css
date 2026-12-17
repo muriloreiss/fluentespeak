@@ -574,3 +574,31 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 .rk-ladder b { flex: 1; color: var(--text); font-weight: 700; }
 .rk-ladder i { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
 .fb .fb-rule { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; color: inherit; }
+/* Dica, frase em partes, "por quê" do erro (aprender conteúdo difícil) */
+.foot-row > .hint-btn { flex: none; min-width: 96px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.foot-row > #rdunno:first-child:nth-last-child(2), .foot-row > .hint-btn:last-child:nth-child(2) { flex: 1; }
+@media (max-width: 380px) { .foot-row > .hint-btn { min-width: 52px; } .foot-row > .hint-btn span { display: none; } .foot-row > #rdunno { min-width: 96px; } }
+.hint-pat { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; background: var(--warnbg); color: var(--text); font-size: 18px; letter-spacing: .04em; line-height: 1.5; word-break: break-word; }
+.hint-pat .ic { color: var(--warn); flex: none; margin-top: 4px; }
+.hint-pat b { color: var(--warn); font-weight: 800; letter-spacing: 0; }
+.opt.gone-hint { opacity: .28; text-decoration: line-through; }
+.chunks { margin: 16px 0 0 64px; }
+.chunks small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+.chunk-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chunk { padding: 8px 12px; border-radius: 12px; background: var(--card2); border: 1.5px solid var(--line); color: var(--text); font-size: 16px; font-weight: 650; }
+.chunk:active { transform: scale(.97); }
+@media (max-width: 520px) { .chunks { margin-left: 0; } }
+.chunk-note { display: flex; align-items: center; gap: 6px; margin: -2px 0 8px; }
+.bank-ch .wt { font-size: 16px; }
+.fb-why { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--text); font-size: 14.5px; line-height: 1.45; }
+.fb-why .ic { color: var(--warn); flex: none; margin-top: 2px; }
+
+/* Avisos de amigos */
+.al-cta { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin: 0 0 12px; border-radius: 16px; background: color-mix(in srgb, var(--brand) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.al-cta > .ic { color: var(--brand); flex: none; }
+.al-cta b { display: block; font-size: 15px; }
+.al-cta .tiny { display: block; }
+.ch-al { padding: 8px 12px 0; }
+.ch-al .al-cta { margin: 0; }
+.mp-tell { margin-top: 14px; width: 100%; }
+.mp-tell p { margin: 0 0 8px; text-align: center; }

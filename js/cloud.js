@@ -1,6 +1,7 @@
 // Conta e sincronização na nuvem (Firebase Auth + Firestore pela API REST, sem SDK).
 // Login por e-mail e senha; o e-mail de "esqueci minha senha" é enviado pelo próprio Firebase.
 import { FIREBASE } from './config.js';
+import { safeName } from './core/names.js';
 
 const KEY = 'fluente2027.auth';
 // FIREBASE.emu = '127.0.0.1' usa o simulador local do Firebase (testes automáticos com vários jogadores).
@@ -120,7 +121,9 @@ async function fsCall(url, opts = {}) {
 export const myUid = () => (session ? session.uid : null);
 // true quando este aparelho já leu a versão atual do progresso na nuvem.
 export const knowsCloud = () => docTime !== null;
-export async function fsGet(path) { const j = await fsCall(`${DOCS()}/${path}`); return j ? dec(j.fields) : null; }
+// Perfis públicos de outras pessoas: nome com xingamento aparece como "Estudante".
+const cleanDoc = (path, d) => { if (d && typeof d.name === 'string' && /^(profiles|people)\//.test(path)) d.name = safeName(d.name, 'Estudante'); return d; };
+export async function fsGet(path) { const j = await fsCall(`${DOCS()}/${path}`); return j ? cleanDoc(path, dec(j.fields)) : null; }
 export async function fsSet(path, data) { await fsCall(`${DOCS()}/${path}`, { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, enc(v)])) }) }); }
 // Cria só se ainda não existir (false = já existe).
 export async function fsCreate(path, data) {
@@ -138,14 +141,14 @@ export async function fsGetMany(paths) {
   const base = `projects/${FIREBASE.projectId}/databases/(default)/documents/`;
   const j = await fsCall(`${DOCS()}:batchGet`, { method: 'POST', body: JSON.stringify({ documents: paths.map(p => base + p) }) });
   const out = {};
-  for (const x of Array.isArray(j) ? j : []) if (x.found) out[x.found.name.slice(base.length)] = dec(x.found.fields);
+  for (const x of Array.isArray(j) ? j : []) if (x.found) { const p = x.found.name.slice(base.length); out[p] = cleanDoc(p, dec(x.found.fields)); }
   return out;
 }
 
 // Consulta com um filtro (op: 'EQUAL' | 'ARRAY_CONTAINS'). Resultado: [{ id, data }]
 export async function fsQuery(col, field, op, value, limit = 20) {
   const j = await fsCall(`${DOCS()}:runQuery`, { method: 'POST', body: JSON.stringify({ structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: field }, op, value: enc(value) } }, limit } }) });
-  return (Array.isArray(j) ? j : []).filter(x => x && x.document).map(x => ({ id: x.document.name.split('/').pop(), data: dec(x.document.fields) }));
+  return (Array.isArray(j) ? j : []).filter(x => x && x.document).map(x => ({ id: x.document.name.split('/').pop(), data: cleanDoc(col + '/', dec(x.document.fields)) }));
 }
 
 // Lista uma coleção inteira (página a página). Só o administrador tem permissão para listar.

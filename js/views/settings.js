@@ -14,6 +14,7 @@ import { cloudEnabled, cloudUser, sendReset, deleteAccount, isAdmin } from '../c
 const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '2026.12';
 import { GOALS, INTERESTS } from './onboarding.js';
 import { avatar } from '../ui/panels.js';
+import { badName } from '../core/names.js';
 import { calendarFile, googleCalUrl, enableNotify, notifySupport, showTestNotice, NOTIFY_HELP, writeReminderMeta } from '../reminder.js';
 
 // Foto de perfil: recorte quadrado no centro, 320×320 px, JPEG (fica leve para salvar na conta).
@@ -138,7 +139,11 @@ export function render(el, [sec] = []) {
     b.innerHTML = `<a class="li click" href="#/admin" style="text-decoration:none;color:inherit"><span class="fn-ic">${icon('shield', 'sm')}</span><div class="grow"><b>Painel do administrador</b><div class="tiny muted">Alunos, uso do app e aviso para todos</div></div>${icon('right', 'sm')}</a>`;
   }).catch(() => {});
   const commit = () => { save(); applySettings(); refreshTop(); };
-  el.querySelector('#nm').addEventListener('change', e => { s.profile.name = e.target.value.trim().slice(0, 30); save(); toast('Nome salvo.', { emoji: '✅' }); });
+  el.querySelector('#nm').addEventListener('change', e => {
+    const v = e.target.value.trim().slice(0, 30);
+    if (badName(v)) { e.target.value = s.profile.name; toast('Esse nome tem palavra ofensiva. Escolha outro nome ou apelido.', { kind: 'bad', ms: 5000 }); return; }
+    s.profile.name = v; save(); toast('Nome salvo.', { emoji: '✅' });
+  });
   el.addEventListener('click', async e => {
     const t = e.target;
     const sb = t.closest('[data-seg] button');

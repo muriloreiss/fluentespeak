@@ -32,6 +32,14 @@ test('todo tipo de aviso de amigo tem texto no robô', () => {
   assert.deepEqual(ALERT_TEXT.msg('Ana', 'Wanna play? (Bora jogar?)'), ['Ana', 'Wanna play? (Bora jogar?)']);
   assert.equal(alertUrl('chal'), '#/social');
   assert.equal(alertUrl('req'), '#/friends');
+  // Convite recente abre a sala (ou a dupla); antigo ou mensagem abre a conversa com quem chamou.
+  assert.equal(alertUrl('inv', 'm:c1abc', 'u9', 2), '#/match/c1abc');
+  assert.equal(alertUrl('inv', 'd:u9', 'u9', 2), '#/play/duo/u9');
+  assert.equal(alertUrl('inv', 'm:c1abc', 'u9', 30), '#/chat/u9');
+  assert.equal(alertUrl('msg', 'Hi!', 'u9'), '#/chat/u9');
+  assert.equal(alertUrl('inv', 'm:<script>', 'u9', 1), '#/chat/u9');
+  assert.match(ALERT_TEXT.inv('Ana', 'm:c1', 30)[1], /chamar de volta/);
+  assert.match(ALERT_TEXT.inv('Ana', 'd:u9', 1)[0], /dupla/);
 });
 
 test('resumo da semana', () => {

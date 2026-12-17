@@ -57,7 +57,15 @@ export async function render(el, [id]) {
       <div class="mp-stage">${fafa({ mood: 'wave', size: 96 })}<h2>${inv ? (host ? 'Chame a galera' : 'Você entrou na sala') : 'Entrando na partida'}</h2>
       ${vsBlock(m, true)}
       ${inv && host ? `<button class="btn primary lg block" type="button" data-start ${humans < 2 && m.q !== 'bots2' ? 'disabled' : ''}>${icon('play', 'sm')} Começar</button>` : inv ? `<p class="muted center">Esperando quem convidou começar…</p>` : ''}
+      ${inv && host && humans < 1 + Object.keys(m.inv).length ? `<div class="mp-tell"><p class="small muted">Seu amigo recebe um aviso no celular. Se ele estiver com o app fechado, chame também por mensagem:</p><button class="btn block" type="button" data-tell>${icon('share', 'sm')} Avisar no WhatsApp</button></div>` : ''}
       </div>${chatBar()}<div class="mp-float" aria-live="polite"></div>`;
+  }
+  // Link da sala para mandar por mensagem (o amigo toca e cai direto na partida).
+  async function tellFriend() {
+    const url = `${location.origin}${location.pathname}#/match/${ses.id}`;
+    const text = `Bora jogar inglês comigo no Fluente Speak? Entra na sala: ${url}`;
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
   function showVote(m) {
     const t = timeline(m), mine = (m.v || {})[meU];
@@ -320,6 +328,7 @@ export async function render(el, [id]) {
     const r = t.closest('[data-react]');
     if (r) { ses.react(r.dataset.react).catch(() => {}); r.classList.add('sent'); setTimeout(() => r.classList.remove('sent'), 600); return; }
     if (t.closest('[data-start]')) { t.closest('[data-start]').disabled = true; ses.go().catch(err => report(err)); return; }
+    if (t.closest('[data-tell]')) { tellFriend(); return; }
     if (t.closest('[data-again]')) { go('#/match/bot'); return; }
     const acc = t.closest('[data-accept]');
     if (acc) { go(`#/match/${acc.dataset.accept}`); return; }

@@ -15,6 +15,13 @@ export async function sendAlert(to, kind, x = '') {
   catch { return false; }
 }
 
+// Apaga um aviso para mim que já vi no app (o robô não manda de novo). Se não existe, tudo bem.
+export async function dropAlert(from, kind) {
+  const me = myUid();
+  if (!me || !from || !ALERT_KINDS.includes(kind)) return;
+  try { await fsDelete(`alerts/${me}_${from}_${kind}`); } catch { /* já foi enviado ou não existe */ }
+}
+
 let lastClear = 0;
 export async function clearMyAlerts() {
   const me = myUid();

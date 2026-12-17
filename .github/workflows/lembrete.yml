@@ -2,10 +2,12 @@
 name: Lembrete diário
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # A cada 5 minutos: avisos de amigos (mensagem, convite para jogar) chegam mais rápido.
+    # As tarefas pesadas (lembrete, ligas) continuam no máximo a cada ~14 minutos (send.mjs).
+    - cron: '*/5 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/lembrete.yml', 'tools/push/**']
+    paths: ['.github/workflows/lembrete.yml', 'tools/push/**', 'js/core/names.js']
   workflow_dispatch:
     inputs:
       teste:
@@ -19,11 +21,13 @@ concurrency: lembrete
 jobs:
   enviar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/push
+          sparse-checkout: |
+            tools/push
+            js/core
       - id: google
         uses: google-github-actions/auth@v2
         with:

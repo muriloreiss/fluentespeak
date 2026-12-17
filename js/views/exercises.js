@@ -2,7 +2,8 @@
 import { C, glossFocus } from '../content.js';
 import { app } from '../state.js';
 import { shuffle, esc } from '../core/util.js';
-import { normalize, checkAnswer, findFocus, words, lookup } from '../core/text.js';
+import { normalize, checkAnswer, findFocus, words, lookup, tokens, chunks } from '../core/text.js';
+import { twins } from '../core/twins.js';
 import { sent, sayBtn, grammarCard, mountSpeak } from '../ui/widgets.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { say } from '../media/tts.js';
@@ -77,13 +78,35 @@ function distractWords(it, toks, n) {
   return pool.slice(0, n);
 }
 
+// Dica "50/50" das perguntas de escolha: apaga duas alternativas erradas (uma só vez).
+function fiftyFifty(root, correct) {
+  const wrong = shuffle([...root.querySelectorAll('.opts .opt')].filter(b => +b.dataset.i !== correct && !b.disabled));
+  wrong.slice(0, Math.max(1, wrong.length - 1)).forEach(b => { b.disabled = true; b.classList.add('gone-hint'); });
+  return false;
+}
+
+// Gêmeas da frase (a mesma frase com um erro típico), variando o tipo de erro; artigo (a/an) só se faltar.
+export function twinsFor(it) {
+  const all = twins(it.en, it.alt || []);
+  const art = t => /som de (vogal|consoante)/.test(t.why);
+  return [...shuffle(all.filter(t => !art(t))), ...shuffle(all.filter(art))];
+}
+
 function mcEx(spec, it, key, head, onMount) {
-  if (!spec.o) spec.o = shuffle([it[key], ...distract(it, 3, key)]);
+  if (!spec.o) {
+    // "Como se diz em inglês?": até 2 alternativas quase iguais à certa, cada uma com um erro típico.
+    // Só acerta quem sabe a regra (não dá para ir por eliminação), mas sem exagero: as outras são frases diferentes.
+    const tw = key === 'en' && (spec.lvl || 2) >= 2 ? twinsFor(it).slice(0, 2) : [];
+    if (tw.length) spec.why = Object.fromEntries(tw.map(t => [t.en, t.why]));
+    spec.o = shuffle([it[key], ...tw.map(t => t.en), ...distract(it, 3 - tw.length, key)]);
+  }
   const correct = spec.o.indexOf(it[key]);
+  let rootEl = null;
   return {
     foot: 'none',
     html: `${head}<div class="opts">${spec.o.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>`,
     mount(root, api) {
+      rootEl = root;
       root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
         const i = +b.dataset.i;
         root.querySelectorAll('.opt').forEach(x => {
@@ -91,23 +114,53 @@ function mcEx(spec, it, key, head, onMount) {
           const k = +x.dataset.i;
           x.classList.add(k === correct ? 'ok' : x === b ? 'bad' : 'dim');
         });
-        api.submit({ ok: i === correct, given: key === 'en' ? spec.o[i] : null });
+        api.submit({ ok: i === correct, given: key === 'en' ? spec.o[i] : null, why: i !== correct && spec.why ? spec.why[spec.o[i]] || '' : '' });
       }));
       if (onMount) onMount(root, api);
-    }
+    },
+    hint: () => fiftyFifty(rootEl, correct)
   };
 }
 
+// Molde da frase: primeira letra de cada palavra ("I h___ b___ h___"); reveal = quantas palavras mostrar inteiras.
+export function pattern(en, reveal = 0) {
+  let k = 0;
+  return tokens(en).map(t => {
+    if (!t.w) return esc(t.t);
+    const show = k++ < reveal;
+    return show ? `<b>${esc(t.t)}</b>` : esc(t.t.replace(/[\p{L}\p{N}]/gu, (c, i) => (i === 0 ? c : '_')));
+  }).join('');
+}
+// Dica em 2 passos para escrever/falar: 1) o molde com as primeiras letras; 2) metade das palavras.
+function patternHint(box, en) {
+  let level = 0;
+  const n = words(en).length;
+  return () => {
+    level++;
+    box.hidden = false;
+    box.innerHTML = `${icon('bulb', 'sm')}<span lang="en">${pattern(en, level >= 2 ? Math.ceil(n / 2) : 0)}</span>`;
+    return level < 2;
+  };
+}
+const hintBox = '<div class="hint-pat" data-hintbox hidden></div>';
+
 const listenHero = it => `<div class="listen-hero"><button class="say-btn" type="button" data-main data-say="${esc(it.en)}" aria-label="Ouvir">${icon('vol')}</button>${sayBtn(it.en, { slow: true })}</div>`;
 
-function introEx(it, ctx) {
+// Frase longa: mostrada também em partes (cada parte toca sozinha), para aprender aos pedaços.
+const partsBox = it => {
+  const cs = words(it.en).length >= 7 ? chunks(it.en) : [];
+  return cs.length >= 2 ? `<div class="chunks"><small>${icon('layers', 'sm')} Em partes (toque para ouvir cada uma)</small><div class="chunk-row">${cs.map(c => `<button type="button" class="chunk" data-say="${esc(c)}" lang="en">${esc(c)}</button>`).join('')}</div></div>` : '';
+};
+
+function introEx(it, ctx, again = false) {
   return {
     foot: 'continue',
-    html: `<div class="ex-label"><span class="chip new">${icon('sparkles', 'sm')} Frase nova</span></div>
+    html: `<div class="ex-label">${again ? `<span class="chip warn">${icon('repeat', 'sm')} Vamos ver de novo, com calma</span>` : `<span class="chip new">${icon('sparkles', 'sm')} Frase nova</span>`}</div>
       <div class="big-en"><button class="say-btn" type="button" data-main data-say="${esc(it.en)}" aria-label="Ouvir">${icon('vol')}</button><div>${sent(it.en, { id: it.id })}</div></div>
       <div class="ex-pt" style="margin:10px 0 0 64px">${esc(it.pt)}</div>
       <div class="row wrap" style="margin:18px 0 0 64px">${sayBtn(it.en, { slow: true, sm: true })}${ctx.speak ? `<button class="btn sm" type="button" data-rep>${icon('mic', 'sm')} Repetir em voz alta</button>` : ''}</div>
       <div data-speak></div>
+      ${partsBox(it)}
       <p class="tiny muted" style="margin:18px 0 0 64px">Dica: toque em qualquer palavra para ver a tradução.</p>`,
     mount(root) {
       if (app.s.settings.autoplay) playItem(it);
@@ -148,13 +201,16 @@ function gapEx(spec, it) {
     spec.o = shuffle([f.text, ...others.slice(0, 3)]);
   }
   const correct = spec.o.indexOf(f.text);
+  let rootEl = null;
   return {
     foot: 'none',
+    hint: () => fiftyFifty(rootEl, correct),
     html: `<div class="ex-q">Complete a frase</div>
       <div class="gap-sent">${esc(before)}<span class="gap-blank" data-blank>?</span>${esc(after)}</div>
       <div class="ex-pt" style="margin:8px 0 22px">${esc(it.pt)}</div>
       <div class="opts">${spec.o.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>`,
     mount(root, api) {
+      rootEl = root;
       root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
         const i = +b.dataset.i;
         root.querySelector('[data-blank]').textContent = spec.o[i];
@@ -165,22 +221,66 @@ function gapEx(spec, it) {
   };
 }
 
+// Peças da frase certa, na ordem (palavras, ou partes no modo "em partes").
+const firstLow = (w, i) => (i === 0 && isWord(w.toLowerCase()) ? low(w) : w);
+const buildPieces = (spec, it) => (spec.ch ? chunks(it.en).map((c, i) => (i === 0 ? firstLow(c.split(' ')[0], 0) + c.slice(c.indexOf(' ') < 0 ? c.length : c.indexOf(' ')) : c)) : words(it.en).map(firstLow));
+// Índices das peças certas no banco (usado pela dica e pelos testes automáticos).
+export function buildOrder(spec, it) {
+  const used = new Set();
+  return buildPieces(spec, it).map(w => {
+    let k = spec.o.findIndex((x, j) => x === w && !used.has(j));
+    if (k < 0) k = spec.o.findIndex((x, j) => x.toLowerCase() === w.toLowerCase() && !used.has(j));
+    used.add(k);
+    return k;
+  });
+}
+// Uma parte com uma troca que confunde (was/were, in/on…): peça extra que só engana quem não sabe.
+function confusedChunk(cs) {
+  for (const c of shuffle(cs.slice())) {
+    const ws = c.split(' ');
+    const i = ws.findIndex(w => CONFUSE[w.toLowerCase()]);
+    if (i < 0) continue;
+    const sw = CONFUSE[ws[i].toLowerCase()][0];
+    ws[i] = /^[A-Z]/.test(ws[i]) && ws[i] !== 'I' ? sw.charAt(0).toUpperCase() + sw.slice(1) : sw;
+    const out = ws.join(' ');
+    if (!cs.includes(out)) return out;
+  }
+  return null;
+}
+
 function buildEx(spec, it, listen) {
   if (!spec.o) {
+    // Frase longa nos primeiros contatos: monta em partes (mais fácil de entender a estrutura), com
+    // uma parte "pegadinha". No teste final (nível 3) é palavra por palavra.
+    const cs = chunks(it.en);
+    spec.ch = (spec.lvl || 2) <= 2 && words(it.en).length >= 9 && cs.length >= 3 ? 1 : 0;
     // A primeira palavra vem sem maiúscula (senão ela entrega o começo da frase).
-    const toks = words(it.en).map((w, i) => (i === 0 && isWord(w.toLowerCase()) ? low(w) : w));
-    spec.o = shuffle([...toks, ...distractWords(it, toks, toks.length <= 4 ? 2 : 3)]);
+    const toks = buildPieces(spec, it);
+    const extra = spec.ch ? [confusedChunk(toks)].filter(Boolean) : distractWords(it, toks, toks.length <= 4 ? 2 : 3);
+    spec.o = shuffle([...toks, ...extra]);
   }
-  let picked = [];
+  let picked = [], draw = null, hints = 0;
   return {
     foot: 'check',
     html: `${listen ? `<div class="ex-q">Monte o que você ouviu</div>${listenHero(it)}` : `<div class="ex-q">Monte a frase em inglês</div><div class="big-pt" style="margin-bottom:8px">${esc(it.pt)}</div>`}
+      ${spec.ch ? `<p class="tiny muted chunk-note">${icon('layers', 'sm')} Frase longa: monte em partes.</p>` : ''}
       <div class="answer-line" data-line aria-label="Sua resposta"></div>
-      <div class="bank">${spec.o.map((w, i) => `<button class="wt" type="button" data-w="${i}">${esc(w)}</button>`).join('')}</div>`,
+      <div class="bank${spec.ch ? ' bank-ch' : ''}">${spec.o.map((w, i) => `<button class="wt" type="button" data-w="${i}">${esc(w)}</button>`).join('')}</div>`,
+    // Dica: coloca a próxima peça certa (e tira as erradas do fim). Até metade da frase.
+    hint() {
+      const order = buildOrder(spec, it);
+      let ok = 0;
+      while (ok < picked.length && picked[ok] === order[ok]) ok++;
+      picked = picked.slice(0, ok);
+      if (ok < order.length && order[ok] >= 0) picked.push(order[ok]);
+      hints++;
+      if (draw) draw();
+      return hints < Math.max(1, Math.floor(order.length / 2)) && picked.length < order.length - 1;
+    },
     mount(root, api) {
       if (listen && app.s.settings.autoplay) playItem(it);
       const line = root.querySelector('[data-line]');
-      const draw = () => {
+      draw = () => {
         line.innerHTML = picked.map((i, k) => `<button class="wt" type="button" data-k="${k}">${esc(spec.o[i])}</button>`).join('');
         root.querySelectorAll('.bank .wt').forEach(b => b.classList.toggle('used', picked.includes(+b.dataset.w)));
         api.ready(picked.length > 0);
@@ -207,13 +307,16 @@ function buildEx(spec, it, listen) {
 }
 
 function typeEx(spec, it, dictation) {
-  let box = null;
+  let box = null, hint = null;
   return {
     foot: 'check',
     html: `${dictation ? `<div class="ex-q">Escreva o que você ouviu</div>${listenHero(it)}` : `<div class="ex-q">Escreva em inglês</div><div class="big-pt" style="margin-bottom:14px">${esc(it.pt)}</div>`}
+      ${hintBox}
       <textarea class="type-box" rows="3" lang="en" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="${dictation ? 'Digite em inglês o que ouviu…' : 'Digite a frase em inglês…'}" aria-label="Sua resposta"></textarea>`,
+    hint: () => (hint ? hint() : false),
     mount(root, api) {
       if (dictation && app.s.settings.autoplay) playItem(it);
+      hint = patternHint(root.querySelector('[data-hintbox]'), it.en);
       box = root.querySelector('textarea');
       box.addEventListener('input', () => api.ready(box.value.trim().length > 0));
       box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (box.value.trim()) api.check(); } });
@@ -229,15 +332,18 @@ function typeEx(spec, it, dictation) {
 }
 
 function speakEx(spec, it, fromPt, ctx) {
-  let sp = null;
+  let sp = null, hint = null;
   return {
     foot: 'none',
     html: fromPt
-      ? `<div class="ex-q">Diga em inglês</div><div class="big-pt">${esc(it.pt)}</div><div data-speak></div>`
+      ? `<div class="ex-q">Diga em inglês</div><div class="big-pt">${esc(it.pt)}</div>${hintBox}<div data-speak></div>`
       : `<div class="ex-q">Leia em voz alta</div><div class="big-en"><button class="say-btn" type="button" data-main data-say="${esc(it.en)}" aria-label="Ouvir">${icon('vol')}</button><div>${sent(it.en)}</div></div>
          <div class="ex-pt" style="margin:8px 0 0 64px">${esc(it.pt)}</div><div data-speak></div>`,
+    // Só no "Diga em inglês" (no "Leia em voz alta" a frase já está na tela).
+    hint: fromPt ? () => (hint ? hint() : false) : null,
     mount(root, api) {
       if (!fromPt && app.s.settings.autoplay) playItem(it);
+      if (fromPt) hint = patternHint(root.querySelector('[data-hintbox]'), it.en);
       sp = mountSpeak(root.querySelector('[data-speak]'), {
         targets: fromPt ? [it.en, ...it.alt] : [it.en],
         model: it.en,
@@ -308,7 +414,7 @@ export function buildExercise(spec, ctx) {
   const it = C.items[spec.id];
   switch (spec.t) {
     case 'grammar': return { foot: 'continue', contLabel: 'Entendi!', html: grammarCard(C.lessons[spec.lesson].g), mount() {} };
-    case 'intro': return introEx(it, ctx);
+    case 'intro': return introEx(it, ctx, !!spec.again);
     case 'listen_pick': return mcEx(spec, it, 'pt', `<div class="ex-q">O que você ouviu?</div>${listenHero(it)}`, () => { if (app.s.settings.autoplay) playItem(it); });
     case 'read_pick': return mcEx(spec, it, 'pt', `<div class="ex-q">O que significa?</div><div class="big-en" style="margin-bottom:22px">${sayBtn(it.en, { sm: true })}<div>${sent(it.en)}</div></div>`);
     case 'pt_pick': return mcEx(spec, it, 'en', `<div class="ex-q">Como se diz em inglês?</div><div class="big-pt" style="margin-bottom:20px">${esc(it.pt)}</div>`);

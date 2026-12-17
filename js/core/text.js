@@ -145,6 +145,28 @@ export function tokens(s) {
 }
 export const words = s => tokens(s).filter(x => x.w).map(x => x.t);
 
+// Frase longa em partes com sentido, para aprender aos pedaços ("I have been living here | for two years").
+// Quebra na pontuação e antes de palavras que começam um bloco novo; cada parte tem de 2 a 4 palavras.
+const CHUNK_START = new Set(['and', 'but', 'or', 'because', 'so', 'when', 'while', 'if', 'that', 'which', 'who', 'where', 'to', 'in', 'on', 'at', 'for', 'with',
+  'from', 'about', 'after', 'before', 'since', 'until', 'than', 'of', 'by', 'into', 'during', 'without', 'though', 'although', 'unless']);
+export function chunks(s, min = 2, max = 5) {
+  const out = [];
+  let cur = [], cut = false;
+  for (const tk of tokens(s)) {
+    if (!tk.w) { if (/[,;:.!?—–()]/.test(tk.t)) cut = true; continue; }
+    const starts = CHUNK_START.has(tk.t.toLowerCase());
+    if (cur.length && (cut || cur.length >= max || (cur.length >= min && starts))) { out.push(cur); cur = []; }
+    cur.push(tk.t); cut = false;
+  }
+  if (cur.length) out.push(cur);
+  // Parte de uma palavra só fica junto da anterior (ou da seguinte, se for a primeira).
+  for (let i = out.length - 1; i >= 0 && out.length > 1; i--) {
+    if (out[i].length > 1) continue;
+    if (i > 0) { out[i - 1].push(...out[i]); out.splice(i, 1); } else { out[1].unshift(...out[0]); out.splice(0, 1); }
+  }
+  return out.map(c => c.join(' '));
+}
+
 // Marca quais palavras da resposta certa o aluno acertou (para destacar o que faltou).
 export function diffMark(given, expected) {
   const bag = new Map();

@@ -167,8 +167,9 @@ await step('ranqueada solo: fila junta os dois, partida, troféus e patente sobe
   await A.page.waitForSelector('.rk-list li .rk-pos', { timeout: 15000 });
   ok(await A.page.locator('.rk-list li').count() >= 2, 'ranking com os dois');
   ok(await A.page.locator('.rk-list li .tro').count() >= 2 && await A.page.locator('.rk-ladder span').count() === 16, 'ranking mostra troféus e os níveis');
-  const first = await A.page.locator('.rk-list li .tro').first().innerText();
-  ok(+first.replace(/\D/g, '') === Math.max(ra.t, rb.t), 'ranking ordenado por troféus: ' + first);
+  // (O simulador guarda jogadores de testes anteriores: confere a ordem da lista toda.)
+  const trs = (await A.page.locator('.rk-list li .tro').allInnerTexts()).map(x => +x.replace(/\D/g, ''));
+  ok(trs.every((v, i) => !i || trs[i - 1] >= v) && trs.includes(Math.max(ra.t, rb.t)), 'ranking ordenado por troféus: ' + trs.slice(0, 8).join(' '));
   if (process.env.FL_SHOTS) { await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-list.png'), fullPage: true }); await go(A, '#/play'); await A.page.waitForSelector('.pl-rk .tro', { timeout: 15000 }); await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-hub.png') }); }
 });
 
@@ -179,6 +180,7 @@ await step('amigos: chat só com mensagens prontas, aviso chega na hora', async 
   await go(A, `#/chat/${B.uid}`);
   await A.page.waitForSelector('.ch-chip');
   ok(!(await A.page.locator('.ch input, .ch textarea').count()), 'sem campo de texto livre');
+  ok(await A.page.locator('#ch-al:not([hidden]) .al-cta [data-alon]').count() === 1, 'conversa: cartão "Ative os avisos" (avisos desligados)');
   await go(B, '#/home');
   await A.page.click('[data-cat="convite"]');
   await A.page.click('[data-send="play"]');
@@ -197,6 +199,25 @@ await step('amigos: chat só com mensagens prontas, aviso chega na hora', async 
   await B.page.waitForSelector('.modal [data-g="rain"]');
   await B.page.click('.modal [data-g="rain"]');
   await A.page.waitForFunction(() => /Chuva de palavras/.test(document.querySelector('.ch-list').innerText), null, { timeout: 10000 });
+  // App aberto em segundo plano: a mensagem vira notificação do sistema na hora.
+  await go(B, '#/home');
+  await B.page.evaluate(() => {
+    window.__shown = [];
+    Object.defineProperty(document, 'visibilityState', { get: () => 'hidden', configurable: true });
+    Object.defineProperty(Notification, 'permission', { get: () => 'granted', configurable: true });
+    navigator.serviceWorker.getRegistration = () => Promise.resolve({ showNotification: (t, o) => { window.__shown.push({ t, ...o }); return Promise.resolve(); } });
+  });
+  try {
+    const toastsBefore = await B.page.locator('.toast').count();
+    await A.page.click('[data-cat="convite"]');
+    await A.page.click('[data-send="play"]');
+    await B.page.waitForFunction(() => window.__shown.length > 0, null, { timeout: 15000 });
+    const sh = await B.page.evaluate(() => window.__shown[0]);
+    ok(/Wanna play\?/.test(sh.body) && /#\/chat\//.test(sh.data.url), 'em segundo plano: notificação do sistema com a mensagem: ' + sh.body);
+    ok(await B.page.locator('.toast').count() <= toastsBefore, 'em segundo plano: sem toast escondido');
+  } finally {
+    await B.page.evaluate(() => { delete document.visibilityState; delete Notification.permission; });
+  }
 });
 
 // Toca em botões do jogo até aparecer o seletor (fim da rodada).
@@ -264,12 +285,21 @@ await step('convite: sala com amigo, quem convidou começa, revanche', async () 
   await A.page.click('.ch-head [data-play]');
   await A.page.click('.modal [data-pm="vs"]');
   const ha = await waitHash(A, /^#\/match\/c/, 15000);
+  await A.page.waitForSelector('[data-tell]', { timeout: 10000 });
+  ok(true, 'sala esperando o amigo: botão "Avisar no WhatsApp"');
   const tb = B.page.locator('.toast', { hasText: 'te chamou para jogar' }).locator('.t-act');
   await tb.waitFor({ timeout: 15000 });
+  // O aviso para o celular (robô) leva a sala junto, para abrir direto nela.
+  const al = await B.page.evaluate(async a => { const c = await import('/js/cloud.js'); return c.fsGet(`alerts/${c.myUid()}_${a}_inv`); }, A.uid);
+  ok(al && al.x === 'm:' + ha.split('/')[2], 'aviso do convite guarda a sala: ' + JSON.stringify(al));
   await tb.click();
   const hb = await waitHash(B, /^#\/match\/c/, 15000);
   ok(ha === hb, 'mesma sala');
   await A.page.waitForSelector('[data-start]:not([disabled])', { timeout: 15000 });
+  ok(await A.page.locator('[data-tell]').count() === 0, 'amigo entrou: some o "Avisar no WhatsApp"');
+  // Quem já viu o convite na tela não recebe o mesmo aviso de novo no celular.
+  await B.page.waitForFunction(async a => { const c = await import('/js/cloud.js'); return !(await c.fsGet(`alerts/${c.myUid()}_${a}_inv`).catch(() => null)); }, A.uid, { timeout: 15000, polling: 1000 });
+  ok(true, 'aviso já visto foi apagado (o robô não repete)');
   await A.page.click('[data-start]');
   const t = await playMatch([A, B]);
   ok(t.every(x => /Vitória|Derrota|Empate/.test(x)), 'fim');
