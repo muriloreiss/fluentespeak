@@ -218,10 +218,10 @@ export async function render(el, [id]) {
   function rankBox(box, r) {
     const a = division(r.before), b = division(r.after);
     const up = r.d >= 0;
-    const kept = r.d === 0 && r.after === b.floor && r.before === b.floor;
-    box.innerHTML = `<div class="mp-rank" style="--dc:${b.c}"><span class="mp-delta ${r.d > 0 ? 'up' : r.d < 0 ? 'down' : 'zero'}">${icon('trophy', 'sm')}${r.d > 0 ? '+' : ''}${r.d}</span>
-      <div class="grow"><div class="row between"><b>${esc(b.label)}</b><span class="tro">${icon('trophy', 'sm')}${r.after}</span></div>${a.label !== b.label ? `<small>${up ? 'Subiu de nível! Antes: ' : 'Caiu de'} ${esc(a.label)}</small>` : ''}<div class="mp-prog"><i style="width:${a.label === b.label ? a.pts : (up ? 0 : 100)}%"></i></div>
-      <small class="muted">${kept ? 'Você não cai desta liga.' : b.next ? `Faltam ${b.need} troféus para ${esc(b.next)}` : 'Liga máxima!'}</small></div></div>`;
+    const moved = a.label !== b.label;
+    box.innerHTML = `<div class="mp-rank${moved ? (up ? ' rk-up' : ' rk-down') : ''}" style="--dc:${b.c}"><span class="mp-delta ${r.d > 0 ? 'up' : r.d < 0 ? 'down' : 'zero'}">${icon('trophy', 'sm')}${r.d > 0 ? '+' : ''}${r.d}</span>
+      <div class="grow"><small class="muted">Patente</small><div class="row between"><b>${esc(b.label)}</b><span class="tro">${icon('trophy', 'sm')}${r.after}</span></div>${moved ? `<small class="mp-move">${icon(up ? 'up' : 'down', 'sm')} ${up ? 'Subiu de patente! Era' : 'Desceu de patente. Era'} ${esc(a.label)}</small>` : ''}<div class="mp-prog"><i style="width:${moved ? (up ? 0 : 100) : a.pts}%"></i></div>
+      <small class="muted">${b.next ? `Faltam ${b.need} troféus para ${esc(b.next)}` : 'Patente máxima!'}${r.d < 0 && !moved && b.at > 0 ? ` · Abaixo de ${b.at} troféus, desce de patente` : ''}</small></div></div>`;
     requestAnimationFrame(() => setTimeout(() => { const i = box.querySelector('.mp-prog i'); if (i) i.style.width = b.pts + '%'; }, 120));
   }
   function updRematch(m) {

@@ -16,7 +16,8 @@ test('ligas e níveis pelos troféus', () => {
   assert.equal(division(5000).label, 'Mestre');
   for (const t of [0, 50, 299, 750, 1349, 2999, 3500]) { const d = division(t); assert.ok(d.pts >= 0 && d.pts <= 99, `${t} → ${d.pts}`); }
   const d = division(40);
-  assert.equal(d.next, 'Bronze II'); assert.equal(d.need, 60); assert.equal(d.floor, 0);
+  assert.equal(d.next, 'Bronze II'); assert.equal(d.need, 60); assert.equal(d.at, 0);
+  assert.equal(division(320).at, 300); assert.equal(division(500).at, 450); assert.equal(division(3200).at, 3000);
   assert.equal(division(250).next, 'Prata III'); assert.equal(division(250).need, 50);
   assert.equal(division(2900).next, 'Mestre');
   const l = ladder();
@@ -24,7 +25,7 @@ test('ligas e níveis pelos troféus', () => {
   for (let i = 1; i < l.length; i++) assert.ok(l[i].at > l[i - 1].at);
 });
 
-test('troféus por partida: vitória, derrota, empate e piso da liga', () => {
+test('troféus por partida: vitória, derrota, empate e patente que desce', () => {
   const win = trophyDelta(500, 1000, 1000, 1), lose = trophyDelta(500, 1000, 1000, 0);
   assert.equal(win, 30); assert.equal(lose, -20);
   assert.ok(trophyDelta(500, 1000, 1400, 1) > win, 'ganhar de mais forte vale mais');
@@ -35,8 +36,10 @@ test('troféus por partida: vitória, derrota, empate e piso da liga', () => {
     assert.ok(x >= -40 && x <= 40, `limite ±40 (regras): ${x}`);
   }
   assert.equal(trophyDelta(0, 1000, 1000, 0), 0, 'não fica negativo');
-  assert.equal(trophyDelta(310, 1000, 1000, 0), -10, 'não cai da Prata');
-  assert.equal(trophyDelta(300, 1000, 1000, 0), 0);
+  assert.equal(trophyDelta(10, 1000, 1000, 0), -10, 'para em 0');
+  assert.equal(trophyDelta(310, 1000, 1000, 0), -20, 'derrota sempre tira troféus');
+  assert.equal(division(310 + trophyDelta(310, 1000, 1000, 0)).label, 'Bronze I', 'e a patente desce');
+  assert.equal(trophyDelta(3000, 1000, 1000, 0), -20, 'até do Mestre');
   assert.ok(trophyDelta(500, 1000, 1000, 1, { premade: true, vsRandom: true }) < win);
   assert.equal(trophyStart(1001), 500); assert.equal(trophyStart(undefined), 0);
 });

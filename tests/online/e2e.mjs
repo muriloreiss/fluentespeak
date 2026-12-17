@@ -131,7 +131,13 @@ await step('contra robô (sem servidor): votação, jogo, resultado', async () =
   ok(await A.page.locator('.mp-wait').count() === 0, 'nenhum aviso de espera por cima do resultado');
 });
 
-await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', async () => {
+await step('ranqueada solo: fila junta os dois, partida, troféus e patente sobe/desce', async () => {
+  // Os dois começam em Prata III (310 troféus): quem perde cai para Bronze I, quem ganha fica em Prata III.
+  const ssn = await A.page.evaluate(async () => (await import('/js/online/net.js')).season());
+  for (const p of [A, B]) {
+    const r = await fetch(`http://127.0.0.1:9000/ratings/${ssn}/${p.uid}/solo.json?ns=fluente-2027-default-rtdb`, { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: JSON.stringify({ r: 1000, rb: 1000, t: 310, tb: 310, n: 1, w: 1, l: 0, last: 'seed', pend: false, nm: 'Teste', best: 1000 }) });
+    ok(r.ok, 'semente de troféus');
+  }
   await go(A, '#/play'); await go(B, '#/play');
   await A.page.waitForSelector('.pl-mode.m1:not(.off)', { timeout: 15000 });
   await go(A, '#/play/solo');
@@ -147,10 +153,15 @@ await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', a
   const season = await A.page.evaluate(async () => (await import('/js/online/net.js')).season());
   const ra = await dbGet(A, `ratings/${season}/${A.uid}/solo`), rb = await dbGet(B, `ratings/${season}/${B.uid}/solo`);
   ok(ra && rb && ra.last === id && rb.last === id && !ra.pend && !rb.pend, 'notas salvas: ' + JSON.stringify([ra, rb]));
-  ok(ra.n === 1 && rb.n === 1, 'uma partida contada');
-  ok(Number.isFinite(ra.t) && Number.isFinite(rb.t) && ra.tb === 0 && rb.tb === 0 && ra.t >= 0 && rb.t >= 0, 'troféus salvos: ' + JSON.stringify([ra.t, rb.t]));
-  if (titles.some(t => /Vitória/.test(t))) ok(Math.max(ra.t, rb.t) >= 25, 'quem ganhou recebeu troféus');
-  ok(/troféus|Liga|Faltam|não cai/i.test(await A.page.locator('.mp-rank').innerText()), 'resultado mostra os troféus');
+  ok(ra.n === 2 && rb.n === 2, 'uma partida contada');
+  ok(Number.isFinite(ra.t) && Number.isFinite(rb.t) && ra.tb === 310 && rb.tb === 310, 'troféus salvos: ' + JSON.stringify([ra.t, rb.t]));
+  const txt = { A: await A.page.locator('.mp-rank').innerText(), B: await B.page.locator('.mp-rank').innerText() };
+  ok(/Patente[\s\S]*Faltam \d+ troféus/i.test(txt.A), 'resultado mostra patente e troféus');
+  if (titles.some(t => /Vitória/.test(t))) {
+    const [win, lose, lt] = ra.t > rb.t ? [ra, rb, txt.B] : [rb, ra, txt.A];
+    ok(win.t >= 335 && lose.t <= 295, 'ganhou e perdeu troféus: ' + JSON.stringify([win.t, lose.t]));
+    ok(/Desceu de patente\. Era Prata III/.test(lt) && /Bronze I\b/.test(lt), 'quem perdeu desceu de patente: ' + lt);
+  }
   if (process.env.FL_SHOTS) for (const [p, n] of [[A, 'a'], [B, 'b']]) await p.page.screenshot({ path: path.join(process.env.FL_SHOTS, `rk-end-${n}.png`) });
   await go(A, '#/play/rank');
   await A.page.waitForSelector('.rk-list li .rk-pos', { timeout: 15000 });

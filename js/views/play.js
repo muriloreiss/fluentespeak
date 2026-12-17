@@ -15,7 +15,7 @@ import { serverNow } from '../rt.js';
 import { go, report } from '../app.js';
 
 const back = (h = '#/play', t = 'Jogar') => `<a class="back" href="${h}">${icon('left', 'sm')} ${t}</a>`;
-// Emblema da liga pelos troféus (t).
+// Emblema da patente pelos troféus (t). Só aparece na ranqueada.
 export function emblem(t, cls = '') {
   const d = division(t);
   return `<span class="dv-emb ${cls}" style="--dc:${d.c}" title="${esc(d.label)}">${icon(d.idx >= 4 ? 'crown' : 'shield')}<b>${d.sub || '★'}</b></span>`;
@@ -35,11 +35,11 @@ export async function render(el, [sub, arg]) {
 async function hub(el) {
   const s = app.s, on = online(), dy = daily(s, app.today);
   el.innerHTML = `<div class="pl-head">${fafa({ mood: 'wave', size: 64 })}<div class="grow"><h1>Jogar</h1>${on ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} dias</span>` : ''}</div></div>
-    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver ranking e troféus"><span class="pl-rk" data-q="solo">${emblem(0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
+    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver patente, troféus e ranking da ranqueada"><span class="pl-rk" data-q="solo">${emblem(0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
     <div class="pl-modes">
       <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><span class="pl-tag">Ranqueada</span><b>1v1</b><small>Sozinho, contra alguém do seu nível</small></a>
       <a class="pl-mode m2${on ? '' : ' off'}" href="${on ? '#/play/duo' : '#/play'}"><span class="pl-mi">${icon('users')}</span><span class="pl-tag">Ranqueada</span><b>2v2</b><small>Em dupla com amigo ou parceiro</small></a>
-      <a class="pl-mode m3${on ? '' : ' off'}" href="${on ? '#/play/friends' : '#/play'}"><span class="pl-mi">${icon('heart')}</span><b>Com amigos</b><small>Sala privada</small></a>
+      <a class="pl-mode m3${on ? '' : ' off'}" href="${on ? '#/play/friends' : '#/play'}"><span class="pl-mi">${icon('heart')}</span><b>Com amigos</b><small>Sala privada, sem troféus</small></a>
       <a class="pl-mode m4" href="#/match/bot"><span class="pl-mi">${icon('tool')}</span><b>Contra robô</b><small>Agora</small></a>
     </div>
     ${on ? '' : `<p class="pl-off">${icon('globe', 'sm')} Sem internet: só contra robô e minijogos.</p>`}
@@ -202,10 +202,10 @@ async function ranking(el, q) {
   el.innerHTML = `${back()}<div class="rk-top"><h1>Ranking</h1><span class="pl-season">${icon('trophy', 'sm')} Temporada · ${online() ? daysLeft() : '—'} dias</span></div>
     <div class="seg" role="group"><a class="${q === 'solo' ? 'on' : ''}" href="#/play/rank">${icon('user', 'sm')} Ranqueada 1v1</a><a class="${q === 'duo' ? 'on' : ''}" href="#/play/rank/duo">${icon('users', 'sm')} Ranqueada 2v2</a></div>
     <div id="rk-me"></div><ol class="rk-list" id="rk-list"><li class="muted small">Carregando…</li></ol>
-    <div class="sec-title"><h2>Como funcionam os troféus</h2></div>
+    <div class="sec-title"><h2>Troféus e patentes</h2></div>
     <div class="card rk-how">
       <p class="small">${icon('trophy', 'sm')} Vitória: <b>+25 a +35</b> troféus · Derrota: <b>−15 a −25</b> · Empate: perto de 0.</p>
-      <p class="small muted">Ganhar de alguém mais forte vale mais; perder para alguém mais forte tira menos. Ao chegar numa liga nova, você não cai mais dela nesta temporada. A cada temporada (2 meses) você começa com metade dos troféus.</p>
+      <p class="small muted">Sua patente vem dos seus troféus: chegou na meta, sobe; perdeu troféus e ficou abaixo da meta, desce. Ganhar de alguém mais forte vale mais; perder para alguém mais forte tira menos. Só a ranqueada vale troféus e patente: partidas com amigos e contra o robô não mudam nada. A cada temporada (2 meses) você começa com metade dos troféus.</p>
       <div class="rk-ladder">${ladder().map(x => `<span style="--dc:${x.c}">${icon(x.id === 'mestre' || x.id === 'diamante' ? 'crown' : 'shield', 'sm')}<b>${esc(x.label)}</b><i>${nf(x.at)}</i></span>`).join('')}</div>
     </div>`;
   if (!online()) { el.querySelector('#rk-list').innerHTML = '<li class="muted">Sem internet.</li>'; return; }
@@ -214,7 +214,7 @@ async function ranking(el, q) {
     const [mine, top] = await Promise.all([rating(q), leaderboard(q, 100)]);
     if (!el.isConnected) return;
     const d = division(mine.t);
-    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.t, 'lg')}<div class="grow"><small>Você · ${season().replace('s', 'Temporada ')}</small><div class="row between"><b>${esc(d.label)}</b>${trophies(mine.t, 'lg')}</div>${d.next ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div><span class="tiny rk-need">Faltam <strong>${nf(d.need)}</strong> troféus para <strong>${esc(d.next)}</strong></span>` : '<span class="tiny">Liga máxima! Suba no ranking.</span>'}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span></div></div>`;
+    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.t, 'lg')}<div class="grow"><small>Sua patente · ${season().replace('s', 'Temporada ')}</small><div class="row between"><b>${esc(d.label)}</b>${trophies(mine.t, 'lg')}</div>${d.next ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div><span class="tiny rk-need">Faltam <strong>${nf(d.need)}</strong> troféus para <strong>${esc(d.next)}</strong></span>` : '<span class="tiny">Patente máxima! Suba no ranking.</span>'}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span></div></div>`;
     const fr = new Set((app.s.social && app.s.social.friends) || []);
     const shown = top.filter(x => x.n >= 1);
     el.querySelector('#rk-list').innerHTML = shown.length ? shown.map((x, i) => `<li class="${x.uid === me ? 'me' : fr.has(x.uid) ? 'fr' : ''}"><span class="rk-pos">${i + 1}</span>${emblem(x.t, 'sm')}<b class="grow">${esc(x.nm || 'Jogador')}${fr.has(x.uid) ? ` <small>${icon('heart', 'sm')}</small>` : ''}<small class="rk-dv">${esc(division(x.t).label)}</small></b>${trophies(x.t)}</li>`).join('')

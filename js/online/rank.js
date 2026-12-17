@@ -1,7 +1,8 @@
 // Ranqueada: troféus visíveis (ligas e níveis), nota escondida (Elo) só para achar adversário do
 // mesmo nível, e temporadas. Funções puras (testadas em tests/unit/online.test.mjs).
 
-// Ligas por troféus. Cada liga tem 3 níveis (III → II → I); ao chegar numa liga você não cai dela.
+// Patentes da ranqueada pelos troféus. Cada liga tem 3 patentes (III → II → I); a patente sobe e
+// desce junto com os troféus. Partidas com amigos e contra o robô não mexem em troféus nem patente.
 export const DIVS = [
   { id: 'bronze', name: 'Bronze', min: 0, c: '#C9844E' },
   { id: 'prata', name: 'Prata', min: 300, c: '#AEB9C7' },
@@ -22,13 +23,14 @@ export function division(t) {
   let i = DIVS.length - 1;
   while (i > 0 && t < DIVS[i].min) i--;
   const d = DIVS[i];
-  if (d.id === 'mestre') return { ...d, sub: '', pts: Math.min(99, Math.floor((t - d.min) / 10)), label: d.name, idx: i, next: null, need: 0, floor: d.min };
+  // at = troféus em que esta patente começa (abaixo disso, desce).
+  if (d.id === 'mestre') return { ...d, sub: '', pts: Math.min(99, Math.floor((t - d.min) / 10)), label: d.name, idx: i, next: null, need: 0, at: d.min };
   const lo = d.min, hi = DIVS[i + 1].min, w = (hi - lo) / 3;
   const k = Math.max(0, Math.min(2, Math.floor((t - lo) / w)));
   const pts = Math.max(0, Math.min(99, Math.floor(((t - lo) - k * w) / w * 100)));
   const goal = Math.round(lo + (k + 1) * w);
   const next = k < 2 ? `${d.name} ${SUBS[k + 1]}` : DIVS[i + 1].id === 'mestre' ? 'Mestre' : `${DIVS[i + 1].name} III`;
-  return { ...d, sub: SUBS[k], pts, label: `${d.name} ${SUBS[k]}`, idx: i, next, need: Math.max(1, goal - t), goal, floor: lo };
+  return { ...d, sub: SUBS[k], pts, label: `${d.name} ${SUBS[k]}`, idx: i, next, need: Math.max(1, goal - t), goal, at: Math.round(lo + k * w) };
 }
 // Todos os níveis com a meta de troféus de cada um (para a tela "Como funciona").
 export function ladder() {
@@ -41,15 +43,15 @@ export function ladder() {
   return out;
 }
 // Troféus de uma partida: vitória +25 a +35, derrota −15 a −25 (mais contra adversário mais forte
-// e menos contra mais fraco), empate −5 a +5. Nunca cai abaixo do piso da liga atual.
+// e menos contra mais fraco), empate −5 a +5. A patente segue os troféus: perdeu troféus abaixo da
+// meta, desce de patente. Só não fica com menos de 0.
 export function trophyDelta(t, my, opp, s, { premade = false, vsRandom = false } = {}) {
   t = Math.max(0, Math.round(t || 0));
   const e = expected(my, opp);
   let d = s === 1 ? 25 + 10 * (1 - e) : s === 0 ? -(15 + 10 * e) : 10 * (0.5 - e);
   if (premade && vsRandom) d *= d > 0 ? 0.85 : 1.15;
   d = Math.max(-30, Math.min(35, Math.round(d)));
-  const floor = division(t).floor;
-  return Math.max(Math.min(0, floor - t), d);
+  return Math.max(-t, d) || 0;
 }
 // Troféus no começo de uma temporada nova: metade dos que você tinha.
 export const trophyStart = prev => Math.max(0, Math.floor((+prev || 0) / 2));
