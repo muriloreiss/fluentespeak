@@ -539,3 +539,9 @@ html.a11y-spaced .view h1, html.a11y-spaced .view h2, html.a11y-spaced .view h3 
 html.ios .tabs { padding: 4px 6px min(env(safe-area-inset-bottom, 0px), 20px) !important; }
 html.ios .tab { padding: 4px 0 2px; }
 html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 20px); }
+/* Lição: botão "Não sei" ao lado de Verificar */
+.foot-row { display: flex; gap: 10px; align-items: stretch; }
+.foot-row > .grow { flex: 1; }
+.foot-row > #rdunno { flex: none; min-width: 112px; }
+.foot-row > #rdunno:only-child { flex: 1; }
+.pt-warn { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--warnbg); color: var(--warn); font-size: 15px; }

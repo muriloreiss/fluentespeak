@@ -34,7 +34,20 @@ export const scorePill = score => `<span class="score-pill ${score >= 85 ? 'good
 
 // Fluxo completo de fala: ouvir a pessoa, dar nota palavra por palavra e lidar com falhas.
 // targets: frases aceitas; onDone({ok, score, words, heard, self, skipped})
-export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onSkip = null, model = null, hint = 'Toque no microfone e fale' }) {
+// A pessoa falou em português em vez de inglês? (acentos, ou a maioria das palavras é do português)
+const PT_WORDS = new Set('eu voce voces ele ela eles elas nos um uma uns umas de da dos das em na nas com por para pra que nao sim esta estao sao sou foi era tem tenho meu minha seu sua isso isto aqui ali muito obrigado obrigada oi ola tchau bom boa dia noite tarde casa quero gosto vou vamos ontem hoje amanha onde quando porque como qual quem'.split(' '));
+const deacc = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export function looksPortuguese(heard, pt, score = 0) {
+  if (!heard || score >= 60) return false;
+  if (/[ãõçáéíóúâêôà]/i.test(heard)) return true;
+  const hw = deacc(heard).split(/[^a-z]+/).filter(Boolean);
+  if (!hw.length) return false;
+  const pw = new Set([...PT_WORDS, ...deacc(pt).split(/[^a-z]+/).filter(w => w.length > 2)]);
+  return hw.filter(w => pw.has(w)).length / hw.length >= 0.5;
+}
+// noHint: não mostra nem toca a resposta entre uma tentativa e outra ("Diga em inglês" e avaliações).
+// pt: a frase em português (para perceber quando a pessoa respondeu em português).
+export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onSkip = null, model = null, hint = 'Toque no microfone e fale', noHint = false, pt = '' }) {
   let tries = 0, busy = false, handle = null, finished = false;
   el.innerHTML = `<div class="speak">
     <button class="mic" type="button" data-k="mic" aria-label="Falar">${icon('mic')}</button>
@@ -75,6 +88,19 @@ export function mountSpeak(el, { targets, maxTries = 2, passAt = 70, onDone, onS
     let best = null;
     for (const t of targets) { const s = scoreSpeech(t, alts); if (!best || s.score > best.score) best = s; }
     live('');
+    const heardP = best.heard ? `<p class="heard small"><span class="muted">Você disse:</span> “${esc(best.heard)}”</p>` : '';
+    // Falou em português: avisa e deixa tentar de novo, sem contar como erro e sem entregar a resposta.
+    if (pt && looksPortuguese(best.heard, pt, best.score)) {
+      tries--;
+      res(`<div class="pt-warn">${icon('alert', 'sm')} <b>Isso foi em português.</b> Diga a frase em inglês.</div>${heardP}`);
+      return status('Toque no microfone e fale em inglês.');
+    }
+    const last = best.score >= passAt || tries >= maxTries;
+    // Entre uma tentativa e outra, sem dica: não mostra a frase certa (só o que foi entendido).
+    if (noHint && !last) {
+      res(`${scorePill(best.score)}${heardP}`);
+      return status('Não foi isso. Tente de novo (em inglês).');
+    }
     // Mostra exatamente o que foi entendido, palavra por palavra, junto com a nota de cada palavra da frase.
     res(`${scoredWords(best.words)}${scorePill(best.score)}${best.heard ? `<p class="heard small" lang="en"><span class="muted">Você disse:</span> “${esc(best.heard)}”</p>` : ''}`);
     if (best.score >= passAt) { status(best.score >= 90 ? 'Pronúncia ótima.' : 'Boa! Deu para entender bem.'); return finish({ ok: true, score: best.score, words: best.words, heard: best.heard }); }

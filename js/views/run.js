@@ -212,7 +212,7 @@ function solveCurrent() {
   if (sp.t === 'listen_pick' || sp.t === 'read_pick') return { t: sp.t, opt: sp.o.indexOf(it.pt) };
   if (sp.t === 'pt_pick') return { t: sp.t, opt: sp.o.indexOf(it.en) };
   if (sp.t === 'gap') return { t: sp.t, opt: sp.o.indexOf(findFocus(it.en, it.f).text) };
-  if (sp.t === 'build' || sp.t === 'listen_build') { const used = new Set(); return { t: sp.t, tiles: words(it.en).map(w => { const k = sp.o.findIndex((x, j) => x === w && !used.has(j)); used.add(k); return k; }) }; }
+  if (sp.t === 'build' || sp.t === 'listen_build') { const used = new Set(); return { t: sp.t, tiles: words(it.en).map(w => { let k = sp.o.findIndex((x, j) => x === w && !used.has(j)); if (k < 0) k = sp.o.findIndex((x, j) => x.toLowerCase() === w.toLowerCase() && !used.has(j)); used.add(k); return k; }) }; }
   if (sp.t === 'type' || sp.t === 'dictation') return { t: sp.t, text: it.en };
   if (sp.t === 'speak' || sp.t === 'speak_pt') return { t: sp.t, speak: true };
   return { t: sp.t, match: true };
@@ -243,9 +243,12 @@ function show() {
   body.style.animation = 'none'; void body.offsetHeight; body.style.animation = '';
   body.innerHTML = current.html;
   const foot = $('#rfoot');
-  if (current.foot === 'check') foot.innerHTML = '<button class="btn primary lg block" type="button" id="rcheck" disabled>Verificar</button>';
+  // "Não sei": em todo exercício com resposta. Conta como erro e mostra a resposta certa (melhor que chutar).
+  const canDunno = !['intro', 'grammar', 'match'].includes(spec.t);
+  const dunno = canDunno ? '<button class="btn ghost lg" type="button" id="rdunno">Não sei</button>' : '';
+  if (current.foot === 'check') foot.innerHTML = `<div class="foot-row">${dunno}<button class="btn primary lg grow" type="button" id="rcheck" disabled>Verificar</button></div>`;
   else if (current.foot === 'continue') foot.innerHTML = `<button class="btn primary lg block" type="button" id="rcont">${esc(current.contLabel || 'Continuar')}</button>`;
-  else foot.innerHTML = '';
+  else foot.innerHTML = canDunno ? `<div class="foot-row">${dunno}</div>` : '';
   const api = {
     ready: on => { const b = $('#rcheck'); if (b) b.disabled = !on; },
     submit: res => onResult(res),
@@ -261,6 +264,12 @@ function show() {
   if (ck) ck.addEventListener('click', () => api.check());
   const ct = $('#rcont');
   if (ct) ct.addEventListener('click', () => onResult({ neutral: true }));
+  const dn = $('#rdunno');
+  if (dn) dn.addEventListener('click', () => {
+    if (current && current.destroy) current.destroy();
+    $('#rbody').querySelectorAll('button, textarea, input').forEach(b => { b.disabled = true; });
+    onResult({ ok: false, dunno: true });
+  });
   current.mount(body, api);
   persist();
 }
@@ -337,7 +346,7 @@ function feedback(res, spec, it, bossEnd) {
       <div class="ans">${sayBtn(en, { sm: true })}<span>${mark}</span></div><div class="ans-pt">${esc(it.pt)}</div>
       ${!ok && res.given && !res.words ? `<div class="small muted" style="margin:-6px 0 10px">Você respondeu: ${esc(res.given)}</div>` : ''}`;
   }
-  const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
+  const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : res.dunno ? 'Tudo bem, a resposta é:' : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
   foot.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${icon(ok ? 'check' : 'x')} ${esc(title)}</h3>${body}<button class="btn ${ok ? 'ok' : 'bad'} lg block" type="button" id="rnext">Continuar</button></div>`;
   $('#rnext').addEventListener('click', () => { if (bossEnd) return finish(bossEnd); R.i++; persist(); show(); });
   try { $('#rnext').focus({ preventScroll: true }); } catch { /* ok */ }

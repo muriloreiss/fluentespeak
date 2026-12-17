@@ -18,12 +18,24 @@ function poolFor(it) {
   const same = all.filter(x => x.mod && x.mod === it.mod);
   return same.length >= 6 ? same : all;
 }
+// Alternativas erradas parecidas com a certa (mesmas palavras, mesmo assunto, tamanho parecido),
+// para a pessoa precisar entender a frase e não só eliminar as que "não têm nada a ver".
+const wset = s => new Set(normalize(s).split(' ').filter(w => w.length > 1));
+function likeness(a, b) {
+  let n = 0;
+  for (const w of a) if (b.has(w)) n++;
+  return n / Math.max(1, Math.min(a.size, b.size));
+}
 function distract(it, n, key) {
   const seen = new Set([normalize(it[key])]);
-  const L = it[key].length;
-  const cands = shuffle(poolFor(it)).sort((a, b) => Math.abs(a[key].length - L) - Math.abs(b[key].length - L)).slice(0, 16);
+  const sameEn = new Set([normalize(it.en), ...(it.alt || []).map(normalize)]);
+  const L = it[key].length, mine = wset(it[key]);
+  const cands = poolFor(it)
+    .filter(x => !sameEn.has(normalize(x.en)) && normalize(x.pt) !== normalize(it.pt))
+    .map(x => ({ x, sc: likeness(mine, wset(x[key])) * 3 + (x.lesson && x.lesson === it.lesson ? 0.6 : 0) - Math.abs(x[key].length - L) / Math.max(L, 8) + Math.random() * 0.35 }))
+    .sort((a, b) => b.sc - a.sc).slice(0, 12).map(c => c.x);
   const out = [];
-  for (const x of shuffle(cands)) {
+  for (const x of cands) {
     const k = normalize(x[key]);
     if (!k || seen.has(k)) continue;
     seen.add(k); out.push(x[key]);
@@ -32,9 +44,28 @@ function distract(it, n, key) {
   return out;
 }
 // Palavras extras para o banco de peças (mantendo maiúsculas corretas).
+// Trocas que confundem de verdade (tempo verbal, preposição, artigo, pronome…).
+const CONFUSE = {
+  was: ['were', 'is'], were: ['was', 'are'], is: ['are', 'was'], are: ['is', 'were'], am: ['is', 'are'], be: ['been', 'being'], been: ['be', 'being'],
+  do: ['does', 'did'], does: ['do', 'did'], did: ['does', 'do'], have: ['has', 'had'], has: ['have', 'had'], had: ['has', 'have'],
+  in: ['on', 'at'], on: ['in', 'at'], at: ['in', 'on'], to: ['for', 'at'], for: ['to', 'since'], since: ['for', 'from'], from: ['of', 'since'], of: ['from', 'off'],
+  a: ['an', 'the'], an: ['a', 'the'], the: ['a', 'an'], this: ['these', 'that'], that: ['this', 'those'], these: ['this', 'those'], those: ['that', 'these'],
+  he: ['she', 'his'], she: ['he', 'her'], his: ['her', 'he'], her: ['his', 'she'], they: ['their', 'them'], their: ['there', 'they'], there: ['their', 'here'],
+  we: ['our', 'us'], our: ['we', 'us'], you: ['your', 'yours'], your: ['you', "you're"], my: ['me', 'mine'], me: ['my', 'I'], it: ['its', 'it\'s'],
+  will: ['would', 'won\'t'], would: ['will', 'should'], can: ['could', 'can\'t'], could: ['can', 'should'], should: ['would', 'must'], must: ['should', 'have'],
+  go: ['goes', 'went'], goes: ['go', 'went'], went: ['go', 'gone'], come: ['came', 'comes'], came: ['come', 'comes'], get: ['got', 'gets'], got: ['get', 'gets'],
+  make: ['do', 'made'], made: ['make', 'did'], say: ['tell', 'said'], tell: ['say', 'told'], see: ['saw', 'watch'], saw: ['see', 'seen'],
+  much: ['many', 'more'], many: ['much', 'more'], very: ['too', 'so'], too: ['very', 'to'], some: ['any', 'much'], any: ['some', 'many'],
+  last: ['next', 'past'], next: ['last', 'near'], yesterday: ['tomorrow', 'today'], tomorrow: ['yesterday', 'today'], today: ['yesterday', 'tomorrow'],
+  night: ['nights', 'tonight'], morning: ['afternoon', 'evening'], good: ['well', 'better'], well: ['good', 'better'], not: ['no', 'don\'t'], no: ['not', 'none']
+};
 function distractWords(it, toks, n) {
   const have = new Set(toks.map(t => t.toLowerCase()));
   const pool = [];
+  // Primeiro as trocas que confundem (was/were, in/on…), depois palavras de frases parecidas.
+  const conf = [];
+  for (const t of shuffle(toks.slice())) for (const c of CONFUSE[t.toLowerCase()] || []) if (!have.has(c.toLowerCase())) { conf.push(c); have.add(c.toLowerCase()); }
+  pool.push(...shuffle(conf).slice(0, n));
   for (const x of shuffle(poolFor(it)).slice(0, 30)) {
     words(x.en).forEach((w, i) => {
       const k = w.toLowerCase();
@@ -43,7 +74,7 @@ function distractWords(it, toks, n) {
       pool.push(w); have.add(k);
     });
   }
-  return shuffle(pool).slice(0, n);
+  return pool.slice(0, n);
 }
 
 function mcEx(spec, it, key, head, onMount) {
@@ -136,7 +167,8 @@ function gapEx(spec, it) {
 
 function buildEx(spec, it, listen) {
   if (!spec.o) {
-    const toks = words(it.en);
+    // A primeira palavra vem sem maiúscula (senão ela entrega o começo da frase).
+    const toks = words(it.en).map((w, i) => (i === 0 && isWord(w.toLowerCase()) ? low(w) : w));
     spec.o = shuffle([...toks, ...distractWords(it, toks, toks.length <= 4 ? 2 : 3)]);
   }
   let picked = [];
@@ -209,6 +241,8 @@ function speakEx(spec, it, fromPt, ctx) {
       sp = mountSpeak(root.querySelector('[data-speak]'), {
         targets: fromPt ? [it.en, ...it.alt] : [it.en],
         model: it.en,
+        noHint: fromPt || !!ctx.boss,
+        pt: it.pt,
         hint: fromPt ? 'Toque no microfone e diga a frase em inglês' : 'Ouça, toque no microfone e repita',
         onDone: r => api.submit({ ...r, ok: !!r.ok, expected: it.en, speak: true }),
         onSkip: ctx.boss ? null : () => api.skipSpeak()
