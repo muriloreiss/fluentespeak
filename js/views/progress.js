@@ -65,12 +65,28 @@ export function render(el, [focus] = []) {
   const drawPlan = mins => {
     const pr = projection({ studiedH, pathH, avgMin: mins, today: d });
     const cur = currentLevel(s);
-    planBox.innerHTML = `<p class="small muted">Com <b>${Math.round(mins)} min por dia</b>, estas são as datas previstas para cada nível (estimativa pelas horas de estudo recomendadas pelo Quadro Europeu).</p>
+    // Meta alcançável: concluir o nível atual no menor prazo que caiba em até 30 min por dia.
+    const target = pr.find(p => !p.done);
+    let reach = '';
+    if (target) {
+      const span = [3, 6, 9, 12, 18, 24, 36].find(m => target.left * 60 / (m * 30.4) <= 30) || 36;
+      const raw = target.left * 60 / (span * 30.4);
+      const need = [5, 10, 15, 20, 30, 45, 60].find(g => g >= raw) || Math.min(180, Math.ceil(raw / 15) * 15);
+      const months = Math.max(1, Math.round(target.left * 60 / Math.max(1, mins) / 30.4));
+      reach = `<div class="plan-goal"><div class="grow"><b>Quer concluir o ${target.level} em ${span < 12 ? `${span} meses` : span === 12 ? '1 ano' : `${span} meses`}?</b><div class="small muted">Estude cerca de <b>${need} min por dia</b>. No ritmo atual, levaria ${months >= 24 ? `${Math.round(months / 12)} anos` : `${months} ${months === 1 ? 'mês' : 'meses'}`}.</div></div>${need > 60 ? '' : need !== s.profile.goal ? `<button class="btn sm primary" type="button" data-goalset="${need}">Usar ${need} min</button>` : '<span class="chip ok">sua meta</span>'}</div>`;
+    }
+    planBox.innerHTML = `${reach}<p class="small muted">Com <b>${Math.round(mins)} min por dia</b>, estas são as datas previstas para cada nível (estimativa pelas horas de estudo recomendadas pelo Quadro Europeu).</p>
       <div class="timeline">${pr.map(p => `<div class="tl ${p.done ? 'done' : ''}"><span class="lb">${p.level}</span><div class="grow"><b>${LEVEL_NAMES[p.level]}</b>${p.level === cur && !p.done ? ' <span class="chip new" style="padding:2px 8px">você está aqui</span>' : ''}</div><span class="small ${p.done ? '' : 'muted'}">${p.done ? 'alcançado' : fmtDay(p.day, { month: 'short', year: 'numeric' })}</span></div>`).join('')}</div>
       <div class="field"><label for="sim">Simular outro ritmo: <span id="simv">${Math.round(mins)}</span> min/dia</label><input id="sim" type="range" min="5" max="180" step="5" value="${Math.min(180, Math.max(5, Math.round(mins / 5) * 5))}"></div>
       <p class="tiny muted">Seu ritmo real nos últimos dias: ${Math.round(realAvg)} min/dia. O cronograma se ajusta sozinho conforme você estuda.</p>`;
     planBox.querySelector('#sim').addEventListener('input', e => { planBox.querySelector('#simv').textContent = e.target.value; });
     planBox.querySelector('#sim').addEventListener('change', e => drawPlan(+e.target.value));
+    const gs = planBox.querySelector('[data-goalset]');
+    if (gs) gs.addEventListener('click', () => {
+      s.profile.goal = +gs.dataset.goalset; save(true);
+      toast(`Meta diária: ${s.profile.goal} min. Bons estudos!`, { kind: 'ok', emoji: '🎯' });
+      drawPlan(Math.max(mins, s.profile.goal));
+    });
   };
   drawPlan(realAvg);
   }

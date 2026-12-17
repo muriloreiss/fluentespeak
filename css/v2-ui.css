@@ -26,7 +26,7 @@
 .pf.lg { width: 62px; height: 62px; font-size: 24px; }
 .pf.xl { width: 84px; height: 84px; font-size: 32px; }
 .pf.empty { background: var(--card2); color: var(--text2); border: 2px dashed var(--line); }
-.stories { display: flex; gap: 14px; overflow-x: auto; margin: 0 -16px 18px; padding: 4px 16px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.stories { display: flex; gap: 14px; overflow-x: auto; margin: 0 -16px 18px; padding: 4px 16px 6px; scroll-padding-inline: 16px; scrollbar-width: none; scroll-snap-type: x proximity; }
 .stories::-webkit-scrollbar { display: none; }
 .story { flex: none; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text2); text-decoration: none; font-size: 12px; font-weight: 650; scroll-snap-align: start; }
 .story > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -545,3 +545,11 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 .foot-row > #rdunno { flex: none; min-width: 112px; }
 .foot-row > #rdunno:only-child { flex: 1; }
 .pt-warn { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--warnbg); color: var(--warn); font-size: 15px; }
+/* Progresso: meta alcançável no cronograma */
+.plan-goal { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--brandbg, var(--card2)); }
+.plan-goal .btn { flex: none; }
+/* Fim da lição: frases para revisar */
+.miss-list { padding: 4px 14px; text-align: left; }
+.miss-it { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.miss-it + .miss-it { border-top: 1px solid var(--line); }
+.fb .fb-rule { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; color: inherit; }

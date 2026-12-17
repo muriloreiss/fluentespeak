@@ -8,8 +8,8 @@ import { shuffle, sample, uid, esc, pick } from '../core/util.js';
 import { diffMark, findFocus, words } from '../core/text.js';
 import { icon, glyph, noEmoji } from '../ui/icons.js';
 import { fafa } from '../ui/fafa.js';
-import { toast, confirmBox, confetti, bar } from '../ui/dom.js';
-import { sent, sayBtn, scoredWords } from '../ui/widgets.js';
+import { toast, confirmBox, confetti, bar, modal } from '../ui/dom.js';
+import { sent, sayBtn, scoredWords, grammarCard } from '../ui/widgets.js';
 import { sfx } from '../media/sfx.js';
 import { say, stopSpeech } from '../media/tts.js';
 import { voice } from '../media/voice.js';
@@ -345,10 +345,18 @@ function feedback(res, spec, it, bossEnd) {
     body = `${res.typo && res.fixes ? `<div class="typo">Atenção à escrita: ${res.fixes.map(([a, b]) => `<s>${esc(a)}</s> → <b>${esc(b)}</b>`).join(', ')}</div>` : ''}
       <div class="ans">${sayBtn(en, { sm: true })}<span>${mark}</span></div><div class="ans-pt">${esc(it.pt)}</div>
       ${!ok && res.given && !res.words ? `<div class="small muted" style="margin:-6px 0 10px">Você respondeu: ${esc(res.given)}</div>` : ''}`;
+    // Errou: oferece a explicação da lição dessa frase (entender o erro, não só ver a resposta).
+    const g = !ok && it.lesson && C.lessons[it.lesson] && C.lessons[it.lesson].g;
+    if (g) body += `<button class="link small fb-rule" type="button" data-rule>${icon('bulb', 'sm')} Ver a regra: ${esc(g.t)}</button>`;
   }
   const title = ok ? (res.typo ? 'Quase perfeito!' : pick(PRAISE)) : res.dunno ? 'Tudo bem, a resposta é:' : spec.t === 'match' ? 'Revise estes pares' : (spec.t === 'speak' || spec.t === 'speak_pt') ? 'Esta frase será praticada novamente' : 'Resposta correta:';
   foot.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${icon(ok ? 'check' : 'x')} ${esc(title)}</h3>${body}<button class="btn ${ok ? 'ok' : 'bad'} lg block" type="button" id="rnext">Continuar</button></div>`;
   $('#rnext').addEventListener('click', () => { if (bossEnd) return finish(bossEnd); R.i++; persist(); show(); });
+  const rule = foot.querySelector('[data-rule]');
+  if (rule) rule.addEventListener('click', () => {
+    const g = C.lessons[it.lesson].g;
+    modal({ title: '', body: grammarCard(g).replace(/^<div class="ex-label">[\s\S]*?<\/div>/, ''), actions: [{ label: 'Entendi', kind: 'primary', value: true }] });
+  });
   try { $('#rnext').focus({ preventScroll: true }); } catch { /* ok */ }
   if (it && !ok && app.s.settings.autoplay && spec.t !== 'match') playItem(it);
 }
@@ -407,6 +415,9 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
   const secs = Math.round(run.ms / 1000);
   const time = secs < 60 ? `${secs}s` : `${Math.round(secs / 60)} min`;
   const st = nextStep(app.s);
+  // Frases erradas nesta rodada, para ouvir de novo e treinar.
+  const missed = Object.keys(run.res).filter(k => run.res[k].miss > 0 && C.items[k]).slice(0, 8).map(k => C.items[k]);
+  const trainIds = missed.map(it => it.id).filter(id => app.s.cards[id]);
   let buttons;
   if (lose) buttons = `<button class="btn primary lg block" type="button" data-again>Tentar de novo</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
   else if (st && st.type === 'lesson' && (run.kind === 'lesson' || run.kind === 'boss')) buttons = `<button class="btn primary lg block" type="button" data-next="${st.lesson.id}">Próxima lição ${icon('arrow', 'sm')}</button><button class="btn ghost block" type="button" data-home>Voltar ao início</button>`;
@@ -420,6 +431,8 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
       <div class="stat-card"><small>Tempo</small><div class="big-num">${time}</div></div>
       <div class="stat-card"><small>Maior sequência</small><div class="big-num">${run.best}</div></div>
     </div>
+    ${missed.length ? `<div class="sec-title"><h2>Para revisar</h2>${trainIds.length ? '<button class="link small" type="button" data-train>Treinar agora</button>' : ''}</div>
+      <div class="card tight miss-list">${missed.map(it => `<div class="miss-it">${sayBtn(it.en, { sm: true })}<div class="grow"><b lang="en">${esc(it.en)}</b><div class="small muted">${esc(it.pt)}</div></div></div>`).join('')}</div>` : ''}
     ${got.length ? `<div class="sec-title"><h2>Conquistas novas</h2></div><div class="ach">${got.map(a => `<div class="ach-it"><div class="e">${glyph(a.ic, 'award')}</div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>` : ''}
     </div><div class="run-foot stack">${buttons}</div></div>`;
   if (!lose) { sfx.done(); confetti(); }
@@ -429,5 +442,6 @@ function summary(run, bossEnd, perfect, lessonFinished, got) {
     else if (t.closest('[data-again]')) startBoss(run.mod);
     else if (t.closest('[data-next]')) startLesson(t.closest('[data-next]').dataset.next);
     else if (t.closest('[data-boss]')) startBoss(t.closest('[data-boss]').dataset.boss);
+    else if (t.closest('[data-train]')) startReview(trainIds, 'Treinar erros');
   });
 }
