@@ -99,9 +99,10 @@ async function dictHits(q) {
   return hits.sort((a, b) => b.s - a.s).slice(0, 8);
 }
 
+const safeDecode = v => { try { return decodeURIComponent(v); } catch { return String(v || ''); } };
 export async function render(el, [q0 = ''] = []) {
   el.innerHTML = `<div class="page-head"><h1>Buscar</h1><p>Ache qualquer coisa do app ou o significado de uma palavra.</p></div>
-    <div class="sbox big-search">${icon('search')}<input class="input" id="sq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Ex.: restaurante, ranking, lembrete, house" aria-label="Buscar no app" value="${esc(decodeURIComponent(q0))}"></div>
+    <div class="sbox big-search">${icon('search')}<input class="input" id="sq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Ex.: restaurante, ranking, lembrete, house" aria-label="Buscar no app" value="${esc(safeDecode(q0))}"></div>
     <div id="sres" class="sres" aria-live="polite"></div>`;
   const input = el.querySelector('#sq'), box = el.querySelector('#sres');
   const suggest = () => {
@@ -115,12 +116,13 @@ export async function render(el, [q0 = ''] = []) {
   let tok = 0;
   const run = async () => {
     const my = ++tok;
+    if (!el.isConnected) return;
     const q = norm(input.value);
     history.replaceState(null, '', '#/search' + (q ? '/' + encodeURIComponent(input.value.trim()) : ''));
     if (!q) return suggest();
     const words = q.split(' ').filter(Boolean);
     const [list, dh] = await Promise.all([buildIndex(), dictHits(q)]);
-    if (my !== tok) return;
+    if (my !== tok || !el.isConnected) return;
     const res = list.map(o => ({ o, sc: score(o, q, words) })).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc);
     const groups = {};
     for (const { o } of res) (groups[o.g] ||= []).push(o);

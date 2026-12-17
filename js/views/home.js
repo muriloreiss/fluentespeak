@@ -31,6 +31,7 @@ export async function render(el) {
   const notices = [];
   if (app.memoryOnly) notices.push(`<div class="notice">${icon('alert', 'sm')}<div>Este navegador está bloqueando o armazenamento (modo anônimo?). Seu progresso não ficará salvo.</div></div>`);
   if (isIOS() && !standalone() && !s.ui.dismissed.ios) notices.push(`<div class="notice info">${icon('phone', 'sm')}<div class="grow">Instale no iPhone: <b>Compartilhar</b> › <b>Adicionar à Tela de Início</b></div><button class="icon-btn" type="button" data-dismiss="ios" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
+  if (!s.ui.dismissed.a11y && nCards < 60) notices.push(`<div class="notice info">${icon('eye', 'sm')}<div class="grow">Precisa de letra maior, não pode ouvir ou falar? <a href="#/settings/acessibilidade" class="link">Ajuste o app para você</a></div><button class="icon-btn" type="button" data-dismiss="a11y" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
   if (nCards >= 30 && (!s.ui.lastBackup || d - s.ui.lastBackup > 7) && s.ui.dismissed.backup !== d) notices.push(`<div class="notice info">${icon('download', 'sm')}<div class="grow"><a href="#/settings/backup" class="link">Fazer backup do progresso</a></div><button class="icon-btn" type="button" data-dismiss="backup" aria-label="Fechar">${icon('x', 'sm')}</button></div>`);
 
   let heroTitle, heroSub, heroBtn, heroAct, heroBtn2 = '';
