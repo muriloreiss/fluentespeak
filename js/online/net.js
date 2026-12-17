@@ -59,15 +59,18 @@ export const season = () => R.seasonOf(new Date(serverNow()));
 export async function rating(q, uid = me()) {
   const s = season();
   const cur = await rtGet(`ratings/${s}/${uid}/${q}`).catch(() => null);
-  if (cur) return { ...cur, fresh: false, season: s };
+  if (cur) return { ...cur, t: Number.isFinite(cur.t) ? cur.t : 0, fresh: false, season: s };
   const n = +s.slice(1);
   const prev = n > 1 ? await rtGet(`ratings/s${n - 1}/${uid}/${q}`).catch(() => null) : null;
   const r = R.seasonStart(prev && prev.r, uid === me() ? myLv() : 2);
-  return { r, rb: r, n: 0, w: 0, l: 0, pend: false, fresh: true, season: s };
+  // Troféus da temporada anterior: começa com metade (as regras conferem na temporada "ps").
+  const t = R.trophyStart(prev && prev.t);
+  return { r, rb: r, t, n: 0, w: 0, l: 0, pend: false, fresh: true, season: s, ...(t > 0 ? { ps: `s${n - 1}` } : {}) };
 }
 export async function leaderboard(q, limit = 50) {
-  const j = await rtGet(`ratings/${season()}`, { orderBy: `${q}/r`, limitToLast: limit });
-  return Object.entries(j || {}).filter(([, v]) => v && v[q]).map(([uid, v]) => ({ uid, ...v[q] })).sort((a, b) => b.r - a.r);
+  const j = await rtGet(`ratings/${season()}`, { orderBy: `${q}/t`, limitToLast: limit });
+  return Object.entries(j || {}).filter(([, v]) => v && v[q]).map(([uid, v]) => ({ uid, ...v[q], t: Number.isFinite(v[q].t) ? v[q].t : 0 }))
+    .sort((a, b) => b.t - a.t || b.r - a.r);
 }
 function sides(m) {
   const mine = (m.tm || {})[me()] ?? 0;
@@ -83,7 +86,8 @@ export async function chargeStart(m, id) {
   if (cur.last === id) return cur;
   const { oppR, opts } = sides(m);
   const d = R.delta(cur.r, oppR, 0, cur.n, opts);
-  const doc = { r: cur.r + d, rb: cur.r, n: cur.n + 1, w: cur.w || 0, l: (cur.l || 0) + 1, last: id, pend: true, nm: myName(), best: Math.max(cur.best || 0, cur.r) };
+  const td = R.trophyDelta(cur.t, cur.r, oppR, 0, opts);
+  const doc = { r: cur.r + d, rb: cur.r, t: cur.t + td, tb: cur.t, n: cur.n + 1, w: cur.w || 0, l: (cur.l || 0) + 1, last: id, pend: true, nm: myName(), best: Math.max(cur.best || 0, cur.r), ...(cur.fresh && cur.ps ? { ps: cur.ps } : {}) };
   await rtSet(`ratings/${season()}/${me()}/${m.q}`, doc);
   return doc;
 }
@@ -100,9 +104,14 @@ export async function settle(m, id, s) {
   if (!cur || cur.last !== id) return null;
   const { oppR, opts } = sides(m);
   const d = R.delta(cur.rb, oppR, s, cur.n - 1, opts);
-  const res = { before: cur.rb, after: cur.rb + d, d, n: cur.n };
-  if (!cur.pend) return { ...res, after: cur.r, d: cur.r - cur.rb };
-  const doc = { ...cur, r: cur.rb + d, pend: false, w: (cur.w || 0) + (s === 1 ? 1 : 0), l: Math.max(0, (cur.l || 0) - 1 + (s === 0 ? 1 : 0)), best: Math.max(cur.best || 0, cur.rb + d) };
+  // O que aparece para a pessoa são os troféus (before/after/d); a nota escondida fica em r.
+  const tb = Number.isFinite(cur.tb) ? cur.tb : 0;
+  const td = R.trophyDelta(tb, cur.rb, oppR, s, opts);
+  const res = { before: tb, after: tb + td, d: td, n: cur.n };
+  if (!cur.pend) { const t = Number.isFinite(cur.t) ? cur.t : tb; return { ...res, after: t, d: t - tb }; }
+  const doc = { ...cur, r: cur.rb + d, t: tb + td, tb, pend: false, w: (cur.w || 0) + (s === 1 ? 1 : 0), l: Math.max(0, (cur.l || 0) - 1 + (s === 0 ? 1 : 0)), best: Math.max(cur.best || 0, cur.rb + d) };
+  // Partida começada numa versão antiga do app (sem troféus): fecha só a nota.
+  if (!Number.isFinite(cur.tb)) { delete doc.t; delete doc.tb; res.after = res.before; res.d = 0; }
   for (let i = 0; i < 8; i++) {
     const wait = (m.t0 || 0) + 31000 - serverNow();
     if (wait > 0) await new Promise(r => setTimeout(r, wait));
@@ -136,9 +145,10 @@ export function queue(q, { partner = null } = {}, on = {}) {
     await syncClock(true);
     const rt = await rating(q);
     let r = rt.r;
-    if (partner) { const pr = await rating(q, partner.uid).catch(() => null); if (pr) r = Math.round((r + pr.r) / 2); }
+    let tr = rt.t || 0;
+    if (partner) { const pr = await rating(q, partner.uid).catch(() => null); if (pr) { r = Math.round((r + pr.r) / 2); tr = Math.round((tr + (pr.t || 0)) / 2); } }
     if (stop) return;
-    const entry = { u: partner ? [key, partner.uid] : [key], r, lv: myLv(), t: SV, t0: SV, n: myName(), pre: !!partner, ...(partner ? { n2: String(partner.name || 'Dupla').slice(0, 40) } : {}) };
+    const entry = { u: partner ? [key, partner.uid] : [key], r, tr, lv: myLv(), t: SV, t0: SV, n: myName(), pre: !!partner, ...(partner ? { n2: String(partner.name || 'Dupla').slice(0, 40) } : {}) };
     await rtSet(`queue/${q}/${key}`, entry);
     presence('queue');
     keep = setInterval(() => rtPatch(`queue/${q}/${key}`, { t: SV }).catch(() => {}), 15000);
@@ -153,7 +163,7 @@ async function createRanked(q, key, pick, data) {
   const seed = L.newSeed(), id = uid36('m');
   const mineE = data[key];
   const pl = {}, tm = {};
-  const add = (e, team) => e.u.forEach((u, i) => { pl[u] = { n: String((i ? e.n2 : e.n) || 'Jogador').slice(0, 40), r: e.r, lv: e.lv || 0 }; tm[u] = team; });
+  const add = (e, team) => e.u.forEach((u, i) => { pl[u] = { n: String((i ? e.n2 : e.n) || 'Jogador').slice(0, 40), r: e.r, ...(Number.isFinite(e.tr) ? { tr: e.tr } : {}), lv: e.lv || 0 }; tm[u] = team; });
   add(mineE, 0);
   pick.other.forEach(k => add(data[k], 1));
   const lvs = Object.values(pl).map(p => p.lv || 0);

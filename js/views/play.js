@@ -8,18 +8,19 @@ import { toast } from '../ui/dom.js';
 import { myUid } from '../cloud.js';
 import { GAMES, totalStars, daily, needNote } from '../games/list.js';
 import { online, rating, leaderboard, queue, partyCreate, partyWatch, partyAccept, partyLeave, followLeader, invite, season, clearInbox } from '../online/net.js';
-import { division, seasonEnds, PLACEMENT } from '../online/rank.js';
+import { division, seasonEnds, ladder } from '../online/rank.js';
 import { BOT_AFTER } from '../online/logic.js';
 import { friends, face, statusText } from '../online/people.js';
 import { serverNow } from '../rt.js';
 import { go, report } from '../app.js';
 
 const back = (h = '#/play', t = 'Jogar') => `<a class="back" href="${h}">${icon('left', 'sm')} ${t}</a>`;
-export function emblem(r, n = PLACEMENT, cls = '') {
-  if (n < PLACEMENT) return `<span class="dv-emb ${cls} place" title="Colocação"><b>${n}/${PLACEMENT}</b></span>`;
-  const d = division(r);
+// Emblema da liga pelos troféus (t).
+export function emblem(t, cls = '') {
+  const d = division(t);
   return `<span class="dv-emb ${cls}" style="--dc:${d.c}" title="${esc(d.label)}">${icon(d.idx >= 4 ? 'crown' : 'shield')}<b>${d.sub || '★'}</b></span>`;
 }
+export const trophies = (t, cls = '') => `<span class="tro ${cls}">${icon('trophy', 'sm')}${nf(Math.round(t || 0))}</span>`;
 const daysLeft = () => Math.max(1, Math.ceil((seasonEnds(new Date(serverNow())) - serverNow()) / 86400000));
 
 export async function render(el, [sub, arg]) {
@@ -34,7 +35,7 @@ export async function render(el, [sub, arg]) {
 async function hub(el) {
   const s = app.s, on = online(), dy = daily(s, app.today);
   el.innerHTML = `<div class="pl-head">${fafa({ mood: 'wave', size: 64 })}<div class="grow"><h1>Jogar</h1>${on ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} dias</span>` : ''}</div></div>
-    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver ranking"><span class="pl-rk" data-q="solo">${emblem(1000, 0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(1000, 0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
+    ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver ranking e troféus"><span class="pl-rk" data-q="solo">${emblem(0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
     <div class="pl-modes">
       <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><span class="pl-tag">Ranqueada</span><b>1v1</b><small>Sozinho, contra alguém do seu nível</small></a>
       <a class="pl-mode m2${on ? '' : ' off'}" href="${on ? '#/play/duo' : '#/play'}"><span class="pl-mi">${icon('users')}</span><span class="pl-tag">Ranqueada</span><b>2v2</b><small>Em dupla com amigo ou parceiro</small></a>
@@ -51,7 +52,7 @@ async function hub(el) {
     rating(q).then(r => {
       const box = el.querySelector(`.pl-rk[data-q="${q}"]`);
       if (!box) return;
-      box.innerHTML = `${emblem(r.r, r.n)}<span><small>${q === 'solo' ? '1v1' : '2v2'}</small><b>${r.n < PLACEMENT ? 'Colocação' : esc(division(r.r).label)}</b></span>`;
+      box.innerHTML = `${emblem(r.t)}<span><small>${q === 'solo' ? '1v1' : '2v2'} · ${esc(division(r.t).label)}</small><b>${trophies(r.t)}</b></span>`;
     }).catch(() => {});
   }
   friends().then(list => {
@@ -201,17 +202,22 @@ async function ranking(el, q) {
   el.innerHTML = `${back()}<div class="rk-top"><h1>Ranking</h1><span class="pl-season">${icon('trophy', 'sm')} Temporada · ${online() ? daysLeft() : '—'} dias</span></div>
     <div class="seg" role="group"><a class="${q === 'solo' ? 'on' : ''}" href="#/play/rank">${icon('user', 'sm')} Ranqueada 1v1</a><a class="${q === 'duo' ? 'on' : ''}" href="#/play/rank/duo">${icon('users', 'sm')} Ranqueada 2v2</a></div>
     <div id="rk-me"></div><ol class="rk-list" id="rk-list"><li class="muted small">Carregando…</li></ol>
-    <div class="rk-divs">${['Bronze', 'Prata', 'Ouro', 'Platina', 'Diamante', 'Mestre'].map((n, i) => `<span style="--dc:${['#C9844E', '#AEB9C7', '#F5B523', '#35CFC4', '#6A9BFF', '#C06BFF'][i]}">${icon(i >= 4 ? 'crown' : 'shield', 'sm')}${n}</span>`).join('')}</div>`;
+    <div class="sec-title"><h2>Como funcionam os troféus</h2></div>
+    <div class="card rk-how">
+      <p class="small">${icon('trophy', 'sm')} Vitória: <b>+25 a +35</b> troféus · Derrota: <b>−15 a −25</b> · Empate: perto de 0.</p>
+      <p class="small muted">Ganhar de alguém mais forte vale mais; perder para alguém mais forte tira menos. Ao chegar numa liga nova, você não cai mais dela nesta temporada. A cada temporada (2 meses) você começa com metade dos troféus.</p>
+      <div class="rk-ladder">${ladder().map(x => `<span style="--dc:${x.c}">${icon(x.id === 'mestre' || x.id === 'diamante' ? 'crown' : 'shield', 'sm')}<b>${esc(x.label)}</b><i>${nf(x.at)}</i></span>`).join('')}</div>
+    </div>`;
   if (!online()) { el.querySelector('#rk-list').innerHTML = '<li class="muted">Sem internet.</li>'; return; }
   const me = myUid();
   try {
     const [mine, top] = await Promise.all([rating(q), leaderboard(q, 100)]);
     if (!el.isConnected) return;
-    const d = division(mine.r);
-    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.r, mine.n, 'lg')}<div class="grow"><small>Você · ${season().replace('s', 'Temporada ')}</small><b>${mine.n < PLACEMENT ? `Colocação ${mine.n}/${PLACEMENT}` : esc(d.label)}</b>${mine.n >= PLACEMENT && d.sub ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div>` : ''}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span></div></div>`;
+    const d = division(mine.t);
+    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.t, 'lg')}<div class="grow"><small>Você · ${season().replace('s', 'Temporada ')}</small><div class="row between"><b>${esc(d.label)}</b>${trophies(mine.t, 'lg')}</div>${d.next ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div><span class="tiny rk-need">Faltam <strong>${nf(d.need)}</strong> troféus para <strong>${esc(d.next)}</strong></span>` : '<span class="tiny">Liga máxima! Suba no ranking.</span>'}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span></div></div>`;
     const fr = new Set((app.s.social && app.s.social.friends) || []);
     const shown = top.filter(x => x.n >= 1);
-    el.querySelector('#rk-list').innerHTML = shown.length ? shown.map((x, i) => `<li class="${x.uid === me ? 'me' : fr.has(x.uid) ? 'fr' : ''}"><span class="rk-pos">${i + 1}</span>${emblem(x.r, x.n, 'sm')}<b class="grow">${esc(x.nm || 'Jogador')}${fr.has(x.uid) ? ` <small>${icon('heart', 'sm')}</small>` : ''}</b><span class="rk-dv">${x.n < PLACEMENT ? 'Colocação' : esc(division(x.r).label)}</span></li>`).join('')
+    el.querySelector('#rk-list').innerHTML = shown.length ? shown.map((x, i) => `<li class="${x.uid === me ? 'me' : fr.has(x.uid) ? 'fr' : ''}"><span class="rk-pos">${i + 1}</span>${emblem(x.t, 'sm')}<b class="grow">${esc(x.nm || 'Jogador')}${fr.has(x.uid) ? ` <small>${icon('heart', 'sm')}</small>` : ''}<small class="rk-dv">${esc(division(x.t).label)}</small></b>${trophies(x.t)}</li>`).join('')
       : `<li class="rk-empty">${fafa({ mood: 'think', size: 80 })}<span class="muted">Ninguém jogou nesta temporada ainda.</span><a class="btn primary sm" href="#/play/${q}">Ser o primeiro</a></li>`;
   } catch (e) {
     report(e);

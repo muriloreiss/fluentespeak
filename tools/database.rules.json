@@ -23,17 +23,28 @@
         ".read": "auth != null",
         ".indexOn": [
           "solo/r",
-          "duo/r"
+          "duo/r",
+          "solo/t",
+          "duo/t"
         ],
         "$uid": {
           "$q": {
             ".write": "auth != null && auth.uid === $uid && ($q === 'solo' || $q === 'duo') && $season.matches(/^s[0-9]{1,5}$/)",
-            ".validate": "newData.hasChildren(['r', 'rb', 'n', 'w', 'l', 'last', 'pend']) && newData.child('w').val() + newData.child('l').val() <= newData.child('n').val() && ((newData.child('pend').val() === true && root.child('matches').child(newData.child('last').val()).child('pl').child(auth.uid).exists() && root.child('matches').child(newData.child('last').val()).child('rk').val() === true && root.child('matches').child(newData.child('last').val()).child('q').val() === $q && newData.child('r').val() >= newData.child('rb').val() - 60 && newData.child('r').val() <= newData.child('rb').val() && ((!data.exists() && newData.child('n').val() === 1 && newData.child('rb').val() >= 600 && newData.child('rb').val() <= 1600) || (data.exists() && newData.child('last').val() !== data.child('last').val() && newData.child('rb').val() === data.child('r').val() && newData.child('n').val() === data.child('n').val() + 1))) || (data.exists() && data.child('pend').val() === true && newData.child('pend').val() === false && newData.child('last').val() === data.child('last').val() && newData.child('rb').val() === data.child('rb').val() && newData.child('n').val() === data.child('n').val() && newData.child('r').val() >= data.child('rb').val() - 60 && newData.child('r').val() <= data.child('rb').val() + 60 && now >= root.child('matches').child(data.child('last').val()).child('t0').val() + 30000))",
+            ".validate": "newData.hasChildren(['r', 'rb', 'n', 'w', 'l', 'last', 'pend']) && (!data.child('t').exists() || newData.child('t').exists()) && newData.child('w').val() + newData.child('l').val() <= newData.child('n').val() && ((newData.child('pend').val() === true && root.child('matches').child(newData.child('last').val()).child('pl').child(auth.uid).exists() && root.child('matches').child(newData.child('last').val()).child('rk').val() === true && root.child('matches').child(newData.child('last').val()).child('q').val() === $q && newData.child('r').val() >= newData.child('rb').val() - 60 && newData.child('r').val() <= newData.child('rb').val() && ((!data.exists() && newData.child('n').val() === 1 && newData.child('rb').val() >= 600 && newData.child('rb').val() <= 1600) || (data.exists() && newData.child('last').val() !== data.child('last').val() && newData.child('rb').val() === data.child('r').val() && newData.child('n').val() === data.child('n').val() + 1))) || (data.exists() && data.child('pend').val() === true && newData.child('pend').val() === false && newData.child('last').val() === data.child('last').val() && newData.child('rb').val() === data.child('rb').val() && newData.child('n').val() === data.child('n').val() && newData.child('r').val() >= data.child('rb').val() - 60 && newData.child('r').val() <= data.child('rb').val() + 60 && now >= root.child('matches').child(data.child('last').val()).child('t0').val() + 30000))",
             "r": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4000"
             },
             "rb": {
               ".validate": "newData.isNumber()"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000 && newData.parent().child('tb').isNumber() && ((newData.parent().child('pend').val() === true && newData.val() <= newData.parent().child('tb').val() && newData.val() >= newData.parent().child('tb').val() - 40 && ((data.parent().child('t').exists() && newData.parent().child('tb').val() === data.parent().child('t').val()) || (data.parent().exists() && !data.parent().child('t').exists() && newData.parent().child('tb').val() === 0) || (!data.parent().exists() && (newData.parent().child('tb').val() === 0 || (newData.parent().child('ps').isString() && newData.parent().child('ps').val() !== $season && newData.parent().child('tb').val() * 2 <= root.child('ratings').child(newData.parent().child('ps').val()).child($uid).child($q).child('t').val()))))) || (newData.parent().child('pend').val() === false && data.parent().child('pend').val() === true && newData.parent().child('tb').val() === data.parent().child('tb').val() && newData.val() >= data.parent().child('tb').val() - 40 && newData.val() <= data.parent().child('tb').val() + 40))"
+            },
+            "tb": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "ps": {
+              ".validate": "newData.isString() && newData.val().matches(/^s[0-9]{1,5}$/)"
             },
             "n": {
               ".validate": "newData.isNumber()"
@@ -85,6 +96,9 @@
           },
           "r": {
             ".validate": "newData.isNumber()"
+          },
+          "tr": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000"
           },
           "lv": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
@@ -175,6 +189,9 @@
             },
             "r": {
               ".validate": "newData.isNumber()"
+            },
+            "tr": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000"
             },
             "lv": {
               ".validate": "newData.isNumber()"

@@ -36,7 +36,7 @@ export async function render(el, [id]) {
   const people = m => Object.entries(m.pl || {}).map(([u, p]) => ({ u, ...p, bot: false, tm: (m.tm || {})[u] ?? 0 }))
     .concat(Object.entries(m.bots || {}).map(([u, b]) => ({ u, n: b.n, bot: true, tm: b.tm })));
   const myTeam = m => (m.tm || {})[meU] ?? 0;
-  const badge = (m, p) => p.bot ? `<span class="mp-tag bot">${icon('tool', 'sm')} Robô</span>` : m.rk && p.r ? `<span class="mp-tag" style="--dc:${division(p.r).c}">${esc(division(p.r).label)}</span>` : '';
+  const badge = (m, p) => p.bot ? `<span class="mp-tag bot">${icon('tool', 'sm')} Robô</span>` : m.rk && Number.isFinite(p.tr) ? `<span class="mp-tag" style="--dc:${division(p.tr).c}">${icon('trophy', 'sm')} ${p.tr} · ${esc(division(p.tr).label)}</span>` : '';
   const face = (p, cls = '') => `<span class="mp-face ${cls}${p.bot ? ' bot' : ''}" style="--tc:${COLORS[p.tm] || COLORS[0]}">${p.bot ? icon('tool') : initial(p.n)}</span>`;
 
   // ---------- telas ----------
@@ -218,8 +218,10 @@ export async function render(el, [id]) {
   function rankBox(box, r) {
     const a = division(r.before), b = division(r.after);
     const up = r.d >= 0;
-    box.innerHTML = `<div class="mp-rank" style="--dc:${b.c}"><span class="mp-delta ${up ? 'up' : 'down'}">${up ? '+' : ''}${r.d}</span>
-      <div class="grow"><b>${esc(b.label)}</b>${a.label !== b.label ? `<small>${up ? 'Subiu de' : 'Caiu de'} ${esc(a.label)}</small>` : ''}<div class="mp-prog"><i style="width:${a.label === b.label ? a.pts : (up ? 0 : 100)}%"></i></div></div></div>`;
+    const kept = r.d === 0 && r.after === b.floor && r.before === b.floor;
+    box.innerHTML = `<div class="mp-rank" style="--dc:${b.c}"><span class="mp-delta ${r.d > 0 ? 'up' : r.d < 0 ? 'down' : 'zero'}">${icon('trophy', 'sm')}${r.d > 0 ? '+' : ''}${r.d}</span>
+      <div class="grow"><div class="row between"><b>${esc(b.label)}</b><span class="tro">${icon('trophy', 'sm')}${r.after}</span></div>${a.label !== b.label ? `<small>${up ? 'Subiu de nível! Antes: ' : 'Caiu de'} ${esc(a.label)}</small>` : ''}<div class="mp-prog"><i style="width:${a.label === b.label ? a.pts : (up ? 0 : 100)}%"></i></div>
+      <small class="muted">${kept ? 'Você não cai desta liga.' : b.next ? `Faltam ${b.need} troféus para ${esc(b.next)}` : 'Liga máxima!'}</small></div></div>`;
     requestAnimationFrame(() => setTimeout(() => { const i = box.querySelector('.mp-prog i'); if (i) i.style.width = b.pts + '%'; }, 120));
   }
   function updRematch(m) {

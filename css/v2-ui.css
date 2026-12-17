@@ -552,4 +552,21 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 .miss-list { padding: 4px 14px; text-align: left; }
 .miss-it { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
 .miss-it + .miss-it { border-top: 1px solid var(--line); }
+/* Troféus da ranqueada */
+.tro { display: inline-flex; align-items: center; gap: 4px; font-weight: 850; color: var(--gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tro .ic { width: 16px; height: 16px; }
+.tro.lg { font-size: 20px; } .tro.lg .ic { width: 20px; height: 20px; }
+.pl-rk b .tro { font-size: 14.5px; }
+.rk-card .row.between { gap: 10px; }
+.rk-card .rk-need { display: block; margin-top: 4px; }
+.rk-list b small.rk-dv { display: block; font-weight: 650; }
+.mp-delta.zero { color: var(--muted); }
+.mp-delta .ic { width: 18px; height: 18px; vertical-align: -2px; margin-right: 2px; }
+.mp-rank .row.between { gap: 10px; }
+.mp-rank small { display: block; }
+.rk-how p + p { margin-top: 6px; }
+.rk-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin-top: 12px; }
+.rk-ladder span { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--dc) 12%, transparent); color: var(--dc); font-size: 13px; }
+.rk-ladder b { flex: 1; color: var(--text); font-weight: 700; }
+.rk-ladder i { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
 .fb .fb-rule { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; color: inherit; }

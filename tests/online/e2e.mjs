@@ -148,9 +148,17 @@ await step('ranqueada solo: fila junta os dois, partida e pontos de divisão', a
   const ra = await dbGet(A, `ratings/${season}/${A.uid}/solo`), rb = await dbGet(B, `ratings/${season}/${B.uid}/solo`);
   ok(ra && rb && ra.last === id && rb.last === id && !ra.pend && !rb.pend, 'notas salvas: ' + JSON.stringify([ra, rb]));
   ok(ra.n === 1 && rb.n === 1, 'uma partida contada');
+  ok(Number.isFinite(ra.t) && Number.isFinite(rb.t) && ra.tb === 0 && rb.tb === 0 && ra.t >= 0 && rb.t >= 0, 'troféus salvos: ' + JSON.stringify([ra.t, rb.t]));
+  if (titles.some(t => /Vitória/.test(t))) ok(Math.max(ra.t, rb.t) >= 25, 'quem ganhou recebeu troféus');
+  ok(/troféus|Liga|Faltam|não cai/i.test(await A.page.locator('.mp-rank').innerText()), 'resultado mostra os troféus');
+  if (process.env.FL_SHOTS) for (const [p, n] of [[A, 'a'], [B, 'b']]) await p.page.screenshot({ path: path.join(process.env.FL_SHOTS, `rk-end-${n}.png`) });
   await go(A, '#/play/rank');
   await A.page.waitForSelector('.rk-list li .rk-pos', { timeout: 15000 });
   ok(await A.page.locator('.rk-list li').count() >= 2, 'ranking com os dois');
+  ok(await A.page.locator('.rk-list li .tro').count() >= 2 && await A.page.locator('.rk-ladder span').count() === 16, 'ranking mostra troféus e os níveis');
+  const first = await A.page.locator('.rk-list li .tro').first().innerText();
+  ok(+first.replace(/\D/g, '') === Math.max(ra.t, rb.t), 'ranking ordenado por troféus: ' + first);
+  if (process.env.FL_SHOTS) { await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-list.png'), fullPage: true }); await go(A, '#/play'); await A.page.waitForSelector('.pl-rk .tro', { timeout: 15000 }); await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-hub.png') }); }
 });
 
 await step('amigos: chat só com mensagens prontas, aviso chega na hora', async () => {

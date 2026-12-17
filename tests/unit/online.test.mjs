@@ -1,17 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { division, delta, expected, seasonOf, seasonEnds, seasonStart, START, PLACEMENT } from '../../js/online/rank.js';
+import { division, delta, expected, seasonOf, seasonEnds, seasonStart, START, PLACEMENT, ladder, trophyDelta, trophyStart } from '../../js/online/rank.js';
 import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, botPlay, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
 import { MSGS, MSG, CATS, render, QUICK_MATCH } from '../../js/online/phrases.js';
 
-test('divisões e subdivisões', () => {
-  assert.equal(division(700).label, 'Bronze III');
-  assert.equal(division(999).label, 'Bronze I');
-  assert.equal(division(1000).label, 'Prata III');
-  assert.equal(division(1199).id, 'prata');
-  assert.equal(division(1450).id, 'platina');
-  assert.equal(division(2100).label, 'Mestre');
-  for (const r of [500, 800, 1066, 1333, 1700]) { const d = division(r); assert.ok(d.pts >= 0 && d.pts <= 99, `${r} → ${d.pts}`); }
+test('ligas e níveis pelos troféus', () => {
+  assert.equal(division(0).label, 'Bronze III');
+  assert.equal(division(99).label, 'Bronze III');
+  assert.equal(division(100).label, 'Bronze II');
+  assert.equal(division(299).label, 'Bronze I');
+  assert.equal(division(300).label, 'Prata III');
+  assert.equal(division(1000).id, 'ouro');
+  assert.equal(division(1400).id, 'platina');
+  assert.equal(division(3000).label, 'Mestre');
+  assert.equal(division(5000).label, 'Mestre');
+  for (const t of [0, 50, 299, 750, 1349, 2999, 3500]) { const d = division(t); assert.ok(d.pts >= 0 && d.pts <= 99, `${t} → ${d.pts}`); }
+  const d = division(40);
+  assert.equal(d.next, 'Bronze II'); assert.equal(d.need, 60); assert.equal(d.floor, 0);
+  assert.equal(division(250).next, 'Prata III'); assert.equal(division(250).need, 50);
+  assert.equal(division(2900).next, 'Mestre');
+  const l = ladder();
+  assert.equal(l.length, 16); assert.equal(l[0].label, 'Bronze III'); assert.equal(l[15].label, 'Mestre');
+  for (let i = 1; i < l.length; i++) assert.ok(l[i].at > l[i - 1].at);
+});
+
+test('troféus por partida: vitória, derrota, empate e piso da liga', () => {
+  const win = trophyDelta(500, 1000, 1000, 1), lose = trophyDelta(500, 1000, 1000, 0);
+  assert.equal(win, 30); assert.equal(lose, -20);
+  assert.ok(trophyDelta(500, 1000, 1400, 1) > win, 'ganhar de mais forte vale mais');
+  assert.ok(trophyDelta(500, 1000, 1400, 0) > lose, 'perder para mais forte tira menos');
+  assert.equal(trophyDelta(500, 1000, 1000, 0.5), 0);
+  for (const [my, op] of [[600, 3000], [3000, 600], [1000, 1000]]) for (const s of [0, 0.5, 1]) {
+    const x = trophyDelta(800, my, op, s, { premade: true, vsRandom: true });
+    assert.ok(x >= -40 && x <= 40, `limite ±40 (regras): ${x}`);
+  }
+  assert.equal(trophyDelta(0, 1000, 1000, 0), 0, 'não fica negativo');
+  assert.equal(trophyDelta(310, 1000, 1000, 0), -10, 'não cai da Prata');
+  assert.equal(trophyDelta(300, 1000, 1000, 0), 0);
+  assert.ok(trophyDelta(500, 1000, 1000, 1, { premade: true, vsRandom: true }) < win);
+  assert.equal(trophyStart(1001), 500); assert.equal(trophyStart(undefined), 0);
 });
 
 test('nota: vitória sobe, derrota desce, limites e colocação', () => {

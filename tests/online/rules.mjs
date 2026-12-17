@@ -77,6 +77,32 @@ ok((await req(C, 'PUT', `ratings/${S}/${C.uid}/solo`, { r: 1020, rb: 1000, n: 1,
 ok((await req(D, 'GET', `ratings/${S}`, undefined)).s === 200, 'ranking é público para quem tem conta');
 const top = await req(D, 'GET', `ratings/${S}?orderBy=${encodeURIComponent('"solo/r"')}&limitToLast=10`.replace('?', '&').replace(/^/, ''));
 ok(top.s === 200 || top.s === 400, 'consulta ordenada');
+// troféus: fase 1 só desconta (até 40), fase 2 até ±40, não some, não inventa, herança de metade
+const rd = (o) => ({ r: 985, rb: 1000, n: 1, w: 0, l: 1, pend: true, ...o });
+ok((await req(B, 'PUT', `ratings/${S}/${B.uid}/solo`, rd({ rb: 1020, r: 1010, t: 10, tb: 0, last: mid }))).s !== 200, 'fase 1 não pode ganhar troféus');
+ok((await req(B, 'PUT', `ratings/${S}/${B.uid}/solo`, rd({ rb: 1020, r: 1010, t: 480, tb: 500, last: mid }))).s !== 200, 'não começa com troféus inventados');
+ok((await req(B, 'PUT', `ratings/${S}/${B.uid}/solo`, rd({ rb: 1020, r: 1010, t: 0, tb: 0, last: mid }))).s === 200, 'fase 1 com troféus');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, rd({ t: 0, tb: 0, last: old }))).s === 200, 'fase 1 (D) com troféus');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...rd({ t: 45, tb: 0, last: old }), r: 1015, w: 1, l: 0, pend: false })).s !== 200, 'vitória acima de +40 troféus recusada');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...rd({ t: 30, tb: 5, last: old }), r: 1015, w: 1, l: 0, pend: false })).s !== 200, 'não muda o "antes" no resultado');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...rd({ t: 30, tb: 0, last: old }), r: 1015, w: 1, l: 0, pend: false })).s === 200, 'vitória +30 troféus aceita');
+const old2 = 'p' + now.toString(36);
+ok((await req(C, 'PUT', `matches/${old2}`, { ...match, host: C.uid, t0: now - 40000, pl: { [C.uid]: { n: 'Caio', r: 1000, tr: 0 }, [D.uid]: { n: 'Davi', r: 1000, tr: 30 } }, tm: { [C.uid]: 0, [D.uid]: 1 } })).s === 200, 'partida com troféus dos jogadores');
+const d2 = { r: 1005, rb: 1015, n: 2, w: 1, l: 1, last: old2, pend: true };
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, d2)).s !== 200, 'versão sem troféus não apaga os troféus');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...d2, t: 0, tb: 0 })).s !== 200, 'não zera o "antes"');
+ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...d2, t: 10, tb: 30 })).s === 200, 'segunda partida desconta a partir dos troféus atuais');
+// temporada nova: herda no máximo metade dos troféus da anterior (ps)
+ok((await req(C, 'PUT', `ratings/s4/${C.uid}/solo`, rd({ t: 0, tb: 0, last: old }))).s === 200, 'temporada s4 fase 1');
+ok((await req(C, 'PUT', `ratings/s4/${C.uid}/solo`, { ...rd({ t: 30, tb: 0, last: old }), r: 1015, w: 1, l: 0, pend: false })).s === 200, 'temporada s4 com 30 troféus');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 16, tb: 16, ps: 's4', last: old }))).s !== 200, 'herança acima da metade recusada');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 15, tb: 15, ps: 's9', last: old }))).s !== 200, 'não herda da própria temporada');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 0, tb: 15, ps: 's4', last: old }))).s === 200, 'herda metade dos troféus');
+ok((await req(A, 'PUT', `queue/solo/${A.uid}`, { ...qa, tr: 120 })).s === 200, 'troféus na fila');
+ok((await req(A, 'PUT', `queue/solo/${A.uid}`, { ...qa, tr: -5 })).s !== 200, 'troféus negativos na fila recusados');
+await req(A, 'DELETE', `queue/solo/${A.uid}`); // não deixa ninguém parado na fila do simulador
+const topT = await fetch(`${DB}/ratings/${S}.json?${NS}&auth=${D.tok}&orderBy=${encodeURIComponent('"solo/t"')}&limitToLast=10`);
+ok(topT.status === 200, 'ranking ordenado por troféus (índice)');
 // convite (amistoso)
 const inv = 'i' + now.toString(36);
 ok((await req(A, 'PUT', `matches/${inv}`, { q: 'casual', rk: false, seed: 9, t0: SV, host: A.uid, opts: ['flash', 'rain'], inv: { [B.uid]: true }, tm: { [A.uid]: 0 }, pl: { [A.uid]: { n: 'Ana' } } })).s === 200, 'cria amistoso com convite');
