@@ -20,7 +20,7 @@ export const meta = { full: true };
 let R = null;
 const PRAISE = ['Isso!', 'Certinho.', 'Boa!', 'Acertou.', 'Exato.', 'É isso aí.'];
 export const speakOK = () => voice.available() && (app.s.ui.micOffUntil || 0) < Date.now();
-const O = () => ({ speak: speakOK(), audio: true });
+const O = () => ({ speak: speakOK(), audio: !app.s.settings.noAudio });
 
 function newRun(o) {
   return { id: uid(), kind: o.kind, title: o.title, lesson: o.lesson || null, mod: o.mod || null, q: o.q, i: 0, res: {}, learn: o.learn || [],
@@ -234,7 +234,7 @@ function show() {
   while (R.i < R.q.length && !specValid(R.q[R.i])) R.i++;
   if (R.i >= R.q.length || (R.kind === 'boss' && R.hp <= 0)) return finish();
   const spec = R.q[R.i];
-  if ((spec.t === 'speak' || spec.t === 'speak_pt') && !speakOK()) { spec.t = pickType(2, C.items[spec.id], { speak: false, audio: true }); delete spec.o; }
+  if ((spec.t === 'speak' || spec.t === 'speak_pt') && !speakOK()) { spec.t = pickType(2, C.items[spec.id], { speak: false, audio: !app.s.settings.noAudio }); delete spec.o; }
   updateTop();
   exStart = Date.now();
   if (current && current.destroy) current.destroy();
@@ -252,7 +252,7 @@ function show() {
     check: () => { const r = current.check && current.check(); if (r) onResult(r); },
     skipSpeak: () => {
       app.s.ui.micOffUntil = Date.now() + 15 * 60000; save();
-      spec.t = pickType(2, C.items[spec.id], { speak: false, audio: true }); delete spec.o;
+      spec.t = pickType(2, C.items[spec.id], { speak: false, audio: !app.s.settings.noAudio }); delete spec.o;
       toast('Exercícios de fala pausados por 15 minutos.', { emoji: '🔇' });
       show();
     }
@@ -368,7 +368,7 @@ function finish(bossEnd = null) {
     if (learned >= l.items.length && !p.done) { p.done = today(); s.stats.lessons++; hist('lessons'); bonus += XP.lesson; lessonFinished = true; import('../online/feed.js').then(m => m.postFeed('lesson', l.id)).catch(() => {}); }
   }
   const perfect = run.bad === 0 && run.ok >= 5 && run.kind !== 'boss';
-  if (perfect) { s.stats.perfect++; bonus += XP.perfect; }
+  if (perfect) { s.stats.perfect++; bonus += XP.perfect; bump('perfect'); }
   if (run.kind === 'session' && !s.daily.session) { bump('session'); bonus += XP.session; }
   if (run.kind === 'boss' && bossEnd === 'win') {
     if (!s.progress.bosses[run.mod]) { s.progress.bosses[run.mod] = { won: today() }; s.stats.bosses++; }

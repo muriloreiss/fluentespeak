@@ -1,6 +1,6 @@
 // Conversa com um amigo: só mensagens prontas (em inglês, com a tradução). Tocar numa mensagem fala
 // a frase em inglês. Botão para chamar para uma partida. #/chat/<uid>
-import { app } from '../state.js';
+import { app, bump, save } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { fafa } from '../ui/fafa.js';
@@ -104,7 +104,7 @@ export async function render(el, [uid]) {
       let a = '';
       if (s.dataset.send.endsWith('_g')) { a = await pickGame(); if (!a) return; }
       s.classList.add('sent');
-      try { await sendMsg(uid, s.dataset.send, a); } catch (err) { if (err && err.code === 'FORBIDDEN') toast(`Mensagem não enviada: ${f.first} precisa abrir o app atualizado (e vocês dois precisam estar na lista de amigos um do outro).`, { kind: 'bad', ms: 6000 }); else { report(err); toast('Mensagem não enviada. Confira a internet e tente de novo.', { kind: 'bad' }); } }
+      try { await sendMsg(uid, s.dataset.send, a); bump('social'); save(); } catch (err) { if (err && err.code === 'FORBIDDEN') toast(`Mensagem não enviada: ${f.first} precisa abrir o app atualizado (e vocês dois precisam estar na lista de amigos um do outro).`, { kind: 'bad', ms: 6000 }); else { report(err); toast('Mensagem não enviada. Confira a internet e tente de novo.', { kind: 'bad' }); } }
       setTimeout(() => s.classList.remove('sent'), 500);
       return;
     }

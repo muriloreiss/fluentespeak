@@ -45,23 +45,43 @@ export const MISSIONS = [
   { id: 'games', ic: 'gamepad', key: 'games', base: [1, 2, 3], txt: n => n > 1 ? `Conclua ${n} jogos` : 'Conclua um jogo' },
   { id: 'listen', ic: 'headphones', key: 'listen', base: [5, 10, 15], txt: n => `Acerte ${n} exercícios de escuta` },
   { id: 'new', ic: 'sparkles', key: 'new', base: [4, 6, 10], txt: n => `Aprenda ${n} frases novas` },
-  { id: 'extra', ic: 'book', key: 'extra', base: [1, 1, 2], txt: n => n > 1 ? `Faça ${n} atividades de leitura, conversa ou escrita` : 'Faça uma atividade de leitura, conversa ou escrita' }
+  { id: 'extra', ic: 'book', key: 'extra', base: [1, 1, 2], txt: n => n > 1 ? `Faça ${n} atividades de leitura, conversa ou escrita` : 'Faça uma atividade de leitura, conversa ou escrita' },
+  { id: 'mins', ic: 'clock', key: 'secs', div: 60, base: [5, 10, 20], txt: n => `Estude ${n} minutos` },
+  { id: 'perfect', ic: 'star', key: 'perfect', base: [1, 1, 2], txt: n => n > 1 ? `Termine ${n} lições sem errar` : 'Termine uma lição sem errar' },
+  { id: 'social', ic: 'users', key: 'social', base: [1, 1, 2], txt: n => n > 1 ? `Mande ${n} mensagens ou desafios a amigos` : 'Mande uma mensagem ou desafio a um amigo' }
 ];
-export function dailyMissions(day, goalMin = 10) {
-  const r = rng(day * 7919 + 13);
+// Metas do dia sob medida: cada pessoa recebe as suas (o sorteio usa o dia e a pessoa), nada impossível
+// (só pede revisão se há frases para revisar, fala se o microfone está ligado, escuta se o áudio está ligado,
+// amigos se a pessoa tem amigos) e evita repetir as metas de ontem.
+// ctx: { salt, due, mic, audio, friends, prev: [ids de ontem] }
+export function dailyMissions(day, goalMin = 10, ctx = {}) {
+  const r = rng(day * 7919 + 13 + (ctx.salt || 0) % 100003);
   const tier = goalMin >= 20 ? 2 : goalMin >= 10 ? 1 : 0;
+  const prev = new Set(ctx.prev || []);
+  const ok = m => {
+    if (m.id === 'speak' && ctx.mic === false) return false;
+    if (m.id === 'listen' && ctx.audio === false) return false;
+    if (m.id === 'social' && !(ctx.friends > 0)) return false;
+    if (m.id === 'reviews' && ctx.due != null && ctx.due < 5) return false;
+    return true;
+  };
+  const size = m => m.id === 'reviews' && ctx.due != null ? Math.max(5, Math.min(m.base[tier], Math.floor(ctx.due / 5) * 5)) : m.base[tier];
+  const pool = shuffle(MISSIONS.filter(ok), r);
+  // Primeiro as que não foram de ontem; se faltar, completa com as de ontem.
+  const order = [...pool.filter(m => !prev.has(m.id)), ...pool.filter(m => prev.has(m.id))];
   const out = [];
-  for (const m of shuffle(MISSIONS, r)) {
+  const clash = (a, b) => (a === 'xp' && b === 'session') || (a === 'session' && b === 'xp') || (a === 'mins' && b === 'session') || (a === 'session' && b === 'mins') || (a === 'xp' && b === 'mins') || (a === 'mins' && b === 'xp');
+  for (const m of order) {
     if (out.length === 3) break;
-    if ((m.id === 'xp' && out.some(x => x.id === 'session')) || (m.id === 'session' && out.some(x => x.id === 'xp'))) continue;
-    out.push({ id: m.id, n: m.base[tier] });
+    if (out.some(x => clash(x.id, m.id))) continue;
+    out.push({ id: m.id, n: size(m) });
   }
   return out;
 }
 export const missionDef = id => MISSIONS.find(m => m.id === id);
 export function missionProgress(m, daily) {
   const d = missionDef(m.id);
-  return d ? Math.min(m.n, daily[d.key] || 0) : 0;
+  return d ? Math.min(m.n, Math.floor((daily[d.key] || 0) / (d.div || 1))) : 0;
 }
 
 const n = (x) => x || 0;

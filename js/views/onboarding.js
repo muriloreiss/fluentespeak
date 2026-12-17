@@ -1,6 +1,5 @@
 // Boas-vindas e configuração inicial.
-import { app, save, today, adoptState } from '../state.js';
-import { dailyMissions } from '../core/gamify.js';
+import { app, save, today, adoptState, freshMissions } from '../state.js';
 import { readBackup } from '../core/store.js';
 import { userItems } from '../content.js';
 import { esc } from '../core/util.js';
@@ -63,7 +62,7 @@ export function render(el) {
     p.goal = draft.goal;
     p.interests = draft.interests;
     p.onboarded = true;
-    app.s.missions = { day: today(), list: dailyMissions(today(), p.goal) };
+    app.s.missions = { day: today(), list: freshMissions(today()) };
     save(true);
     location.hash = test ? '#/placement' : '#/home';
   };

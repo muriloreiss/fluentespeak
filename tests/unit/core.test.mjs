@@ -111,6 +111,19 @@ test('Gamificação: níveis, ofensiva com escudos e missões', () => {
   assert.equal(new Set(m1.map(m => m.id)).size, 3);
   for (let d = 0; d < 200; d++) { const ids = dailyMissions(d, 15).map(m => m.id); assert.ok(!(ids.includes('xp') && ids.includes('session'))); }
   assert.equal(missionProgress({ id: 'xp', n: 50 }, { xp: 80 }), 50);
+  // Metas sob medida: nada impossível e sem repetir as de ontem.
+  for (let d = 0; d < 300; d++) {
+    const ctx = { salt: d * 7, due: 0, mic: false, audio: false, friends: 0 };
+    const ids = dailyMissions(d, 10, ctx).map(m => m.id);
+    assert.equal(ids.length, 3);
+    assert.ok(!ids.some(i => ['reviews', 'speak', 'listen', 'social'].includes(i)), 'meta impossível: ' + ids);
+    const ys = dailyMissions(d + 1, 10, { ...ctx, prev: ids }).map(m => m.id);
+    assert.ok(ys.every(i => !ids.includes(i)), 'repetiu a meta de ontem');
+  }
+  const rv = dailyMissions(7, 20, { due: 12 }).find(m => m.id === 'reviews');
+  if (rv) assert.ok(rv.n <= 12, 'revisão pede mais do que há');
+  assert.notDeepEqual([0, 1, 2, 3, 4].map(k => dailyMissions(40, 10, { salt: k }).map(m => m.id).join()), Array(5).fill(dailyMissions(40, 10, { salt: 0 }).map(m => m.id).join()), 'pessoas diferentes recebem metas diferentes');
+  assert.equal(missionProgress({ id: 'mins', n: 10 }, { secs: 330 }), 5);
   const s = defaultState(); s.cards.a = [1, 1, 5, 1, 0, 0];
   const got = checkAchievements(s, 1);
   assert.ok(got.some(a => a.id === 'first'));

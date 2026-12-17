@@ -1,5 +1,5 @@
 // Tela do desafio entre amigos: #/duel/new/<amigo> (desafiar) ou #/duel/<id> (jogar / ver resultado).
-import { app, save, addXP, activity, addTime, achievements, answer } from '../state.js';
+import { app, save, addXP, activity, addTime, achievements, answer, bump } from '../state.js';
 import { currentLevel } from '../content.js';
 import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
@@ -116,7 +116,7 @@ export async function render(el, [a, b]) {
         const gain = reward(right, false, secs);
         const send = async () => {
           shell('<div class="grow center"><p class="muted">Enviando o desafio…</p></div>');
-          try { await createDuel(uid, band, qs, total, right); }
+          try { await createDuel(uid, band, qs, total, right); bump('social'); save(); }
           catch (err) {
             shell(`<div class="grow center stack" style="align-items:center"><div class="big-ic">${icon('alert')}</div><h2>O desafio não foi enviado</h2>
               <p class="muted">${err && err.offline ? 'Parece que a internet caiu.' : 'O servidor não respondeu.'} Seus ${nf(total)} pontos estão guardados: toque para tentar de novo.</p></div>

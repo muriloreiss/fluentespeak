@@ -1,8 +1,7 @@
 // Configurações: perfil, tema, som e voz, microfone, backup e restauração, instalação e dados.
-import { app, save, today, replaceState, adoptState } from '../state.js';
+import { app, save, today, replaceState, adoptState, freshMissions } from '../state.js';
 import { C, userItems } from '../content.js';
 import { makeBackup, readBackup, toCode, fromCode, defaultState } from '../core/store.js';
-import { dailyMissions } from '../core/gamify.js';
 import { esc, fmtDay, nf as nfmt } from '../core/util.js';
 import { icon, glyph, noEmoji, emoName } from '../ui/icons.js';
 import { toast, modal, confirmBox, downloadText } from '../ui/dom.js';
@@ -98,6 +97,14 @@ export function render(el, [sec] = []) {
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
     </section>
+    <section class="card" id="set-acessibilidade"><h3>Acessibilidade</h3>
+      <div class="field" style="margin:6px 0 10px"><label>Tamanho do texto</label>${seg('ts', st.textSize || 1, [[1, 'Normal'], [1.15, 'Grande'], [1.3, 'Enorme']])}</div>
+      <div class="kv"><span>Menos movimento<div class="tiny muted">Sem animações nem efeitos que se mexem.</div></span>${sw('calm', st.calm)}</div>
+      <div class="kv"><span>Alto contraste<div class="tiny muted">Textos e bordas mais fortes.</div></span>${sw('contrast', st.contrast)}</div>
+      <div class="kv"><span>Letras mais espaçadas<div class="tiny muted">Ajuda na leitura (dislexia, vista cansada).</div></span>${sw('spaced', st.spaced)}</div>
+      <div class="kv"><span>Não consigo ouvir<div class="tiny muted">As lições trocam os exercícios de escuta por leitura e escrita.</div></span>${sw('noAudio', st.noAudio)}</div>
+      <div class="kv" style="border:0"><span>Não consigo falar<div class="tiny muted">Desligue “Exercícios de fala” em Microfone: as lições trocam a fala por outros exercícios.</div></span><a class="btn sm" href="#/settings/microfone">Ir</a></div>
+    </section>
     <section class="card" id="set-aparencia"><h3>Aparência</h3><div class="kv" style="border:0"><span>Tema</span>${seg('theme', st.theme, [['system', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']])}</div></section>
     ${G('Dados')}
     <section class="card stack" id="set-backup"><h3>Backup e transferência</h3>
@@ -138,9 +145,10 @@ export function render(el, [sec] = []) {
     if (sb) {
       const name = sb.closest('[data-seg]').dataset.seg, v = sb.dataset.v;
       sb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sb));
-      if (name === 'goal') { s.profile.goal = +v; s.missions = { day: today(), list: dailyMissions(today(), +v) }; s.daily.claimed = s.daily.claimed.filter(id => s.missions.list.some(m => m.id === id)); }
+      if (name === 'goal') { s.profile.goal = +v; s.missions = { day: today(), list: freshMissions(today()) }; s.daily.claimed = s.daily.claimed.filter(id => s.missions.list.some(m => m.id === id)); }
       if (name === 'theme') st.theme = v;
       if (name === 'rate') st.rate = +v;
+      if (name === 'ts') st.textSize = +v;
       return commit();
     }
     const ib = t.closest('[data-int]');

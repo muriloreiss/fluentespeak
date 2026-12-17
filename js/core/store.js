@@ -10,12 +10,12 @@ export function defaultState(now = Date.now()) {
     // epoch: sobe só quando a pessoa apaga o progresso de propósito (assim a nuvem não traz de volta o que foi apagado).
     v: VERSION, created: now, updated: now, epoch: 0,
     profile: { name: '', photo: '', photoAt: 0, goal: 10, interests: [], onboarded: false, placed: null, placedAt: null },
-    settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true, remind: '19:00', notify: false },
+    settings: { theme: 'system', sound: true, volume: 0.7, rate: 1, accent: 'us', autoplay: true, stt: 'auto', hints: true, remind: '19:00', notify: false, textSize: 1, calm: false, contrast: false, spaced: false, noAudio: false },
     progress: { lessons: {}, bosses: {}, levels: {} },
     cards: {},
     xp: { total: 0, days: {} },
     streak: { count: 0, best: 0, lastDay: null, freezes: 0 },
-    daily: { day: null, xp: 0, session: 0, speak: 0, combo: 0, reviews: 0, games: 0, listen: 0, new: 0, extra: 0, claimed: [], all: false },
+    daily: { day: null, xp: 0, session: 0, speak: 0, combo: 0, reviews: 0, games: 0, listen: 0, new: 0, extra: 0, secs: 0, perfect: 0, social: 0, claimed: [], all: false },
     missions: { day: null, list: [] },
     // Histórico de metas: { [dia]: { list: [{id, n}], done: [ids], all } }
     goals: {},
@@ -95,6 +95,7 @@ export function sanitize(raw) {
   if (s.active && (typeof s.active !== 'object' || !Array.isArray(s.active.q) || !Number.isFinite(s.active.i))) s.active = null;
   if (!['system', 'dark', 'light'].includes(s.settings.theme)) s.settings.theme = 'system';
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.settings.remind)) s.settings.remind = '19:00';
+  if (![1, 1.15, 1.3].includes(s.settings.textSize)) s.settings.textSize = 1;
   if (![5, 10, 15, 20, 30, 45, 60].includes(s.profile.goal)) s.profile.goal = 10;
   s.yt = s.yt.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.lines));
   s.writings = s.writings.filter(w => w && typeof w === 'object').slice(-60);

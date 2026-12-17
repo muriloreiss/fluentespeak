@@ -49,7 +49,7 @@ export async function render(el) {
   const missions = s.missions.list.map(m => {
     const def = missionDef(m.id); if (!def) return '';
     const p = missionProgress(m, s.daily), done = s.daily.claimed.includes(m.id);
-    return `<div class="row" style="padding:8px 0"><span class="sk-ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:${done ? 'var(--ok)' : 'var(--brand)'}">${icon(done ? 'check' : def.ic, 'sm')}</span><div class="grow"><div class="small" style="font-weight:650">${esc(def.txt(m.n))}</div>${bar(p / m.n, done ? 'ok thin' : 'thin')}</div><span class="tiny muted">${p}/${m.n}</span></div>`;
+    return `<button type="button" class="row ms-row" data-act="mission" data-id="${m.id}"${done ? ' disabled' : ''} aria-label="${esc(def.txt(m.n))}: ${p} de ${m.n}${done ? ', cumprida' : '. Tocar para fazer agora'}"><span class="sk-ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:${done ? 'var(--ok)' : 'var(--brand)'}">${icon(done ? 'check' : def.ic, 'sm')}</span><div class="grow"><div class="small" style="font-weight:650">${esc(def.txt(m.n))}</div>${bar(p / m.n, done ? 'ok thin' : 'thin')}</div><span class="tiny muted">${p}/${m.n}</span>${done ? '' : icon('right', 'sm')}</button>`;
   }).join('');
   let nextCard = '';
   if (step && step.type === 'lesson') {
@@ -64,6 +64,7 @@ export async function render(el) {
     ${notices.join('')}
     ${resume}
     <div class="greet"><a href="#/me" aria-label="Seu perfil">${avatar(s.profile, 'lg')}</a><div class="grow"><h1>${greet}${name}!</h1></div><div class="h-stats" id="hstats"></div></div>
+    <a class="home-search" href="#/search">${icon('search', 'sm')}<span>Buscar lições, jogos, funções ou palavras</span></a>
     <div class="stories home-st" id="home-st">
       ${story('', 'review', 'refresh', 'Revisar', due ? 'hot' : '', due ? String(Math.min(99, due)) : '')}
       ${lessonId ? `<button type="button" class="story" data-act="lesson" data-id="${lessonId}"><span class="st-ring"><span class="st-ic">${icon('book')}</span></span><span>Lição</span></button>` : ''}
@@ -120,6 +121,14 @@ export async function render(el) {
     if (!a) return;
     const act = a.dataset.act;
     if (act === 'session') return startSession();
+    if (act === 'mission') {
+      const id = a.dataset.id;
+      const to = { speak: '#/practice/pronuncia', games: '#/play', listen: '#/practice/escuta', extra: '#/practice', social: '#/friends' }[id];
+      if (to) { location.hash = to; return; }
+      if (id === 'reviews') return due ? startReview() : startSession();
+      if (id === 'perfect' && step && step.type === 'lesson') return startLesson(step.lesson.id);
+      return startSession();
+    }
     if (act === 'boss') return startBoss(step.mod.id);
     if (act === 'review') return startReview();
     if (act === 'errors') return startErrors();

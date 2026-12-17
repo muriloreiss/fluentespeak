@@ -48,7 +48,8 @@ const VIEWS = {
   duel: () => import('./views/duel.js'),
   exam: () => import('./views/exam.js'),
   legal: () => import('./views/legal.js'),
-  admin: () => import('./views/admin.js')
+  admin: () => import('./views/admin.js'),
+  search: () => import('./views/search.js')
 };
 // Abas como numa rede social: Início, Aprender (trilha e prática), Jogar (botão do meio),
 // Amigos (conversas e rankings) e Perfil.
@@ -72,7 +73,16 @@ export function applyTheme() {
   if (m) m.setAttribute('content', t === 'dark' ? '#0b0d12' : '#f5f6fa');
   try { localStorage.setItem('fluente2027.theme', pref); } catch { /* ok */ }
 }
-export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); voice.setEngine(app.s.settings.stt); applyTheme(); }
+export function applySettings() { setSfx(app.s.settings.sound, app.s.settings.volume); voice.setEngine(app.s.settings.stt); applyTheme(); applyA11y(); }
+// Acessibilidade: tamanho do texto, menos movimento, alto contraste e letras espaçadas.
+export function applyA11y() {
+  const st = app.s.settings, h = document.documentElement;
+  h.style.setProperty('--ts', String(st.textSize || 1));
+  h.classList.toggle('a11y-big', (st.textSize || 1) > 1);
+  h.classList.toggle('a11y-calm', !!st.calm);
+  h.classList.toggle('a11y-contrast', !!st.contrast);
+  h.classList.toggle('a11y-spaced', !!st.spaced);
+}
 
 // ---------- layout ----------
 // Topo: marca à esquerda; à direita, a sequência de dias (fogo) e o nível (estrela), que abrem

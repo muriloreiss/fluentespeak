@@ -4,7 +4,7 @@ import { dayNum } from './core/util.js';
 import * as G from './core/gamify.js';
 import { addSkill } from './core/stats.js';
 import { schedule } from './core/fsrs.js';
-import { SKILL_OF } from './core/session.js';
+import { SKILL_OF, dueList } from './core/session.js';
 
 export const app = { s: null, store: null, today: dayNum(), from: null, saveFailed: false, memoryOnly: false };
 const listeners = {};
@@ -59,8 +59,24 @@ function rollDay() {
   const s = app.s, d = app.today;
   if (s.daily.day !== d) { logGoals(); s.daily = { ...defaultState().daily, day: d }; }
   // Metas que não existem mais (mudaram numa atualização) são trocadas na hora; o que já foi feito hoje continua contando.
-  if (s.missions.day !== d || !s.missions.list.length || s.missions.list.some(m => !G.missionDef(m.id))) s.missions = { day: d, list: G.dailyMissions(d, s.profile.goal) };
+  if (s.missions.day !== d || !s.missions.list.length || s.missions.list.some(m => !G.missionDef(m.id))) s.missions = { day: d, list: freshMissions(d) };
   logGoals();
+}
+// Metas novas do dia, sob medida para esta pessoa (veja dailyMissions).
+export function freshMissions(d = app.today) {
+  const s = app.s;
+  let due = 0;
+  try { due = dueList(s.cards || {}, d).length; } catch { due = 0; }
+  const y = s.goals && s.goals[d - 1];
+  let salt = 0;
+  for (const ch of String(s.created || '') + (s.profile && s.profile.name || '')) salt = (salt * 31 + ch.charCodeAt(0)) % 100003;
+  return G.dailyMissions(d, s.profile.goal, {
+    salt, due,
+    mic: !((s.ui && s.ui.micOffUntil || 0) > Date.now() + 86400000),
+    audio: !(s.settings && s.settings.noAudio),
+    friends: (s.social && s.social.friends || []).length,
+    prev: y && y.list ? y.list.map(m => m.id) : []
+  });
 }
 // Guarda no histórico as metas do dia (com o progresso de cada uma).
 export function logGoals() {
@@ -154,6 +170,7 @@ export function addTime(sec) {
   if (!(sec > 0)) return;
   const d = today();
   app.s.stats.secs[d] = Math.min(86400, (app.s.stats.secs[d] || 0) + Math.round(sec));
+  if (app.s.daily.day === d) { app.s.daily.secs = Math.min(86400, (app.s.daily.secs || 0) + Math.round(sec)); checkMissions(); }
 }
 // Atualiza o cartão de repetição espaçada. Retorna true se era um item novo.
 export function grade(id, g) {
