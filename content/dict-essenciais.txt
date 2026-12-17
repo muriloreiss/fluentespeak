@@ -1,0 +1,9 @@
+# Dicionário — pacotes essenciais (falsos cognatos, phrasal verbs, expressões)
+ambulance = ambulância
+awkward = constrangedor, sem jeito
+comprehensive = completo, abrangente (não é "compreensivo")
+costume = fantasia (não é "costume")
+countryside = interior, campo
+exit = saída (não é "êxito")
+retire = aposentar-se (não é "retirar")
+slipped = escorregou; fugiu (da memória)

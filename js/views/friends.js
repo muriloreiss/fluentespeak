@@ -445,7 +445,7 @@ export async function render(el, [sub, arg]) {
     }
     box.innerHTML = `
       ${fr.length ? `<div class="fr-sec"><h3>Seus amigos</h3><span class="cnt">${fr.length}</span></div>
-      <div class="list">${fr.map((x, k) => `<div class="li fr-row" style="--i:${k}">${who(x.u, x.p, fsub(x.p))}${duelState.ok !== false ? `<a class="icon-btn fr-duel" href="#/duel/new/${esc(x.u)}" aria-label="Desafiar ${esc(x.p.name || 'amigo')}" title="Desafiar">${icon('swords', 'sm')}</a>` : ''}<button type="button" class="btn sm fr-rm" data-rm="${esc(x.u)}" aria-label="Remover ${esc(x.p.name || 'amigo')}">Remover</button></div>`).join('')}</div>`
+      <div class="list">${fr.map((x, k) => `<div class="li fr-row" style="--i:${k}">${who(x.u, x.p, fsub(x.p))}<a class="icon-btn fr-chat" href="#/chat/${esc(x.u)}" aria-label="Conversar com ${esc(x.p.name || 'amigo')}" title="Conversar">${icon('chat', 'sm')}</a>${duelState.ok !== false ? `<a class="icon-btn fr-duel" href="#/duel/new/${esc(x.u)}" aria-label="Desafiar ${esc(x.p.name || 'amigo')}" title="Desafiar">${icon('swords', 'sm')}</a>` : ''}<button type="button" class="icon-btn fr-rm" data-rm="${esc(x.u)}" aria-label="Remover ${esc(x.p.name || 'amigo')}" title="Remover">${icon('x', 'sm')}</button></div>`).join('')}</div>`
       : `<div class="fr-empty sm"><b>Nenhum amigo ainda</b><p class="small muted">Quando aceitarem seu pedido, a pessoa aparece aqui.</p></div>`}
       ${pend.length ? `<div class="fr-sec"><h3>Pedidos enviados</h3><span class="cnt">${pend.length}</span></div>
       <p class="tiny muted fr-note">A pessoa vê seu pedido quando abrir o app. Se aceitar, ela passa para a lista de amigos.</p>
@@ -605,12 +605,12 @@ export async function render(el, [sub, arg]) {
         <div><b class="fire">${icon('flame', 'sm')}${p.streak || 0}</b><small>${(p.streak || 0) === 1 ? 'dia seguido' : 'dias seguidos'}</small></div>
         <div><b>${p.level || 1}</b><small>nível</small></div>
       </div>` : '<p class="small muted">Ainda não entrou no ranking. Aparece lá assim que ativar os amigos no app.</p>'}
-      ${isF && duelState.ok !== false ? `<a class="btn primary block pf-duel" href="#/duel/new/${esc(uid)}" data-duel>${icon('swords', 'sm')} Desafiar ${firstName(p)}</a>` : ''}
+      ${isF ? `<div class="pf-acts"><a class="btn block" href="#/chat/${esc(uid)}" data-duel>${icon('chat', 'sm')} Conversar</a>${duelState.ok !== false ? `<a class="btn primary block pf-duel" href="#/duel/new/${esc(uid)}" data-duel>${icon('swords', 'sm')} Desafiar ${firstName(p)}</a>` : ''}</div>` : ''}
     </div>`;
     const v = await modal({
       body,
       actions: isF ? [{ label: 'Remover', kind: 'danger', value: 'rm' }, { label: 'Fechar', value: false }] : [{ label: 'Fechar', kind: 'primary', value: false }],
-      onMount: (w, close) => { const b = w.querySelector('[data-duel]'); if (b) b.addEventListener('click', () => close(false)); }
+      onMount: (w, close) => { w.querySelectorAll('[data-duel]').forEach(b => b.addEventListener('click', () => close(false))); }
     });
     if (v === 'rm') removeFriend(uid);
   }

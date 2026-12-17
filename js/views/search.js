@@ -8,7 +8,7 @@ import { say } from '../media/tts.js';
 import { toast } from '../ui/dom.js';
 import { GAMES } from '../games/list.js';
 import { areas } from './practice.js';
-import { startLesson } from './run.js';
+import { startLesson, startPack } from './run.js';
 
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -68,6 +68,7 @@ async function buildIndex() {
   await Promise.all(lists.map(async ([name, g, ic, href, sub]) => {
     try { for (const x of await extra(name)) add({ g, href: href(x), ic: name === 'dialogs' || name === 'pron' ? null : ic, gl: name === 'dialogs' || name === 'pron' ? x.icon : null, glFb: ic, t: x.title, sub: (x.level ? x.level + ' · ' : '') + sub(x) }); } catch { /* sem internet: busca só no que já carregou */ }
   }));
+  try { for (const p of await extra('packs')) add({ g: 'Temas', pack: p.id, gl: p.icon, glFb: 'sparkles', t: p.title, sub: p.level + ' · ' + p.items.length + ' frases', kw: 'tema pacote vocabulario ' + p.items.map(i => i.en + ' ' + i.pt).join(' ') }); } catch { /* ok */ }
   idx = out;
   return idx;
 }
@@ -123,13 +124,13 @@ export async function render(el, [q0 = ''] = []) {
     const res = list.map(o => ({ o, sc: score(o, q, words) })).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc);
     const groups = {};
     for (const { o } of res) (groups[o.g] ||= []).push(o);
-    const order = ['Telas', 'Treinos', 'Configurações', 'Jogos', 'Lições', 'Diálogos', 'Textos', 'Áudios', 'Redações', 'Pronúncia'];
+    const order = ['Telas', 'Treinos', 'Configurações', 'Jogos', 'Lições', 'Temas', 'Diálogos', 'Textos', 'Áudios', 'Redações', 'Pronúncia'];
     const s = app.s;
     const row = o => {
       const ic = o.gl ? glyph(o.gl, o.glFb) : icon(o.ic || 'right');
       const locked = o.lesson && C.lessons[o.lesson] && lessonStatus(s, C.lessons[o.lesson]) === 'locked';
       const inner = `<span class="fn-ic">${ic}</span><div class="grow"><b>${esc(o.t)}</b>${o.sub ? `<div class="tiny muted">${esc(o.sub)}</div>` : ''}</div>${locked ? icon('lock', 'sm') : icon('right', 'sm')}`;
-      return o.lesson ? `<button type="button" class="li click" data-lesson="${esc(o.lesson)}">${inner}</button>` : `<a class="li click" href="${esc(o.href)}">${inner}</a>`;
+      return o.lesson ? `<button type="button" class="li click" data-lesson="${esc(o.lesson)}">${inner}</button>` : o.pack ? `<button type="button" class="li click" data-pack="${esc(o.pack)}">${inner}</button>` : `<a class="li click" href="${esc(o.href)}">${inner}</a>`;
     };
     let html = '';
     if (dh.length) html += `<div class="sec-title"><h2>Dicionário</h2></div><div class="card tight s-dict">${dh.map(h => `<div class="row s-word"><button type="button" class="icon-btn" data-say="${esc(h.en)}" aria-label="Ouvir ${esc(h.en)}">${icon('vol', 'sm')}</button><div class="grow"><b lang="en">${esc(h.en)}</b><div class="small muted">${esc(h.pt)}</div></div></div>`).join('')}</div>`;
@@ -142,6 +143,8 @@ export async function render(el, [q0 = ''] = []) {
   el.addEventListener('click', e => {
     const sb = e.target.closest('[data-say]');
     if (sb) { Promise.resolve(say(sb.dataset.say)).catch(() => {}); return; }
+    const pb = e.target.closest('[data-pack]');
+    if (pb) { startPack(pb.dataset.pack); return; }
     const lb = e.target.closest('[data-lesson]');
     if (lb) {
       const l = C.lessons[lb.dataset.lesson];

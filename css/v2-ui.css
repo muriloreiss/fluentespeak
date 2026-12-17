@@ -516,3 +516,17 @@ html.a11y-spaced .view h1, html.a11y-spaced .view h2, html.a11y-spaced .view h3 
 .s-word { padding: 6px 0; }
 .s-word + .s-word { border-top: 1px solid var(--line); }
 .s-sugg { flex-wrap: wrap; }
+/* Amigos: conversar direto da lista e do perfil */
+.fr-row .fr-chat { color: var(--brand); }
+.fr-row .fr-rm { color: var(--muted); }
+.pf-acts { display: flex; gap: 8px; width: 100%; margin-top: 12px; }
+.pf-acts .btn { flex: 1; }
+/* Dica do dia (Início) */
+.tip-card { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.tip-row > .ic { flex: none; }
+.tip-row.bad { color: var(--muted); }
+.tip-row.bad .ic { color: var(--bad, #E5484D); }
+.tip-row.bad mark { background: none; color: var(--bad, #E5484D); text-decoration: line-through; }
+.tip-row.ok .ic { color: var(--ok); }
+.tip-row.ok span { flex: 1; }

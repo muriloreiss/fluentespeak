@@ -1,7 +1,9 @@
 // Início: só o estudo de hoje (sessão do dia, próxima lição e metas do dia).
 // Os treinos ficam em Treinar e os números em Perfil.
 import { app, today, save } from '../state.js';
-import { nextStep, lessonLearned } from '../content.js';
+import { nextStep, lessonLearned, extra, currentLevel } from '../content.js';
+import { LEVELS } from '../core/stats.js';
+import { say } from '../media/tts.js';
 import { dueList } from '../core/session.js';
 import { streakNow, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf } from '../core/util.js';
@@ -88,6 +90,7 @@ export async function render(el) {
           <div class="sec-title"><h2>Metas do dia</h2><a class="chip" href="#/progress/metas" title="Proteções de sequência">${icon('shield', 'sm')} ${s.streak.freezes}</a></div>
           <div class="card tight">${missions}</div>
         </div>
+        <div id="home-tip" class="o4"></div>
       </div>
     </div>`;
   // Amigos online e convites (como numa rede social).
@@ -106,6 +109,21 @@ export async function render(el) {
       })).catch(() => {});
     }
   }
+
+  // Dica do dia: um erro comum de brasileiro, do nível da pessoa, diferente a cada dia.
+  extra('errors').then(list => {
+    const box = el.querySelector('#home-tip');
+    if (!box || !list.length) return;
+    const lv = Math.max(1, LEVELS.indexOf(currentLevel(s)));
+    const pool = list.filter(x => LEVELS.indexOf(x.level) <= lv);
+    const e = (pool.length ? pool : list)[(d * 7 + 3) % (pool.length || list.length)];
+    const wrong = esc(e.s).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+    box.innerHTML = `<div class="sec-title"><h2>Dica do dia</h2><a class="link small" href="#/games/errors">Treinar</a></div>
+      <div class="card tip-card"><div class="tip-row bad">${icon('x', 'sm')}<span lang="en">${wrong}</span></div>
+      <div class="tip-row ok">${icon('check', 'sm')}<span lang="en">${esc(e.right)}</span><button type="button" class="icon-btn" data-tipsay aria-label="Ouvir a frase certa">${icon('vol', 'sm')}</button></div>
+      <p class="small muted">${esc(e.why)}</p></div>`;
+    box.querySelector('[data-tipsay]').addEventListener('click', () => Promise.resolve(say(e.right)).catch(() => {}));
+  }).catch(() => {});
 
   // Aviso do administrador para todos (some quando a pessoa fecha).
   getNotice().then(n => {

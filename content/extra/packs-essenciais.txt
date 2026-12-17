@@ -1,0 +1,133 @@
+# Pacotes essenciais para a fluência (aparecem para todo mundo em Palavras por tema).
+# @pack tema-nível | nível | título | ícone
+@pack smalltalk-a2 | A2 | Puxar conversa | 💬
+How's it going? | Como vão as coisas? | How's it going
+Nice to meet you! | Prazer em te conhecer! | Nice to meet you
+Where are you from? | De onde você é? | Where are you from
+What do you do for a living? | Você trabalha com o quê? | for a living
+What do you do for fun? | O que você faz para se divertir? | for fun
+Lovely weather today, isn't it? | Que tempo bom hoje, né? | Lovely weather
+How was your weekend? | Como foi seu fim de semana? | How was your weekend
+Long time no see! | Quanto tempo! | Long time no see
+See you around! | A gente se vê! | See you around
+Take care! | Se cuida! | Take care
+
+@pack natural-a2 | A2 | Para soar natural | 🗣️
+Well, I think it's a good idea. | Bom, acho que é uma boa ideia. | Well
+I mean, it's not that bad. | Quer dizer, não é tão ruim. | I mean
+You know, I've never been there. | Sabe, eu nunca fui lá. | You know
+Let me think for a second. | Deixa eu pensar um segundo. | Let me think
+By the way, did you call her? | Aliás, você ligou para ela? | By the way
+Anyway, let's talk about it later. | Enfim, vamos falar disso depois. | Anyway
+That makes sense. | Faz sentido. | makes sense
+Sorry, could you say that again? | Desculpa, você pode repetir? | say that again
+How do you say "saudade" in English? | Como se diz "saudade" em inglês? | How do you say
+What does "awkward" mean? | O que significa "awkward"? | What does
+
+@pack cognatos-a2 | A2 | Falsos cognatos | 🔍
+I pretend to be busy when my boss walks by. | Eu finjo estar ocupado quando meu chefe passa. | pretend
+Actually, I live in Rio, not in São Paulo. | Na verdade, eu moro no Rio, não em São Paulo. | Actually
+She's a very sensible person. | Ela é uma pessoa muito sensata. | sensible
+You need to push the door, not pull it. | Você precisa empurrar a porta, não puxar. | push
+My parents live in the countryside. | Meus pais moram no interior. | parents
+Can you lend me your notebook? | Você me empresta seu caderno? | notebook
+I read an amazing novel last month. | Li um romance incrível no mês passado. | novel
+My college is far from my house. | Minha faculdade fica longe da minha casa. | college
+I'm going to the library to study. | Vou à biblioteca estudar. | library
+Eventually, he understood the problem. | No fim, ele entendeu o problema. | Eventually
+
+@pack cognatos-b1 | B1 | Falsos cognatos 2 | 🔎
+I'm going to attend the meeting tomorrow. | Vou participar da reunião amanhã. | attend
+Can you assist me with this form? | Você pode me ajudar com este formulário? | assist
+I didn't realize it was so late. | Não percebi que era tão tarde. | realize
+The costume for the party is ready. | A fantasia para a festa está pronta. | costume
+My grandfather worked in a factory. | Meu avô trabalhava numa fábrica. | factory
+I have to support my family. | Eu tenho que sustentar minha família. | support
+The exit is on the left. | A saída fica à esquerda. | exit
+My father is going to retire next year. | Meu pai vai se aposentar no ano que vem. | retire
+They wrote a comprehensive report. | Eles escreveram um relatório completo. | comprehensive
+The prescription is on the kitchen table. | A receita do médico está na mesa da cozinha. | prescription
+
+@pack phrasal-a2 | A2 | Phrasal verbs do dia a dia | 🧩
+I wake up at seven every day. | Eu acordo às sete todo dia. | wake up
+Please turn off the lights. | Por favor, apague as luzes. | turn off
+Can you pick me up at the station? | Você pode me buscar na estação? | pick me up
+Let's go out tonight! | Vamos sair hoje à noite! | go out
+I'm looking for my keys. | Estou procurando minhas chaves. | looking for
+Sit down, please. | Sente-se, por favor. | Sit down
+Don't give up! | Não desista! | give up
+I need to find out the truth. | Preciso descobrir a verdade. | find out
+Hurry up, we're late! | Anda logo, estamos atrasados! | Hurry up
+Put on your jacket, it's cold. | Coloque a jaqueta, está frio. | Put on
+
+@pack phrasal-b1 | B1 | Phrasal verbs 2 | 🧩
+We ran out of milk. | Acabou o leite. | ran out of
+We need to figure out a solution. | Precisamos achar uma solução. | figure out
+I get along well with my sister. | Eu me dou bem com a minha irmã. | get along
+They called off the meeting. | Eles cancelaram a reunião. | called off
+Can you look after my dog this weekend? | Você pode cuidar do meu cachorro neste fim de semana? | look after
+I'm looking forward to the trip. | Estou animado para a viagem. | looking forward to
+He made up a story. | Ele inventou uma história. | made up
+Let's catch up soon! | Vamos colocar o papo em dia logo! | catch up
+She brought up an important point. | Ela levantou um ponto importante. | brought up
+Don't put off your homework. | Não deixe a lição de casa para depois. | put off
+
+@pack opiniao-b1 | B1 | Dar opinião e debater | 🗨️
+In my opinion, it's too expensive. | Na minha opinião, é caro demais. | In my opinion
+I totally agree with you. | Concordo totalmente com você. | agree
+I see your point, but I disagree. | Entendo o seu ponto, mas discordo. | I see your point
+It depends on the situation. | Depende da situação. | It depends on
+To be honest, I'm not sure. | Para ser sincero, não tenho certeza. | To be honest
+On the other hand, it's faster. | Por outro lado, é mais rápido. | On the other hand
+That's a good question. | Boa pergunta. | good question
+What do you think about it? | O que você acha disso? | What do you think
+I'd rather stay home tonight. | Prefiro ficar em casa hoje à noite. | I'd rather
+It's not a big deal. | Não é nada de mais. | big deal
+
+@pack saude-a2 | A2 | Saúde e emergências | 🏥
+I need a doctor. | Preciso de um médico. | doctor
+Call an ambulance! | Chame uma ambulância! | ambulance
+I have a headache. | Estou com dor de cabeça. | headache
+I'm allergic to peanuts. | Sou alérgico a amendoim. | allergic
+Where is the nearest pharmacy? | Onde fica a farmácia mais próxima? | pharmacy
+I lost my passport. | Perdi meu passaporte. | passport
+Can you help me, please? | Você pode me ajudar, por favor? | help me
+I don't feel well. | Não estou me sentindo bem. | feel well
+It hurts here. | Dói aqui. | hurts
+Is there a police station near here? | Tem uma delegacia aqui perto? | police station
+
+@pack compras-a2 | A2 | Compras e serviços | 🛒
+How much is this? | Quanto custa isso? | How much
+Can I pay by card? | Posso pagar com cartão? | pay by card
+Do you have this in a smaller size? | Vocês têm isso num tamanho menor? | smaller size
+I'm just looking, thanks. | Só estou olhando, obrigado. | just looking
+Can I try it on? | Posso experimentar? | try it on
+I'd like a refund, please. | Eu gostaria de um reembolso, por favor. | refund
+Is it on sale? | Está em promoção? | on sale
+Can I get a receipt? | Pode me dar o recibo? | receipt
+Where's the fitting room? | Onde fica o provador? | fitting room
+That's all, thank you. | É só isso, obrigado. | That's all
+
+@pack idioms-b2 | B2 | Expressões idiomáticas | 💡
+It's a piece of cake. | É moleza. | piece of cake
+Break a leg tonight! | Boa sorte hoje à noite! | Break a leg
+I'm feeling a bit under the weather. | Estou meio indisposto. | under the weather
+Let's call it a day. | Vamos encerrar por hoje. | call it a day
+You hit the nail on the head. | Você acertou em cheio. | hit the nail on the head
+That phone costs an arm and a leg. | Esse celular custa os olhos da cara. | an arm and a leg
+Don't beat around the bush. | Não fique enrolando. | beat around the bush
+Can I take a rain check? | Pode ficar para a próxima? | rain check
+I eat fast food once in a blue moon. | Eu como fast food muito de vez em quando. | once in a blue moon
+Let's keep in touch. | Vamos manter contato. | keep in touch
+
+@pack nativo-c1 | C1 | Falar como nativo | ⭐
+I couldn't care less about it. | Não estou nem aí para isso. | couldn't care less
+Sorry, it slipped my mind. | Desculpa, me esqueci completamente. | slipped my mind
+Let's play it by ear. | Vamos ver na hora. | play it by ear
+I'm on the fence about it. | Estou em dúvida sobre isso. | on the fence
+That's beside the point. | Isso não vem ao caso. | beside the point
+She's got a lot on her plate right now. | Ela está cheia de coisas para resolver agora. | on her plate
+Bear with me for a second. | Tenha paciência comigo um segundo. | Bear with me
+It's up to you. | Você que decide. | up to you
+I'll keep you posted. | Vou te mantendo informado. | keep you posted
+No wonder you're tired. | Não é à toa que você está cansado. | No wonder
