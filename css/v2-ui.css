@@ -533,3 +533,4 @@ html.a11y-spaced .view h1, html.a11y-spaced .view h2, html.a11y-spaced .view h3 
 /* Jogar: a Fafá do título não fica cortada no topo (sem a barra de cima) */
 .pl-head { padding-top: 8px; }
 .pl-head .fafa { margin-top: 0; }
+.pl-g .pl-need { color: var(--muted); font-weight: 700; font-size: 11px; }

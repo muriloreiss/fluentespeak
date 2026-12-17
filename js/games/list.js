@@ -14,13 +14,13 @@ export const GAMES = [
     how: 'Cada frase completada leva o seu foguete para frente. O rival não para: chegue primeiro!' },
   { id: 'build', t: 'Montar frases', d: 'Monte a frase em inglês com os blocos', ic: 'puzzle', c: 'violet', lv: N_LV,
     how: 'Toque nos blocos na ordem certa para montar a frase em inglês. Nas fases altas aparecem blocos que sobram.' },
-  { id: 'dictation', t: 'Ditado relâmpago', d: 'Ouça e monte a frase sem ver o texto', ic: 'headphones', c: 'brand', lv: N_LV, novo: true,
+  { id: 'dictation', t: 'Ditado relâmpago', d: 'Ouça e monte a frase sem ver o texto', ic: 'headphones', c: 'brand', lv: N_LV, novo: true, audio: true,
     how: 'Você só ouve a frase. Monte com os blocos o que ouviu. Dá para ouvir de novo poucas vezes.' },
   { id: 'errors', t: 'Caça ao erro', d: 'Ache o erro que todo brasileiro comete', ic: 'search', c: 'red', lv: N_LV,
     how: 'Cada frase tem uma palavra errada. Toque nela antes do tempo acabar e veja a explicação.' },
-  { id: 'ear', t: 'Sons parecidos', d: 'Ship ou sheep? O áudio vai acelerando', ic: 'ear', c: 'teal', lv: N_LV,
+  { id: 'ear', t: 'Sons parecidos', d: 'Ship ou sheep? O áudio vai acelerando', ic: 'ear', c: 'teal', lv: N_LV, audio: true,
     how: 'Ouça a palavra e escolha qual foi dita. A cada rodada o áudio fica mais rápido.' },
-  { id: 'spell', t: 'Ortografia', d: 'Ouça a palavra e escreva letra por letra', ic: 'type', c: 'green', lv: N_LV,
+  { id: 'spell', t: 'Ortografia', d: 'Ouça a palavra e escreva letra por letra', ic: 'type', c: 'green', lv: N_LV, audio: true,
     how: 'Ouça a palavra e escreva. Os quadrinhos mostram quantas letras ela tem. Dicas custam pontos.' },
   { id: 'speak', t: 'Fala rápida', d: 'Leia em voz alta e ganhe pontos pela pronúncia', ic: 'mic', c: 'violet', lv: N_LV, novo: true, mic: true,
     how: 'Leia a frase em voz alta. Quanto melhor a pronúncia, mais pontos. Pronúncia ruim tira uma vida.' },
@@ -50,10 +50,17 @@ export const allStars = s => GAMES.reduce((t, g) => t + totalStars(s, g.id), 0);
 
 // Desafio do dia: um jogo diferente a cada dia, numa fase um pouco acima de onde a pessoa está.
 export function daily(s, day) {
-  const list = GAMES.filter(g => g.lv > 1 && !g.mic);
+  const noA = !!(s && s.settings && s.settings.noAudio);
+  const list = GAMES.filter(g => g.lv > 1 && !g.mic && !(noA && g.audio));
   const g = list[((day % list.length) + list.length) % list.length];
   const n = Math.min(g.lv, Math.max(3, unlocked(s, g.id)));
   const got = ((s && s.stats && s.stats.gameDays) || {})[day] || 0;
   return { g, n, done: got > 0, stars: got };
 }
 export const DAILY_XP = 30;
+// Aviso no cartão do jogo quando ele depende de algo que a pessoa desligou (áudio ou microfone).
+export function needNote(s, g) {
+  if (g.audio && s && s.settings && s.settings.noAudio) return 'precisa de áudio';
+  if (g.mic && s && s.ui && (s.ui.micOffUntil || 0) > Date.now() + 86400000) return 'precisa de microfone';
+  return '';
+}

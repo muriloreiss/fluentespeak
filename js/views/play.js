@@ -6,7 +6,7 @@ import { icon } from '../ui/icons.js';
 import { fafa } from '../ui/fafa.js';
 import { toast } from '../ui/dom.js';
 import { myUid } from '../cloud.js';
-import { GAMES, totalStars, daily } from '../games/list.js';
+import { GAMES, totalStars, daily, needNote } from '../games/list.js';
 import { online, rating, leaderboard, queue, partyCreate, partyWatch, partyAccept, partyLeave, followLeader, invite, season, clearInbox } from '../online/net.js';
 import { division, seasonEnds, PLACEMENT } from '../online/rank.js';
 import { BOT_AFTER } from '../online/logic.js';
@@ -45,7 +45,7 @@ async function hub(el) {
     <div id="pl-fr"></div>
     <div class="sec-title"><h2>Minijogos</h2></div>
     <a class="pl-daily gc-${dy.g.c}${dy.done ? ' done' : ''}" href="${dy.done ? `#/games/${dy.g.id}` : '#/game/daily'}"><span class="gh-dic">${icon(dy.g.ic)}</span><span class="grow"><small>${icon('calendar', 'sm')} Desafio do dia</small><b>${esc(dy.g.t)}</b></span><span class="gh-go">${icon(dy.done ? 'check' : 'play')}</span></a>
-    <div class="pl-games">${GAMES.map(g => { const st = totalStars(s, g.id); return `<a class="pl-g gc-${g.c}" href="${g.lv > 1 ? `#/games/${g.id}` : `#/game/${g.id}/1`}"><span class="pl-gi">${icon(g.ic)}</span><b>${esc(g.t)}</b>${g.lv > 1 ? `<small>${icon('star', 'sm')} ${st}</small>` : ''}</a>`; }).join('')}</div>`;
+    <div class="pl-games">${GAMES.map(g => { const st = totalStars(s, g.id); return `<a class="pl-g gc-${g.c}" href="${g.lv > 1 ? `#/games/${g.id}` : `#/game/${g.id}/1`}"><span class="pl-gi">${icon(g.ic)}</span><b>${esc(g.t)}</b>${needNote(s, g) ? `<small class="pl-need">${esc(needNote(s, g))}</small>` : g.lv > 1 ? `<small>${icon('star', 'sm')} ${st}</small>` : ''}</a>`; }).join('')}</div>`;
   if (!on) return;
   for (const q of ['solo', 'duo']) {
     rating(q).then(r => {

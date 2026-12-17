@@ -49,3 +49,10 @@ test('dados estranhos de jogos são limpos', () => {
   const c = sanitize(s);
   assert.deepEqual(c.stats.gameStars, { 'rain:1': 3 });
 });
+
+test('desafio do dia sem áudio para quem marcou "não consigo ouvir"', () => {
+  const s = { settings: { noAudio: true }, stats: { gameStars: {}, gameDays: {} } };
+  for (let d = 0; d < 60; d++) assert.ok(!daily(s, d).g.audio, 'desafio com áudio no dia ' + d);
+  const ids = new Set(); for (let d = 0; d < 60; d++) ids.add(daily({ stats: {} }, d).g.id);
+  assert.ok(ids.has('dictation') || ids.has('ear') || ids.has('spell'), 'sem a opção, os jogos de áudio continuam no rodízio');
+});
