@@ -534,3 +534,8 @@ html.a11y-spaced .view h1, html.a11y-spaced .view h2, html.a11y-spaced .view h3 
 .pl-head { padding-top: 8px; }
 .pl-head .fafa { margin-top: 0; }
 .pl-g .pl-need { color: var(--muted); font-weight: 700; font-size: 11px; }
+/* iPhone: barra de abas na altura normal do iPhone. O espaço da barrinha de "voltar ao início" do
+   iPhone fica limitado (o iOS 26 no app da tela de início às vezes informa um espaço bem maior). */
+html.ios .tabs { padding: 4px 6px min(env(safe-area-inset-bottom, 0px), 20px) !important; }
+html.ios .tab { padding: 4px 0 2px; }
+html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 20px); }
