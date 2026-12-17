@@ -470,3 +470,22 @@ body.full .view { padding-top: 0 !important; }
 .h-stats { display: flex; gap: 8px; flex: none; }
 .h-stats:empty { display: none; }
 @media (min-width: 900px) { .view { padding-top: calc(26px + env(safe-area-inset-top)) !important; } }
+/* ---------- iPhone/iPad: faixa limpa no topo, nada passa por baixo do relógio ----------
+   O iOS 26 desfoca o que passa logo abaixo do relógio/bateria (efeito do próprio iPhone, que o site
+   não consegue desligar). Aqui o app vira uma coluna parada: faixa lisa e vazia em cima, conteúdo
+   rolando no meio, barra de abas embaixo. O conteúdo nunca passa por baixo do relógio nem por
+   baixo das abas, então não há nada para o iPhone desfocar. */
+html.ios .app { flex-direction: column; height: 100%; min-height: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); background: var(--bg); box-sizing: border-box; }
+html.ios body.full .app { padding-bottom: env(safe-area-inset-bottom, 0px); }
+html.ios .main { flex: 1 1 auto; min-height: 0; height: auto; }
+html.ios .tabs { position: relative !important; flex: none; }
+html.ios .view { padding-top: 10px !important; padding-bottom: 28px; }
+html.ios body.full .view { padding-top: 0 !important; padding-bottom: 0; }
+html.ios .composer { bottom: 10px; }
+html.ios .pl-create { bottom: 16px; }
+html.ios .run-foot { padding-bottom: 14px; }
+html.ios .chat-head { top: 0 !important; }
+html.ios .ch-head { padding-top: 8px; }
+html.ios .mp-live { margin-top: -10px; padding-top: 6px; }
+html.ios .mp-clock { top: 14px; }
+html.ios body::before { display: none; }
