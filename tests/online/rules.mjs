@@ -109,6 +109,7 @@ ok((await req(A, 'PUT', `matches/${inv}`, { q: 'casual', rk: false, seed: 9, t0:
 ok((await req(B, 'GET', `matches/${inv}`)).s === 200, 'convidado lê');
 ok((await req(B, 'PUT', `matches/${inv}/pl/${B.uid}`, { n: 'Bia' })).s === 200, 'convidado entra');
 ok((await req(C, 'PUT', `matches/${inv}/pl/${C.uid}`, { n: 'Caio' })).s !== 200, 'sem convite não entra');
+ok((await req(A, 'PUT', `matches/b${inv}`, { q: 'bots2', rk: false, seed: 9, t0: SV, host: A.uid, opts: ['flash', 'rain'], inv: { [B.uid]: true }, tm: { [A.uid]: 0, [B.uid]: 0 }, pl: { [A.uid]: { n: 'Ana' } }, bots: { b1: { n: 'Robô Byte', tm: 1, k: 1, d: 'd' }, b2: { n: 'Robô Pixel', tm: 1, k: 2, d: 'd' } } })).s === 200, 'amigos x robôs com dificuldade escolhida');
 // chat de mensagens prontas
 const cid = [A.uid, B.uid].sort().join('_');
 ok((await req(A, 'POST', `chats/${cid}/m`, { u: A.uid, k: 'play', t: SV })).s === 200, 'mensagem pronta');

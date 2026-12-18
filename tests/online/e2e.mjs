@@ -120,10 +120,16 @@ await step('quatro jogadores entram (contas no simulador)', async () => {
   ok(tabs.join('|') === 'Início|Aprender|Jogar|Amigos|Perfil', 'abas: ' + tabs.join('|'));
 });
 
-await step('contra robô (sem servidor): votação, jogo, resultado', async () => {
-  await go(A, '#/match/bot');
+await step('contra robô (sem servidor): escolhe a dificuldade, votação, jogo, resultado', async () => {
+  await go(A, '#/play/bot');
+  await A.page.waitForSelector('.pl-lvb');
+  ok(await A.page.locator('.pl-lvb').count() === 3, '3 dificuldades');
+  ok(await A.page.locator('.pl-lvb.on.lv-m').count() === 1, 'médio marcado de começo');
+  await A.page.click('.pl-lvb.lv-d');
   await A.page.waitForSelector('.mp-opt');
-  ok(await A.page.locator('.mp-tag.bot').count() >= 1, 'robô identificado como robô');
+  ok(await waitHash(A, /^#\/match\/bot\/d$/, 5000), 'abriu no difícil');
+  ok(await A.page.evaluate(() => localStorage.getItem('fluente2027.botlv')) === 'd', 'lembra a escolha');
+  ok(/Robô difícil/.test(await A.page.locator('.mp-tag.bot').first().innerText()), 'robô identificado como robô difícil');
   const [title] = await playMatch([A]);
   ok(/Vitória|Derrota|Empate/.test(title), 'resultado: ' + title);
   ok(await A.page.locator('.mp-board li').count() === 2, 'placar com 2');
@@ -142,6 +148,7 @@ await step('ranqueada solo: fila junta os dois, partida, troféus e patente sobe
   await A.page.waitForSelector('.pl-mode.m1:not(.off)', { timeout: 15000 });
   await go(A, '#/play/solo');
   await A.page.waitForSelector('.radar');
+  ok(await A.page.getAttribute('.pl-bot a', 'href') === '#/match/bot/m', 'robô da fila é sempre o médio (sem escolha)');
   await go(B, '#/play/solo');
   const [ha, hb] = await Promise.all([waitHash(A, /^#\/match\/m/, 40000), waitHash(B, /^#\/match\/m/, 40000)]);
   ok(ha === hb, `mesma partida: ${ha} ${hb}`);
@@ -320,6 +327,13 @@ await step('convite: sala com amigo, quem convidou começa, revanche', async () 
   await A.page.waitForSelector('.ch-head [data-play]');
   await go(B, '#/home');
   await A.page.click('.ch-head [data-play]');
+  await A.page.click('.modal [data-pm="bots"]');
+  await A.page.waitForSelector('.modal .pl-lvb.lv-f');
+  ok(await A.page.locator('.modal .pl-lvb').count() === 3, 'juntos x robôs pergunta a dificuldade');
+  await A.page.locator('.modal button', { hasText: 'Cancelar' }).click();
+  await A.page.waitForSelector('.modal', { state: 'detached' });
+  ok(/#\/chat\//.test(await A.page.evaluate(() => location.hash)), 'cancelar não cria sala');
+  await A.page.click('.ch-head [data-play]');
   await A.page.click('.modal [data-pm="vs"]');
   const ha = await waitHash(A, /^#\/match\/c/, 15000);
   await A.page.waitForSelector('[data-tell]', { timeout: 10000 });
@@ -370,6 +384,22 @@ await step('dupla ranqueada: dupla formada contra 2 pessoas aleatórias', async 
   ok(t[0] === t[1] && t[2] === t[3], 'mesmo resultado no time: ' + t.join(','));
 });
 
+await step('tela que falhou ao baixar tenta de novo sozinha (sem tela de erro)', async () => {
+  // Uma tela que esse jogador ainda não abriu (o navegador guarda módulo já carregado).
+  const v = await A.page.evaluate(() => ['cert', 'exam', 'themes', 'pron', 'words', 'progress', 'search'].find(x => !performance.getEntriesByType('resource').some(e => e.name.includes(`/js/views/${x}.js`))));
+  ok(v, 'tela ainda não aberta');
+  let n = 0;
+  await A.page.route(`**/js/views/${v}.js`, r => (n++ === 0 ? r.abort('aborted') : r.continue()));
+  await go(A, `#/${v}`);
+  await A.page.waitForFunction(() => document.querySelector('#view') && document.querySelector('#view').innerText.length > 40, null, { timeout: 10000 });
+  await A.page.waitForTimeout(3500);
+  await A.page.waitForSelector('#view', { timeout: 15000 });
+  await A.page.unroute(`**/js/views/${v}.js`);
+  const how = await A.page.evaluate(() => sessionStorage.getItem('fluente2027.reload') ? 'recarregou' : 'tentou de novo');
+  console.log('  (tela ' + v + ': ' + how + ', pedidos ' + n + ')');
+  ok(n >= 2, 'tentou de novo: ' + n);
+  ok(await A.page.locator('#view', { hasText: 'Algo deu errado' }).count() === 0, 'sem tela de erro');
+});
 await step('sem erros nas páginas', async () => {
   const all = players.flatMap(p => p.errs.map(e => `${p.name}: ${e}`));
   ok(!all.length, all.slice(0, 5).join(' | '));

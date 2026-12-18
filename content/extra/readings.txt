@@ -39,5 +39,5 @@ The coffee is hot. | O café está quente.
 The sandwich is very good. | O sanduíche está muito bom.
 Tom is happy now. | Agora o Tom está feliz.
 ? Where is Tom? | Onde o Tom está? | *At a café | At home | At school
-? What does Tom want? | O que o Tom quer? | *A coffee and a sandwich | Water and a muffin | Tea and a sandwich
+? What does Tom want? | O que o Tom quer? | *A coffee and a sandwich | Water and a chocolate muffin | Tea and a sandwich
 ? How is Tom at the end? | Como o Tom está no final? | *Happy | Hungry | Tired

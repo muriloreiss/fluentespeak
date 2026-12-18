@@ -78,6 +78,9 @@ self.addEventListener('fetch', e => {
       if (res.ok && /\/(audio|vendor)\//.test(url.pathname)) rt.put(req, res.clone());
       return res;
     } catch {
+      // Sem internet: qualquer cópia guardada (de outra versão) é melhor que a tela não abrir.
+      const any = await caches.match(req, { ignoreSearch: true }).catch(() => null);
+      if (any) return any;
       return new Response('', { status: 504, statusText: 'offline' });
     }
   })());

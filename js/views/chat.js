@@ -8,6 +8,7 @@ import { toast, modal } from '../ui/dom.js';
 import { say } from '../media/tts.js';
 import { myUid } from '../cloud.js';
 import { GAMES } from '../games/list.js';
+import { askLevel } from '../ui/botlv.js';
 import { online, watchChat, sendMsg, markRead, clearInbox, invite, partyCreate, gameName } from '../online/net.js';
 import { CATS, MSGS, render as renderMsg } from '../online/phrases.js';
 import { friends, friendById, face, statusText } from '../online/people.js';
@@ -91,7 +92,9 @@ export async function render(el, [uid]) {
     try {
       if (pm === 'duo') { await partyCreate({ uid, name: f.first }); go('#/play/duo'); return; }
       if (pm === 'chal') { const g = await pickGame(); if (g) go(`#/chal/new/${uid}/${g}`); return; }
-      const id = await invite([{ uid, name: f.first }], { bots: pm === 'bots' });
+      let d = 'm';
+      if (pm === 'bots') { d = await askLevel(modal); if (!d) return; }
+      const id = await invite([{ uid, name: f.first }], { bots: pm === 'bots', d });
       go(`#/match/${id}`);
     } catch (err) { report(err); toast('Não deu para chamar agora.', { kind: 'bad' }); }
   };

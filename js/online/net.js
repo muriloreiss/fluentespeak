@@ -199,7 +199,7 @@ export const partyLeave = leader => (leader === me() ? rtDel(`parties/${me()}`) 
 
 // ---------- convites (amistoso com amigos, amigos x robôs) ----------
 // friends: [{ uid, name }]. Times: 1 amigo = 1 contra 1; vários = times alternados; bots = todos contra 2 robôs.
-export async function invite(friends, { bots = false, game = '' } = {}) {
+export async function invite(friends, { bots = false, game = '', d = 'm' } = {}) {
   await syncClock(true);
   const seed = L.newSeed(), id = uid36('c');
   const tm = { [me()]: 0 }, inv = {};
@@ -207,7 +207,7 @@ export async function invite(friends, { bots = false, game = '' } = {}) {
   let opts = L.seededShuffle(MODES, seed).slice(0, 4);
   if (game && MODES.includes(game)) opts = [game, ...opts.filter(g => g !== game)].slice(0, 4);
   const m = { q: bots ? 'bots2' : 'casual', rk: false, seed, t0: SV, lv: myLv(), host: me(), opts, inv, tm, pl: { [me()]: { n: myName(), lv: myLv() } } };
-  if (bots) m.bots = { b1: { n: BOT_NAMES[0], tm: 1, k: 1 }, b2: { n: BOT_NAMES[1], tm: 1, k: 2 } };
+  if (bots) { const lv = L.botLevel(d); m.bots = { b1: { n: BOT_NAMES[0], tm: 1, k: 1, d: lv }, b2: { n: BOT_NAMES[1], tm: 1, k: 2, d: lv } }; }
   await rtSet(`matches/${id}`, m);
   await Promise.all(friends.map(f => notify(f.uid, { k: 'inv', m: id, a: bots ? 'bots2' : 'casual' }).catch(() => {})));
   friends.forEach(f => sendAlert(f.uid, 'inv', `m:${id}`));
@@ -227,10 +227,10 @@ export class Session {
     this.id = id; this.local = local; this.subs = new Set(); this.close = null; this.raw = local || null;
     if (!local) this.close = rtStream(`matches/${id}`, d => { this.raw = cleanPl(d); this.fire(); }, { onError: e => { this.err = e; this.fire(); } });
   }
-  static bot(n = 1) {
-    const seed = L.newSeed(), now = Date.now(), u = me() || 'eu';
+  static bot(n = 1, d = 'm') {
+    const seed = L.newSeed(), now = Date.now(), u = me() || 'eu', lv = L.botLevel(d);
     const bots = {};
-    for (let k = 1; k <= n; k++) bots['b' + k] = { n: BOT_NAMES[k - 1], tm: 1, k };
+    for (let k = 1; k <= n; k++) bots['b' + k] = { n: BOT_NAMES[k - 1], tm: 1, k, d: lv };
     return new Session('local-' + seed, { q: 'bot', rk: false, seed, t0: now, lv: myLv(), host: u, opts: L.seededShuffle(MODES, seed).slice(0, 4), tm: { [u]: 0 }, pl: { [u]: { n: myName(), lv: myLv() } }, bots, j: { [u]: now } });
   }
   get me() { return this.local ? this.local.host : me(); }

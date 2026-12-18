@@ -1,5 +1,5 @@
 // Jogar: ranqueada (solo e dupla), com amigos, contra robô, ranking da temporada e os minijogos.
-// #/play · #/play/solo · #/play/duo[/<líder>] · #/play/friends[/<uid>] · #/play/rank[/duo]
+// #/play · #/play/solo · #/play/duo[/<líder>] · #/play/friends[/<uid>] · #/play/rank[/duo] · #/play/bot
 import { app } from '../state.js';
 import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
@@ -9,7 +9,8 @@ import { myUid } from '../cloud.js';
 import { GAMES, totalStars, daily, needNote } from '../games/list.js';
 import { online, rating, leaderboard, queue, partyCreate, partyWatch, partyAccept, partyLeave, followLeader, invite, season, clearInbox, lastSeason } from '../online/net.js';
 import { division, seasonEnds, ladder } from '../online/rank.js';
-import { BOT_AFTER } from '../online/logic.js';
+import { BOT_AFTER, botLevel } from '../online/logic.js';
+import { lastLv, keepLv, lvCards, lvSeg } from '../ui/botlv.js';
 import { friends, face, statusText } from '../online/people.js';
 import { serverNow } from '../rt.js';
 import { go, report } from '../app.js';
@@ -28,6 +29,7 @@ export async function render(el, [sub, arg]) {
   if (sub === 'duo') return duo(el, arg);
   if (sub === 'friends') return withFriends(el, arg);
   if (sub === 'rank') return ranking(el, arg === 'duo' ? 'duo' : 'solo');
+  if (sub === 'bot') return botPick(el);
   return hub(el);
 }
 
@@ -50,7 +52,7 @@ async function hub(el) {
       <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><span class="pl-tag">Ranqueada</span><b>1v1</b><small>Sozinho, contra alguém do seu nível</small></a>
       <a class="pl-mode m2${on ? '' : ' off'}" href="${on ? '#/play/duo' : '#/play'}"><span class="pl-mi">${icon('users')}</span><span class="pl-tag">Ranqueada</span><b>2v2</b><small>Em dupla com amigo ou parceiro</small></a>
       <a class="pl-mode m3${on ? '' : ' off'}" href="${on ? '#/play/friends' : '#/play'}"><span class="pl-mi">${icon('heart')}</span><b>Com amigos</b><small>Sala privada, sem troféus</small></a>
-      <a class="pl-mode m4" href="#/match/bot"><span class="pl-mi">${icon('tool')}</span><b>Contra robô</b><small>Agora</small></a>
+      <a class="pl-mode m4" href="#/play/bot"><span class="pl-mi">${icon('tool')}</span><b>Contra robô</b><small>Agora</small></a>
     </div>
     ${on ? '' : `<p class="pl-off">${icon('globe', 'sm')} Sem internet: só contra robô e minijogos.</p>`}
     <div id="pl-fr"></div>
@@ -80,7 +82,7 @@ function searching(el, { title, sub = '', onCancel, partner = null }) {
     <h2>${title}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}
     <div class="pl-qt"><b data-t>0:00</b><span data-n></span></div>
     ${partner ? `<div class="pl-duo-mini">${partner}</div>` : ''}
-    <div class="pl-bot hidden"><a class="btn" href="#/match/bot" data-leave>${icon('tool', 'sm')} Jogar contra robô</a></div>
+    <div class="pl-bot hidden"><a class="btn" href="#/match/bot/m" data-leave>${icon('tool', 'sm')} Jogar contra robô</a></div>
     <button class="btn ghost block" type="button" data-cancel>Cancelar</button></div>`;
   const t0 = Date.now();
   const timer = setInterval(() => {
@@ -175,14 +177,23 @@ async function duo(el, leader) {
   return () => { cleanup(); if (leaving && partner) partyLeave(myUid()).catch(() => {}); };
 }
 
+// ---------- contra robô: escolher a dificuldade ----------
+// (Na fila da ranqueada o robô é sempre o médio, sem escolha.)
+function botPick(el) {
+  el.innerHTML = `${back()}<h1>Contra robô</h1><p class="muted pl-sub">Escolha a dificuldade. Funciona sem internet e não mexe nos seus troféus.</p>
+    ${lvCards(lastLv(), d => `#/match/bot/${d}`)}`;
+  el.addEventListener('click', e => { const a = e.target.closest('[data-lv]'); if (a) keepLv(a.dataset.lv); });
+}
+
 // ---------- com amigos ----------
 async function withFriends(el, pre) {
   if (!online()) { go('#/play'); return; }
   el.innerHTML = `${back()}<h1>Com amigos</h1>
     <div class="seg" role="group" aria-label="Tipo de partida"><button type="button" class="on" data-kind="vs">${icon('swords', 'sm')} Uns contra os outros</button><button type="button" data-kind="bots">${icon('tool', 'sm')} Todos x robôs</button></div>
+    <div class="pl-lvwrap hidden"><p class="small muted">Dificuldade dos robôs</p>${lvSeg(lastLv())}</div>
     <div id="wf" class="pl-flist"><p class="muted small">Carregando…</p></div>
     <button class="btn primary lg block pl-create" type="button" data-create disabled>${icon('play', 'sm')} Criar sala</button>`;
-  let kind = 'vs';
+  let kind = 'vs', blv = lastLv();
   const sel = new Set(pre ? [pre] : []);
   const list = await friends({ force: true }).catch(() => []);
   const box = el.querySelector('#wf');
@@ -196,13 +207,15 @@ async function withFriends(el, pre) {
   draw();
   el.addEventListener('click', async e => {
     const k = e.target.closest('[data-kind]');
-    if (k) { kind = k.dataset.kind; el.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b === k)); return; }
+    if (k) { kind = k.dataset.kind; el.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b === k)); el.querySelector('.pl-lvwrap').classList.toggle('hidden', kind !== 'bots'); return; }
+    const lb = e.target.closest('[data-blv]');
+    if (lb) { blv = botLevel(lb.dataset.blv); keepLv(blv); el.querySelectorAll('[data-blv]').forEach(b => { b.classList.toggle('on', b === lb); b.setAttribute('aria-pressed', String(b === lb)); }); return; }
     const s = e.target.closest('[data-sel]');
     if (s) { const u = s.dataset.sel; if (sel.has(u)) sel.delete(u); else if (sel.size < 3) sel.add(u); draw(); return; }
     const c = e.target.closest('[data-create]');
     if (c && sel.size) {
       c.disabled = true;
-      try { const id = await invite(list.filter(f => sel.has(f.uid)).map(f => ({ uid: f.uid, name: f.first })), { bots: kind === 'bots' }); go(`#/match/${id}`); }
+      try { const id = await invite(list.filter(f => sel.has(f.uid)).map(f => ({ uid: f.uid, name: f.first })), { bots: kind === 'bots', d: blv }); go(`#/match/${id}`); }
       catch (err) { report(err); toast('Não deu para criar a sala agora.', { kind: 'bad' }); c.disabled = false; }
     }
   });

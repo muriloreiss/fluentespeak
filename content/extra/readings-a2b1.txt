@@ -33,7 +33,7 @@ So I started walking to work every day. | Então comecei a ir a pé para o traba
 I also stopped drinking soda and started cooking at home. | Também parei de tomar refrigerante e comecei a cozinhar em casa.
 Now I go to bed before eleven, and I feel much better. | Agora eu durmo antes das onze e me sinto bem melhor.
 Small changes can make a big difference! | Pequenas mudanças podem fazer uma grande diferença!
-? How did the person feel two years ago? | Como a pessoa se sentia há dois anos? | *Tired all the time | Very happy | Excited
+? How did the person feel two years ago? | Como a pessoa se sentia há dois anos? | *Tired all the time | Very happy and calm | Excited about work
 ? Who told them to change? | Quem disse para a pessoa mudar? | *The doctor | A friend | Their mom
 ? What did they stop drinking? | O que a pessoa parou de beber? | *Soda | Water | Coffee
 
@@ -58,7 +58,7 @@ One day, a restaurant owner saw her pictures and offered her a job. | Um dia, o 
 At first, she was afraid to quit her job at the bank. | No começo, ela teve medo de largar o emprego no banco.
 Eventually, she decided to take the risk. | No fim, ela decidiu arriscar.
 Today, she's a food photographer, and she's never been happier. | Hoje ela é fotógrafa de comida e nunca esteve tão feliz.
-? Why did Laura leave the bank? | Por que a Laura saiu do banco? | *She wasn't happy there. | She was fired. | The bank closed.
+? Why did Laura leave the bank? | Por que a Laura saiu do banco? | *She wasn't happy there. | She was fired by her boss. | The bank closed its doors.
 ? How did the restaurant owner find her? | Como o dono do restaurante a encontrou? | *He saw her photos online. | A friend introduced them. | She sent him an email.
 ? What does "take the risk" mean here? | O que “take the risk” significa aqui? | *Arriscar | Desistir | Esperar
 
@@ -70,9 +70,9 @@ However, many studies show that spending too much time online can make us anxiou
 When we compare our lives to other people's perfect pictures, we often feel worse. | Quando comparamos a nossa vida com as fotos perfeitas dos outros, muitas vezes nos sentimos pior.
 Some experts suggest turning off notifications and taking regular breaks. | Alguns especialistas sugerem desligar as notificações e fazer pausas regulares.
 In the end, the problem isn't the technology itself, but how we use it. | No fim, o problema não é a tecnologia em si, mas como a usamos.
-? How often do most people check their phones? | Com que frequência a maioria das pessoas olha o celular? | *More than fifty times a day | Once a day | Twice a week
-? What can make us feel worse? | O que pode nos fazer sentir pior? | *Comparing our lives to other people's pictures | Taking breaks | Turning off notifications
-? What is the main idea of the text? | Qual é a ideia principal do texto? | *The way we use technology matters most. | Technology is always bad. | We should never use social media.
+? How often do most people check their phones? | Com que frequência a maioria das pessoas olha o celular? | *More than fifty times a day | Only once or twice a day | About two times a week
+? What can make us feel worse? | O que pode nos fazer sentir pior? | *Comparing our lives to other people's pictures | Taking short breaks from our phones | Turning off the notifications on our phones
+? What is the main idea of the text? | Qual é a ideia principal do texto? | *The way we use technology matters most. | Technology is always bad for us and we should stop using it. | Phones are too expensive.
 
 @reading r-b1-03 | B1 | A história do café | cultura
 Did you know that coffee was discovered in Ethiopia? | Você sabia que o café foi descoberto na Etiópia?
@@ -83,7 +83,7 @@ Coffee arrived in Brazil in 1727, and today the country produces about a third o
 Millions of cups are drunk every day all over the world. | Milhões de xícaras são tomadas todos os dias no mundo inteiro.
 It's not just a drink: for many people, it's a ritual. | Não é só uma bebida: para muita gente, é um ritual.
 ? Where was coffee discovered? | Onde o café foi descoberto? | *In Ethiopia | In Brazil | In Arabia
-? Who noticed the effect of coffee first? | Quem percebeu primeiro o efeito do café? | *A goat herder | A doctor | A king
+? Who noticed the effect of coffee first? | Quem percebeu primeiro o efeito do café? | *A goat herder | A doctor from a big city | A king
 ? How much of the world's coffee does Brazil produce? | Quanto do café do mundo o Brasil produz? | *About a third | Half | Almost none
 
 @reading r-b1-04 | B1 | Aprender um idioma depois dos 30 | aprendizado
@@ -94,6 +94,6 @@ The secret isn't talent; it's consistency. | O segredo não é talento, é const
 Studying for fifteen minutes every day works better than studying for three hours once a week. | Estudar quinze minutos todo dia funciona melhor do que estudar três horas uma vez por semana.
 It also helps to learn with things you enjoy, like music, series or games. | Também ajuda aprender com coisas de que você gosta, como música, séries ou games.
 And don't be afraid of making mistakes: that's how everybody learns. | E não tenha medo de errar: é assim que todo mundo aprende.
-? According to the text, what is the secret? | Segundo o texto, qual é o segredo? | *Consistency | Talent | Age
+? According to the text, what is the secret? | Segundo o texto, qual é o segredo? | *Consistency | Natural talent for languages | Age
 ? What works better? | O que funciona melhor? | *Fifteen minutes every day | Three hours once a week | Studying only on weekends
 ? What does the text say about mistakes? | O que o texto diz sobre os erros? | *They are part of learning. | You should avoid them. | They show you have no talent.

@@ -17,7 +17,7 @@ B: I'm OK, thanks. I'm a little tired. | Estou bem, obrigado. Estou um pouco can
 A: Oh no! Are you hungry? | Ah, não! Está com fome?
 B: Yes, I'm very hungry! | Sim, estou com muita fome!
 A: Let's get breakfast! | Vamos tomar café da manhã!
-? How is Lucas? | Como o Lucas está? | *A little tired | Very happy | Sick
+? How is Lucas? | Como o Lucas está? | *A little tired | Very happy | Sick in bed
 ? What do they do next? | O que eles fazem em seguida? | *They get breakfast. | They go to school. | They go to sleep.
 
 @listen l-a1-03 | A1 | Minha família | Uma pessoa mostra uma foto da família.

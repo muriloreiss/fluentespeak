@@ -41,9 +41,11 @@ function chunks(t) {
   return (t.match(/[^.!?]+[.!?]*\s*/g) || [t]).map(x => x.trim()).filter(Boolean);
 }
 let token = 0;
-let audioEl = null;
+let audioEl = null, audioDone = null;
 export function stopSpeech() {
   token++;
+  // Áudio gravado parado no meio: avisa quem esperava o fim (o botão volta a "Ouvir").
+  if (audioDone) { const d = audioDone; audioDone = null; try { d(false); } catch { /* ok */ } }
   try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch { /* sem voz */ }
   if (audioEl) { try { audioEl.pause(); } catch { /* ok */ } }
 }
@@ -168,7 +170,9 @@ export function say(text, opts = {}) {
       p.defaultPlaybackRate = rate; p.playbackRate = rate;
       try { p.preservesPitch = true; p.webkitPreservesPitch = true; } catch { /* ok */ }
       let finished = false;
-      const done = ok => { if (finished) return; finished = true; p.onended = null; p.onerror = null; resolve(ok); };
+      const done = ok => { if (finished) return; finished = true; if (audioDone === done) audioDone = null; p.onended = null; p.onerror = null; resolve(ok); };
+      if (audioDone) { const d = audioDone; audioDone = null; try { d(false); } catch { /* ok */ } }
+      audioDone = done;
       p.onended = () => done(true);
       p.onerror = () => done(false);
       const pr = p.play();

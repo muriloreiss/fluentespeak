@@ -20,7 +20,7 @@ Every evening, Júlia and Thor walk in the park. | Toda noite, a Júlia e o Thor
 Thor is happy when he sees other dogs. | O Thor fica feliz quando vê outros cachorros.
 He sleeps in the living room, next to the sofa. | Ele dorme na sala, do lado do sofá.
 ? How old is Thor? | Quantos anos o Thor tem? | *Three | Two | Five
-? Where does Thor sleep? | Onde o Thor dorme? | *In the living room | In the kitchen | In the garden
+? Where does Thor sleep? | Onde o Thor dorme? | *In the living room | In the kitchen corner | Outside in the garden
 
 @reading r-a1-23 | A1 | Um dia de trabalho | trabalho
 My name is Pedro, and I am a nurse. | Meu nome é Pedro e eu sou enfermeiro.
@@ -42,7 +42,7 @@ She doesn't buy meat because she is a vegetarian. | Ela não compra carne porque
 At the cash register, she pays with her phone. | No caixa, ela paga com o celular.
 The total is forty-five reais. | O total é quarenta e cinco reais.
 ? Why doesn't Ana buy meat? | Por que a Ana não compra carne? | *She is a vegetarian. | It is expensive. | The market has no meat.
-? How does Ana pay? | Como a Ana paga? | *With her phone | With cash | With a check
+? How does Ana pay? | Como a Ana paga? | *With her phone | With cash in hand | With a paper check
 
 @reading r-a1-25 | A1 | O tempo em Curitiba | lugares
 Curitiba is a city in the south of Brazil. | Curitiba é uma cidade no sul do Brasil.
@@ -52,8 +52,8 @@ In the morning, it can be cold, and in the afternoon, it can be hot. | De manhã
 People in Curitiba always carry a jacket. | As pessoas em Curitiba sempre levam um casaco.
 In winter, it is very cold, but it doesn't snow. | No inverno, faz muito frio, mas não neva.
 The city has many parks and beautiful gardens. | A cidade tem muitos parques e jardins bonitos.
-? Why do people in Curitiba carry a jacket? | Por que as pessoas em Curitiba levam um casaco? | *The weather changes a lot. | It always rains. | It snows in winter.
-? What does the city have? | O que a cidade tem? | *Many parks and gardens | Many beaches | Many mountains
+? Why do people in Curitiba carry a jacket? | Por que as pessoas em Curitiba levam um casaco? | *The weather changes a lot. | It rains almost every day. | It snows every winter.
+? What does the city have? | O que a cidade tem? | *Many parks and gardens | Many beautiful beaches | Many high mountains
 
 @reading r-a1-26 | A1 | Minha comida favorita | comida
 My favorite food is feijoada. | Minha comida favorita é feijoada.
@@ -64,7 +64,7 @@ My grandmother makes the best feijoada in the family. | A minha avó faz a melho
 It takes many hours to cook. | Leva muitas horas para cozinhar.
 After lunch, everybody wants to sleep! | Depois do almoço, todo mundo quer dormir!
 ? When does the family usually eat feijoada? | Quando a família costuma comer feijoada? | *On Saturday | On Monday | Every day
-? Who makes the best feijoada? | Quem faz a melhor feijoada? | *The grandmother | The mother | The writer
+? Who makes the best feijoada? | Quem faz a melhor feijoada? | *The grandmother | The writer's mother | The writer
 
 @reading r-a1-27 | A1 | Uma mensagem para o amigo | amizade
 Hi, Lucas! How are you? | Oi, Lucas! Tudo bem?
@@ -74,8 +74,8 @@ Are you free on Sunday? | Você está livre no domingo?
 We can have lunch together and then go to a museum. | A gente pode almoçar junto e depois ir a um museu.
 I am staying at a hotel near Avenida Paulista. | Estou num hotel perto da Avenida Paulista.
 Call me tonight, please. See you soon! | Me liga hoje à noite, por favor. Até logo!
-? Where is the writer this weekend? | Onde a pessoa está neste fim de semana? | *In São Paulo | In Rio | At home
-? What can they do on Sunday? | O que eles podem fazer no domingo? | *Have lunch and go to a museum | Go to the beach | Watch a game
+? Where is the writer this weekend? | Onde a pessoa está neste fim de semana? | *In São Paulo | At home with the whole family | In Rio
+? What can they do on Sunday? | O que eles podem fazer no domingo? | *Have lunch and go to a museum | Go to the beach all day and watch the sunset | Watch a football game
 
 @reading r-a1-28 | A1 | Aula de inglês | estudos
 Carla studies English on her phone every day. | A Carla estuda inglês no celular todo dia.
@@ -85,8 +85,8 @@ She likes the songs and the games. | Ela gosta das músicas e dos jogos.
 Her goal is to travel to Canada next year. | O objetivo dela é viajar para o Canadá no ano que vem.
 She wants to talk to people there in English. | Ela quer conversar em inglês com as pessoas lá.
 Now she can say many sentences without help. | Agora ela consegue falar muitas frases sem ajuda.
-? How long does Carla study every day? | Quanto tempo a Carla estuda por dia? | *Fifteen minutes | One hour | Five minutes
-? What is Carla's goal? | Qual é o objetivo da Carla? | *To travel to Canada | To change jobs | To buy a phone
+? How long does Carla study every day? | Quanto tempo a Carla estuda por dia? | *Fifteen minutes | One full hour | Five minutes
+? What is Carla's goal? | Qual é o objetivo da Carla? | *To travel to Canada | To change her job | To buy a new phone
 
 @reading r-a2-21 | A2 | A primeira entrevista | trabalho
 Last month, Rafael had his first job interview. | No mês passado, o Rafael teve a primeira entrevista de emprego.
@@ -97,7 +97,7 @@ On the day of the interview, the bus was late. | No dia da entrevista, o ônibus
 Rafael ran to the office and arrived just in time. | O Rafael correu até o escritório e chegou bem na hora.
 The interviewer was friendly, and the conversation went well. | O entrevistador foi simpático, e a conversa foi bem.
 Two days later, they called him with good news: he got the job! | Dois dias depois, ligaram para ele com uma boa notícia: ele conseguiu a vaga!
-? What did Rafael do the night before? | O que o Rafael fez na noite anterior? | *He practiced his answers. | He went to a party. | He slept early.
+? What did Rafael do the night before? | O que o Rafael fez na noite anterior? | *He practiced his answers. | He went to a big party. | He slept very early.
 ? What happened on the day of the interview? | O que aconteceu no dia da entrevista? | *The bus was late. | It rained a lot. | He forgot his shirt.
 ? What was the result? | Qual foi o resultado? | *He got the job. | He didn't get the job. | He has another interview.
 
@@ -110,7 +110,7 @@ Every morning, we swam in the natural pools and saw colorful fish. | Toda manhã
 In the afternoon, we rested and ate tapioca. | À tarde, a gente descansava e comia tapioca.
 On the last day, my brother got a bad sunburn because he forgot the sunscreen. | No último dia, o meu irmão se queimou muito porque esqueceu o protetor solar.
 It was the best vacation we ever had. | Foram as melhores férias que a gente já teve.
-? What did they see in the natural pools? | O que eles viram nas piscinas naturais? | *Colorful fish | Dolphins | Turtles
+? What did they see in the natural pools? | O que eles viram nas piscinas naturais? | *Colorful fish | A group of dolphins | Turtles
 ? Why did the brother get a sunburn? | Por que o irmão se queimou? | *He forgot the sunscreen. | He slept on the beach. | He didn't wear a hat.
 
 @reading r-a2-23 | A2 | Cidade ou interior? | cidade
@@ -122,7 +122,7 @@ But my town is safer and cheaper. | Mas a minha cidade é mais segura e mais bar
 The traffic in his city is terrible, and he spends two hours a day on the bus. | O trânsito na cidade dele é horrível, e ele passa duas horas por dia no ônibus.
 I walk to work in ten minutes. | Eu vou a pé para o trabalho em dez minutos.
 Maybe one day we will change places for a month! | Quem sabe um dia a gente troca de lugar por um mês!
-? What is better in Bruno's city? | O que é melhor na cidade do Bruno? | *It is more exciting. | It is safer. | It is cheaper.
+? What is better in Bruno's city? | O que é melhor na cidade do Bruno? | *It is more exciting. | It is much safer. | It is cheaper to live.
 ? How long does the writer take to get to work? | Quanto tempo a pessoa leva para chegar ao trabalho? | *Ten minutes | Two hours | Thirty minutes
 
 @reading r-a2-24 | A2 | O celular perdido | histórias
@@ -135,7 +135,7 @@ The taxi driver answered and said, "Don't worry, I have it." | O taxista atendeu
 An hour later, he brought the phone to her door. | Uma hora depois, ele levou o celular até a porta dela.
 Marta was so happy that she gave him a big tip. | A Marta ficou tão feliz que deu uma boa gorjeta para ele.
 ? Where did Marta leave her phone? | Onde a Marta esqueceu o celular? | *In a taxi | In a restaurant | At work
-? How did Marta get her phone back? | Como a Marta recuperou o celular? | *The driver brought it to her. | She went to the police. | She bought a new one.
+? How did Marta get her phone back? | Como a Marta recuperou o celular? | *The driver brought it to her. | She went to the police station. | She bought a new one online.
 
 @reading r-a2-25 | A2 | Planos para o ano novo | planos
 Every year, Fernanda makes a list of plans for the new year. | Todo ano, a Fernanda faz uma lista de planos para o ano novo.
@@ -158,7 +158,7 @@ He told me about the pyramids and the food in his country. | Ele me contou sobre
 I taught him some words in Portuguese, and he taught me some words in Arabic. | Eu ensinei algumas palavras em português, e ele me ensinou algumas palavras em árabe.
 Now we meet every weekend to practice. | Agora a gente se encontra todo fim de semana para praticar.
 ? Where is Ahmed from? | De onde é o Ahmed? | *Egypt | Morocco | Lebanon
-? What do they do every weekend now? | O que eles fazem todo fim de semana agora? | *They meet to practice languages. | They play football. | They go to the cinema.
+? What do they do every weekend now? | O que eles fazem todo fim de semana agora? | *They meet to practice languages. | They play football in the park. | They go to the cinema together.
 
 @reading r-a2-27 | A2 | Comprando um presente | compras
 It was my mother's birthday, and I didn't know what to buy. | Era aniversário da minha mãe, e eu não sabia o que comprar.
@@ -169,4 +169,4 @@ In the end, I decided to cook her favorite dinner. | No fim, decidi cozinhar o j
 I made lasagna and a chocolate cake. | Fiz lasanha e um bolo de chocolate.
 She said it was the best present she ever received. | Ela disse que foi o melhor presente que já recebeu.
 ? Why didn't the writer buy clothes? | Por que a pessoa não comprou roupas? | *They were too expensive. | The store was closed. | Her mother doesn't like clothes.
-? What was the present in the end? | Qual foi o presente no fim? | *A dinner she cooked | A book | Flowers
+? What was the present in the end? | Qual foi o presente no fim? | *A dinner she cooked | A book she liked | A bunch of flowers

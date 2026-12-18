@@ -117,7 +117,17 @@ export function teams(m, scores = finalScores(m)) {
 // ---------- robôs ----------
 // O robô acompanha o ritmo dos humanos da partida (cada jogo pontua numa escala diferente):
 // placar = média dos humanos × fator (0.75 a 1.2, sorteado pela semente) com um pouco de atraso.
-export function botFactor(seed, k) { const r = rng(seed + k * 101); return 0.75 + r() * 0.45; }
+// Dificuldade escolhida (f = fácil, m = médio, d = difícil): faixa do fator [mínimo, largura].
+// O médio é o padrão (e o único na fila da ranqueada): joga no ritmo de uma pessoa comum.
+// Sem dificuldade (partidas antigas) fica a faixa antiga, 0.75 a 1.2.
+export const BOT_LEVELS = { f: [0.45, 0.2], m: [0.8, 0.2], d: [1.2, 0.25] };
+export const BOT_LABEL = { f: 'Fácil', m: 'Médio', d: 'Difícil' };
+export const botLevel = d => (Object.prototype.hasOwnProperty.call(BOT_LEVELS, d) ? d : 'm');
+export function botFactor(seed, k, d) {
+  const r = rng(seed + k * 101);
+  const [lo, w] = Object.prototype.hasOwnProperty.call(BOT_LEVELS, d) ? BOT_LEVELS[d] : [0.75, 0.45];
+  return lo + r() * w;
+}
 export function botScore(humans, factor, frac) {
   const v = Object.values(humans || {});
   const avg = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
@@ -163,7 +173,7 @@ export function withBots(m, now) {
   const gid = tally(votes, m.opts, m.seed).g;
   const bots = {};
   for (const [b, x] of Object.entries(m.bots)) {
-    const f = botFactor(m.seed, x.k);
+    const f = botFactor(m.seed, x.k, x.d);
     bots[b] = { ...x, s: now < t.P ? 0 : botPlay(m.seed, x.k, gid, f, t.P, now, t.E) };
     if (ended) bots[b].f = botPlay(m.seed, x.k, gid, f, t.P, t.E, t.E);
   }

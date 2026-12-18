@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { division, delta, expected, seasonOf, seasonEnds, seasonStart, START, PLACEMENT, ladder, trophyDelta, trophyStart } from '../../js/online/rank.js';
-import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, botPlay, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
+import { rng, seededShuffle, pickSolo, pickDuo, tally, timeline, phase, finalScores, teams, botScore, botFactor, botPlay, botLevel, BOT_LEVELS, withBots, range, VOTE_MS, COUNT_MS, PLAY_MS, JOIN_MS } from '../../js/online/logic.js';
 import { MSGS, MSG, CATS, render, QUICK_MATCH } from '../../js/online/phrases.js';
 
 test('ligas e níveis pelos troféus', () => {
@@ -148,4 +148,22 @@ test('robô joga sozinho: pontos sobem com o tempo, param no fim e são iguais e
   assert.equal(botPlay(7, 1, 'pairs', 1, P, E, E), end);
   assert.ok(botPlay(7, 1, 'pairs', 1.2, P, E, E) >= botPlay(7, 1, 'pairs', 0.75, P, E, E));
   for (const g of ['rain', 'flash', 'gap', 'build', 'errors', 'ear', 'spell', 'survival']) assert.ok(botPlay(3, 1, g, 1, P, E, E) > 0, g);
+});
+
+test('dificuldade do robô: fácil < médio < difícil, padrão médio e partidas antigas iguais', () => {
+  assert.equal(botLevel('x'), 'm'); assert.equal(botLevel(undefined), 'm'); assert.equal(botLevel('__proto__'), 'm'); assert.equal(botLevel('d'), 'd');
+  for (let s = 1; s < 200; s++) {
+    for (const [d, [lo, w]] of Object.entries(BOT_LEVELS)) { const f = botFactor(s, 1, d); assert.ok(f >= lo && f <= lo + w, d); }
+    const old = botFactor(s, 1); assert.ok(old >= 0.75 && old <= 1.2);
+  }
+  // Média de muitas partidas: cada nível faz claramente mais pontos que o anterior.
+  const P = 1000, E = P + PLAY_MS, avg = d => { let t = 0; for (let s = 1; s <= 300; s++) t += botPlay(s, 1, 'pairs', botFactor(s, 1, d), P, E, E); return t / 300; };
+  const [f, m, d] = ['f', 'm', 'd'].map(avg);
+  assert.ok(f < m * 0.8 && m < d * 0.8, `${f} ${m} ${d}`);
+  // a dificuldade guardada no robô é a usada na partida
+  const base = { seed: 9, t0: 0, pl: { a: { n: 'A' } }, j: { a: 0 }, opts: ['pairs'], v: { a: { g: 'pairs', t: 1 } } };
+  const end = 10 * 60 * 1000;
+  const sf = withBots({ ...base, bots: { b1: { n: 'R', tm: 1, k: 1, d: 'f' } } }, end).bots.b1.f;
+  const sd = withBots({ ...base, bots: { b1: { n: 'R', tm: 1, k: 1, d: 'd' } } }, end).bots.b1.f;
+  assert.ok(sd > sf, `${sf} < ${sd}`);
 });

@@ -59,7 +59,7 @@ B: Yes, very hot. And you? | Sim, muito calor. E você?
 A: I stayed at home and watched movies. | Eu fiquei em casa e vi filmes.
 B: That sounds relaxing. | Parece relaxante.
 ? Where did the woman go? | Aonde a mulher foi? | *To the beach | To the cinema | To the park
-? What did the man do? | O que o homem fez? | *He stayed home and watched movies. | He went to work. | He played football.
+? What did the man do? | O que o homem fez? | *He stayed home and watched movies. | He went to work all day. | He played football with friends.
 
 @listen l-a1-27 | A1 | Na loja de roupas | Uma cliente procura uma camiseta.
 A: Can I help you? | Posso ajudar?
@@ -90,7 +90,7 @@ A: OK. Can I have your name, please? | Tudo bem. Pode me dizer o seu nome, por f
 B: It's Roberto Lima. | É Roberto Lima.
 A: Perfect. Please arrive ten minutes early. | Perfeito. Por favor, chegue dez minutos antes.
 ? When is the appointment? | Quando é a consulta? | *Thursday at three | Friday at ten | Thursday at ten
-? What does the receptionist ask? | O que a recepcionista pede? | *To arrive ten minutes early | To bring a photo | To call again
+? What does the receptionist ask? | O que a recepcionista pede? | *To arrive ten minutes early | To bring a photo and a pen | To call again tomorrow
 
 @listen l-a2-22 | A2 | Planos para sábado | Dois amigos combinam um programa.
 A: Are you doing anything on Saturday? | Você vai fazer alguma coisa no sábado?
@@ -100,7 +100,7 @@ B: Sounds great! What time does it start? | Parece ótimo! Que horas começa?
 A: At eleven. We could meet at the entrance. | Às onze. A gente podia se encontrar na entrada.
 B: OK, but I can only stay until four. I have a party later. | Tá, mas eu só posso ficar até as quatro. Tenho uma festa depois.
 ? Where is the festival? | Onde é o festival? | *In the park | At the beach | At a restaurant
-? Why can the man only stay until four? | Por que o homem só pode ficar até as quatro? | *He has a party later. | He has to work. | He is tired.
+? Why can the man only stay until four? | Por que o homem só pode ficar até as quatro? | *He has a party later. | He has to work at five. | He is very tired today.
 
 @listen l-a2-23 | A2 | Problema no hotel | Uma hóspede reclama na recepção.
 A: Good evening. How can I help you? | Boa noite. Em que posso ajudar?
@@ -109,7 +109,7 @@ A: I'm sorry about that. I'll send someone to fix it. | Sinto muito. Vou mandar 
 B: Can I change rooms instead? It's really hot. | Posso trocar de quarto? Está muito calor.
 A: Of course. Room 410 is free. Here's your new key. | Claro. O quarto 410 está livre. Aqui está a sua nova chave.
 B: Thank you so much! | Muito obrigada!
-? What is the problem? | Qual é o problema? | *The air conditioning isn't working. | The room is dirty. | The TV is broken.
+? What is the problem? | Qual é o problema? | *The air conditioning isn't working. | The room is dirty and much too small for them. | The TV is broken.
 ? What is the new room number? | Qual é o número do novo quarto? | *410 | 304 | 314
 
 @listen l-a2-24 | A2 | Uma receita simples | Uma mãe ensina o filho a cozinhar.

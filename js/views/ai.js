@@ -12,13 +12,14 @@ import { voice } from '../media/voice.js';
 import { say, stopSpeech } from '../media/tts.js';
 import { sfx } from '../media/sfx.js';
 import { INTERESTS } from './onboarding.js';
+import { fits, longestGiveaway } from '../core/readability.js';
 import { backTo } from './practice.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LEVEL_HINT = {
-  A1: 'Use very short, simple sentences and only the most common words. Speak slowly and clearly.',
-  A2: 'Use short, simple sentences and common words.',
-  B1: 'Use clear, natural sentences of everyday English.',
+  A1: 'Use very short sentences (5 to 8 words), present simple only and only the 500 most common English words. No idioms or rare words.',
+  A2: 'Use short sentences (up to 12 words), present and past simple, and only the 1500 most common English words. No idioms, no rare or academic words.',
+  B1: 'Use clear, natural sentences of everyday English with common words; avoid rare or literary words.',
   B2: 'Use natural English, including some phrasal verbs and common idioms.',
   C1: 'Speak naturally, like a native friend, with idioms, phrasal verbs and nuance.',
   C2: 'Speak like an articulate native speaker, with rich, precise vocabulary and natural idioms.'
@@ -36,6 +37,17 @@ const SCENES = [
   ['debate', 'Debate', 'scale', 'a friendly debate on a current topic, politely taking the opposite view']
 ];
 const WORDS = { A1: 90, A2: 130, B1: 180, B2: 240, C1: 300, C2: 350 };
+// Regras de escrita por nível para os textos e áudios (a IA tende a escrever difícil demais).
+const TEXT_RULES = {
+  A1: 'STRICT A1: sentences of 5 to 8 words; present simple, "can" and "there is/are" only; only the 500 most common English words; no idioms, no phrasal verbs, no rare or academic words. The title must be 2 to 5 easy words.',
+  A2: 'STRICT A2: sentences of 6 to 12 words; present simple, past simple, "going to" and "can"; only the 1500 most common English words; no idioms, no academic, literary or rare words (for example never use words like "profound", "sustenance", "archive" or "palimpsest"). The title must be short and easy.',
+  B1: 'B1: clear sentences of up to about 16 words; everyday vocabulary (the 3000 most common words), a few common phrasal verbs; explain any less common word in simple words. Avoid literary or academic vocabulary. The title must be simple.',
+  B2: 'B2: natural English with varied grammar, some phrasal verbs and common idioms; avoid rare literary words.',
+  C1: 'C1: rich, natural English with idioms, phrasal verbs and nuanced language.',
+  C2: 'C2: sophisticated, precise English like an articulate native speaker.'
+};
+// "Surpreenda-me": temas variados (mostrados em português no campo).
+const SURPRISE = ['curiosidades sobre animais', 'um dia na vida de um astronauta', 'a história da pizza', 'como os videogames são feitos', 'festas diferentes pelo mundo', 'dicas para dormir melhor', 'invenções criadas por acidente', 'a vida numa cidade pequena', 'criaturas do fundo do mar', 'comidas de rua pelo mundo', 'como a música mexe com o cérebro', 'uma viagem para a Islândia', 'como funciona um aeroporto', 'cachorros que viraram heróis', 'os maiores recordes do mundo', 'como era a escola há 100 anos', 'um passeio pela Amazônia', 'por que bocejamos'];
 
 export async function render(el, [m] = []) {
   if (cloudAIPossible()) return cloud(el, m);
@@ -278,7 +290,7 @@ function texts(el, tKind) {
     <div class="card stack">
       <div class="row between"><label for="tp" class="small" style="font-weight:650">Sobre o quê?</label>${levelSelect(lv)}</div>
       <input class="input" id="tp" maxlength="120" placeholder="Ex.: a história do futebol, viagem ao Japão, carreira em tecnologia">
-      <div class="chips">${opts.map(i => `<button type="button" class="chip" data-tp="${esc(i[2])}">${esc(i[2])}</button>`).join('')}<button type="button" class="chip" data-tp="">Surpreenda-me</button></div>
+      <div class="chips">${opts.map(i => `<button type="button" class="chip" data-tp="${esc(i[2])}">${esc(i[2])}</button>`).join('')}<button type="button" class="chip" data-surprise>${icon('sparkles', 'sm')} Surpreenda-me</button></div>
       <button class="btn primary lg block" type="button" data-gen>${icon('sparkles', 'sm')} Criar ${isRead ? 'texto' : 'áudio'}</button>
     </div>
     <div id="tout" style="margin-top:12px"></div>${acNote()}`;
@@ -290,13 +302,32 @@ function texts(el, tKind) {
     busy = true;
     out.innerHTML = `<div class="card"><p class="muted small">Criando ${isRead ? 'um texto' : 'um áudio'} nível ${lv}…</p></div>`;
     const subject = topic.trim() || 'an interesting everyday topic chosen by you (surprise the learner)';
-    const prompt = `Write an original ${isRead ? 'magazine-style article' : 'podcast-style monologue (one speaker, spoken style, no speaker labels)'} for a Brazilian learner of English at CEFR level ${lv}, about: ${subject}.
-Length: about ${WORDS[lv]} words in 3 to 5 paragraphs. Use vocabulary and grammar typical of ${lv}${lv === 'C1' || lv === 'C2' ? ', including idioms, phrasal verbs and nuanced language' : ''}.
-Then: 4 multiple-choice comprehension questions in English (4 options each; "answer" is the index of the correct option; vary its position), and 8 useful words or expressions from the text with Brazilian Portuguese translations. "title_pt" is the title in Portuguese.`;
-    try {
-      const r = await gemini({ messages: [{ role: 'user', content: prompt }], schema: S.text, temperature: 0.9, maxTokens: 1800 });
+    const easy = ['A1', 'A2', 'B1'].includes(lv);
+    const prompt = extra => `Write an original ${isRead ? 'magazine-style article' : 'podcast-style monologue (one speaker, spoken style, no speaker labels)'} for a Brazilian learner of English at CEFR level ${lv}, about: ${subject}. The topic may be written in Portuguese; write everything in English except title_pt and the translations.
+Length: about ${WORDS[lv]} words in 3 to 5 paragraphs.
+Level rules (very important, the learner must understand it): ${TEXT_RULES[lv]}${extra ? '\n' + extra : ''}
+Then: 4 multiple-choice comprehension questions in English, written at the same level (4 options each; "answer" is the index of the correct option; put it in a different position in each question).
+Make the questions fair: all 4 options of a question must have about the same length and the same grammatical form; the correct option must NOT be the longest or the most detailed one; the wrong options must be believable and mention people, places or ideas from the text, so only someone who understood the text gets it right.
+Finally, 8 useful words or expressions from the text with Brazilian Portuguese translations. "title_pt" is the title in Portuguese.`;
+    const clean = r => {
       const paras = (r.paragraphs || []).map(p => String(p).trim()).filter(Boolean);
       const qs = (r.questions || []).filter(q => q && q.q && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length).slice(0, 5);
+      const f = fits(paras.join(' '), lv);
+      // Nota: quanto menor, melhor (texto acima do nível e perguntas fáceis de chutar pesam).
+      return { r, paras, qs, f, bad: (f.ok ? 0 : 10 + f.grade) + longestGiveaway(qs) * 2 };
+    };
+    try {
+      let best = clean(await gemini({ messages: [{ role: 'user', content: prompt('') }], schema: S.text, temperature: easy ? 0.6 : 0.85, maxTokens: 1800 }));
+      // Saiu difícil demais para o nível (ou com a resposta certa sempre a maior): pede de novo uma vez, mais simples.
+      if (best.paras.length && (!best.f.ok || longestGiveaway(best.qs) >= 2)) {
+        const why = [!best.f.ok ? `Your previous attempt was far too difficult for ${lv} (sentences too long and too many long, rare words). Use shorter sentences and much simpler, very common words.` : '', longestGiveaway(best.qs) >= 2 ? 'In your previous attempt the correct option was usually the longest one; keep all options the same length.' : ''].filter(Boolean).join(' ');
+        if (out.isConnected) out.innerHTML = `<div class="card"><p class="muted small">Deixando no nível ${lv}…</p></div>`;
+        try {
+          const again = clean(await gemini({ messages: [{ role: 'user', content: prompt(why) }], schema: S.text, temperature: 0.5, maxTokens: 1800 }));
+          if (again.paras.length && again.bad < best.bad) best = again;
+        } catch { /* fica com a primeira */ }
+      }
+      const { r, paras, qs } = best;
       if (!paras.length) throw new Error('A IA não criou o texto. Tente de novo.');
       showText({ title: r.title || 'Text', title_pt: r.title_pt || '', paras, qs, vocab: (r.vocab || []).slice(0, 10) }, out);
       if (out.scrollIntoView) out.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -330,6 +361,7 @@ Then: 4 multiple-choice comprehension questions in English (4 options each; "ans
         if (isRead) s.stats.reads++;
         achievements(); save(true);
         const at = el.querySelector('#atx'); if (at) at.classList.remove('hidden');
+        const sb = el.querySelector('[data-show]'); if (sb) sb.remove();
         toast(`${right} de ${T.qs.length} certas · +${right * 5 + 10} XP`, { kind: 'ok' });
       }
     }));
@@ -338,7 +370,17 @@ Then: 4 multiple-choice comprehension questions in English (4 options each; "ans
   el.addEventListener('click', e => {
     const t = e.target;
     const tp = t.closest('[data-tp]');
-    if (tp) { const i = el.querySelector('#tp'); if (i) i.value = tp.dataset.tp; return; }
+    const chipOn = c => el.querySelectorAll('[data-tp], [data-surprise]').forEach(x => x.classList.toggle('on', x === c));
+    if (tp) { const i = el.querySelector('#tp'); if (i) i.value = tp.dataset.tp; chipOn(tp); return; }
+    const sp = t.closest('[data-surprise]');
+    if (sp) {
+      // Sorteia um tema diferente do atual, mostra no campo e já cria.
+      const i = el.querySelector('#tp'), cur = i ? i.value : '';
+      const pool = SURPRISE.filter(x => x !== cur);
+      if (i) i.value = pool[Math.floor(Math.random() * pool.length)];
+      chipOn(sp);
+      return generate();
+    }
     if (t.closest('[data-gen]')) return generate();
     if (t.closest('[data-show]')) { const at = el.querySelector('#atx'); if (at) at.classList.remove('hidden'); t.closest('[data-show]').remove(); return; }
     if (t.closest('[data-again]')) { el.querySelector('#tout').innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); { const m = document.querySelector('.main'); if (m && m.scrollTo) m.scrollTo({ top: 0, behavior: 'smooth' }); } return generate(); }

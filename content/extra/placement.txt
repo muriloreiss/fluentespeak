@@ -7,7 +7,7 @@ A1 L | Good morning! How are you? | O que você ouviu? | *Bom dia! Como você es
 A1 | They ___ my friends. | *are | is | am | be
 A1 | "Thank you!" — "___" | *You're welcome! | Hello! | I'm fine. | Good night!
 A1 | I ___ coffee every morning. | *drink | drinks | drinking | am drink
-A1 L | How old are you? | O que perguntaram? | *Quantos anos você tem? | Como você está? | De onde você é?
+A1 L | How old are you? | O que perguntaram? | *Quantos anos você tem? | Como você está? | Quantos irmãos você tem?
 A2 | I ___ to the cinema last night. | *went | go | goes | have gone
 A2 | She is ___ than her brother. | *taller | more tall | tallest | most tall
 A2 | ___ you ever been to London? | *Have | Did | Are | Do
@@ -22,7 +22,7 @@ B1 | The bridge ___ in 1990. | *was built | built | is building | has built
 B1 | You ___ wear a suit; it's a casual party. | *don't have to | mustn't | haven't to | doesn't have to
 B1 | I'm looking forward to ___ you. | *seeing | see | saw | be seen
 B1 | I was cooking when the phone ___. | *rang | was ringing | rings | has rung
-B1 L | Could you turn down the music? I'm trying to study. | O que a pessoa pediu? | *Abaixar o volume da música. | Desligar a luz. | Trocar de música.
+B1 L | Could you turn down the music? I'm trying to study. | O que a pessoa pediu? | *Abaixar o volume da música. | Desligar a luz do quarto agora. | Trocar a música por outra.
 B1 | I used to ___ football every weekend. | *play | playing | played | plays
 B2 | If I had known, I ___ you. | *would have told | would tell | will tell | had told
 B2 | By the time we arrived, the film ___. | *had already started | already started | has already started | was already start
@@ -46,5 +46,5 @@ C2 | His speech was so long-winded that half the audience ___ off. | *nodded | s
 C2 | She has a real ___ for languages. | *flair | flare | flavor | fair
 C2 | The new law will come into ___ next year. | *force | power | strength | action
 C2 | "Oh great, another meeting," he said, his voice ___ with sarcasm. | *dripping | running | flowing | pouring
-C2 L | I could murder a pizza right now. | O que a pessoa quis dizer? | *Que está com muita fome de pizza. | Que odeia pizza. | Que vai fazer uma pizza.
+C2 L | I could murder a pizza right now. | O que a pessoa quis dizer? | *Que está com muita fome de pizza. | Que está com raiva da pizzaria. | Que vai fazer uma pizza em casa hoje.
 C2 | The evidence against him is, at best, ___. | *circumstantial | circumstance | circumstantially | circumstanced

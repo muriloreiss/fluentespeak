@@ -1097,7 +1097,8 @@ async function cloudTest() {
       const last = ((body.contents || []).slice(-1)[0] || { parts: [{ text: '' }] }).parts[0].text;
       let out;
       if (props.reply) out = /I has/.test(last) ? { reply: 'Nice! What is your dog called?', reply_pt: 'Legal! Como se chama seu cachorro?', has_mistake: true, wrong: last, right: 'I have a dog.', why_pt: 'Com "I" usamos "have".', hint: 'My dog is called Max.', hint_pt: 'Meu cachorro se chama Max.' } : { reply: 'Hi! How was your day?', reply_pt: 'Oi! Como foi seu dia?', has_mistake: false, wrong: '', right: '', why_pt: '', hint: 'It was great, thanks!', hint_pt: 'Foi ótimo, obrigado!' };
-      else if (props.paragraphs) out = { title: 'A Day at the Beach', title_pt: 'Um dia na praia', paragraphs: ['We went to the beach on Sunday.', 'The water was warm and blue.'], questions: [{ q: 'When did they go?', options: ['On Sunday', 'On Monday', 'On Friday', 'Never'], answer: 0 }, { q: 'How was the water?', options: ['Warm', 'Cold', 'Dirty', 'Green'], answer: 0 }], vocab: [{ en: 'beach', pt: 'praia' }] };
+      else if (props.paragraphs && /HARDTEXT/.test(last) && !/previous attempt/.test(last)) out = { title: 'The Gastronomic Palimpsest', title_pt: 'O palimpsesto', paragraphs: ['Welcome back, gastronomes and curious minds. Today, we are dissecting something far more profound than mere sustenance.', 'Food is not merely fuel; it is a gastronomic palimpsest, a layered archive of human history, migration, and identity.'], questions: [{ q: 'What is food?', options: ['A layered archive of human history and identity', 'Fuel', 'Water', 'Nothing'], answer: 0 }, { q: 'Who is welcomed?', options: ['Gastronomes and other very curious minds', 'Kids', 'Cats', 'Dogs'], answer: 0 }], vocab: [{ en: 'food', pt: 'comida' }] };
+      else if (props.paragraphs && /HARDTEXT/.test(last)) out = { title: 'Food and Memory', title_pt: 'Comida e memória', paragraphs: ['I love food from many countries. My grandmother made bread every Sunday.', 'The kitchen smelled very good. We ate the bread with butter and coffee.'], questions: [{ q: 'Who made bread?', options: ['The grandmother', 'The mother', 'The father', 'A friend'], answer: 0 }], vocab: [{ en: 'bread', pt: 'pão' }] };      else if (props.paragraphs) out = { title: 'A Day at the Beach', title_pt: 'Um dia na praia', paragraphs: ['We went to the beach on Sunday.', 'The water was warm and blue.'], questions: [{ q: 'When did they go?', options: ['On Sunday', 'On Monday', 'On Friday', 'Never'], answer: 0 }, { q: 'How was the water?', options: ['Warm', 'Cold', 'Dirty', 'Green'], answer: 0 }], vocab: [{ en: 'beach', pt: 'praia' }] };
       else out = { corrected: 'I have a dog.', notes_pt: ['Use "have" com "I".'] };
       return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(out) }] }, finishReason: 'STOP' }] });
     }
@@ -1195,6 +1196,28 @@ async function cloudTest() {
     for (const q of await a.locator('[data-q]').all()) await q.locator('.opt[data-o="0"]').click();
     const s = await state(a);
     expect(s.stats.reads >= 1, 'leitura sob medida não contou');
+    // Áudio com IA: "Surpreenda-me" sorteia um tema e já cria
+    await go(a, '#/ai/audio');
+    let n0 = aiCalls.length;
+    await a.click('[data-surprise]');
+    await a.waitForSelector('#tout [data-q]');
+    expect((await a.inputValue('#tp')).length > 3, 'Surpreenda-me não escolheu tema');
+    expect(aiCalls.length === n0 + 1, 'Surpreenda-me não criou o áudio');
+    // Texto difícil demais para o nível escolhido: a IA é chamada de novo e fica o texto mais simples
+    await a.selectOption('[data-lvsel]', 'A2');
+    await a.fill('#tp', 'HARDTEXT comida');
+    n0 = aiCalls.length;
+    await a.click('[data-gen]');
+    await a.waitForFunction(() => /Food and Memory/.test(document.querySelector('#tout h2') ? document.querySelector('#tout h2').textContent : ''), null, { timeout: 15000 });
+    expect(aiCalls.length === n0 + 2, 'texto difícil deveria ser refeito uma vez: ' + (aiCalls.length - n0));
+    // Ouvir vira "Parar" enquanto fala; tocar de novo para
+    await a.evaluate(() => { window.speechSynthesis.speak = () => {}; });
+    const ouvir = a.locator('#tout [data-say]').first();
+    await ouvir.click();
+    await a.waitForFunction(() => /Parar/.test(document.querySelector('#tout [data-say]').textContent));
+    await ouvir.click();
+    await a.waitForFunction(() => /Ouvir/.test(document.querySelector('#tout [data-say]').textContent));
+    await a.screenshot({ path: path.join(OUT, 'ai-audio.png') });
     expect(aiCalls.length >= 3 && aiCalls.every(c => c.contents && c.contents.length), 'chamadas de IA incorretas');
     expect(!errsA.length, errsA.join(' || '));
   });

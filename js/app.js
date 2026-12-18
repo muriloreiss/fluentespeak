@@ -130,8 +130,8 @@ async function route() {
   cleanup = null;
   stopSpeech(); closePop();
   let mod;
-  try { mod = await VIEWS[key](); }
-  catch (e) { report(e); return showError(); }
+  try { mod = await loadView(key); }
+  catch (e) { report(e); if (token === navToken) showError(); return; }
   if (token !== navToken) return;
   const full = !!(mod.meta && mod.meta.full);
   document.body.classList.toggle('full', full);
@@ -149,10 +149,31 @@ async function route() {
     else if (typeof c === 'function') c();
   } catch (e) { report(e); if (token === navToken) showError(); }
 }
+// Tela que não carregou: tenta de novo; se continuar falhando com internet (o app foi atualizado no meio do uso),
+// recarrega uma vez para pegar os arquivos novos. Sem internet, mostra o aviso.
+const chunkErr = e => /dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(String((e && e.message) || e));
+async function loadView(key) {
+  try { return await VIEWS[key](); }
+  catch (e) {
+    if (!chunkErr(e)) throw e;
+    await new Promise(r => setTimeout(r, 700));
+    try { return await VIEWS[key](); }
+    catch (e2) {
+      if (navigator.onLine !== false) {
+        try {
+          const K = 'fluente2027.reload', last = +sessionStorage.getItem(K) || 0;
+          if (Date.now() - last > 60000) { sessionStorage.setItem(K, String(Date.now())); location.reload(); return new Promise(() => {}); }
+        } catch { /* ok */ }
+      }
+      throw e2;
+    }
+  }
+}
 function showError() {
   document.body.classList.remove('full');
-  document.getElementById('view').innerHTML = `<div class="empty stack" style="align-items:center"><div class="big-ic">${icon('tool')}</div>
-    <h2>Ops! Algo deu errado nesta tela.</h2><p class="muted">Seu progresso está salvo. Tente de novo ou volte ao início.</p>
+  const off = navigator.onLine === false;
+  document.getElementById('view').innerHTML = `<div class="empty stack" style="align-items:center"><div class="big-ic">${icon(off ? 'globe' : 'tool')}</div>
+    <h2>${off ? 'Sem internet para abrir esta tela' : 'Ops! Algo deu errado nesta tela.'}</h2><p class="muted">Seu progresso está salvo. ${off ? 'Conecte-se e toque em Recarregar.' : 'Tente de novo ou volte ao início.'}</p>
     <div class="row"><a class="btn" href="#/home">Início</a><button class="btn primary" type="button" onclick="location.reload()">Recarregar</button></div></div>`;
 }
 
@@ -168,7 +189,8 @@ function friendly() {
   toast('Ocorreu um erro inesperado, mas seu progresso está salvo.', { kind: 'bad', emoji: '⚠️' });
 }
 const benign = r => r && /AbortError|NotAllowedError|NotSupportedError|interrupted|The play\(\) request/.test(String(r.name || '') + String(r.message || r));
-window.addEventListener('error', e => { if (benign(e.error || e.message) || /ResizeObserver/.test(e.message || '')) return; report(e.error || e.message); friendly(); });
+// "Script error." vem de script de outro site (login do Google, proteção): sem detalhe e sem efeito no app.
+window.addEventListener('error', e => { if (benign(e.error || e.message) || /ResizeObserver|^Script error\.?$/.test(e.message || '')) return; report(e.error || e.message); friendly(); });
 window.addEventListener('unhandledrejection', e => { if (benign(e.reason)) { e.preventDefault(); return; } report(e.reason); friendly(); });
 
 // ---------- tradução ao tocar ----------
@@ -206,11 +228,31 @@ export function saveWord(en, pt) {
   save(true);
   return true;
 }
+// Botão de ouvir: tocar de novo enquanto fala PARA o áudio. Em textos longos o botão vira "Parar".
+let sayCur = null, sayRun = 0;
+function resetSay(btn) {
+  if (!btn) return;
+  btn.classList.remove('playing');
+  if (btn.dataset.html0 != null) { btn.innerHTML = btn.dataset.html0; delete btn.dataset.html0; }
+  if (btn.dataset.al0 != null) { if (btn.dataset.al0) btn.setAttribute('aria-label', btn.dataset.al0); else btn.removeAttribute('aria-label'); delete btn.dataset.al0; }
+  if (sayCur === btn) sayCur = null;
+}
 function playSay(btn) {
+  if (btn.classList.contains('playing')) { stopSpeech(); resetSay(btn); return; }
+  if (sayCur && sayCur !== btn) { stopSpeech(); resetSay(sayCur); }
+  sayCur = btn;
+  const run = String(++sayRun);
+  btn.dataset.run = run;
   btn.classList.add('playing');
+  if ((btn.dataset.say || '').length > 60) {
+    btn.dataset.html0 = btn.innerHTML;
+    btn.dataset.al0 = btn.getAttribute('aria-label') || '';
+    btn.innerHTML = btn.textContent.trim() ? `${icon('stop', 'sm')} Parar` : icon('stop', 'sm');
+    btn.setAttribute('aria-label', 'Parar o áudio');
+  }
   const rate = (parseFloat(btn.dataset.rate) || 1) * (app.s.settings.rate || 1);
   say(btn.dataset.say, { rate, lang: btn.dataset.lang || 'en-US', accent: btn.dataset.accent || app.s.settings.accent, voice: +(btn.dataset.voice || 0) })
-    .finally(() => btn.classList.remove('playing'));
+    .finally(() => { if (btn.dataset.run === run) resetSay(btn); });
 }
 
 // ---------- salvamento em disco (somente no PC, via servidor local) ----------

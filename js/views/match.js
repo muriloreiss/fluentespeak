@@ -1,5 +1,5 @@
 // Partida online: espera → votação do modo → contagem → jogo ao vivo → resultado.
-// #/match/<id> (partida no servidor) · #/match/bot (contra 1 robô, funciona sem internet).
+// #/match/<id> (partida no servidor) · #/match/bot/<f|m|d> (contra 1 robô na dificuldade escolhida, funciona sem internet).
 import { app, save, addXP, bump, activity, achievements, hist } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
@@ -10,7 +10,7 @@ import { toast, confetti } from '../ui/dom.js';
 import { GAMES, gameOf } from '../games/list.js';
 import { mount, MP } from '../games/engine.js';
 import { Session, online, chargeStart, settle, matchItems, acceptInvite, invite, presence, gameName, myName, clearInbox } from '../online/net.js';
-import { phase, timeline, tally, teams, finalScores, rng, PLAY_MS } from '../online/logic.js';
+import { phase, timeline, tally, teams, finalScores, rng, PLAY_MS, botLevel, BOT_LABEL } from '../online/logic.js';
 import { division } from '../online/rank.js';
 import { MSG, QUICK_MATCH, render as renderMsg } from '../online/phrases.js';
 import { go, report } from '../app.js';
@@ -20,12 +20,13 @@ const TITLES = { solo: 'Ranqueada 1v1', duo: 'Ranqueada 2v2', casual: 'Partida c
 const COLORS = ['#7B88FF', '#FF7A59'];
 const initial = n => esc(String(n || '?').trim()[0] || '?').toUpperCase();
 
-export async function render(el, [id]) {
+export async function render(el, [id, lv]) {
   if (id !== 'bot' && !online()) {
     el.innerHTML = `<div class="mp"><div class="mp-center">${fafa({ mood: 'sad', size: 120 })}<h2>Sem conexão</h2><a class="btn primary" href="#/play">Voltar</a></div></div>`;
     return;
   }
-  const ses = id === 'bot' ? Session.bot(1) : new Session(id);
+  const blv = botLevel(lv);
+  const ses = id === 'bot' ? Session.bot(1, blv) : new Session(id);
   const meU = ses.me;
   let cur = '', joined = false, charged = null, settleP = null, settled = null, played = false, x = null, realRandom = null, ended = false, lastCh = Date.now() - 2000;
   const seen = new Set();
@@ -34,9 +35,9 @@ export async function render(el, [id]) {
   presence('match');
 
   const people = m => Object.entries(m.pl || {}).map(([u, p]) => ({ u, ...p, bot: false, tm: (m.tm || {})[u] ?? 0 }))
-    .concat(Object.entries(m.bots || {}).map(([u, b]) => ({ u, n: b.n, bot: true, tm: b.tm })));
+    .concat(Object.entries(m.bots || {}).map(([u, b]) => ({ u, n: b.n, bot: true, tm: b.tm, d: b.d })));
   const myTeam = m => (m.tm || {})[meU] ?? 0;
-  const badge = (m, p) => p.bot ? `<span class="mp-tag bot">${icon('tool', 'sm')} Robô</span>` : m.rk && Number.isFinite(p.tr) ? `<span class="mp-tag" style="--dc:${division(p.tr).c}">${icon('trophy', 'sm')} ${p.tr} · ${esc(division(p.tr).label)}</span>` : '';
+  const badge = (m, p) => p.bot ? `<span class="mp-tag bot">${icon('tool', 'sm')} ${BOT_LABEL[p.d] ? 'Robô ' + BOT_LABEL[p.d].toLowerCase() : 'Robô'}</span>` : m.rk && Number.isFinite(p.tr) ? `<span class="mp-tag" style="--dc:${division(p.tr).c}">${icon('trophy', 'sm')} ${p.tr} · ${esc(division(p.tr).label)}</span>` : '';
   const face = (p, cls = '') => `<span class="mp-face ${cls}${p.bot ? ' bot' : ''}" style="--tc:${COLORS[p.tm] || COLORS[0]}">${p.bot ? icon('tool') : initial(p.n)}</span>`;
 
   // ---------- telas ----------
@@ -337,7 +338,7 @@ export async function render(el, [id]) {
     if (t.closest('[data-tell]')) { tellFriend(); return; }
     const br = t.closest('[data-brag]');
     if (br) { brag(br.dataset.brag); return; }
-    if (t.closest('[data-again]')) { go('#/match/bot'); return; }
+    if (t.closest('[data-again]')) { go(`#/match/bot/${blv}`); return; }
     const acc = t.closest('[data-accept]');
     if (acc) { go(`#/match/${acc.dataset.accept}`); return; }
     if (t.closest('[data-rematch]')) {
@@ -345,7 +346,7 @@ export async function render(el, [id]) {
       const b = t.closest('[data-rematch]'); b.disabled = true;
       try {
         const others = people(m).filter(p => !p.bot && p.u !== meU).map(p => ({ uid: p.u, name: p.n }));
-        const nid = await invite(others, { bots: m.q === 'bots2' });
+        const nid = await invite(others, { bots: m.q === 'bots2', d: ((m.bots || {}).b1 || {}).d });
         await ses.rematch(nid);
         go(`#/match/${nid}`);
       } catch (err) { report(err); b.disabled = false; toast('Não deu para criar a revanche agora.', { kind: 'bad' }); }
