@@ -53,8 +53,8 @@ export function trophyDelta(t, my, opp, s, { premade = false, vsRandom = false }
   d = Math.max(-30, Math.min(35, Math.round(d)));
   return Math.max(-t, d) || 0;
 }
-// Troféus no começo de uma temporada nova: metade dos que você tinha.
-export const trophyStart = prev => Math.max(0, Math.floor((+prev || 0) / 2));
+// Temporada nova: troféus e patente recomeçam do zero (Bronze III) para todo mundo.
+export const trophyStart = () => 0;
 
 export const expected = (ra, rb) => 1 / (1 + 10 ** ((rb - ra) / 400));
 // Variação da nota: s = 1 vitória, 0 derrota, 0.5 empate; n = partidas já jogadas na temporada.

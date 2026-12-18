@@ -67,6 +67,12 @@ export async function render(el, [id]) {
     try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
+  // Subiu de patente: compartilhar chama amigos para o app (o link abre o Jogar).
+  async function brag(label) {
+    const text = `Subi para ${label} na ranqueada do Fluente Speak! 🏆 Bora treinar inglês jogando comigo: ${location.origin}${location.pathname}#/play`;
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  }
   function showVote(m) {
     const t = timeline(m), mine = (m.v || {})[meU];
     root().innerHTML = `<div class="mp-head"><a class="mp-close" href="#/play" aria-label="Sair">${icon('x')}</a><b>${TITLES[m.q] || 'Partida'}</b><span class="mp-timer" data-until="${t.V}"></span></div>
@@ -229,7 +235,7 @@ export async function render(el, [id]) {
     const moved = a.label !== b.label;
     box.innerHTML = `<div class="mp-rank${moved ? (up ? ' rk-up' : ' rk-down') : ''}" style="--dc:${b.c}"><span class="mp-delta ${r.d > 0 ? 'up' : r.d < 0 ? 'down' : 'zero'}">${icon('trophy', 'sm')}${r.d > 0 ? '+' : ''}${r.d}</span>
       <div class="grow"><small class="muted">Patente</small><div class="row between"><b>${esc(b.label)}</b><span class="tro">${icon('trophy', 'sm')}${r.after}</span></div>${moved ? `<small class="mp-move">${icon(up ? 'up' : 'down', 'sm')} ${up ? 'Subiu de patente! Era' : 'Desceu de patente. Era'} ${esc(a.label)}</small>` : ''}<div class="mp-prog"><i style="width:${moved ? (up ? 0 : 100) : a.pts}%"></i></div>
-      <small class="muted">${b.next ? `Faltam ${b.need} troféus para ${esc(b.next)}` : 'Patente máxima!'}${r.d < 0 && !moved && b.at > 0 ? ` · Abaixo de ${b.at} troféus, desce de patente` : ''}</small></div></div>`;
+      <small class="muted">${b.next ? `Faltam ${b.need} troféus para ${esc(b.next)}` : 'Patente máxima!'}${r.d < 0 && !moved && b.at > 0 ? ` · Abaixo de ${b.at} troféus, desce de patente` : ''}</small>${moved && up ? `<button class="btn sm block mp-brag" type="button" data-brag="${esc(b.label)}">${icon('share', 'sm')} Contar para os amigos</button>` : ''}</div></div>`;
     requestAnimationFrame(() => setTimeout(() => { const i = box.querySelector('.mp-prog i'); if (i) i.style.width = b.pts + '%'; }, 120));
   }
   function updRematch(m) {
@@ -329,6 +335,8 @@ export async function render(el, [id]) {
     if (r) { ses.react(r.dataset.react).catch(() => {}); r.classList.add('sent'); setTimeout(() => r.classList.remove('sent'), 600); return; }
     if (t.closest('[data-start]')) { t.closest('[data-start]').disabled = true; ses.go().catch(err => report(err)); return; }
     if (t.closest('[data-tell]')) { tellFriend(); return; }
+    const br = t.closest('[data-brag]');
+    if (br) { brag(br.dataset.brag); return; }
     if (t.closest('[data-again]')) { go('#/match/bot'); return; }
     const acc = t.closest('[data-accept]');
     if (acc) { go(`#/match/${acc.dataset.accept}`); return; }

@@ -7,7 +7,7 @@ import { fafa } from '../ui/fafa.js';
 import { toast } from '../ui/dom.js';
 import { myUid } from '../cloud.js';
 import { GAMES, totalStars, daily, needNote } from '../games/list.js';
-import { online, rating, leaderboard, queue, partyCreate, partyWatch, partyAccept, partyLeave, followLeader, invite, season, clearInbox } from '../online/net.js';
+import { online, rating, leaderboard, queue, partyCreate, partyWatch, partyAccept, partyLeave, followLeader, invite, season, clearInbox, lastSeason } from '../online/net.js';
 import { division, seasonEnds, ladder } from '../online/rank.js';
 import { BOT_AFTER } from '../online/logic.js';
 import { friends, face, statusText } from '../online/people.js';
@@ -29,6 +29,16 @@ export async function render(el, [sub, arg]) {
   if (sub === 'friends') return withFriends(el, arg);
   if (sub === 'rank') return ranking(el, arg === 'duo' ? 'duo' : 'solo');
   return hub(el);
+}
+
+// Primeira visita numa temporada nova (para quem jogou a anterior): conta que a patente recomeçou.
+async function seasonHello(ssn) {
+  const K = 'fluente2027.ssn';
+  try { if (localStorage.getItem(K) === ssn) return; } catch { return; }
+  const p = await lastSeason('solo').catch(() => null);
+  try { localStorage.setItem(K, ssn); } catch { /* ok */ }
+  if (!p) return;
+  toast(`Temporada nova! Troféus e patente recomeçaram para todos. Na passada você chegou a ${division(p.t).label}.`, { emoji: '🏆', kind: 'ok', ms: 7000 });
 }
 
 // ---------- hub ----------
@@ -53,6 +63,7 @@ async function hub(el) {
       const box = el.querySelector(`.pl-rk[data-q="${q}"]`);
       if (!box) return;
       box.innerHTML = `${emblem(r.t)}<span><small>${q === 'solo' ? '1v1' : '2v2'} · ${esc(division(r.t).label)}</small><b>${trophies(r.t)}</b></span>`;
+      if (q === 'solo' && r.fresh) seasonHello(r.season);
     }).catch(() => {});
   }
   friends().then(list => {
@@ -205,7 +216,7 @@ async function ranking(el, q) {
     <div class="sec-title"><h2>Troféus e patentes</h2></div>
     <div class="card rk-how">
       <p class="small">${icon('trophy', 'sm')} Vitória: <b>+25 a +35</b> troféus · Derrota: <b>−15 a −25</b> · Empate: perto de 0.</p>
-      <p class="small muted">Sua patente vem dos seus troféus: chegou na meta, sobe; perdeu troféus e ficou abaixo da meta, desce. Ganhar de alguém mais forte vale mais; perder para alguém mais forte tira menos. Só a ranqueada vale troféus e patente: partidas com amigos e contra o robô não mudam nada. A cada temporada (2 meses) você começa com metade dos troféus.</p>
+      <p class="small muted">Sua patente vem dos seus troféus: chegou na meta, sobe; perdeu troféus e ficou abaixo da meta, desce. Ganhar de alguém mais forte vale mais; perder para alguém mais forte tira menos. Só a ranqueada vale troféus e patente: partidas com amigos e contra o robô não mudam nada. A cada temporada (2 meses) troféus e patente de todo mundo voltam para o zero (Bronze III): todos recomeçam juntos. A patente da temporada passada fica guardada aqui.</p>
       <div class="rk-ladder">${ladder().map(x => `<span style="--dc:${x.c}">${icon(x.id === 'mestre' || x.id === 'diamante' ? 'crown' : 'shield', 'sm')}<b>${esc(x.label)}</b><i>${nf(x.at)}</i></span>`).join('')}</div>
     </div>`;
   if (!online()) { el.querySelector('#rk-list').innerHTML = '<li class="muted">Sem internet.</li>'; return; }
@@ -214,7 +225,13 @@ async function ranking(el, q) {
     const [mine, top] = await Promise.all([rating(q), leaderboard(q, 100)]);
     if (!el.isConnected) return;
     const d = division(mine.t);
-    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.t, 'lg')}<div class="grow"><small>Sua patente · ${season().replace('s', 'Temporada ')}</small><div class="row between"><b>${esc(d.label)}</b>${trophies(mine.t, 'lg')}</div>${d.next ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div><span class="tiny rk-need">Faltam <strong>${nf(d.need)}</strong> troféus para <strong>${esc(d.next)}</strong></span>` : '<span class="tiny">Patente máxima! Suba no ranking.</span>'}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span></div></div>`;
+    el.querySelector('#rk-me').innerHTML = `<div class="rk-card" style="--dc:${d.c}">${emblem(mine.t, 'lg')}<div class="grow"><small>Sua patente · ${season().replace('s', 'Temporada ')}</small><div class="row between"><b>${esc(d.label)}</b>${trophies(mine.t, 'lg')}</div>${d.next ? `<div class="mp-prog"><i style="width:${d.pts}%"></i></div><span class="tiny rk-need">Faltam <strong>${nf(d.need)}</strong> troféus para <strong>${esc(d.next)}</strong></span>` : '<span class="tiny">Patente máxima! Suba no ranking.</span>'}<span class="tiny muted">${nf(mine.w || 0)} vitórias · ${nf(mine.l || 0)} derrotas</span><span class="tiny rk-past" hidden></span></div></div>`;
+    lastSeason(q).then(p => {
+      const b = el.querySelector('.rk-past');
+      if (!b || !p) return;
+      b.hidden = false;
+      b.innerHTML = `${icon('trophy', 'sm')}<span>Temporada passada: <strong>${esc(division(p.t).label)}</strong> · ${nf(p.t)} troféus</span>`;
+    }).catch(() => {});
     const fr = new Set((app.s.social && app.s.social.friends) || []);
     const shown = top.filter(x => x.n >= 1);
     el.querySelector('#rk-list').innerHTML = shown.length ? shown.map((x, i) => `<li class="${x.uid === me ? 'me' : fr.has(x.uid) ? 'fr' : ''}"><span class="rk-pos">${i + 1}</span>${emblem(x.t, 'sm')}<b class="grow">${esc(x.nm || 'Jogador')}${fr.has(x.uid) ? ` <small>${icon('heart', 'sm')}</small>` : ''}<small class="rk-dv">${esc(division(x.t).label)}</small></b>${trophies(x.t)}</li>`).join('')

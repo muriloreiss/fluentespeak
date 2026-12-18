@@ -41,7 +41,7 @@ test('troféus por partida: vitória, derrota, empate e patente que desce', () =
   assert.equal(division(310 + trophyDelta(310, 1000, 1000, 0)).label, 'Bronze I', 'e a patente desce');
   assert.equal(trophyDelta(3000, 1000, 1000, 0), -20, 'até do Mestre');
   assert.ok(trophyDelta(500, 1000, 1000, 1, { premade: true, vsRandom: true }) < win);
-  assert.equal(trophyStart(1001), 500); assert.equal(trophyStart(undefined), 0);
+  assert.equal(trophyStart(1001), 0); assert.equal(trophyStart(undefined), 0); assert.equal(division(trophyStart(5000)).label, 'Bronze III');
 });
 
 test('nota: vitória sobe, derrota desce, limites e colocação', () => {

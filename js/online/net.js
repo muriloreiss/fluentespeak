@@ -66,9 +66,16 @@ export async function rating(q, uid = me()) {
   const n = +s.slice(1);
   const prev = n > 1 ? await rtGet(`ratings/s${n - 1}/${uid}/${q}`).catch(() => null) : null;
   const r = R.seasonStart(prev && prev.r, uid === me() ? myLv() : 2);
-  // Troféus da temporada anterior: começa com metade (as regras conferem na temporada "ps").
-  const t = R.trophyStart(prev && prev.t);
-  return { r, rb: r, t, n: 0, w: 0, l: 0, pend: false, fresh: true, season: s, ...(t > 0 ? { ps: `s${n - 1}` } : {}) };
+  // Temporada nova: troféus e patente voltam para o zero (Bronze III). A nota escondida só se
+  // aproxima do meio, para a pessoa continuar enfrentando gente do nível dela.
+  return { r, rb: r, t: R.trophyStart(), n: 0, w: 0, l: 0, pend: false, fresh: true, season: s };
+}
+// Como a pessoa terminou a temporada passada (troféus finais), ou null se não jogou.
+export async function lastSeason(q, uid = me()) {
+  const n = +season().slice(1);
+  if (n <= 1 || !online()) return null;
+  const p = await rtGet(`ratings/s${n - 1}/${uid}/${q}`).catch(() => null);
+  return p && (p.n || 0) > 0 ? { t: Number.isFinite(p.t) ? p.t : 0, w: p.w || 0, l: p.l || 0, season: `s${n - 1}` } : null;
 }
 export async function leaderboard(q, limit = 50) {
   const j = await rtGet(`ratings/${season()}`, { orderBy: `${q}/t`, limitToLast: limit });
@@ -90,7 +97,7 @@ export async function chargeStart(m, id) {
   const { oppR, opts } = sides(m);
   const d = R.delta(cur.r, oppR, 0, cur.n, opts);
   const td = R.trophyDelta(cur.t, cur.r, oppR, 0, opts);
-  const doc = { r: cur.r + d, rb: cur.r, t: cur.t + td, tb: cur.t, n: cur.n + 1, w: cur.w || 0, l: (cur.l || 0) + 1, last: id, pend: true, nm: myName(), best: Math.max(cur.best || 0, cur.r), ...(cur.fresh && cur.ps ? { ps: cur.ps } : {}) };
+  const doc = { r: cur.r + d, rb: cur.r, t: cur.t + td, tb: cur.t, n: cur.n + 1, w: cur.w || 0, l: (cur.l || 0) + 1, last: id, pend: true, nm: myName(), best: Math.max(cur.best || 0, cur.r) };
   await rtSet(`ratings/${season()}/${me()}/${m.q}`, doc);
   return doc;
 }

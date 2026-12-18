@@ -92,12 +92,12 @@ const d2 = { r: 1005, rb: 1015, n: 2, w: 1, l: 1, last: old2, pend: true };
 ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, d2)).s !== 200, 'versão sem troféus não apaga os troféus');
 ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...d2, t: 0, tb: 0 })).s !== 200, 'não zera o "antes"');
 ok((await req(D, 'PUT', `ratings/${S}/${D.uid}/solo`, { ...d2, t: 10, tb: 30 })).s === 200, 'segunda partida desconta a partir dos troféus atuais');
-// temporada nova: herda no máximo metade dos troféus da anterior (ps)
+// temporada nova: troféus e patente recomeçam do zero (não herda nada da anterior)
 ok((await req(C, 'PUT', `ratings/s4/${C.uid}/solo`, rd({ t: 0, tb: 0, last: old }))).s === 200, 'temporada s4 fase 1');
 ok((await req(C, 'PUT', `ratings/s4/${C.uid}/solo`, { ...rd({ t: 30, tb: 0, last: old }), r: 1015, w: 1, l: 0, pend: false })).s === 200, 'temporada s4 com 30 troféus');
-ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 16, tb: 16, ps: 's4', last: old }))).s !== 200, 'herança acima da metade recusada');
-ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 15, tb: 15, ps: 's9', last: old }))).s !== 200, 'não herda da própria temporada');
-ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 0, tb: 15, ps: 's4', last: old }))).s === 200, 'herda metade dos troféus');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 0, tb: 15, ps: 's4', last: old }))).s !== 200, 'temporada nova não herda troféus');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 15, tb: 15, last: old }))).s !== 200, 'temporada nova não começa com troféus');
+ok((await req(C, 'PUT', `ratings/s9/${C.uid}/solo`, rd({ t: 0, tb: 0, last: old }))).s === 200, 'temporada nova começa do zero');
 ok((await req(A, 'PUT', `queue/solo/${A.uid}`, { ...qa, tr: 120 })).s === 200, 'troféus na fila');
 ok((await req(A, 'PUT', `queue/solo/${A.uid}`, { ...qa, tr: -5 })).s !== 200, 'troféus negativos na fila recusados');
 await req(A, 'DELETE', `queue/solo/${A.uid}`); // não deixa ninguém parado na fila do simulador

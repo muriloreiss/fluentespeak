@@ -596,3 +596,34 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 /* Avisos de amigos */
 .mp-tell { margin-top: 14px; width: 100%; }
 .mp-tell p { margin: 0 0 8px; text-align: center; }
+
+/* Temporada passada (ranqueada) */
+.rk-card .rk-past { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.35; }
+.rk-card .rk-past strong { font-size: inherit; font-weight: 800; }
+.rk-card .rk-past .ic { flex: none; }
+.rk-card .rk-past[hidden] { display: none; }
+
+/* Painel do administrador (mais dados dos alunos) */
+.adm-hb { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 0 13px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.adm-hb:last-child { border-bottom: 0; }
+.adm-hb i { position: absolute; left: 0; bottom: 5px; height: 4px; width: var(--w); max-width: 100%; border-radius: 4px; background: var(--brand); }
+.adm-hb .link { background: none; border: 0; padding: 0; font: inherit; color: var(--brand); cursor: pointer; text-decoration: underline; }
+.adm-heat { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 4px 0 6px; }
+.adm-heat i { aspect-ratio: 1; border-radius: 3px; background: var(--card2); border: 1px solid var(--line); }
+.adm-heat i.h1 { background: color-mix(in srgb, var(--brand) 30%, var(--card)); }
+.adm-heat i.h2 { background: color-mix(in srgb, var(--brand) 60%, var(--card)); }
+.adm-heat i.h3 { background: var(--brand); }
+.adm-h { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.adm-sk { margin: 2px 0 4px; }
+.adm-seg { display: inline-block; vertical-align: 1px; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--card2); color: var(--text2); }
+.adm-seg.s-hoje, .adm-seg.s-ativo { background: var(--okbg); color: var(--ok); }
+.adm-seg.s-risco { background: var(--warnbg); color: var(--warn); }
+.adm-seg.s-sumido { background: color-mix(in srgb, #e5484d 16%, var(--card)); color: #e5484d; }
+.adm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.adm-chips .chip { cursor: pointer; min-height: 36px; }
+.adm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }.adm-err { padding: 10px 14px; margin: 0 0 8px; }
+.adm-err summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; flex-wrap: wrap; }
+.adm-err summary::-webkit-details-marker { display: none; }
+.adm-err summary b { font-size: 14px; word-break: break-word; min-width: 0; }
+.adm-err pre { margin: 10px 0 0; padding: 10px; border-radius: 10px; background: var(--card2); font-size: 12px; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; }
+.mp-brag { margin-top: 10px; }

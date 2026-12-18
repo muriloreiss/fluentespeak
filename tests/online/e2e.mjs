@@ -173,6 +173,29 @@ await step('ranqueada solo: fila junta os dois, partida, troféus e patente sobe
   if (process.env.FL_SHOTS) { await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-list.png'), fullPage: true }); await go(A, '#/play'); await A.page.waitForSelector('.pl-rk .tro', { timeout: 15000 }); await A.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'rk-hub.png') }); }
 });
 
+await step('temporada nova: troféus e patente recomeçam do zero, a passada fica guardada', async () => {
+  const ssn = await C.page.evaluate(async () => (await import('/js/online/net.js')).season());
+  const prev = 's' + (+ssn.slice(1) - 1);
+  const r = await fetch(`http://127.0.0.1:9000/ratings/${prev}/${C.uid}/solo.json?ns=fluente-2027-default-rtdb`, { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: JSON.stringify({ r: 1300, rb: 1300, t: 800, tb: 780, n: 12, w: 8, l: 4, last: 'seed', pend: false, nm: 'Teste', best: 1300 }) });
+  ok(r.ok, 'semente da temporada passada');
+  const fresh = await C.page.evaluate(async () => (await import('/js/online/net.js')).rating('solo'));
+  ok(fresh.fresh && fresh.t === 0 && !fresh.ps && fresh.r < 1300 && fresh.r > 1000, 'começa com 0 troféus (nota escondida só se aproxima do meio): ' + JSON.stringify(fresh));
+  await go(C, '#/play');
+  await C.page.waitForSelector('.pl-rk[data-q="solo"] .tro', { timeout: 15000 });
+  ok(/Bronze III/.test(await C.page.locator('.pl-rk[data-q="solo"]').innerText()), 'patente voltou para Bronze III');
+  await C.page.waitForSelector('.toast >> text=Temporada nova!', { timeout: 10000 });
+  await go(C, '#/play/rank');
+  await C.page.waitForSelector('.rk-past:not([hidden])', { timeout: 15000 });
+  const past = await C.page.locator('.rk-past').innerText();
+  ok(/Ouro III/.test(past) && /800/.test(past), 'temporada passada guardada: ' + past);
+  if (process.env.FL_SHOTS) await C.page.screenshot({ path: path.join(process.env.FL_SHOTS, 'season-reset.png') });
+  await C.page.waitForSelector('.toast >> text=Temporada nova!', { state: 'detached', timeout: 15000 });
+  await go(C, '#/play');
+  await C.page.waitForSelector('.pl-rk[data-q="solo"] .tro', { timeout: 15000 });
+  await C.page.waitForTimeout(1500);
+  ok(await C.page.locator('.toast >> text=Temporada nova!').count() === 0, 'aviso da temporada nova só uma vez');
+});
+
 await step('amigos: chat só com mensagens prontas, aviso chega na hora', async () => {
   for (const [p, f] of [[A, B], [B, A], [C, D], [D, C]]) {
     await p.page.evaluate(async u => { const s = window.__fluente.app.s; s.social.on = true; s.social.friends = [u]; await (await import('/js/online/net.js')).syncFriends(true); }, f.uid);

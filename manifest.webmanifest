@@ -66,6 +66,17 @@
       ]
     },
     {
+      "name": "Jogar online",
+      "short_name": "Jogar",
+      "url": "./#/play",
+      "icons": [
+        {
+          "src": "icons/fafa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Praticar",
       "short_name": "Praticar",
       "url": "./#/practice",

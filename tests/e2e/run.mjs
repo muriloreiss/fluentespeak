@@ -1004,6 +1004,10 @@ async function cloudTest() {
       if (!admins.has(who)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
       return json(200, { documents: Object.keys(docs).map(id => ({ name: 'projects/p/databases/(default)/documents/users/' + id, fields: docs[id], createTime: '2026-12-01T10:00:00Z', updateTime: times[id] })) });
     }
+    if (/documents\/push$/.test(u.pathname)) {
+      if (!admins.has(who)) return json(403, { error: { status: 'PERMISSION_DENIED' } });
+      return json(200, { documents: [{ name: 'projects/p/databases/(default)/documents/push/u1', fields: { rem: { booleanValue: true }, fr: { booleanValue: true } } }] });
+    }
     const am = u.pathname.match(/documents\/admins\/(\w+)$/);
     if (am) return am[1] === who && admins.has(who) ? json(200, { name: 'admins/' + who, fields: { on: { booleanValue: true } } }) : json(am[1] === who ? 404 : 403, { error: { status: 'NOT_FOUND' } });
     if (/documents\/config\/notice$/.test(u.pathname)) {
@@ -1474,7 +1478,9 @@ async function cloudTest() {
     await a.click('#adm-link a');
     await a.waitForSelector('.stat-card');
     expect(/Contas\s*1/.test(await a.locator('.stat-card').first().textContent()), 'total de contas errado');
-    expect(await a.locator('.adm-col').count() === 14, 'gráfico dos 14 dias não apareceu');
+    expect(await a.locator('.adm-col').count() === 28, 'gráficos dos 14 dias (estudo e cadastros) não apareceram');
+    expect(await a.locator('text=Funil').count() > 0 && await a.locator('text=Em risco de desistir').count() > 0, 'funil e alunos em risco não apareceram');
+    expect(await a.locator('text=Com avisos no celular').count() > 0, 'contagem de avisos no celular não apareceu');
     await a.setViewportSize({ width: 1280, height: 1000 });
     await a.screenshot({ path: path.join(OUT, 'admin-geral.png') });
     await a.click('[data-tab="alunos"]');
@@ -1482,8 +1488,22 @@ async function cloudTest() {
     expect(/Ana/.test(await a.locator('.adm-user').first().textContent()), 'aluna não aparece na lista');
     await a.locator('.adm-user').first().click();
     await a.waitForSelector('.modal-wrap >> text=Lições concluídas');
+    expect(await a.locator('.modal-wrap .adm-heat i').count() === 30, 'mapa dos 30 dias não apareceu');
+    expect(await a.locator('.modal-wrap >> text=Acertos').count() > 0, 'desempenho do aluno não apareceu');
+    await a.waitForTimeout(500);
+    await a.screenshot({ path: path.join(OUT, 'admin-aluno.png') });
     await a.locator('.modal-wrap button', { hasText: 'Fechar' }).click();
     await a.waitForSelector('.modal-wrap', { state: 'detached' });
+    await a.click('[data-fseg="sumido"]');
+    await a.waitForSelector('text=Ninguém encontrado com esse filtro');
+    await a.click('[data-fseg="all"]');
+    await a.waitForSelector('.adm-user');
+    await a.click('[data-tab="acesso"]');
+    await a.waitForSelector('text=Só a sua conta abre este painel');
+    await a.click('[data-tab="erros"]');
+    await a.waitForSelector('text=Erros que aconteceram');
+    await a.click('[data-tab="alunos"]');
+    await a.waitForSelector('.adm-user');
     await a.fill('#adm-q', 'zzzz');
     await a.waitForSelector('text=Ninguém encontrado');
     await a.fill('#adm-q', 'ana');

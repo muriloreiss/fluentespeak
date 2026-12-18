@@ -25,6 +25,7 @@ service cloud.firestore {
     // Inscrições de aviso diário: só o dono lê e grava (o robô de envio usa uma conta de serviço).
     match /push/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isAdmin();
     }
     // Chave pública dos avisos (a privada, em config/vapid, só o robô acessa).
     match /config/vapidpub {
