@@ -12,7 +12,6 @@ import { online, watchChat, sendMsg, markRead, clearInbox, invite, partyCreate, 
 import { CATS, MSGS, render as renderMsg } from '../online/phrases.js';
 import { friends, friendById, face, statusText } from '../online/people.js';
 import { duoInfo, claimDuo } from '../online/feed.js';
-import { mountAlertsCta } from '../online/alertcta.js';
 import { go, report } from '../app.js';
 
 export const meta = { full: true };
@@ -26,7 +25,7 @@ export async function render(el, [uid]) {
   el.innerHTML = `<div class="ch">
     <header class="ch-head"><a class="icon-btn" href="#/social" aria-label="Voltar">${icon('left')}</a>${face(f)}<div class="grow"><b>${esc(f.name)}</b><small>${esc(statusText(f))}</small></div>
       <button class="btn sm primary" type="button" data-play>${icon('gamepad', 'sm')} Jogar</button></header>
-    <div class="ch-duo" id="ch-duo" hidden></div><div class="ch-al" id="ch-al" hidden></div>
+    <div class="ch-duo" id="ch-duo" hidden></div>
     <div class="ch-list" id="ch-list" aria-live="polite"><div class="ch-empty">${fafa({ mood: 'wave', size: 90 })}</div></div>
     <div class="ch-compose">
       <div class="ch-cats" role="tablist">${CATS.map(c => `<button type="button" role="tab" data-cat="${c.id}" class="${c.id === lastCat ? 'on' : ''}">${icon(c.ic, 'sm')}<span>${c.t}</span></button>`).join('')}</div>
@@ -39,7 +38,6 @@ export async function render(el, [uid]) {
   };
   drawCat();
   clearInbox(uid).catch(() => {});
-  mountAlertsCta(el.querySelector('#ch-al'));
   // Dupla de estudo: dias seguidos estudando juntos e a meta da semana somando os dois.
   const drawDuo = () => duoInfo(uid, true).then(d => {
     const box = el.querySelector('#ch-duo');

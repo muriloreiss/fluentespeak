@@ -180,7 +180,21 @@ await step('amigos: chat só com mensagens prontas, aviso chega na hora', async 
   await go(A, `#/chat/${B.uid}`);
   await A.page.waitForSelector('.ch-chip');
   ok(!(await A.page.locator('.ch input, .ch textarea').count()), 'sem campo de texto livre');
-  ok(await A.page.locator('#ch-al:not([hidden]) .al-cta [data-alon]').count() === 1, 'conversa: cartão "Ative os avisos" (avisos desligados)');
+  ok(!(await A.page.locator('.al-cta, #ch-al').count()), 'conversa: sem cartão "Ative os avisos"');
+  // Avisos sem ligar nada: o 1º toque na conversa já pede a permissão do aparelho, uma vez só.
+  await A.page.evaluate(() => {
+    const N = window.Notification; localStorage.removeItem('fluente2027.alask'); window.__askN = 0;
+    window.__permD = Object.getOwnPropertyDescriptor(N, 'permission'); window.__rp = N.requestPermission;
+    Object.defineProperty(N, 'permission', { configurable: true, get: () => 'default' });
+    N.requestPermission = () => { window.__askN++; return Promise.resolve('default'); };
+  });
+  try {
+    await A.page.click('[data-cat="convite"]');
+    await A.page.click('[data-cat="convite"]');
+    ok(await A.page.evaluate(() => window.__askN) === 1, 'conversa: 1º toque pede a permissão sozinho (uma vez só)');
+  } finally {
+    await A.page.evaluate(() => { const N = window.Notification; if (window.__permD) Object.defineProperty(N, 'permission', window.__permD); else delete N.permission; N.requestPermission = window.__rp; });
+  }
   await go(B, '#/home');
   await A.page.click('[data-cat="convite"]');
   await A.page.click('[data-send="play"]');

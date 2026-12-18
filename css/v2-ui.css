@@ -594,11 +594,5 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 .fb-why .ic { color: var(--warn); flex: none; margin-top: 2px; }
 
 /* Avisos de amigos */
-.al-cta { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin: 0 0 12px; border-radius: 16px; background: color-mix(in srgb, var(--brand) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); }
-.al-cta > .ic { color: var(--brand); flex: none; }
-.al-cta b { display: block; font-size: 15px; }
-.al-cta .tiny { display: block; }
-.ch-al { padding: 8px 12px 0; }
-.ch-al .al-cta { margin: 0; }
 .mp-tell { margin-top: 14px; width: 100%; }
 .mp-tell p { margin: 0 0 8px; text-align: center; }

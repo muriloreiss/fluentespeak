@@ -10,7 +10,6 @@ import { render as renderMsg } from '../online/phrases.js';
 import { friends, face, statusText } from '../online/people.js';
 import { loadFeed, feedText, react, REACTS, FEED_IC, duoInfo } from '../online/feed.js';
 import { myUid } from '../cloud.js';
-import { mountAlertsCta } from '../online/alertcta.js';
 
 export async function render(el) {
   const s = app.s;
@@ -22,7 +21,6 @@ export async function render(el) {
   const reqs = app.friendReqs || 0;
   el.innerHTML = `${head}
     ${reqs ? `<a class="so-req" href="#/friends/list">${icon('users', 'sm')}<b class="grow">${reqs} ${reqs === 1 ? 'pedido de amizade' : 'pedidos de amizade'}</b>${icon('right', 'sm')}</a>` : ''}
-    <div id="so-al" hidden></div>
     <div class="stories" id="so-st"><div class="story sk"><span class="pf lg"></span></div><div class="story sk"><span class="pf lg"></span></div><div class="story sk"><span class="pf lg"></span></div></div>
     <div class="so-cards">
       <a class="so-card c-a" href="#/friends/rank">${icon('trophy')}<b>Ranking da semana</b></a>
@@ -33,7 +31,6 @@ export async function render(el) {
     <div class="fd-list" id="so-feed"><div class="fd sk"></div><div class="fd sk"></div></div>
     <div class="sec-title"><h2>Conversas</h2></div>
     <div class="so-list" id="so-list"></div>`;
-  mountAlertsCta(el.querySelector('#so-al'));
   const draw = list => {
     if (!el.isConnected) return;
     const st = el.querySelector('#so-st'), box = el.querySelector('#so-list');

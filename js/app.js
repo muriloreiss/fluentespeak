@@ -481,6 +481,7 @@ function celebrate(title, sub) {
 // ---------- eventos de gamificação ----------
 function bindEvents() {
   on('inbox', handleInbox);
+  import('./online/autoalerts.js').then(m => m.armAutoAlerts()).catch(() => {});
   on('levelup', L => { sfx.level(); confetti(90); if (!celebrate(`Nível ${L}!`, 'Você subiu de nível de XP. Continue assim!')) toast(`Você subiu para o nível ${L} de XP!`, { emoji: '⭐', kind: 'ok' }); refreshTop(); import('./online/feed.js').then(m => m.postFeed('level', '', L)).catch(() => {}); });
   // Conquistas: junta as que chegam juntas num aviso só; no resumo da lição elas já aparecem na tela.
   let achQ = [], achT = null;
