@@ -4,7 +4,6 @@ import { app } from '../state.js';
 import { C, extra, loadDict, lessonStatus } from '../content.js';
 import { esc } from '../core/util.js';
 import { icon, glyph } from '../ui/icons.js';
-import { say } from '../media/tts.js';
 import { toast } from '../ui/dom.js';
 import { GAMES } from '../games/list.js';
 import { areas } from './practice.js';
@@ -143,8 +142,7 @@ export async function render(el, [q0 = ''] = []) {
   input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 160); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); run(); input.blur(); } });
   el.addEventListener('click', e => {
-    const sb = e.target.closest('[data-say]');
-    if (sb) { Promise.resolve(say(sb.dataset.say)).catch(() => {}); return; }
+    if (e.target.closest('[data-say]')) return; // o app inteiro já toca (e para) o áudio
     const pb = e.target.closest('[data-pack]');
     if (pb) { startPack(pb.dataset.pack); return; }
     const lb = e.target.closest('[data-lesson]');

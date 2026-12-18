@@ -36,7 +36,7 @@ function list(el, texts) {
 
 function reader(el, r) {
   const s = app.s, t0 = Date.now();
-  let showPt = false, playing = false, rate = s.settings.rate || 1;
+  let showPt = false, playing = false, run = 0, rate = s.settings.rate || 1;
   const touched = new Set();
   const all = r.paras.flat();
   el.innerHTML = `<a class="back" href="#/read">${icon('left', 'sm')} Textos para ler</a>
@@ -76,14 +76,16 @@ function reader(el, r) {
     if (rb) { rate = +rb.dataset.v; rb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === rb)); return; }
     const pb = t.closest('[data-play]');
     if (pb) {
-      if (playing) { playing = false; stopSpeech(); return; }
-      playing = true;
-      pb.innerHTML = `${icon('stop', 'sm')} Parar`;
       const spans = [...el.querySelectorAll('.sent.reading')];
-      for (let k = 0; k < all.length && playing; k++) {
+      if (playing) { playing = false; run++; stopSpeech(); spans.forEach(x => x.classList.remove('cur')); pb.innerHTML = `${icon('play', 'sm')} Ouvir o texto`; return; }
+      playing = true;
+      const my = ++run; // parar e tocar de novo rápido não deixa duas leituras ao mesmo tempo
+      pb.innerHTML = `${icon('stop', 'sm')} Parar`;
+      for (let k = 0; k < all.length && playing && my === run; k++) {
         spans.forEach(x => x.classList.toggle('cur', x === spans[k]));
         await say(all[k].en, { rate, accent: s.settings.accent });
       }
+      if (my !== run) return;
       spans.forEach(x => x.classList.remove('cur'));
       playing = false;
       pb.innerHTML = `${icon('play', 'sm')} Ouvir o texto`;

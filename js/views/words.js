@@ -62,7 +62,7 @@ export async function render(el, [filter] = []) {
     ${nDue ? `<button class="btn primary block" type="button" data-rev style="margin-bottom:6px">${icon('refresh', 'sm')} Revisar ${nf(nDue)} ${nDue === 1 ? 'frase' : 'frases'} agora</button>` : ''}
     <div id="wd-list">${sorted.map(g => `<section class="wd-g">
       <a class="wd-gh" href="${g.src.href}"><span class="fn-ic">${icon(g.src.ic, 'sm')}</span><span class="grow"><b>${esc(g.src.title)}</b><small>${esc(g.src.sub)}${g.src.sub ? ' · ' : ''}${g.list.length} ${g.list.length === 1 ? 'frase' : 'frases'}</small></span>${icon('right', 'sm')}</a>
-      ${g.list.map(x => { const [w, cls] = strength(x.r); return `<button type="button" class="wd-row" data-say="${esc(x.id)}" data-due="${x.due ? 1 : 0}" data-weak="${x.r < 0.75 ? 1 : 0}" data-q="${esc(norm(x.it.en + ' ' + x.it.pt))}">
+      ${g.list.map(x => { const [w, cls] = strength(x.r); return `<button type="button" class="wd-row" data-wid="${esc(x.id)}" data-due="${x.due ? 1 : 0}" data-weak="${x.r < 0.75 ? 1 : 0}" data-q="${esc(norm(x.it.en + ' ' + x.it.pt))}">
         <span class="wd-play">${icon('vol', 'sm')}</span><span class="grow"><b>${esc(x.it.en)}</b><span>${esc(x.it.pt)}</span></span>
         <span class="wd-st ${cls}" title="Força na memória: ${w}"><i style="width:${Math.round(Math.max(.08, x.r) * 100)}%"></i><small>${w}</small></span></button>`; }).join('')}
     </section>`).join('')}</div>
@@ -86,9 +86,9 @@ export async function render(el, [filter] = []) {
     const fb = e.target.closest('[data-f]');
     if (fb) { f = fb.dataset.f; apply(); return; }
     if (e.target.closest('[data-rev]')) { startReview(); return; }
-    const row = e.target.closest('[data-say]');
+    const row = e.target.closest('[data-wid]');
     if (row) {
-      const it = C.items[row.dataset.say];
+      const it = C.items[row.dataset.wid];
       if (!it) return;
       for (const r of el.querySelectorAll('.wd-row.playing')) r.classList.remove('playing');
       row.classList.add('playing');

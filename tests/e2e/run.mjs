@@ -607,7 +607,12 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
     await page.fill('#wd-q', '');
     await page.click('.wd-f[data-f="weak"]');
     await page.click('.wd-f[data-f="all"]');
+    // Tocar numa frase fala a frase (nunca o código interno dela)
+    await page.evaluate(() => { window.__spoken = []; const sp = window.speechSynthesis; if (sp) { const o = sp.speak.bind(sp); sp.speak = u => { window.__spoken.push(u.text); o(u); }; } });
     await page.locator('.wd-row').first().click();
+    await page.waitForTimeout(700);
+    const spoken = await page.evaluate(() => window.__spoken);
+    expect(!spoken.some(x => /^[a-z]+:[\w-]+\.[0-9a-f]+$/i.test(String(x).trim())), 'Minhas frases leu o código da frase: ' + spoken.join(' | '));
     await go(page, '#/home');
     await page.waitForSelector('.hero');
   });

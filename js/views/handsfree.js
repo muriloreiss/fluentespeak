@@ -66,9 +66,16 @@ export function render(el) {
       const enEl = el.querySelector('#en');
       if (enEl) enEl.textContent = it.en;
       await say(it.en, { rate: cfg.rate, accent: s.settings.accent });
+      // Pausar (ou pular) na parte em inglês também vale: espera o "Continuar".
+      await holdWhilePaused();
+      if (!running) break;
+      if (el._skip) { el._skip = false; continue; }
       await wait(Math.max(1500, it.en.length * 75 / cfg.rate));
       if (!running) break;
       await say(it.en, { rate: cfg.rate * 0.92, accent: s.settings.accent });
+      await holdWhilePaused();
+      if (!running) break;
+      if (el._skip) { el._skip = false; continue; }
       await wait(1200);
       done++;
       answer({ ok: true, type: 'listen_pick', level: it.lv, skills: ['listen', 'speak'] });

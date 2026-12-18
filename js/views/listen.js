@@ -75,21 +75,28 @@ function passage(el, p) {
     const q = p.q[qi], order = shuffle(q.o.map((_, i) => i));
     qBox.innerHTML = `<div class="card stack"><div class="tiny muted">Pergunta ${qi + 1} de ${p.q.length}</div><b style="font-size:18px">${esc(q.q)}</b><div class="small muted">${esc(q.qpt)}</div><div class="opts">${order.map(i => `<button class="opt" type="button" data-a="${i}">${esc(q.o[i])}</button>`).join('')}</div></div>`;
   };
-  const play = async rate => {
-    if (playing) { playing = false; stopSpeech(); return; }
+  let playBtn = null, playHtml = '', run = 0;
+  const endPlay = () => { if (playBtn) { playBtn.innerHTML = playHtml; playBtn.classList.remove('playing'); playBtn = null; } };
+  const play = async (rate, btn) => {
+    if (playing) { playing = false; stopSpeech(); endPlay(); return; }
     playing = true;
-    for (let i = 0; i < p.lines.length && playing; i++) {
+    const my = ++run; // parar e tocar de novo rápido não deixa duas leituras ao mesmo tempo
+    // Enquanto toca, o botão vira "Parar" (tocar de novo para o áudio).
+    if (btn) { playBtn = btn; playHtml = btn.innerHTML; btn.innerHTML = `${icon('stop', 'sm')} Parar`; btn.classList.add('playing'); }
+    for (let i = 0; i < p.lines.length && playing && my === run; i++) {
       const l = p.lines[i];
       el.querySelectorAll('[data-ln]').forEach(x => x.style.background = +x.dataset.ln === i ? 'color-mix(in srgb, var(--gold) 20%, transparent)' : '');
       await say(l.en, { rate: rate * (s.settings.rate || 1), accent, voice: speakers.indexOf(l.s), pitch: speakers.indexOf(l.s) % 2 ? 0.9 : 1.05 });
     }
+    if (my !== run) return;
     el.querySelectorAll('[data-ln]').forEach(x => { x.style.background = ''; });
     playing = false;
+    endPlay();
   };
   el.addEventListener('click', e => {
     const t = e.target;
     const pb = t.closest('[data-play]');
-    if (pb) return play(+pb.dataset.play);
+    if (pb) return play(+pb.dataset.play, pb);
     if (t.closest('[data-text]')) { showText = !showText; el.querySelector('#tx').classList.toggle('hidden', !showText); t.closest('[data-text]').classList.toggle('on', showText); return; }
     const ac = t.closest('[data-acc] [data-v]');
     if (ac) { accent = ac.dataset.v; el.querySelectorAll('[data-acc] .chip').forEach(c => c.classList.toggle('on', c === ac)); return; }
