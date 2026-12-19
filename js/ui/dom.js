@@ -37,12 +37,16 @@ export function modal({ title = '', body = '', actions = [{ label: 'OK', kind: '
       done = true;
       wrap.classList.remove('in');
       document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('hashchange', onHash);
       setTimeout(() => wrap.remove(), 220);
       try { if (prev && prev.focus) prev.focus({ preventScroll: true }); } catch { /* ok */ }
       resolve(v);
     };
     const onKey = e => { if (e.key === 'Escape' && dismiss) { e.stopPropagation(); close(null); } };
     document.addEventListener('keydown', onKey, true);
+    // Voltar (botão do celular) ou trocar de tela com a janela aberta: ela fecha junto (não fica por cima da outra tela).
+    const onHash = () => close(null);
+    window.addEventListener('hashchange', onHash);
     wrap.addEventListener('click', e => {
       const b = e.target.closest('[data-mi]');
       if (b) {

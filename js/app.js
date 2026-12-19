@@ -244,7 +244,8 @@ function playSay(btn) {
   const run = String(++sayRun);
   btn.dataset.run = run;
   btn.classList.add('playing');
-  if ((btn.dataset.say || '').length > 60) {
+  // Só botões trocam o texto por "Parar" (um balão ou linha de texto com data-say não perde o conteúdo).
+  if (btn.tagName === 'BUTTON' && (btn.dataset.say || '').length > 60) {
     btn.dataset.html0 = btn.innerHTML;
     btn.dataset.al0 = btn.getAttribute('aria-label') || '';
     btn.innerHTML = btn.textContent.trim() ? `${icon('stop', 'sm')} Parar` : icon('stop', 'sm');

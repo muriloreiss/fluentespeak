@@ -27,9 +27,11 @@ export async function render(el, [a, b]) {
 
   // ---------- jogo (as mesmas 5 perguntas para os dois) ----------
   function play(qs, level, done) {
-    let i = 0, total = 0, right = 0, t0 = 0, timer = null, locked = false;
+    let i = 0, total = 0, right = 0, t0 = 0, timer = null, locked = false, dead = false;
     const t1 = Date.now();
     const show = () => {
+      // Saiu do desafio no meio: a partida não continua sozinha (nem conta respostas, nem envia placar).
+      if (dead || !el.isConnected) return;
       const q = qs[i];
       locked = false;
       el.innerHTML = `<div class="run duel"><div class="run-top"><button class="icon-btn" type="button" data-quit aria-label="Sair">${icon('x')}</button>
@@ -45,7 +47,7 @@ export async function render(el, [a, b]) {
       timer = setTimeout(() => pick(-1), Q_MS);
     };
     const pick = k => {
-      if (locked) return;
+      if (locked || dead || !el.isConnected) return;
       locked = true;
       clearTimeout(timer);
       const q = qs[i], ok = k === q.a, pts = points(ok, performance.now() - t0);
@@ -55,7 +57,7 @@ export async function render(el, [a, b]) {
       el.querySelectorAll('.opt').forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === q.a) b.classList.add('ok'); else if (o === k) b.classList.add('bad'); else b.classList.add('dim'); });
       const bar = el.querySelector('.duel-timer i'); if (bar) bar.style.animationPlayState = 'paused';
       const chip = el.querySelector('.duel-pts'); if (chip) chip.innerHTML = `${nf(total)} pts${pts ? ` <b class="duel-plus">+${pts}</b>` : ''}`;
-      setTimeout(() => { i++; if (i < qs.length) show(); else { cleanup(); done(total, right, (Date.now() - t1) / 1000); } }, ok ? 700 : 1400);
+      setTimeout(() => { if (dead || !el.isConnected) return; i++; if (i < qs.length) show(); else { cleanup(); done(total, right, (Date.now() - t1) / 1000); } }, ok ? 700 : 1400);
     };
     const onClick = async e => {
       const o = e.target.closest('[data-o]');
@@ -69,7 +71,7 @@ export async function render(el, [a, b]) {
     const onKey = e => { if (/^[1-4]$/.test(e.key) && el.querySelector('.opt:not(:disabled)')) pick(+e.key - 1); };
     el.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
-    cleanup = () => { clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); };
+    cleanup = () => { dead = true; clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); };
     show();
   }
   const reward = (right, win, secs) => {

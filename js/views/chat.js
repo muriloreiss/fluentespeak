@@ -1,11 +1,10 @@
 // Conversa com um amigo: só mensagens prontas (em inglês, com a tradução). Tocar numa mensagem fala
 // a frase em inglês. Botão para chamar para uma partida. #/chat/<uid>
-import { app, bump, save } from '../state.js';
+import { bump, save } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { fafa } from '../ui/fafa.js';
 import { toast, modal } from '../ui/dom.js';
-import { say } from '../media/tts.js';
 import { myUid } from '../cloud.js';
 import { GAMES } from '../games/list.js';
 import { askLevel } from '../ui/botlv.js';
@@ -68,7 +67,7 @@ export async function render(el, [uid]) {
       lastDay = day;
       const mine = m.u === me;
       const inv = m.k === 'play_g' || m.k === 'play' || m.k === 'ranked' || m.k === 'quick' || m.k === 'duo' || m.k === 'vsbots';
-      return `${sep}<div class="ch-b ${mine ? 'me' : 'them'}${r.emoji ? ' emo' : ''}" data-say="${esc(r.emoji ? '' : r.en)}"><b>${esc(r.en)}</b>${r.emoji ? '' : `<small>${esc(r.pt)}</small>`}<time>${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>${!mine && inv ? `<button class="ch-go" type="button" data-play>${icon('play', 'sm')} Jogar</button>` : ''}</div>`;
+      return `${sep}<div class="ch-b ${mine ? 'me' : 'them'}${r.emoji ? ' emo' : ''}"${r.emoji ? '' : ` data-say="${esc(r.en)}"`}><b>${esc(r.en)}</b>${r.emoji ? '' : `<small>${esc(r.pt)}</small>`}<time>${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>${!mine && inv ? `<button class="ch-go" type="button" data-play>${icon('play', 'sm')} Jogar</button>` : ''}</div>`;
     }).join('');
     list.scrollTop = list.scrollHeight;
     markRead(uid);
@@ -101,7 +100,8 @@ export async function render(el, [uid]) {
   el.addEventListener('click', async e => {
     const c = e.target.closest('[data-cat]');
     if (c) { lastCat = c.dataset.cat; drawCat(); return; }
-    if (e.target.closest('[data-play]')) { playMenu(); return; }
+    // "Jogar" dentro de um balão: abre o menu sem tocar o áudio do balão.
+    if (e.target.closest('[data-play]')) { e.stopPropagation(); playMenu(); return; }
     const s = e.target.closest('[data-send]');
     if (s) {
       let a = '';
@@ -109,10 +109,8 @@ export async function render(el, [uid]) {
       s.classList.add('sent');
       try { await sendMsg(uid, s.dataset.send, a); bump('social'); save(); } catch (err) { if (err && err.code === 'FORBIDDEN') toast(`Mensagem não enviada: ${f.first} precisa abrir o app atualizado (e vocês dois precisam estar na lista de amigos um do outro).`, { kind: 'bad', ms: 6000 }); else { report(err); toast('Mensagem não enviada. Confira a internet e tente de novo.', { kind: 'bad' }); } }
       setTimeout(() => s.classList.remove('sent'), 500);
-      return;
     }
-    const b = e.target.closest('.ch-b[data-say]');
-    if (b && b.dataset.say) say(b.dataset.say, { rate: app.s.settings.rate, accent: app.s.settings.accent });
+    // Tocar num balão fala a frase: quem cuida é o botão de ouvir geral do app (antes tocava duas vezes).
   });
   return () => close();
 }

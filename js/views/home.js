@@ -151,7 +151,7 @@ export async function render(el) {
     if (act === 'boss') return startBoss(step.mod.id);
     if (act === 'review') return startReview();
     if (act === 'errors') return startErrors();
-    if (act === 'today') return import('../ui/details.js').then(m => m.openDay(today()));
+    if (act === 'today') return import('../ui/details.js').then(m => m.openDay(today())).catch(() => {});
     if (act === 'lesson') return startLesson(a.dataset.id);
     if (act === 'resume') return resumeRun();
     // Descartar apaga o que foi feito na atividade aberta: pergunta antes (um toque sem querer não perde nada).

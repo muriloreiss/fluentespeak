@@ -975,6 +975,20 @@ async function placementTest() {
     expect(await page.locator('text=liberado pelo teste').count() > 0, 'módulos não foram liberados');
     expect(!errs.length, errs.join(' || '));
   });
+  await step('refazer o nivelamento e ir mal não tranca o que já foi liberado', async () => {
+    await go(page, '#/placement');
+    expect((await page.locator('[data-skip]').textContent()).includes('Agora não'), 'quem já fez o teste não deveria ver "começar do zero"');
+    await page.click('[data-go]');
+    for (let k = 0; k < 18 && !(await page.locator('[data-home]').count()); k++) { await page.click('[data-o="-1"]'); await page.waitForTimeout(60); }
+    await page.waitForSelector('[data-home]');
+    expect(/continua liberado/.test(await page.locator('.onb').textContent()), 'deveria avisar que o conteúdo continua liberado');
+    expect(await page.evaluate(() => window.__fluente.app.s.profile.placed) === 'C2', 'o nível liberado caiu depois de refazer o teste');
+    await page.click('[data-home]');
+    await go(page, '#/placement');
+    await page.click('[data-skip]');
+    expect(await page.evaluate(() => window.__fluente.app.s.profile.placed) === 'C2', '"Agora não" apagou o nível liberado');
+    expect(!errs.length, errs.join(' || '));
+  });
   await browser.close();
 }
 

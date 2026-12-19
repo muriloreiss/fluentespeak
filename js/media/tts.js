@@ -54,6 +54,10 @@ export function stopSpeech() {
 export function speak(text, { rate = 1, lang = 'en-US', accent = null, voice = 0, pitch = 1 } = {}) {
   return new Promise(resolve => {
     if (!synth || !text) return resolve(false);
+    // Áudio gravado tocando (ex.: a frase) e agora a voz do aparelho (ex.: uma palavra tocada):
+    // para o áudio antes, senão as duas vozes falam ao mesmo tempo.
+    if (audioEl) { try { if (!audioEl.paused) audioEl.pause(); } catch { /* ok */ } }
+    if (audioDone) { const d = audioDone; audioDone = null; try { d(false); } catch { /* ok */ } }
     const my = ++token;
     const acc = accent && ACCENTS.find(a => a.id === accent);
     const L = lang.startsWith('en') && acc ? acc.lang : lang;
@@ -176,7 +180,8 @@ export function say(text, opts = {}) {
       p.onended = () => done(true);
       p.onerror = () => done(false);
       const pr = p.play();
-      if (pr && pr.catch) pr.catch(() => { if (my === token) speak(text, opts).then(done); else done(false); });
+      // O áudio não tocou: a voz do aparelho fala no lugar (e este "say" só termina quando ela terminar).
+      if (pr && pr.catch) pr.catch(() => { if (audioDone === done) audioDone = null; if (my === token) speak(text, opts).then(done); else done(false); });
     }).catch(() => { if (my === token) speak(text, opts).then(resolve); else resolve(false); });
   });
 }

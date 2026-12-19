@@ -58,7 +58,7 @@ export function openStreak(s, today) {
       const b = e.target.closest('[data-day]');
       if (!b) return;
       close(null);
-      import('./details.js').then(m => m.openDay(+b.dataset.day));
+      import('./details.js').then(m => m.openDay(+b.dataset.day)).catch(() => {});
     })
   });
 }

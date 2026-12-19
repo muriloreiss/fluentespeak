@@ -196,7 +196,7 @@ export function render(el, [sec] = []) {
     if (act === 'testnotify') {
       const sup = notifySupport();
       if (sup !== 'ok' || Notification.permission !== 'granted') return toast(NOTIFY_HELP[sup !== 'ok' ? sup : 'dismissed'], { ms: 9000 });
-      showTestNotice('Este é um aviso de teste do Fluente Speak.').then(ok => toast(ok ? 'Aviso enviado. Se não apareceu, confira se o modo Não perturbe está desligado.' : NOTIFY_HELP.error, { ms: 6000 }));
+      showTestNotice('Este é um aviso de teste do Fluente Speak.').then(ok => toast(ok ? 'Aviso enviado. Se não apareceu, confira se o modo Não perturbe está desligado.' : NOTIFY_HELP.error, { ms: 6000 })).catch(() => toast(NOTIFY_HELP.error, { ms: 6000 }));
       return;
     }
     if (act === 'testvoice') {
