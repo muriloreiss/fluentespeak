@@ -231,7 +231,7 @@ function project(el, p, step) {
         <div class="row wrap"><button class="btn" type="button" data-seg>${icon('play', 'sm')} ${inVideo ? 'Ouvir o trecho no vídeo' : 'Ouvir (voz do app)'}</button><button class="btn" type="button" data-say="${esc(l.en)}" data-rate="0.8">${icon('vol', 'sm')} Devagar</button></div>
         ${inVideo ? '' : `<a class="link small" href="#/yt/${p.id}/sync">Sincronize a letra para ouvir este trecho no vídeo</a>`}
         <div data-sp></div>
-        <div class="row between"><button class="btn sm" type="button" data-prevl ${k === 0 ? 'disabled' : ''}>${icon('left', 'sm')}</button><button class="btn sm primary" type="button" data-nextl>${k === p.lines.length - 1 ? 'Concluir' : 'Próxima linha'} ${icon('right', 'sm')}</button></div></div>`;
+        <div class="row between"><button class="btn sm" type="button" data-prevl aria-label="Linha anterior" ${k === 0 ? 'disabled' : ''}>${icon('left', 'sm')}</button><button class="btn sm primary" type="button" data-nextl>${k === p.lines.length - 1 ? 'Concluir' : 'Próxima linha'} ${icon('right', 'sm')}</button></div></div>`;
       sp = mountSpeak(body.querySelector('[data-sp]'), { targets: [l.en], maxTries: 5, passAt: 65, onDone: r => { if (r.skipped) return; answer({ ok: !!r.ok, type: 'speak', level: 'B1', skills: ['speak'] }); if (r.score != null) speakScore(r.score, words(l.en).length); if (r.ok) addXP(2); } });
     };
     body._draw = drawLine;

@@ -90,7 +90,7 @@ function chat(el, d) {
     ctl.innerHTML = `<div class="stack" style="margin-top:16px">
       ${canSpeak ? `<div class="center stack" style="align-items:center"><button class="mic sm" type="button" data-mic aria-label="Responder falando">${icon('mic')}</button><div class="mic-status small" data-st>Toque e responda falando, ou escolha abaixo</div><div class="live" data-live></div></div>` : `<p class="small muted center">Leia a resposta em voz alta e toque nela.</p>`}
       <div class="sugg">${n.opts.map((o, i) => `<button class="opt" type="button" data-o="${i}"><span>${esc(o.en)}<small>${esc(o.pt)}</small></span></button>`).join('')}</div>
-      <div class="row"><input class="input" data-txt placeholder="Ou digite sua resposta em inglês" lang="en" autocomplete="off" style="min-height:44px;font-size:16px"><button class="btn sm" type="button" data-send>${icon('arrow', 'sm')}</button></div></div>`;
+      <div class="row"><input class="input" data-txt aria-label="Sua resposta em inglês" placeholder="Ou digite sua resposta em inglês" lang="en" autocomplete="off" style="min-height:44px;font-size:16px"><button class="btn sm" type="button" data-send aria-label="Enviar resposta">${icon('arrow', 'sm')}</button></div></div>`;
     scroll();
   };
   const tryMatch = (alts, spoken) => {

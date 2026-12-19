@@ -36,7 +36,7 @@ export function render(el) {
     const m = e.target.closest('[data-mode]');
     if (m && !busy) { mode = m.dataset.mode; return draw(); }
     const eye = e.target.closest('[data-eye]');
-    if (eye) { const pw = el.querySelector('#pw'); pw.type = pw.type === 'password' ? 'text' : 'password'; }
+    if (eye) { const pw = el.querySelector('#pw'); pw.type = pw.type === 'password' ? 'text' : 'password'; eye.setAttribute('aria-label', pw.type === 'password' ? 'Mostrar senha' : 'Esconder senha'); eye.setAttribute('aria-pressed', String(pw.type === 'text')); }
   });
   el.addEventListener('submit', async e => {
     e.preventDefault();

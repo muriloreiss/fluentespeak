@@ -40,7 +40,9 @@ export function render(el, [sec] = []) {
   const s = app.s, st = s.settings;
   const accents = availableAccents();
   const seg = (name, cur, opts) => `<div class="seg" data-seg="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  const sw = (name, on) => `<label class="switch"><input type="checkbox" data-sw="${name}"${on ? ' checked' : ''}><span></span></label>`;
+  // Nome de cada chave para leitores de tela (o texto visível fica fora do botão).
+  const SWL = { notify: 'Avisos do app', sound: 'Efeitos sonoros', autoplay: 'Tocar o áudio automaticamente', mic: 'Exercícios de fala', calm: 'Menos movimento', contrast: 'Alto contraste', spaced: 'Letras mais espaçadas', noAudio: 'Não consigo ouvir' };
+  const sw = (name, on) => `<label class="switch"><input type="checkbox" data-sw="${name}"${SWL[name] ? ` aria-label="${SWL[name]}"` : ''}${on ? ' checked' : ''}><span></span></label>`;
   const micOn = (s.ui.micOffUntil || 0) < Date.now();
   const micStatus = voice.denied ? 'Bloqueado pelo navegador' : voice.recognition ? 'Reconhecimento de voz disponível' : voice.canRecord ? 'Modo gravação (sem reconhecimento neste navegador)' : 'Nenhum microfone disponível';
   const installHelp = isStandalone() ? '<p class="small">O app já está instalado neste aparelho.</p>'
@@ -88,12 +90,12 @@ export function render(el, [sec] = []) {
       <div class="kv"><span>Efeitos sonoros</span>${sw('sound', st.sound)}</div>
       <div class="kv"><span>Tocar o áudio automaticamente</span>${sw('autoplay', st.autoplay)}</div>
       <div class="kv"><span>Velocidade da voz</span>${seg('rate', st.rate, [[0.8, 'Lenta'], [1, 'Normal'], [1.2, 'Rápida']])}</div>
-      <div class="kv"><span>Sotaque preferido</span>${accents.length ? `<select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="accent">${accents.map(x => `<option value="${x.id}"${x.id === st.accent ? ' selected' : ''}>${x.label}</option>`).join('')}</select>` : '<span class="small muted">Padrão do aparelho</span>'}</div>
+      <div class="kv"><span>Sotaque preferido</span>${accents.length ? `<select class="input" style="width:auto;min-height:40px;font-size:15px" data-sel="accent" aria-label="Sotaque preferido">${accents.map(x => `<option value="${x.id}"${x.id === st.accent ? ' selected' : ''}>${x.label}</option>`).join('')}</select>` : '<span class="small muted">Padrão do aparelho</span>'}</div>
       <div class="kv"><span class="small muted">${hasTTS() ? 'Ouça como fica:' : 'Este navegador não tem voz sintetizada.'}</span>${hasTTS() ? `<button class="btn sm" type="button" data-act="testvoice">${icon('vol', 'sm')} Testar voz</button>` : ''}</div>
     </section>
     <section class="card" id="set-microfone"><h3>Microfone</h3>
       <div class="kv"><span>Exercícios de fala</span>${sw('mic', micOn)}</div>
-      <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;max-width:52vw;min-height:40px;font-size:15px" data-sel="stt"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático (IA)</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
+      <div class="kv"><span>Reconhecimento de voz</span><select class="input" style="width:auto;max-width:52vw;min-height:40px;font-size:15px" data-sel="stt" aria-label="Reconhecimento de voz"><option value="auto"${st.stt === 'auto' ? ' selected' : ''}>Automático (IA)</option><option value="web"${st.stt === 'web' ? ' selected' : ''}>Do navegador</option><option value="local"${st.stt === 'local' ? ' selected' : ''}>No aparelho (offline)</option></select></div>
       ${localSupported() ? `<div class="kv"><span class="small muted" id="lmst">${localReady() ? 'Reconhecimento offline pronto neste aparelho.' : 'Reconhecimento offline: baixa ~75 MB uma vez e depois funciona sem internet.'}</span>${localReady() ? '' : `<button class="btn sm" type="button" data-act="getlocal">${icon('download', 'sm')} Baixar</button>`}</div>` : ''}
       <div class="kv"><span class="small muted">${esc(micStatus)}</span><button class="btn sm" type="button" data-act="testmic">${icon('mic', 'sm')} Testar</button></div>
       <div id="mictest"></div>
