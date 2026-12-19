@@ -646,5 +646,12 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
    página mais larga que o celular por um instante (a tela balançava de lado). */
 .gm-count { display: inline-block; }
 .gm-ov { overflow: hidden; }
+/* Elemento escondido fica escondido de verdade: a caixa da Dica (display:flex) aparecia vazia
+   como uma faixa amarela nos exercícios de escrever/falar antes de pedir a dica. */
+[hidden] { display: none !important; }
+/* Texto longo sem espaços (ex.: resposta colada) quebra a linha em vez de alargar a tela. */
+body { overflow-wrap: break-word; }
+.fb, .heard, .ans-pt, .bubble, .ch-b, .typo, .scored, .fb-why { overflow-wrap: anywhere; }
+.ans > span { min-width: 0; }
 /* Fase trancada virou botão (tocar explica o que falta): mesmo visual de antes. */
 button.lm-n { font: inherit; padding: 0; width: 100%; cursor: pointer; }
