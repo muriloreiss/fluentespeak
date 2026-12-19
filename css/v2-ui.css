@@ -653,5 +653,21 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 body { overflow-wrap: break-word; }
 .fb, .heard, .ans-pt, .bubble, .ch-b, .typo, .scored, .fb-why { overflow-wrap: anywhere; }
 .ans > span { min-width: 0; }
+/* Texto "Grande"/"Enorme" (acessibilidade): nada pode ficar mais largo que o celular.
+   - nas Configurações, a caixa de escolha encolhe (até 58% da linha) em vez de empurrar a tela
+   - cartões de números encolhem por igual (antes o maior empurrava os outros para fora)
+   - etiqueta do robô na partida pode quebrar em duas linhas */
+.kv > span { min-width: 0; }
+.kv > select, .kv > select.input { flex: 0 1 auto; max-width: 58% !important; min-width: 0; text-overflow: ellipsis; }
+.a11y-big .kv:has(> select) { flex-wrap: wrap; }
+.a11y-big .kv > select, .a11y-big .kv > select.input { max-width: 100% !important; }
+.stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.stat-card { min-width: 0; }
+.mp-pl .grow { min-width: 0; }
+.a11y-big .mp-tag.bot { white-space: normal; }
+/* Efeitos dos jogos (+10 voando, faíscas, cartão arrastado) não alargam a página. */
+.gm { overflow-x: clip; }
 /* Fase trancada virou botão (tocar explica o que falta): mesmo visual de antes. */
 button.lm-n { font: inherit; padding: 0; width: 100%; cursor: pointer; }
