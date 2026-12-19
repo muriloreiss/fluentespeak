@@ -79,7 +79,14 @@ export async function render(el) {
     try { await react(it, b.dataset.react); } catch { /* sem internet */ }
     drawFeed();
   });
-  if (!online()) { draw([]); drawFeed(); return; }
+  // Sem internet: avisa (antes parecia que a pessoa não tinha nenhum amigo).
+  if (!online()) {
+    const offMsg = `<p class="muted small fd-none">${icon('globe', 'sm')} Sem internet agora. Seus amigos e conversas aparecem quando a conexão voltar.</p>`;
+    const st = el.querySelector('#so-st'); if (st) st.innerHTML = `<a class="story add" href="#/friends/add"><span class="pf lg empty">${icon('plus')}</span><span>Adicionar</span></a>`;
+    const fd = el.querySelector('#so-feed'); if (fd) fd.innerHTML = '';
+    const ls = el.querySelector('#so-list'); if (ls) ls.innerHTML = offMsg;
+    return;
+  }
   let last = [];
   friends({ force: true }).then(async l => {
     last = l; draw(l);
@@ -90,7 +97,12 @@ export async function render(el) {
       const row = el.querySelector(`.so-row[data-u="${f.uid}"] b`);
       if (row && d.streak >= 2 && !row.querySelector('.so-duo')) row.insertAdjacentHTML('beforeend', ` <span class="so-duo">${icon('flame', 'sm')}${d.streak}</span>`);
     }).catch(() => {});
-  }).catch(() => { draw([]); drawFeed(); });
+  }).catch(() => {
+    if (!el.isConnected) return;
+    const ls = el.querySelector('#so-list'); if (ls) ls.innerHTML = `<p class="muted small fd-none">${icon('alert', 'sm')} Não deu para carregar seus amigos agora. Confira a internet e abra esta tela de novo.</p>`;
+    const st = el.querySelector('#so-st'); if (st) st.innerHTML = `<a class="story add" href="#/friends/add"><span class="pf lg empty">${icon('plus')}</span><span>Adicionar</span></a>`;
+    drawFeed();
+  });
   const off = onEvent('inbox', () => draw(last));
   return () => off();
 }

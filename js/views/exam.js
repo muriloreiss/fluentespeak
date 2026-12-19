@@ -39,6 +39,7 @@ export async function render(el) {
       <a class="btn ghost block" href="#/progress/provas">Voltar</a></div>`;
   };
   const question = () => {
+    if (!el.isConnected) return;
     const q = qs[qi], L = LEVELS[li];
     const order = shuffle(q.o.map((o, i) => i));
     const est = Math.max(total + (PER - qi), 15);

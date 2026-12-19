@@ -2,6 +2,7 @@
 import { app } from '../state.js';
 import { esc } from '../core/util.js';
 import { icon } from '../ui/icons.js';
+import { toast } from '../ui/dom.js';
 import { GAMES, gameOf, starsAt, unlocked, totalStars, allStars, maxStars, daily, DAILY_XP } from '../games/list.js';
 
 const best = id => (app.s.stats.gameBest || {})[id] || 0;
@@ -39,8 +40,13 @@ function levels(el, g) {
     <div class="lm-grid gc-${g.c}">${Array.from({ length: g.lv }, (_, k) => {
       const n = k + 1, st = starsAt(s, g.id, n);
       return n > open
-        ? `<span class="lm-n lock" aria-label="Fase ${n} bloqueada">${icon('lock', 'sm')}<small>${n}</small></span>`
+        ? `<button type="button" class="lm-n lock" data-lock="${n}" aria-label="Fase ${n} bloqueada">${icon('lock', 'sm')}<small>${n}</small></button>`
         : `<a class="lm-n${n === open && !st ? ' cur' : ''}${st === 3 ? ' full' : ''}" href="#/game/${g.id}/${n}" aria-label="Fase ${n}: ${st} ${st === 1 ? 'estrela' : 'estrelas'}"><b>${n}</b>${starRow(st)}</a>`;
     }).join('')}</div>
     <p class="small muted center lm-foot">Conquiste pelo menos 1 estrela para liberar a próxima fase. As fases mais altas têm frases mais longas e menos tempo.</p>`;
+  // Fase trancada: tocar explica o que falta (antes não acontecia nada).
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-lock]');
+    if (b) toast(`Ganhe pelo menos 1 estrela na fase ${open} para liberar a próxima.`, { emoji: '🔒' });
+  });
 }

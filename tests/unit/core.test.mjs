@@ -295,6 +295,16 @@ test('Progresso de dois aparelhos é juntado sem perder nada', () => {
   // Foto inválida é descartada
   assert.equal(sanitize({ ...A, profile: { ...A.profile, photo: 'javascript:alert(1)' } }).profile.photo, '');
 });
+test('Nível do teste de nivelamento: vale o mais alto entre os aparelhos (nada volta a trancar)', () => {
+  const a = defaultState(1000); a.updated = 1000; a.profile.placed = 'B1';
+  const b = defaultState(1000); b.updated = 5000; b.profile.placed = 'A2';
+  assert.equal(mergeStates(a, b).profile.placed, 'B1');
+  assert.equal(mergeStates(b, a).profile.placed, 'B1');
+  const c = defaultState(1000); c.updated = 9000; c.profile.placed = null;
+  assert.equal(mergeStates(a, c).profile.placed, 'B1');
+  const d = defaultState(1000); d.updated = 9000; d.profile.placed = 'B2';
+  assert.equal(mergeStates(a, d).profile.placed, 'B2');
+});
 test('Progresso nunca some: conta vazia, apagar de propósito e cópias no aparelho', () => {
   // Aparelho com estudo + conta criada vazia em outro lugar (o caso que apagava tudo ao entrar)
   const dev = defaultState(1000); dev.updated = 1000; dev.profile.onboarded = true;

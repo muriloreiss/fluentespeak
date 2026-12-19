@@ -8,7 +8,7 @@ import { dueList } from '../core/session.js';
 import { streakNow, missionDef, missionProgress } from '../core/gamify.js';
 import { esc, nf } from '../core/util.js';
 import { icon, glyph } from '../ui/icons.js';
-import { ring, bar } from '../ui/dom.js';
+import { ring, bar, confirmBox } from '../ui/dom.js';
 import { startSession, startLesson, startBoss, startReview, resumeRun, discardRun, startErrors, errorCount } from './run.js';
 import { avatar } from '../ui/panels.js';
 import { getNotice } from '../news.js';
@@ -154,6 +154,10 @@ export async function render(el) {
     if (act === 'today') return import('../ui/details.js').then(m => m.openDay(today()));
     if (act === 'lesson') return startLesson(a.dataset.id);
     if (act === 'resume') return resumeRun();
-    if (act === 'discard') { discardRun(); const c = a.closest('.card'); if (c) c.remove(); }
+    // Descartar apaga o que foi feito na atividade aberta: pergunta antes (um toque sem querer não perde nada).
+    if (act === 'discard') {
+      if (!(await confirmBox('Descartar a atividade?', 'O que você respondeu nesta atividade não será guardado. As lições já concluídas continuam salvas.', 'Descartar', true))) return;
+      discardRun(); const c = a.closest('.card'); if (c) c.remove();
+    }
   });
 }

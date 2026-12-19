@@ -40,7 +40,8 @@ export default async function speak(x) {
         const score = r.score == null ? (r.ok ? 60 : 0) : r.score;
         if (!r.skipped) { answer({ ok: !!r.ok, type: 'speak', level: it.lv }); if (r.score != null && !r.self) speakScore(r.score, it.nw); }
         const card = x.body.querySelector('.fr-card');
-        if (r.ok) {
+        // "Continuar sem falar" (microfone bloqueado) passa a frase, mas não vale pontos.
+        if (r.ok && !r.skipped) {
           combo++;
           const pts = Math.max(1, Math.round(score / 10)) + (score >= 90 ? 3 : 0) + (combo >= 3 ? 2 : 0);
           x.add(pts, card); sfx.ok(); x.combo(combo);

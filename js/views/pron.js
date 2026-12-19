@@ -67,7 +67,7 @@ async function unit(el, id) {
       targets: [st.en], maxTries: 3, passAt: 70,
       onDone: r => {
         if (r.score != null) { scores.push(r.score); speakScore(r.score, words(st.en).length); }
-        answer({ ok: !!r.ok, type: 'speak', level: 'A1', skills: ['speak'] });
+        if (!r.skipped) answer({ ok: !!r.ok, type: 'speak', level: 'A1', skills: ['speak'] });
         const b = stage.querySelector('[data-skip]');
         b.textContent = 'Próximo'; b.classList.remove('ghost'); b.classList.add('primary');
       }
@@ -77,6 +77,7 @@ async function unit(el, id) {
     const rounds = Array.from({ length: 8 }, () => pick(u.pairs));
     let r = 0;
     const draw = () => {
+      if (!stage.isConnected) return;
       if (r >= rounds.length) { stage.querySelector('[data-res]').innerHTML = `<p class="center"><b>${earScore}/8</b> sons certos</p><button class="btn primary block" type="button" data-skip>Continuar</button>`; return; }
       const p = rounds[r], target = pick([0, 1]);
       stage.innerHTML = `${prog}<div class="card stack"><div class="ex-q" style="margin:0">Ouça a diferença (${r + 1}/8)</div><div class="listen-hero" style="margin:6px 0"><button class="say-btn" type="button" data-say="${esc(p[target])}" data-rate="0.9" aria-label="Ouvir">${icon('vol')}</button></div>
@@ -123,7 +124,7 @@ async function shadowSource(src) {
 
 async function shadow(el) {
   const s = app.s;
-  let src = 'mine', list = [], k = 0, rate = 0.9, sp = null, recH = null, recUrl = null, looping = false;
+  let src = 'mine', list = [], k = 0, rate = 0.9, sp = null, recH = null, recUrl = null, looping = false, meA = null, loopRun = 0;
   const draw = () => {
     if (sp) sp.cancel();
     const x = list[k];
@@ -140,21 +141,24 @@ async function shadow(el) {
       </div>`;
     sp = mountSpeak(el.querySelector('[data-sp]'), {
       targets: [x.en], maxTries: 5, passAt: 70, hint: 'Toque no microfone e fale a frase para receber a nota',
-      onDone: r => { if (r.ok) { s.stats.shadow++; addXP(3); } answer({ ok: !!r.ok, type: 'speak', level: 'A1', skills: ['speak'] }); if (r.score != null) speakScore(r.score, words(x.en).length); achievements(); save(); }
+      onDone: r => { if (r.skipped) return; if (r.ok) { s.stats.shadow++; addXP(3); } answer({ ok: !!r.ok, type: 'speak', level: 'A1', skills: ['speak'] }); if (r.score != null) speakScore(r.score, words(x.en).length); achievements(); save(); }
     });
   };
   const load = async () => { list = shuffle(await shadowSource(src)).slice(0, 40); k = 0; draw(); };
   el.addEventListener('click', async e => {
     const t = e.target;
     const sb = t.closest('[data-src] button');
-    if (sb) { src = sb.dataset.v; return load(); }
+    if (sb) { src = sb.dataset.v; looping = false; loopRun++; stopSpeech(); return load(); }
     const x = list[k];
     if (t.closest('[data-play]')) return say(x.en, { rate, accent: s.settings.accent });
     if (t.closest('[data-loop]')) {
-      if (looping) return;
-      looping = true;
-      for (let n = 0; n < 3 && looping; n++) { await say(x.en, { rate, accent: s.settings.accent }); await new Promise(r => setTimeout(r, 900 + x.en.length * 60 / rate)); }
-      looping = false;
+      // Tocar de novo enquanto repete = parar (antes o botão ficava sem resposta até acabar).
+      const lb = t.closest('[data-loop]'), idle = `${icon('repeat', 'sm')} 3× com pausas`;
+      if (looping) { looping = false; loopRun++; stopSpeech(); lb.innerHTML = idle; return; }
+      looping = true; lb.innerHTML = `${icon('stop', 'sm')} Parar`;
+      const my = ++loopRun;
+      for (let n = 0; n < 3 && my === loopRun; n++) { await say(x.en, { rate, accent: s.settings.accent }); if (my !== loopRun) break; await new Promise(r => setTimeout(r, 900 + x.en.length * 60 / rate)); }
+      if (my === loopRun) { looping = false; if (lb.isConnected) lb.innerHTML = idle; }
       return;
     }
     if (t.closest('[data-rec]')) {
@@ -184,13 +188,13 @@ async function shadow(el) {
       } catch { cm.textContent = 'Não foi possível analisar esta gravação.'; }
       return;
     }
-    if (t.closest('[data-me]') && recUrl) { const a = new Audio(recUrl); a.play().catch(() => {}); return; }
-    if (t.closest('[data-prev]')) { k = Math.max(0, k - 1); looping = false; return draw(); }
-    if (t.closest('[data-next]')) { k = (k + 1) % list.length; looping = false; return draw(); }
+    if (t.closest('[data-me]') && recUrl) { stopSpeech(); if (!meA) meA = new Audio(); meA.pause(); meA.src = recUrl; meA.currentTime = 0; meA.play().catch(() => {}); return; }
+    if (t.closest('[data-prev]')) { k = Math.max(0, k - 1); looping = false; loopRun++; stopSpeech(); return draw(); }
+    if (t.closest('[data-next]')) { k = (k + 1) % list.length; looping = false; loopRun++; stopSpeech(); return draw(); }
   });
   el.addEventListener('input', e => { if (e.target.id === 'rt') { rate = +e.target.value; el.querySelector('#rtv').textContent = rate.toFixed(2) + '×'; } });
   await load();
-  return () => { looping = false; if (sp) sp.cancel(); if (recH) recH.stop(); stopSpeech(); };
+  return () => { looping = false; loopRun++; if (sp) sp.cancel(); if (recH) recH.stop(); stopSpeech(); if (meA) meA.pause(); if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = ''; } };
 }
 
 async function diary(el) {
@@ -210,7 +214,7 @@ async function diary(el) {
     el.innerHTML = `${backTo('pronuncia')}
       <div class="page-head"><h1>Gravar minha voz</h1><p>Fale até 1 minuto por dia. Daqui a alguns meses, ouça como você falava no começo.</p></div>
       <div class="card stack"><div class="row between"><span class="chip">${esc(p.level)}</span><button class="link small" type="button" data-other>Outra proposta</button></div>
-        <h3>${esc(p.prompt)}</h3><div class="chips">${p.help.map(h => `<span class="chip">${esc(h)}</span>`).join('')}</div>
+        <h3>${esc(p.prompt)}</h3><div class="chips">${p.help.map(h => `<button class="chip" type="button" data-say="${esc(h.replace(/[.…]+$/, ''))}" aria-label="Ouvir: ${esc(h)}">${icon('vol', 'sm')} ${esc(h)}</button>`).join('')}</div>
         <div class="center stack" style="align-items:center;margin-top:6px"><button class="mic" type="button" data-rec aria-label="Gravar">${icon('mic')}</button><div class="mic-status" id="dst">Toque para gravar (até 60 segundos)</div><div class="live" id="dlive"></div></div></div>
       ${entries.length ? `<div class="sec-title"><h2>Sua evolução</h2><span class="small muted">${entries.length} gravações</span></div>
         ${chart ? `<div class="card">${chart}</div>` : ''}
@@ -220,11 +224,14 @@ async function diary(el) {
     el._entries = entries;
   };
   const stopAll = () => { if (recH) recH.stop(); if (recog) recog.stop(); };
+  let player = null, playerUrl = '';
+  const stopPlayer = () => { if (player) { player.pause(); player = null; } if (playerUrl) { URL.revokeObjectURL(playerUrl); playerUrl = ''; } };
   el.addEventListener('click', async e => {
     const t = e.target;
     if (t.closest('[data-other]')) { pi = (pi + 1) % pool.length; return draw(); }
     const pl = t.closest('[data-play]');
-    if (pl) { const x = (el._entries || []).find(y => y.id === pl.dataset.play); if (x && x.blob) { const a = new Audio(URL.createObjectURL(x.blob)); a.play().catch(() => {}); } return; }
+    // Um áudio por vez: tocar outra gravação para a anterior (antes tocavam juntas e a memória não era liberada).
+    if (pl) { const x = (el._entries || []).find(y => y.id === pl.dataset.play); stopPlayer(); if (x && x.blob) { playerUrl = URL.createObjectURL(x.blob); player = new Audio(playerUrl); player.addEventListener('ended', stopPlayer); player.play().catch(() => {}); } return; }
     const dl = t.closest('[data-del]');
     if (dl) { if (await confirmBox('Apagar gravação?', 'Esta gravação será removida deste aparelho.', 'Apagar', true)) { await idbDel('diary', dl.dataset.del).catch(() => {}); draw(); } return; }
     const mic = t.closest('[data-rec]');
@@ -256,7 +263,7 @@ async function diary(el) {
     draw();
   });
   await draw();
-  return () => { stopAll(); clearInterval(timer); };
+  return () => { stopAll(); clearInterval(timer); stopPlayer(); };
 }
 
 function chartSVG(vals, label) {

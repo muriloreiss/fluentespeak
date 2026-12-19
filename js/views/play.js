@@ -46,7 +46,7 @@ async function seasonHello(ssn) {
 // ---------- hub ----------
 async function hub(el) {
   const s = app.s, on = online(), dy = daily(s, app.today);
-  el.innerHTML = `<div class="pl-head">${fafa({ mood: 'wave', size: 64 })}<div class="grow"><h1>Jogar</h1>${on ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} dias</span>` : ''}</div></div>
+  el.innerHTML = `<div class="pl-head">${fafa({ mood: 'wave', size: 64 })}<div class="grow"><h1>Jogar</h1>${on ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} ${daysLeft() === 1 ? 'dia' : 'dias'}</span>` : ''}</div></div>
     ${on ? `<a class="pl-ranks" href="#/play/rank" aria-label="Ver patente, troféus e ranking da ranqueada"><span class="pl-rk" data-q="solo">${emblem(0, 'sk')}<span><small>1v1</small><b>…</b></span></span><span class="pl-rk" data-q="duo">${emblem(0, 'sk')}<span><small>2v2</small><b>…</b></span></span>${icon('right', 'sm')}</a>` : ''}
     <div class="pl-modes">
       <a class="pl-mode m1${on ? '' : ' off'}" href="${on ? '#/play/solo' : '#/play'}"><span class="pl-mi">${icon('swords')}</span><span class="pl-tag">Ranqueada</span><b>1v1</b><small>Sozinho, contra alguém do seu nível</small></a>
@@ -130,7 +130,7 @@ async function duo(el, leader) {
         <h2>Dupla pronta</h2><p class="muted">${esc(nm)} começa a busca.</p><div class="radar sm"><i></i><i></i><i></i></div><button class="btn ghost block" type="button" data-out>Sair da dupla</button></div>`;
     });
     closeF = followLeader(leader, id => { leaving = false; go(`#/match/${id}`); });
-    el.addEventListener('click', e => { if (e.target.closest('[data-out]')) { partyLeave(leader); go('#/play'); } });
+    el.addEventListener('click', e => { if (e.target.closest('[data-out]')) { leaving = false; partyLeave(leader).catch(() => {}); go('#/play'); } });
     return () => { if (close) close(); if (closeF) closeF(); if (leaving) partyLeave(leader).catch(() => {}); };
   }
   // Eu lidero (ou procuro parceiro)
@@ -223,7 +223,7 @@ async function withFriends(el, pre) {
 
 // ---------- ranking ----------
 async function ranking(el, q) {
-  el.innerHTML = `${back()}<div class="rk-top"><h1>Ranking</h1><span class="pl-season">${icon('trophy', 'sm')} Temporada · ${online() ? daysLeft() : '—'} dias</span></div>
+  el.innerHTML = `${back()}<div class="rk-top"><h1>Ranking</h1>${online() ? `<span class="pl-season">${icon('trophy', 'sm')} Temporada · ${daysLeft()} ${daysLeft() === 1 ? 'dia' : 'dias'}</span>` : ''}</div>
     <div class="seg" role="group"><a class="${q === 'solo' ? 'on' : ''}" href="#/play/rank">${icon('user', 'sm')} Ranqueada 1v1</a><a class="${q === 'duo' ? 'on' : ''}" href="#/play/rank/duo">${icon('users', 'sm')} Ranqueada 2v2</a></div>
     <div id="rk-me"></div><ol class="rk-list" id="rk-list"><li class="muted small">Carregando…</li></ol>
     <div class="sec-title"><h2>Troféus e patentes</h2></div>

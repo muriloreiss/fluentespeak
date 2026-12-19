@@ -350,7 +350,8 @@ function speakEx(spec, it, fromPt, ctx) {
         noHint: fromPt || !!ctx.boss,
         pt: it.pt,
         hint: fromPt ? 'Toque no microfone e diga a frase em inglês' : 'Ouça, toque no microfone e repita',
-        onDone: r => api.submit({ ...r, ok: !!r.ok, expected: it.en, speak: true }),
+        // Microfone bloqueado na avaliação ("Continuar sem falar"): passa para a próxima sem contar como acerto.
+        onDone: r => api.submit(r.skipped ? { neutral: true } : { ...r, ok: !!r.ok, expected: it.en, speak: true }),
         onSkip: ctx.boss ? null : () => api.skipSpeak()
       });
     },
@@ -380,7 +381,8 @@ function matchEx(spec) {
       let sel = null, mistakes = 0, matched = 0;
       root.querySelector('.match').addEventListener('click', e => {
         const b = e.target.closest('.opt');
-        if (!b || b.classList.contains('gone')) return;
+        // Par já acertado (ainda sumindo): tocar de novo não pode contar outra vez.
+        if (!b || b.classList.contains('gone') || b.classList.contains('ok')) return;
         if (!sel || sel.dataset.s === b.dataset.s) {
           if (sel) sel.classList.remove('sel');
           sel = b; b.classList.add('sel');

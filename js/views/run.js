@@ -117,7 +117,7 @@ export async function startDrill(type, title) {
   let ids = weakList(s.cards, -1, new Set(), id => !!C.items[id]).slice(0, 40);
   if (ids.length < 4) {
     const st = nextStep(s);
-    if (st && st.type === 'lesson') { await loadModule(st.lesson.mod); ids = ids.concat(C.lessons[st.lesson.id].items.map(i => i.id)); }
+    if (st && st.type === 'lesson') { try { await loadModule(st.lesson.mod); } catch { return fail(); } ids = ids.concat((C.lessons[st.lesson.id].items || []).map(i => i.id)); }
   }
   ids = sample([...new Set(ids)], 10);
   if (!ids.length) return toast('Ainda não há frases para treinar.', { kind: 'bad' });

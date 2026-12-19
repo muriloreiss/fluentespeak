@@ -642,3 +642,9 @@ html.ios body.full .app { padding-bottom: min(env(safe-area-inset-bottom, 0px), 
 .pl-lvwrap p { margin: 0 0 6px; }
 .pl-lvwrap.hidden { display: none; }button.pl-lvb { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .mp-tag.bot { white-space: nowrap; }
+/* Contagem 3-2-1 dos jogos: o número cresce na animação. Ocupando a largura toda, ele deixava a
+   página mais larga que o celular por um instante (a tela balançava de lado). */
+.gm-count { display: inline-block; }
+.gm-ov { overflow: hidden; }
+/* Fase trancada virou botão (tocar explica o que falta): mesmo visual de antes. */
+button.lm-n { font: inherit; padding: 0; width: 100%; cursor: pointer; }

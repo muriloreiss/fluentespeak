@@ -150,7 +150,9 @@ export function render(el, [sec] = []) {
     if (sb) {
       const name = sb.closest('[data-seg]').dataset.seg, v = sb.dataset.v;
       sb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sb));
-      if (name === 'goal') { s.profile.goal = +v; s.missions = { day: today(), list: freshMissions(today()) }; s.daily.claimed = s.daily.claimed.filter(id => s.missions.list.some(m => m.id === id)); }
+      // Metas do dia refeitas com a meta nova. As já cumpridas hoje continuam cumpridas
+      // (trocar a meta várias vezes não dá o XP das mesmas metas de novo).
+      if (name === 'goal' && +v !== s.profile.goal) { s.profile.goal = +v; s.missions = { day: today(), list: freshMissions(today()) }; }
       if (name === 'theme') st.theme = v;
       if (name === 'rate') st.rate = +v;
       if (name === 'ts') st.textSize = +v;
@@ -204,7 +206,13 @@ export function render(el, [sec] = []) {
     if (act === 'testmic') {
       const box = el.querySelector('#mictest');
       box.innerHTML = '<div class="card tight" style="margin-top:10px"><p class="small center">Diga: <b>Hello, how are you?</b></p><div data-sp></div></div>';
-      const sp = mountSpeak(box.querySelector('[data-sp]'), { targets: ['Hello, how are you?'], maxTries: 3, onDone: r => { if (r.ok) toast(r.self ? 'Gravação funcionando!' : `Microfone funcionando! Nota: ${r.score}%`, { emoji: '🎤', kind: 'ok' }); } });
+      const sp = mountSpeak(box.querySelector('[data-sp]'), { targets: ['Hello, how are you?'], maxTries: 3, onDone: r => {
+        // Pulou (microfone bloqueado) ou não há microfone: não dá para dizer que está funcionando.
+        if (r.skipped) return toast('O microfone continua bloqueado. Libere nas permissões do navegador e teste de novo.', { emoji: '🔒' });
+        if (r.self && r.score == null) return toast('Nenhum microfone foi encontrado neste aparelho.', { emoji: '🎤' });
+        if (r.ok) toast(r.self ? 'Gravação funcionando!' : `Microfone funcionando! Nota: ${r.score}%`, { emoji: '🎤', kind: 'ok' });
+        else if (r.score != null) toast(`O microfone ouviu você (nota ${r.score}%). Fale mais perto e devagar para melhorar.`, { emoji: '🎤' });
+      } });
       sp.start();
     }
     if (act === 'install' && app.installPrompt) { app.installPrompt.prompt(); app.installPrompt = null; }

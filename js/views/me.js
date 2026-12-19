@@ -8,7 +8,7 @@ import { esc, nf } from '../core/util.js';
 import { icon } from '../ui/icons.js';
 import { bar } from '../ui/dom.js';
 import { avatar } from '../ui/panels.js';
-import { cloudUser } from '../cloud.js';
+import { cloudUser, cloudEnabled } from '../cloud.js';
 import { openDetail } from '../ui/details.js';
 
 const tile = (href, ic, t, c, badge = '') => `<a class="me-tile ${c}" href="${href}"><span class="me-ti">${icon(ic)}</span><b>${t}</b>${badge ? `<span class="tile-badge">${badge}</span>` : ''}</a>`;
@@ -42,6 +42,6 @@ export function render(el) {
       ${tile('#/settings/backup', 'download', 'Backup', 'c7')}
       ${tile('#/placement', 'compass', 'Nivelamento', 'c7')}
     </div>
-    ${cloudUser() ? '' : `<a class="btn block" href="#/login">${icon('user', 'sm')} Entrar na conta</a>`}`;
+    ${cloudUser() || !cloudEnabled() ? '' : `<a class="btn block" href="#/login">${icon('user', 'sm')} Entrar na conta</a>`}`;
   el.addEventListener('click', e => { const b = e.target.closest('[data-det]'); if (b) openDetail(b.dataset.det); });
 }

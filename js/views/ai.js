@@ -404,7 +404,16 @@ function offline(el, st) {
       <p class="small muted">Recurso opcional: todo o resto do app funciona sem ele. Precisa de um computador com pelo menos 8 GB de memória.</p>
       <button class="btn primary" type="button" data-retry>${icon('refresh', 'sm')} Verificar de novo</button>
     </div>`;
-  el.addEventListener('click', e => { if (e.target.closest('[data-retry]')) render(el); }, { once: true });
+  // O botão mostra que está verificando e avisa se continua desligado (antes parecia não fazer nada).
+  const btn = el.querySelector('[data-retry]');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; btn.innerHTML = `${icon('refresh', 'sm')} Verificando…`;
+    const now = await aiCheck(true).catch(() => ({ ok: false }));
+    if (!el.isConnected) return;
+    if (now.ok && now.model) return chatOllama(el, now.model);
+    offline(el, now);
+    toast(now.ok ? 'O Ollama está ligado, mas ainda falta baixar o modelo.' : 'Ainda não encontrei o Ollama neste computador.', { emoji: 'ℹ️' });
+  });
 }
 
 function chatOllama(el, model) {

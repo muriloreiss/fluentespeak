@@ -173,7 +173,9 @@ export function mergeStates(localRaw, remoteRaw) {
   s.created = Math.min(num(a.created) || Date.now(), num(b.created) || Date.now());
   s.updated = Math.max(a.updated, b.updated);
   s.profile.onboarded = a.profile.onboarded || b.profile.onboarded;
-  if (!s.profile.placed && older.profile.placed) { s.profile.placed = older.profile.placed; s.profile.placedAt = older.profile.placedAt; }
+  // Nível do teste: vale o mais alto dos dois aparelhos (o conteúdo liberado nunca volta a trancar).
+  const LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  if (older.profile.placed && LV.indexOf(older.profile.placed) > LV.indexOf(s.profile.placed || '')) { s.profile.placed = older.profile.placed; s.profile.placedAt = older.profile.placedAt; }
   if (!s.profile.name && older.profile.name) s.profile.name = older.profile.name;
   // Foto: vale a última troca (ou remoção), em qualquer aparelho.
   if (num(older.profile.photoAt) > num(s.profile.photoAt)) { s.profile.photo = older.profile.photo; s.profile.photoAt = older.profile.photoAt; }

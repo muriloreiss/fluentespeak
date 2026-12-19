@@ -388,6 +388,12 @@ async function suite(browserType, label, { mobile = false, theme = 'dark', full 
   await step(`${label}: escrita com corretor`, async () => {
     await go(page, '#/write/w-a1-01');
     await page.fill('#txt', 'Hi! i have 20 years. He work in a bank. My name is Ana.');
+    // Tocar numa expressão sugerida coloca ela no texto
+    if (await page.locator('#use [data-u]').count()) {
+      const ph = (await page.locator('#use [data-u]').first().textContent()).replace(/\.\.\.|…/g, '').trim();
+      await page.locator('#use [data-u]').first().click();
+      expect((await page.inputValue('#txt')).includes(ph), 'tocar na expressão não colocou ela no texto');
+    }
     await page.click('#chk');
     const txt = await page.locator('#out').textContent();
     expect(/Idade/.test(txt) && /-s/.test(txt), 'corretor não achou os erros');

@@ -32,14 +32,18 @@ export function render(el) {
     tick();
   });
   const holdWhilePaused = () => new Promise(res => { const t = () => (!running || !paused ? res() : setTimeout(t, 200)); t(); });
+  // alive: a tela ainda está aberta (sair no meio do carregamento não pode começar a tocar em outra tela).
+  let alive = true;
   async function start() {
     await ensureItems(Object.keys(s.cards));
+    if (!alive) return;
     let items;
     if (cfg.src === 'rev') items = Object.entries(s.cards).sort((a, b) => a[1][1] - b[1][1]).map(([id]) => C.items[id]).filter(Boolean).slice(0, cfg.n * 2);
     if (!items || items.length < 3) {
       const st = nextStep(s);
       const mid = st ? (st.type === 'lesson' ? st.lesson.mod : st.mod.id) : C.modList[0].id;
       await loadModule(mid);
+      if (!alive) return;
       const lid = st && st.type === 'lesson' ? st.lesson.id : null;
       items = (lid ? C.lessons[lid].items : C.mods[mid].lessons.flatMap(l => C.lessons[l.id].items || [])) || [];
       if (cfg.src === 'rev') toast('Ainda há poucas frases na revisão. Será usada a lição atual.', { emoji: 'ℹ️' });
@@ -49,8 +53,10 @@ export function render(el) {
     if (list.every(it => audioFile(it.pt, { lang: 'pt-BR' }) && audioFile(it.en, { accent: s.settings.accent }))) {
       try { return await playTrack(list); } catch { /* cai para o modo com a voz do aparelho */ }
     }
+    if (!alive) return;
     running = true; paused = false; t0 = Date.now(); done = 0;
     try { if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { lock = null; }
+    if (!alive) { running = false; if (lock) { lock.release().catch(() => {}); lock = null; } return; }
     const hasPt = voicesFor('pt-BR').length > 0;
     for (let i = 0; i < list.length && running; i++) {
       const it = list[i];
@@ -95,6 +101,7 @@ export function render(el) {
         fetchAudioBlob(audioFile(it.pt, { lang: 'pt-BR' })).then(b => decodeTo(b, rate)),
         fetchAudioBlob(audioFile(it.en, { accent: s.settings.accent })).then(b => decodeTo(b, rate))
       ]);
+      if (!alive) return;
       marks.push({ t: total / rate, i, en: false });
       clip(pt); silence(cfg.pause / 1000);
       marks.push({ t: total / rate, i, en: true });
@@ -116,14 +123,17 @@ export function render(el) {
     a.src = url; a.playbackRate = cfg.rate; a.defaultPlaybackRate = cfg.rate;
     try { a.preservesPitch = true; } catch { /* ok */ }
     const show = () => {
+      // Depois de "Encerrar" o áudio ainda avisa que parou: a tela já é outra.
+      const pt = el.querySelector('#hfpt'), enEl = el.querySelector('#hfen'), nEl = el.querySelector('#hfn'), barEl = el.querySelector('#hfbar');
+      if (!pt || !enEl || !nEl || !barEl) return;
       const t = a.currentTime;
       let m = marks[0];
       for (const x of marks) if (x.t <= t + 0.05) m = x;
       const it = list[m.i];
-      el.querySelector('#hfpt').textContent = it.pt;
-      el.querySelector('#hfen').textContent = m.en ? it.en : '';
-      el.querySelector('#hfn').textContent = `${m.i + 1}/${list.length}`;
-      el.querySelector('#hfbar').style.width = Math.round((t / (a.duration || 1)) * 100) + '%';
+      pt.textContent = it.pt;
+      enEl.textContent = m.en ? it.en : '';
+      nEl.textContent = `${m.i + 1}/${list.length}`;
+      barEl.style.width = Math.round((t / (a.duration || 1)) * 100) + '%';
     };
     a.addEventListener('timeupdate', show);
     a.addEventListener('ended', () => {
@@ -141,9 +151,14 @@ export function render(el) {
     }
     show();
     a.play().catch(() => {});
-    trackEl = a;
+    trackEl = a; trackUrl = url;
   }
-  let trackEl = null;
+  let trackEl = null, trackUrl = '';
+  // Para a faixa de vez e libera a memória do áudio montado.
+  const dropTrack = () => {
+    if (trackEl) { trackEl.pause(); trackEl.removeAttribute('src'); try { trackEl.load(); } catch { /* ok */ } trackEl = null; }
+    if (trackUrl) { URL.revokeObjectURL(trackUrl); trackUrl = ''; }
+  };
 
   function finish() {
     const was = running;
@@ -162,7 +177,7 @@ export function render(el) {
     const sb = t.closest('[data-k] button');
     if (sb) { const k = sb.closest('[data-k]').dataset.k; cfg[k] = k === 'src' ? sb.dataset.v : +sb.dataset.v; sb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sb)); return; }
     if (t.closest('[data-start]')) return start();
-    if (t.closest('[data-again]')) { if (trackEl) { trackEl.pause(); trackEl = null; } return setup(); }
+    if (t.closest('[data-again]')) { dropTrack(); return setup(); }
     if (t.closest('[data-stop]')) return finish();
     if (t.closest('[data-skip]')) { el._skip = true; paused = false; stopSpeech(); return; }
     const p = t.closest('[data-pause]');
@@ -171,5 +186,5 @@ export function render(el) {
   const vis = async () => { if (running && document.visibilityState === 'visible' && navigator.wakeLock && !lock) { try { lock = await navigator.wakeLock.request('screen'); } catch { /* ok */ } } };
   document.addEventListener('visibilitychange', vis);
   setup();
-  return () => { running = false; stopSpeech(); if (trackEl) trackEl.pause(); if (lock) lock.release().catch(() => {}); document.removeEventListener('visibilitychange', vis); };
+  return () => { alive = false; running = false; stopSpeech(); dropTrack(); if (lock) lock.release().catch(() => {}); document.removeEventListener('visibilitychange', vis); };
 }

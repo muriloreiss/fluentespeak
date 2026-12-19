@@ -24,7 +24,7 @@ export function render(el) {
         <div class="li"><span class="emo">${icon('puzzle')}</span><div><b>Gramática sem decoreba</b><div class="sub">Você aprende a estrutura montando frases de verdade.</div></div></div>
         <div class="li"><span class="emo">${icon('repeat')}</span><div><b>Revisão na hora certa</b><div class="sub">Cada frase volta quando você está quase esquecendo.</div></div></div>
       </div>`,
-    () => `<h1>Como podemos te chamar?</h1><p class="muted">Opcional. Fica só neste aparelho.</p>
+    () => `<h1>Como podemos te chamar?</h1><p class="muted">Opcional. É o nome que aparece para os seus amigos, se você estudar ou jogar com eles.</p>
       <input class="input" id="nm" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido" value="${esc(draft.name)}">`,
     () => `<h1>Qual é a sua meta diária?</h1><p class="muted">Dá para mudar depois. Constância vale mais que intensidade.</p>
       <div class="pick">${GOALS.map(([m, t, d]) => `<button type="button" data-goal="${m}" class="${draft.goal === m ? 'on' : ''}"><span class="e">${icon(m >= 30 ? 'rocket' : m >= 20 ? 'flame' : m >= 15 ? 'dumbbell' : m >= 10 ? 'clock' : 'leaf')}</span><div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>`,

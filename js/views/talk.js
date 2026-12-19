@@ -75,10 +75,14 @@ function chat(el, d) {
     addXP(spoken ? 6 : 3);
     sfx.ok();
     key = o.next; fails = 0;
+    // Escolheu tocando enquanto o microfone ouvia: o que ele ouvir depois não vale para a próxima fala.
+    if (handle) { handle.stop(); }
     ctl.innerHTML = '';
     setTimeout(() => turn(), 650);
   };
   const turn = () => {
+    // Saiu da conversa logo depois de responder: a próxima fala não pode tocar em outra tela.
+    if (!el.isConnected) return;
     const n = d.nodes[key];
     if (!n) return;
     npcSay(n);
@@ -113,12 +117,14 @@ function chat(el, d) {
     if (mic) {
       if (busy) { if (handle) handle.stop(); return; }
       busy = true; mic.classList.add('on');
+      const askedAt = key;
       const st = ctl.querySelector('[data-st]'), lv = ctl.querySelector('[data-live]');
       if (st) st.textContent = 'Abrindo o microfone…';
       handle = voice.listen({ onInterim: x => { if (lv) lv.textContent = x; }, onLevel: lvl(mic), onReady: () => { if (st && busy) st.textContent = 'Ouvindo… pode falar. Toque de novo quando terminar.'; }, maxMs: 15000, expectWords: 8, onStatus: x => { if (st) st.textContent = x; } });
       const r = await handle.promise;
       handle = null; busy = false; mic.classList.remove('on', 'lvl');
       if (lv) lv.textContent = '';
+      if (key !== askedAt || !el.isConnected) return;
       if (r.ok) return tryMatch(r.alts, true);
       if (st) st.textContent = r.error === 'denied' ? 'Microfone bloqueado. Responda tocando nas opções.' : r.error === 'switch' && voice.local ? 'Toque no microfone novamente para usar o reconhecimento do aparelho.' : ['wrong-lang', 'no-speech', 'aborted', 'retry', 'switch'].includes(r.error) ? voice.explain(r) : 'O reconhecimento de voz não está disponível agora. Responda tocando nas opções.';
     }

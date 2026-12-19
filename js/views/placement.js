@@ -20,7 +20,7 @@ export async function render(el) {
       <div class="big-ic">${icon('target')}</div><h1>Teste de nivelamento</h1>
       <p class="muted" style="font-size:17px">São até ${LEVELS.length * PER} perguntas, que ficam mais difíceis conforme você acerta. Se não souber, toque em <b>Não sei</b>: chutar só atrapalha o resultado.</p></div>
       <button class="btn primary lg block" type="button" data-go>Começar o teste</button>
-      <button class="btn ghost block" type="button" data-skip>Prefiro começar do zero</button></div>`;
+      <button class="btn ghost block" type="button" data-skip>${app.s.profile.placed ? 'Agora não' : 'Prefiro começar do zero'}</button></div>`;
   };
   const question = () => {
     const q = qs[qi];
@@ -49,7 +49,10 @@ export async function render(el) {
   };
   const result = () => {
     const s = app.s;
-    s.profile.placed = passed;
+    // Refazer o teste nunca tranca de novo o que já estava liberado (nada do progresso se perde).
+    const before = s.profile.placed;
+    const kept = before && LEVELS.indexOf(before) > LEVELS.indexOf(passed || '') ? before : null;
+    s.profile.placed = kept || passed;
     s.profile.placedAt = today();
     addTime((Date.now() - t0) / 1000);
     save(true);
@@ -60,17 +63,19 @@ export async function render(el) {
       : passed === 'C2'
         ? 'Impressionante! Você domina o inglês em nível avançado. Todas as lições estão liberadas para você praticar o que quiser.'
         : `Liberamos todo o conteúdo até o ${passed} para você revisar quando quiser. Seu próximo objetivo é o ${next}.`;
+    const shown = kept ? `Desta vez o resultado ficou em ${passed || 'iniciante'}. O conteúdo até o ${kept}, liberado no teste anterior, continua liberado.` : msg;
     el.innerHTML = `<div class="onb"><div class="grow center stack" style="align-items:center">
       <div class="result-hero"><div class="e">${icon(passed ? 'trophy' : 'leaf')}</div></div>
       <p class="muted">Seu nível estimado</p><div class="level-badge" style="font-size:24px;min-width:72px;height:72px;border-radius:20px">${passed || 'A0'}</div>
-      <h1>${passed ? LEVEL_NAMES[passed] : 'Iniciante'}</h1><p class="muted" style="font-size:17px">${msg}</p>
+      <h1>${passed ? LEVEL_NAMES[passed] : 'Iniciante'}</h1><p class="muted" style="font-size:17px">${esc(shown)}</p>
       ${step && step.optional ? '' : ''}</div>
       <button class="btn primary lg block" type="button" data-home>Ir para o início</button></div>`;
   };
   el.addEventListener('click', e => {
     const t = e.target;
     if (t.closest('[data-go]')) { load(); return question(); }
-    if (t.closest('[data-skip]')) { app.s.profile.placed = null; save(true); location.hash = '#/home'; return; }
+    // "Começar do zero" só vale para quem ainda não fez o teste: quem já tinha liberado conteúdo não perde nada.
+    if (t.closest('[data-skip]')) { if (!app.s.profile.placed) { app.s.profile.placed = null; save(true); } location.hash = '#/home'; return; }
     if (t.closest('[data-home]')) { location.hash = '#/home'; return; }
     if (t.closest('[data-quit]')) { location.hash = '#/home'; return; }
     const o = t.closest('[data-o]');

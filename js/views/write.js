@@ -35,7 +35,7 @@ function editor(el, w) {
   const draft = (s.writings.slice().reverse().find(x => x.id === w.id && !x.final) || {}).text || '';
   el.innerHTML = `<a class="back" href="#/write">${icon('left', 'sm')} Escrita</a>
     <span class="chip">${w.level}</span><h1 style="margin:8px 0 6px">${esc(w.title)}</h1>
-    <div class="card stack"><p>${esc(w.prompt)}</p>${w.use.length ? `<div><div class="tiny muted" style="margin-bottom:6px">Tente usar:</div><div class="chips" id="use">${w.use.map((u, i) => `<span class="chip" data-u="${i}">${esc(u)}</span>`).join('')}</div></div>` : ''}</div>
+    <div class="card stack"><p>${esc(w.prompt)}</p>${w.use.length ? `<div><div class="tiny muted" style="margin-bottom:6px">Tente usar:</div><div class="chips" id="use">${w.use.map((u, i) => `<button class="chip" type="button" data-u="${i}" aria-label="Inserir no texto: ${esc(u)}">${esc(u)}</button>`).join('')}</div><div class="tiny muted" style="margin-top:6px">Toque numa expressão para colocá-la no texto.</div></div>` : ''}</div>
     <textarea class="input" id="txt" lang="en" spellcheck="true" autocapitalize="sentences" style="margin-top:14px;min-height:170px" placeholder="Escreva aqui em inglês…">${esc(draft)}</textarea>
     <div class="row between" style="margin:8px 2px 14px"><span class="small muted" id="wc">0 palavras</span><button class="btn primary" type="button" id="chk">${icon('check', 'sm')} Corrigir</button></div>
     <div id="out" class="stack"></div>`;
@@ -56,6 +56,22 @@ function editor(el, w) {
     }, 600);
   });
   upd();
+  // Tocar numa expressão sugerida: entra no texto onde está o cursor (com espaço antes, se precisar).
+  const useBox = el.querySelector('#use');
+  if (useBox) useBox.addEventListener('click', e => {
+    const c = e.target.closest('[data-u]');
+    if (!c) return;
+    const phrase = w.use[+c.dataset.u].replace(/\.\.\.|…/g, '').trim();
+    const a = txt.selectionStart ?? txt.value.length, b = txt.selectionEnd ?? a;
+    const before = txt.value.slice(0, a), after = txt.value.slice(b);
+    const pre = before && !/\s$/.test(before) ? ' ' : '';
+    const post = after && !/^\s/.test(after) ? ' ' : '';
+    txt.value = before + pre + phrase + post + after;
+    const pos = (before + pre + phrase + post).length;
+    try { txt.focus({ preventScroll: true }); txt.setSelectionRange(pos, pos); } catch { /* ok */ }
+    txt.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  let rated = false;
   el.querySelector('#chk').addEventListener('click', () => {
     const text = txt.value.trim();
     if (wordCount(text) < 3) { out.innerHTML = '<div class="notice">Escreva pelo menos uma frase completa antes de corrigir.</div>'; return; }
@@ -70,14 +86,19 @@ function editor(el, w) {
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     out.querySelectorAll('[data-self]').forEach(b => b.addEventListener('click', () => {
       const v = +b.dataset.self;
-      const gain = 15 + used * 3 + (errs.length ? 0 : 10);
+      // XP uma vez por texto aberto: corrigir de novo salva a versão nova, mas não soma XP outra vez.
+      const gain = rated ? 0 : 15 + used * 3 + (errs.length ? 0 : 10);
       s.writings = s.writings.filter(x => !(x.id === w.id && !x.final));
       s.writings.push({ id: w.id, text: text.slice(0, 4000), d: today(), final: 1, self: v });
       s.done.writes[w.id] = { d: today(), self: v };
-      s.stats.writes++;
-      answer({ ok: v >= 1, type: 'type', level: w.level, skills: ['write'] });
-      addXP(gain); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
-      b.closest('.card').innerHTML = `<div class="center stack" style="align-items:center"><div class="big-ic">${icon('pen')}</div><h3>Texto salvo! +${gain} XP</h3><a class="btn primary" href="#/write">Outras propostas</a></div>`;
+      if (!rated) {
+        s.stats.writes++;
+        answer({ ok: v >= 1, type: 'type', level: w.level, skills: ['write'] });
+        addXP(gain); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements();
+      }
+      rated = true;
+      save(true); sfx.done();
+      b.closest('.card').innerHTML = `<div class="center stack" style="align-items:center"><div class="big-ic">${icon('pen')}</div><h3>Texto salvo!${gain ? ` +${gain} XP` : ''}</h3><a class="btn primary" href="#/write">Outras propostas</a></div>`;
     }));
   });
   return () => stopSpeech();

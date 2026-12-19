@@ -129,6 +129,8 @@ async function speed(el) {
   let i = 0, score = 0, accent = s.settings.accent;
   const rateFor = k => 1.15 + Math.min(0.45, k * 0.05);
   const draw = () => {
+    // Saiu da tela no meio (ex.: durante o áudio lento depois de um erro): não toca nada em outra tela.
+    if (!el.isConnected) return;
     if (i >= rounds.length) {
       addXP(10 + score * 3); bump('extra'); activity(); addTime((Date.now() - t0) / 1000); achievements(); save(true); sfx.done();
       el.innerHTML = `<a class="back" href="#/listen">${icon('left', 'sm')} Ouvir e entender</a><div class="card center stack" style="align-items:center;margin-top:20px"><div class="big-ic">${icon('zap')}</div><h2>${score} de ${rounds.length}</h2><p class="muted">Velocidade final: ${rateFor(rounds.length - 1).toFixed(2)}× · +${10 + score * 3} XP</p><div class="row"><button class="btn" type="button" data-again>De novo</button><a class="btn primary" href="#/listen">Voltar</a></div></div>`;
